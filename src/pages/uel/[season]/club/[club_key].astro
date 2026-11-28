@@ -579,58 +579,6 @@ const heading =
 </div>
 )}
 
-        {uelSeasons.length > 1 && (
-          <div class="uel-season-block">
-            <div class="uel-season-label">
-              🔎 {clubLabel}のEL出場シーズンを見る
-            </div>
-
-            <div class="uel-season-pills">
-              {uelSeasons.map((s) => (
-                <a
-                  class={`uel-season-pill ${s === season ? "is-active" : ""}`}
-                  href={uelClubUrl(s)}
-                >
-                  {seasonShort(s)}
-                </a>
-              ))}
-            </div>
-          </div>
-        )}
-
-        <div class="uel-guide">
-  <p class="uel-guide-link">
-    <a href={clubTopUrl}>
-      👉 {clubLabel} ポータルページを見る
-    </a>
-  </p>
-
-  <p class="uel-guide-link">
-    <a href={uelSeasonTopUrl}>
-      👉 EL {seasonShort(season)}トップへ
-    </a>
-  </p>
-
-  {domesticLeagueLinks.length > 0 && (
-    <div class="uel-domestic-leagues">
-      <div class="uel-guide-label">
-        🔎 各国の国内リーグを見る
-      </div>
-
-      <div class="uel-league-pills">
-        {domesticLeagueLinks.map((item) => (
-          <a
-            class="uel-league-pill"
-            href={`/clubs/${encodeURIComponent(item.key)}/`}
-          >
-            {item.label}
-          </a>
-        ))}
-      </div>
-    </div>
-  )}
-</div>
-
 {hasTeamMatchResults && (
   <section class="match-results-block" aria-label="EL試合結果一覧">
     <h2 class="match-results-title">
@@ -721,6 +669,40 @@ const heading =
     </div>
   </section>
 )}
+
+        <nav class="uel-navigation" aria-label="関連ページ">
+          {uelSeasons.length > 1 && (
+            <div class="uel-nav-row">
+              <span class="uel-nav-label">🔎 EL出場シーズン</span>
+              <div class="uel-season-pills">
+                {uelSeasons.map((s) => (
+                  <a
+                    class={`uel-season-pill ${s === season ? "is-active" : ""}`}
+                    href={uelClubUrl(s)}
+                  >
+                    {seasonShort(s)}
+                  </a>
+                ))}
+              </div>
+            </div>
+          )}
+          {domesticLeagueLinks.length > 0 && (
+            <div class="uel-nav-row">
+              <span class="uel-nav-label">🔎 国内リーグ</span>
+              <div class="uel-league-pills">
+                {domesticLeagueLinks.map((item) => (
+                  <a class="uel-league-pill" href={`/clubs/${encodeURIComponent(item.key)}/`}>
+                    {item.label}
+                  </a>
+                ))}
+              </div>
+            </div>
+          )}
+          <div class="uel-nav-portals">
+            <a href={clubTopUrl}>👉 {clubLabel} ポータルページへ</a>
+            <a href={uelSeasonTopUrl}>👉 EL {seasonShort(season)}トップへ</a>
+          </div>
+        </nav>
 
         {roster.length > 0 ? (
           <RosterView
@@ -1348,6 +1330,74 @@ const heading =
 }
 
 
+
+
+.uel-club-meta {
+  padding: 10px 12px;
+  border: 1px solid color-mix(in srgb, var(--theme-color) 28%, #d1d5db);
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--theme-color) 5%, #fff);
+  color: var(--theme-color);
+  margin: 4px 0 18px;
+  font-size: 14px;
+}
+.uel-navigation {
+  min-width: 0;
+  margin: 16px 0 14px;
+  padding: 10px 12px;
+  border: 1px solid color-mix(in srgb, var(--theme-color) 28%, #d1d5db);
+  border-radius: 10px;
+  background: #fff;
+  display: grid;
+  gap: 6px;
+}
+.uel-nav-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+.uel-nav-label {
+  flex: 0 0 126px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--theme-color);
+  white-space: nowrap;
+}
+.uel-navigation .uel-season-pills,
+.uel-navigation .uel-league-pills {
+  flex: 1 1 0;
+  min-width: 0;
+  gap: 5px;
+  padding-bottom: 0;
+}
+.uel-navigation .uel-season-pill,
+.uel-navigation .uel-league-pill {
+  padding: 5px 10px;
+  font-size: 12px;
+  line-height: 1.2;
+}
+.uel-nav-portals {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  border-top: 1px solid #e5e7eb;
+  padding-top: 7px;
+  font-size: 12px;
+}
+.uel-nav-portals a {
+  color: var(--theme-color);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+@media (max-width: 640px) {
+  .uel-navigation { padding: 9px; }
+  .uel-nav-row { flex-wrap: wrap; gap: 4px 8px; }
+  .uel-nav-label { flex-basis: 100%; }
+  .uel-navigation .uel-season-pills,
+  .uel-navigation .uel-league-pills { flex-basis: 100%; }
+  .uel-club-meta { font-size: 13px; }
+}
 
 
 </style>

@@ -576,58 +576,6 @@ const heading =
 </div>
 )}
 
-        {uclSeasons.length > 1 && (
-          <div class="ucl-season-block">
-            <div class="ucl-season-label">
-              🔎 {clubLabel}のCL出場シーズンを見る
-            </div>
-
-            <div class="ucl-season-pills">
-              {uclSeasons.map((s) => (
-                <a
-                  class={`ucl-season-pill ${s === season ? "is-active" : ""}`}
-                  href={uclClubUrl(s)}
-                >
-                  {seasonShort(s)}
-                </a>
-              ))}
-            </div>
-          </div>
-        )}
-
-        <div class="ucl-guide">
-  <p class="ucl-guide-link">
-    <a href={clubTopUrl}>
-      👉 {clubLabel} ポータルページを見る
-    </a>
-  </p>
-
-  <p class="ucl-guide-link">
-    <a href={uclSeasonTopUrl}>
-      👉 CL {seasonShort(season)}トップへ
-    </a>
-  </p>
-
-  {domesticLeagueLinks.length > 0 && (
-    <div class="ucl-domestic-leagues">
-      <div class="ucl-guide-label">
-        🔎 各国の国内リーグを見る
-      </div>
-
-      <div class="ucl-league-pills">
-        {domesticLeagueLinks.map((item) => (
-          <a
-            class="ucl-league-pill"
-            href={`/clubs/${encodeURIComponent(item.key)}/`}
-          >
-            {item.label}
-          </a>
-        ))}
-      </div>
-    </div>
-  )}
-</div>
-
 {hasTeamMatchResults && (
   <section class="match-results-block" aria-label="CL試合結果一覧">
     <h2 class="match-results-title">
@@ -718,6 +666,40 @@ const heading =
     </div>
   </section>
 )}
+
+        <nav class="ucl-navigation" aria-label="関連ページ">
+          {uclSeasons.length > 1 && (
+            <div class="ucl-nav-row">
+              <span class="ucl-nav-label">🔎 CL出場シーズン</span>
+              <div class="ucl-season-pills">
+                {uclSeasons.map((s) => (
+                  <a
+                    class={`ucl-season-pill ${s === season ? "is-active" : ""}`}
+                    href={uclClubUrl(s)}
+                  >
+                    {seasonShort(s)}
+                  </a>
+                ))}
+              </div>
+            </div>
+          )}
+          {domesticLeagueLinks.length > 0 && (
+            <div class="ucl-nav-row">
+              <span class="ucl-nav-label">🔎 国内リーグ</span>
+              <div class="ucl-league-pills">
+                {domesticLeagueLinks.map((item) => (
+                  <a class="ucl-league-pill" href={`/clubs/${encodeURIComponent(item.key)}/`}>
+                    {item.label}
+                  </a>
+                ))}
+              </div>
+            </div>
+          )}
+          <div class="ucl-nav-portals">
+            <a href={clubTopUrl}>👉 {clubLabel} ポータルページへ</a>
+            <a href={uclSeasonTopUrl}>👉 CL {seasonShort(season)}トップへ</a>
+          </div>
+        </nav>
 
         {roster.length > 0 ? (
           <RosterView
@@ -1346,5 +1328,74 @@ const heading =
 
 
 
+
+
+/* 大会概要・回遊導線：代表大会ページと共通の構成 */
+.ucl-club-meta {
+  padding: 10px 12px;
+  border: 1px solid color-mix(in srgb, var(--theme-color) 28%, #d1d5db);
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--theme-color) 5%, #fff);
+  color: var(--theme-color);
+  margin: 4px 0 18px;
+  font-size: 14px;
+}
+.ucl-navigation {
+  min-width: 0;
+  margin: 16px 0 14px;
+  padding: 10px 12px;
+  border: 1px solid color-mix(in srgb, var(--theme-color) 28%, #d1d5db);
+  border-radius: 10px;
+  background: #fff;
+  display: grid;
+  gap: 6px;
+}
+.ucl-nav-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+.ucl-nav-label {
+  flex: 0 0 126px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--theme-color);
+  white-space: nowrap;
+}
+.ucl-navigation .ucl-season-pills,
+.ucl-navigation .ucl-league-pills {
+  flex: 1 1 0;
+  min-width: 0;
+  gap: 5px;
+  padding-bottom: 0;
+}
+.ucl-navigation .ucl-season-pill,
+.ucl-navigation .ucl-league-pill {
+  padding: 5px 10px;
+  font-size: 12px;
+  line-height: 1.2;
+}
+.ucl-nav-portals {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  border-top: 1px solid #e5e7eb;
+  padding-top: 7px;
+  font-size: 12px;
+}
+.ucl-nav-portals a {
+  color: var(--theme-color);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+@media (max-width: 640px) {
+  .ucl-navigation { padding: 9px; }
+  .ucl-nav-row { flex-wrap: wrap; gap: 4px 8px; }
+  .ucl-nav-label { flex-basis: 100%; }
+  .ucl-navigation .ucl-season-pills,
+  .ucl-navigation .ucl-league-pills { flex-basis: 100%; }
+  .ucl-club-meta { font-size: 13px; }
+}
 
 </style>

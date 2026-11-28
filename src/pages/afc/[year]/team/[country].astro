@@ -403,6 +403,14 @@ const topHref = `/afc/${year}/`;
     </p>
 
     {
+      hasNewerSnapshot && ntHubHref && (
+        <div class="afc-latest-guide">
+          📌 最新の{countryName}代表はこちら：
+          <a href={ntHubHref}>👉最新メンバー・招集履歴を見る</a>
+        </div>
+      )
+    }
+    {
       editionMaxSnapshot && (
         <p class="afc-team-updated">
           更新日：
@@ -411,14 +419,7 @@ const topHref = `/afc/${year}/`;
       )
     }
 
-    {
-      hasNewerSnapshot && ntHubHref && (
-        <div class="afc-latest-guide">
-          📌 最新の{countryName}代表はこちら：
-          <a href={ntHubHref}>最新メンバー・招集履歴を見る →</a>
-        </div>
-      )
-    }
+    <div class="afc-team-overview">
     <div class="afc-team-meta">
       {result && <span>🏆 {result}</span>}
       {coach && <span>🎬 {coach}</span>}
@@ -426,6 +427,31 @@ const topHref = `/afc/${year}/`;
         >👥 掲載{rows.length}名
         {finalMemberCount > 0 && `（招集${finalMemberCount}名）`}</span
       >
+    </div>
+    {
+      starRows.length > 0 && (
+        <section class="afc-team-stars" aria-label="注目選手">
+          <h2>🔥 今大会の主力・注目選手</h2>
+          <div class="afc-team-star-grid">
+            {starRows.map((r) => (
+              <div class="afc-team-star">
+                <strong>{r.name_ja || r.name_en}</strong>
+                <span>
+                  {r.position_primary} ／{" "}
+                  {clubHref(String(r.current_club ?? "")) ? (
+                    <a class="club-link" href={clubHref(String(r.current_club ?? ""))}>
+                      {clubLabel(String(r.current_club ?? ""))}
+                    </a>
+                  ) : (
+                    clubLabel(String(r.current_club ?? ""))
+                  )}
+                </span>
+              </div>
+            ))}
+          </div>
+        </section>
+      )
+    }
     </div>
     {
       afcLineupSrc && (
@@ -470,27 +496,6 @@ const topHref = `/afc/${year}/`;
               alt={`${countryName}代表 AFC${year} フォーメーション例`}
             />
           </dialog>
-        </section>
-      )
-    }
-    <p class="afc-team-jump">
-      <a href="#roster">👉 {countryName}代表メンバー一覧を見る</a>
-    </p>
-    {
-      starRows.length > 0 && (
-        <section class="afc-team-stars" aria-label="注目選手">
-          <h2>🔥 今大会の主力・注目選手</h2>
-          <div class="afc-team-star-grid">
-            {starRows.map((r) => (
-              <div class="afc-team-star">
-                <strong>{r.name_ja || r.name_en}</strong>
-                <span>
-                  {r.position_primary} ／{" "}
-                  {clubLabel(String(r.current_club ?? ""))}
-                </span>
-              </div>
-            ))}
-          </div>
         </section>
       )
     }
@@ -544,7 +549,7 @@ const topHref = `/afc/${year}/`;
       {
         ownGroup && (
           <section class="afc-team-related-section">
-            <h2>🔎 {countryName}と同じグループの国を見る</h2>
+            <h2>🔎 同グループ</h2>
             <div class="afc-team-pills">
               <a
                 class="afc-team-pill"
@@ -568,7 +573,7 @@ const topHref = `/afc/${year}/`;
       {
         groupLetters.length > 0 && (
           <section class="afc-team-related-section">
-            <h2>🔎 他のグループを見る</h2>
+            <h2>🔎 他グループ</h2>
             <div class="afc-team-pills">
               {groupLetters.map((g) => (
                 <a
@@ -585,7 +590,7 @@ const topHref = `/afc/${year}/`;
       {
         otherEditions.length > 1 && (
           <section class="afc-team-related-section">
-            <h2>🔎 {countryName}の出場大会を切り替える</h2>
+            <h2>🔎 出場大会</h2>
             <div class="afc-team-pills">
               {otherEditions.map((ed) => (
                 <a
@@ -603,11 +608,11 @@ const topHref = `/afc/${year}/`;
           </section>
         )
       }
-    </div>
     <nav class="afc-team-links" aria-label="関連ページ">
-      <a href={topHref}>← AFC{year}大会ポータル</a>
-      {ntHubHref && <a href={ntHubHref}>{countryName}代表ポータル →</a>}
+      <a href={topHref}>👉AFC{year}大会ポータル</a>
+      {ntHubHref && <a href={ntHubHref}>👉{countryName}代表ポータル</a>}
     </nav>
+    </div>
     <section id="roster" aria-label={`${countryName}代表メンバー一覧`}>
       <h2>👕 代表メンバー・背番号一覧</h2>
       <RosterView {rows} {columns} rowClass={rowHighlightClass} />
@@ -958,6 +963,50 @@ const topHref = `/afc/${year}/`;
     .afc-team-page .afc-team-updated time {
       color: #d32f2f;
       font-weight: 600;
+    }
+
+    /* WC代表ページ準拠：概要・回遊導線の集約 */
+    .afc-team-page .afc-team-overview {
+      margin: 0 0 20px;
+      padding: 10px 12px;
+      border: 1px solid color-mix(in srgb, var(--theme-color) 35%, white);
+      border-radius: 12px;
+      background: color-mix(in srgb, var(--theme-color) 7%, white);
+    }
+    .afc-team-page .afc-team-meta {
+      margin: 0; padding: 0; border: 0;
+      gap: 6px 16px; font-weight: 600; color: var(--theme-color);
+    }
+    .afc-team-page .afc-team-stars {
+      display: flex; align-items: center; flex-wrap: wrap; gap: 8px 12px;
+      margin: 8px 0 0; padding: 8px 0 0;
+      border: 0; border-top: 1px solid color-mix(in srgb, var(--theme-color) 25%, white);
+      border-radius: 0; background: transparent;
+    }
+    .afc-team-page .afc-team-stars h2 { margin: 0; font-size: 14px; }
+    .afc-team-page .afc-team-star-grid {
+      display: flex; flex-wrap: wrap; gap: 8px; min-width: 0;
+    }
+    .afc-team-page .afc-team-star { min-width: 150px; padding: 7px 10px; gap: 2px; background: white; font-size: 14px; }
+    .afc-team-page .afc-team-related {
+      margin: 12px 0; padding: 9px 10px;
+      border: 1px solid color-mix(in srgb, var(--theme-color) 35%, white);
+      border-radius: 12px;
+    }
+    .afc-team-page .afc-team-related-section {
+      display: grid; grid-template-columns: 96px minmax(0, 1fr);
+      align-items: center; gap: 8px; margin: 0 0 4px;
+    }
+    .afc-team-page .afc-team-related-section h2 { margin: 0; font-size: 12px; color: var(--theme-color); }
+    .afc-team-page .afc-team-pills { gap: 4px; }
+    .afc-team-page .afc-team-pill { min-height: 22px; padding: 2px 8px; }
+    .afc-team-page .afc-team-pill.is-active { background: var(--theme-color); color: white; }
+    .afc-team-page .afc-team-links { margin: 5px 0 0; padding-top: 6px; border-top: 1px solid #e5e7eb; gap: 6px 14px; }
+    .afc-team-page .afc-team-links a { padding: 0; border: 0; border-radius: 0; font-size: 12px; text-decoration: underline; color: var(--theme-color); }
+    @media (max-width: 480px) {
+      .afc-team-page .afc-team-related-section { grid-template-columns: 76px minmax(0, 1fr); gap: 4px; }
+      .afc-team-page .afc-team-star-grid { width: 100%; }
+      .afc-team-page .afc-team-star { flex: 1 1 135px; min-width: 0; }
     }
   </style>
 </BaseLayout>

@@ -1076,6 +1076,15 @@ const heading = `${countryName}代表 ${compLabel}${year}メンバー一覧`;
         )
       }
 
+        <div class="nt-updated-row">
+          <div class="nt-updated">
+            更新日：
+            <span class="updated-date">
+              {currentEditionMaxSnapshot || "—"}
+            </span>
+          </div>
+        </div>
+      <section class="nt-overview-panel" aria-label="大会概要">
       <div class="nt-meta-block">
         {heroMetaLine && <div class="nt-meta-row">{heroMetaLine}</div>}
 
@@ -1124,19 +1133,51 @@ const heading = `${countryName}代表 ${compLabel}${year}メンバー一覧`;
           )
         }
 
-        <div class="nt-updated-row">
-          <div class="nt-updated">
-            更新日：
-            <span class="updated-date">
-              {currentEditionMaxSnapshot || "—"}
-            </span>
-          </div>
-        </div>
       </div>
+      <section class="star-block" aria-label="注目選手">
+        <h2 class="star-title">🔥 今大会の主力・注目選手</h2>
 
-      <p class="nt-roster-jump">
-        <a href="#roster">👉 {countryName}代表メンバー一覧を見る</a>
-      </p>
+        {
+          starRows.length > 0 ? (
+            <div class="star-grid">
+              {starRows.map((r) => {
+                const starClub = getStarClubInfo(r);
+
+                return (
+                  <div class="star-card">
+                    <div class="star-main">
+                      <div class="star-name">
+                        {r.name_ja || r.name_en || r.name}
+                        <span class="star-pos">
+                          （{r.position_primary || r.position}）
+                        </span>
+                      </div>
+
+                      {starClub.label && (
+                        <div class="star-club">
+                          {starClub.href ? (
+                            <a class="club-link" href={starClub.href}>
+                              {starClub.label}
+                            </a>
+                          ) : (
+                            <span class="club-link is-text">
+                              {starClub.label}
+                            </span>
+                          )}
+                        </div>
+                      )}
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          ) : (
+            <div class="star-empty">準備中</div>
+          )
+        }
+      </section>
+      </section>
+
       {
         hasNtLineupImage && (
           <section class="nt-lineup-section" aria-label="想定スタメン">
@@ -1212,48 +1253,7 @@ const heading = `${countryName}代表 ${compLabel}${year}メンバー一覧`;
         )
       }
 
-      <section class="star-block" aria-label="注目選手">
-        <h2 class="star-title">🔥 今大会の主力・注目選手</h2>
 
-        {
-          starRows.length > 0 ? (
-            <div class="star-grid">
-              {starRows.map((r) => {
-                const starClub = getStarClubInfo(r);
-
-                return (
-                  <div class="star-card">
-                    <div class="star-main">
-                      <div class="star-name">
-                        {r.name_ja || r.name_en || r.name}
-                        <span class="star-pos">
-                          （{r.position_primary || r.position}）
-                        </span>
-                      </div>
-
-                      {starClub.label && (
-                        <div class="star-club">
-                          {starClub.href ? (
-                            <a class="club-link" href={starClub.href}>
-                              {starClub.label}
-                            </a>
-                          ) : (
-                            <span class="club-link is-text">
-                              {starClub.label}
-                            </span>
-                          )}
-                        </div>
-                      )}
-                    </div>
-                  </div>
-                );
-              })}
-            </div>
-          ) : (
-            <div class="star-empty">準備中</div>
-          )
-        }
-      </section>
 
       {
         hasTeamMatchResults && (
@@ -1346,7 +1346,7 @@ const heading = `${countryName}代表 ${compLabel}${year}メンバー一覧`;
       (group || groupLinks.length > 0) && (
         <div class="nt-related-block">
           <div class="nt-related-label">
-            🔎 {countryName}と同じグループの国を見る
+            🔎 同グループ
           </div>
           <div class="nt-nav-row">
             {group && (
@@ -1375,7 +1375,7 @@ const heading = `${countryName}代表 ${compLabel}${year}メンバー一覧`;
     {
       allGroupLetters.length > 0 && (
         <div class="nt-related-block">
-          <div class="nt-related-label">🔎 他のグループを見る</div>
+          <div class="nt-related-label">🔎 他グループ</div>
           <div class="nt-nav-row">
             {allGroupLetters.map((g) => (
               <a
@@ -1393,7 +1393,7 @@ const heading = `${countryName}代表 ${compLabel}${year}メンバー一覧`;
       yearsForCountry.length > 1 && (
         <div class="nt-related-block">
           <div class="nt-related-label">
-            🔎 {countryName}の出場大会を切り替える
+            🔎 出場大会
           </div>
           <div class="pills nt-year-pills">
             {yearsForCountry.map((y) => (
@@ -1414,7 +1414,7 @@ const heading = `${countryName}代表 ${compLabel}${year}メンバー一覧`;
       (continent || continentLinks.length > 0) && (
         <div class="nt-related-block">
           <div class="nt-related-label">
-            🔎 {countryName}と同じ大陸の国を見る
+            🔎 同大陸の国
           </div>
           <div class="nt-nav-row">
             {continent && (
@@ -1440,20 +1440,9 @@ const heading = `${countryName}代表 ${compLabel}${year}メンバー一覧`;
       )
     }
 
-    {
-      ntHubHref && (
-        <div class="nt-related-block">
-          <div class="nt-tournament-link">
-            <a href={ntHubHref}>👉 {countryName}代表 ポータルページへ</a>
-          </div>
-        </div>
-      )
-    }
-
-    <div class="nt-related-block">
-      <div class="nt-tournament-link">
-        <a href={tournamentHref}>👉 {tournamentText} ポータルページへ</a>
-      </div>
+    <div class="nt-portal-links">
+      {ntHubHref && <a href={ntHubHref}>👉 {countryName}代表 ポータルページへ</a>}
+      <a href={tournamentHref}>👉 {tournamentText} ポータルページへ</a>
     </div>
   </div>
 
@@ -3512,5 +3501,78 @@ const heading = `${countryName}代表 ${compLabel}${year}メンバー一覧`;
         white-space: nowrap;
       }
     }
-  </style>
+
+    /* ===== WC代表ページ：大会概要・回遊導線の集約 ===== */
+    .page-wc .nt-overview-panel {
+      box-sizing: border-box;
+      min-width: 0;
+      margin: 0 0 12px;
+      padding: 10px 12px;
+      border: 1px solid color-mix(in srgb, var(--theme-color) 25%, #e5e7eb);
+      border-radius: 12px;
+      background: color-mix(in srgb, var(--theme-color) 6%, #fff);
+    }
+    .page-wc .nt-overview-panel .nt-meta-block {
+      margin: 0;
+      gap: 4px;
+    }
+    .page-wc .nt-overview-panel .star-block {
+      margin: 8px 0 0;
+      padding: 8px 0 0;
+      border: 0;
+      border-top: 1px solid color-mix(in srgb, var(--theme-color) 20%, #e5e7eb);
+      border-radius: 0;
+      background: transparent;
+    }
+    .page-wc .nt-hero-main > .nt-updated-row {
+      margin: 8px 0 6px;
+    }
+    .page-wc .nt-guide-block {
+      box-sizing: border-box;
+      padding: 10px 12px;
+      border: 1px solid color-mix(in srgb, var(--theme-color) 22%, #e5e7eb);
+      border-radius: 12px;
+      gap: 6px;
+      min-width: 0;
+    }
+    .page-wc .nt-guide-block .nt-related-block {
+      display: grid;
+      grid-template-columns: 108px minmax(0, 1fr);
+      align-items: center;
+      gap: 4px 8px;
+      margin: 0;
+    }
+    .page-wc .nt-guide-block .nt-related-label {
+      margin: 0;
+      font-size: 12px;
+      white-space: nowrap;
+    }
+    .page-wc .nt-guide-block .nt-nav-row,
+    .page-wc .nt-guide-block .nt-year-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      margin: 0;
+      min-width: 0;
+      width: 100%;
+      overflow: visible;
+    }
+    .page-wc .nt-portal-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px 16px;
+      padding-top: 6px;
+      border-top: 1px solid #e5e7eb;
+      font-size: 13px;
+    }
+    .page-wc .nt-portal-links a { color: var(--theme-color); }
+    @media (max-width: 768px) {
+      .page-wc .nt-guide-block .nt-related-block {
+        grid-template-columns: 1fr;
+        gap: 3px;
+      }
+      .page-wc .nt-overview-panel,
+      .page-wc .nt-guide-block { padding: 8px; }
+    }
+</style>
 </BaseLayout>

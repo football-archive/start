@@ -830,6 +830,43 @@ const topOtherLeaguePills = leaguePills.filter((p) => p.key !== league_key);
   )
 }
 
+  {/* ✅ 更新日：表の右肩注記 */}
+  <div class="meta-top">
+    <div class="meta-line">
+      <span class="meta-item">
+        クラブ更新：
+        {
+          seasonPacks.map((p) => (
+            <>
+              <span
+                class="updated-date"
+                data-season={p.season}
+                data-updated="summer"
+                style={`display:${p.season === initialSeason && initialWindow === "summer" ? "" : "none"}`}
+              >
+                {p.summerUpdated || "—"}
+              </span>
+              <span
+                class="updated-date"
+                data-season={p.season}
+                data-updated="winter"
+                style={`display:${p.season === initialSeason && initialWindow === "winter" ? "" : "none"}`}
+              >
+                {p.winterUpdated || "—"}
+              </span>
+            </>
+          ))
+        }
+      </span>
+      <span class="meta-sep">／</span>
+      <span class="meta-item">
+        代表更新：<span class="updated-date">{toYMD(ntMaxSnapshot) || "—"}</span>
+      </span>
+    </div>
+  </div>
+
+
+<div class="club-summary-panel">
 {
   initialPack && (() => {
     const p = initialPack;
@@ -870,6 +907,7 @@ const topOtherLeaguePills = leaguePills.filter((p) => p.key !== league_key);
             {p.statsSummer.avgAgeText && (
               <div
                 class="club-meta-row"
+                data-season={initialSeason}
                 data-stats-window="summer"
                 style={`display:${initialWindow === "summer" ? "" : "none"}`}
               >
@@ -880,6 +918,7 @@ const topOtherLeaguePills = leaguePills.filter((p) => p.key !== league_key);
             {p.statsSummer.continentText && (
               <div
                 class="club-meta-row"
+                data-season={initialSeason}
                 data-stats-window="summer"
                 style={`display:${initialWindow === "summer" ? "" : "none"}`}
               >
@@ -894,6 +933,7 @@ const topOtherLeaguePills = leaguePills.filter((p) => p.key !== league_key);
             {p.statsWinter.avgAgeText && (
               <div
                 class="club-meta-row"
+                data-season={initialSeason}
                 data-stats-window="winter"
                 style={`display:${initialWindow === "winter" ? "" : "none"}`}
               >
@@ -904,6 +944,7 @@ const topOtherLeaguePills = leaguePills.filter((p) => p.key !== league_key);
             {p.statsWinter.continentText && (
               <div
                 class="club-meta-row"
+                data-season={initialSeason}
                 data-stats-window="winter"
                 style={`display:${initialWindow === "winter" ? "" : "none"}`}
               >
@@ -917,172 +958,68 @@ const topOtherLeaguePills = leaguePills.filter((p) => p.key !== league_key);
   })()
 }
 
-  <div class="club-related-label">
-    🔎 {clubLabel}の他のシーズンと比較する
-  </div>
-
 {
-  initialPack && (() => {
-    const seasonIndex = seasonCandidates.findIndex(
-      (s) => s === initialSeason
-    );
-
-    const prevSeason =
-      seasonIndex >= 0 && seasonIndex < seasonCandidates.length - 1
-        ? seasonCandidates[seasonIndex + 1]
-        : "";
-
-    const nextSeason =
-      seasonIndex > 0
-        ? seasonCandidates[seasonIndex - 1]
-        : "";
-
-    return (
-      <div
-        class="season-jump"
-        data-nav-season={initialSeason}
+  initialPack && (
+    <>
+      <section
+        class="star-block"
+        data-season={initialSeason}
+        data-star-window="summer"
+        style={`display:${initialWindow === "summer" ? "" : "none"}`}
+        aria-label={`注目選手（夏 ${initialSeason}）`}
       >
-        <div class="season-jump-inner">
-          {nextSeason ? (
-            <a
-              class="season-jump-link is-next"
-              href={clubUrl({
-                leagueKey: league_key,
-                clubKey: club_key,
-                season: nextSeason as any,
-              })}
-            >
-              👈 次シーズンへ（{seasonShort(nextSeason)}）
-            </a>
-          ) : (
-            <span class="season-jump-link is-disabled">
-              👈 次シーズンへ
-            </span>
-          )}
+        <h2 class="star-title">⭐ 注目選手（新加入など）</h2>
 
-          {prevSeason ? (
-            <a
-              class="season-jump-link is-prev"
-              href={clubUrl({
-                leagueKey: league_key,
-                clubKey: club_key,
-                season: prevSeason as any,
-              })}
-            >
-              前シーズンへ（{seasonShort(prevSeason)}） 👉
-            </a>
-          ) : (
-            <span class="season-jump-link is-disabled">
-              前シーズンへ 👉
-            </span>
-          )}
-        </div>
-      </div>
-    );
-  })()
+        {initialPack.starRowsSummer.length > 0 ? (
+          <div class="star-grid">
+            {initialPack.starRowsSummer.map((r) => (
+              <div class="star-card">
+                <div class="star-name">
+                  {r.name_ja || r.name_en || r.name}
+                  <span class="star-pos">
+                    （{r.position_primary || r.position}）
+                  </span>
+                </div>
+              </div>
+            ))}
+          </div>
+        ) : (
+          <div class="star-empty">準備中</div>
+        )}
+      </section>
+
+      <section
+        class="star-block"
+        data-season={initialSeason}
+        data-star-window="winter"
+        style={`display:${initialWindow === "winter" ? "" : "none"}`}
+        aria-label={`注目選手（冬 ${initialSeason}）`}
+      >
+        <h2 class="star-title">⭐ 注目選手（新加入など）</h2>
+
+        {initialPack.starRowsWinter.length > 0 ? (
+          <div class="star-grid">
+            {initialPack.starRowsWinter.map((r) => (
+              <div class="star-card">
+                <div class="star-name">
+                  {r.name_ja || r.name_en || r.name}
+                  <span class="star-pos">
+                    （{r.position_primary || r.position}）
+                  </span>
+                </div>
+              </div>
+            ))}
+          </div>
+        ) : (
+          <div class="star-empty">準備中</div>
+        )}
+      </section>
+    </>
+  )
 }
 
-  {
-    seasonCandidates.length > 1 && (
-      <div class="club-related-block">
-        <div class="pills club-season-top-pills">
-          {seasonCandidates.map((s) => (
-            <a
-              class={`pill ${s === initialSeason ? "is-active" : ""}`}
-              href={clubUrl({
-                leagueKey: league_key,
-                clubKey: club_key,
-                season: s as any,
-              })}
-            >
-              {seasonShort(s)}
-            </a>
-          ))}
-        </div>
-      </div>
-    )
-  }
 
-  {/* summer / winter toggle */}
-  <div
-    class="window-toggle"
-    data-current-season={initialSeason}
-    data-default={defaultWindow}
-    data-season-packs={JSON.stringify(
-      seasonPacks.map((p) => ({
-        season: p.season,
-        hasSummer: p.hasSummer,
-        hasWinter: p.hasWinter,
-        defaultWindow: p.defaultWindow,
-      })),
-    )}
-  >
-    <button
-      type="button"
-      class={`wt-btn ${initialWindow === "summer" ? "is-active" : ""}`}
-      data-window="summer"
-      disabled={!initialPack?.hasSummer}
-      title={!initialPack?.hasSummer ? "データなし" : ""}
-    >
-      夏（summer）
-    </button>
-
-    <button
-      type="button"
-      class={`wt-btn ${initialWindow === "winter" ? "is-active" : ""}`}
-      data-window="winter"
-      disabled={!initialPack?.hasWinter}
-      title={!initialPack?.hasWinter ? "データなし" : ""}
-    >
-      冬（winter）
-    </button>
-    <span class="wt-hint">※ 表示切替（シーズン前半 / 後半）</span>
-  </div>
-
-  {/* ✅ 更新日：表の右肩注記 */}
-  <div class="meta-top">
-    <div class="meta-line">
-      <span class="meta-item">
-        クラブ更新：
-        {
-          seasonPacks.map((p) => (
-            <>
-              <span
-                class="updated-date"
-                data-season={p.season}
-                data-updated="summer"
-                style={`display:${p.season === initialSeason && initialWindow === "summer" ? "" : "none"}`}
-              >
-                {p.summerUpdated || "—"}
-              </span>
-              <span
-                class="updated-date"
-                data-season={p.season}
-                data-updated="winter"
-                style={`display:${p.season === initialSeason && initialWindow === "winter" ? "" : "none"}`}
-              >
-                {p.winterUpdated || "—"}
-              </span>
-            </>
-          ))
-        }
-      </span>
-      <span class="meta-sep">／</span>
-      <span class="meta-item">
-        代表更新：<span class="updated-date">{toYMD(ntMaxSnapshot) || "—"}</span>
-      </span>
-    </div>
-  </div>
-
-    <p class="club-roster-jump">
-    <a
-      id="club-roster-jump-link"
-      href={`#club-roster-${initialSeason}-${initialWindow}-section`}
-    >
-      👕 {clubLabel}
-      {seasonShort(initialSeason)} メンバー一覧を見る
-    </a>
-  </p>
+</div>
   {
     hasClubLineupImage && (
       <section class="club-lineup-section" aria-label="想定スタメン">
@@ -1167,108 +1104,142 @@ const topOtherLeaguePills = leaguePills.filter((p) => p.key !== league_key);
     )
   }
 
-{
-  initialPack && (
-    <>
-      <section
-        class="star-block"
-        data-season={initialSeason}
-        data-star-window="summer"
-        style={`display:${initialWindow === "summer" ? "" : "none"}`}
-        aria-label={`注目選手（夏 ${initialSeason}）`}
-      >
-        <h2 class="star-title">⭐ 注目選手（新加入など）</h2>
 
-        {initialPack.starRowsSummer.length > 0 ? (
-          <div class="star-grid">
-            {initialPack.starRowsSummer.map((r) => (
-              <div class="star-card">
-                <div class="star-name">
-                  {r.name_ja || r.name_en || r.name}
-                  <span class="star-pos">
-                    （{r.position_primary || r.position}）
-                  </span>
-                </div>
-              </div>
-            ))}
-          </div>
-        ) : (
-          <div class="star-empty">準備中</div>
-        )}
-      </section>
-
-      <section
-        class="star-block"
-        data-season={initialSeason}
-        data-star-window="winter"
-        style={`display:${initialWindow === "winter" ? "" : "none"}`}
-        aria-label={`注目選手（冬 ${initialSeason}）`}
-      >
-        <h2 class="star-title">⭐ 注目選手（新加入など）</h2>
-
-        {initialPack.starRowsWinter.length > 0 ? (
-          <div class="star-grid">
-            {initialPack.starRowsWinter.map((r) => (
-              <div class="star-card">
-                <div class="star-name">
-                  {r.name_ja || r.name_en || r.name}
-                  <span class="star-pos">
-                    （{r.position_primary || r.position}）
-                  </span>
-                </div>
-              </div>
-            ))}
-          </div>
-        ) : (
-          <div class="star-empty">準備中</div>
-        )}
-      </section>
-    </>
-  )
-}
-
-
-  <p class="club-roster-jump">
-    <a href={clubTopPath}>
-      👉 {clubLabel} ポータルページを見る
-    </a>
-  </p>
+<div class="club-navigation-panel" aria-label="関連ページへの導線">
+  <div class="club-season-guide">
 
 {
-  hasLeagueStandingSeason(initialSeason) && (
-    <p class="club-roster-jump">
-      <a href={leagueSeasonPath(initialSeason)}>
-        👉 {leagueLabel}
-        {seasonShort(initialSeason)}順位表へ
-      </a>
-    </p>
-  )
+  initialPack && (() => {
+    const seasonIndex = seasonCandidates.findIndex(
+      (s) => s === initialSeason
+    );
+
+    const prevSeason =
+      seasonIndex >= 0 && seasonIndex < seasonCandidates.length - 1
+        ? seasonCandidates[seasonIndex + 1]
+        : "";
+
+    const nextSeason =
+      seasonIndex > 0
+        ? seasonCandidates[seasonIndex - 1]
+        : "";
+
+    return (
+      <div
+        class="season-jump"
+        data-nav-season={initialSeason}
+      >
+        <div class="season-jump-inner">
+          {nextSeason ? (
+            <a
+              class="season-jump-link is-next"
+              href={clubUrl({
+                leagueKey: league_key,
+                clubKey: club_key,
+                season: nextSeason as any,
+              })}
+            >
+              ⬅️ 次シーズンへ（{seasonShort(nextSeason)}）
+            </a>
+          ) : (
+            <span class="season-jump-link is-disabled">
+              ⬅️ 次シーズンへ
+            </span>
+          )}
+
+          {prevSeason ? (
+            <a
+              class="season-jump-link is-prev"
+              href={clubUrl({
+                leagueKey: league_key,
+                clubKey: club_key,
+                season: prevSeason as any,
+              })}
+            >
+              前シーズンへ（{seasonShort(prevSeason)}） ➡️
+            </a>
+          ) : (
+            <span class="season-jump-link is-disabled">
+              前シーズンへ ➡️
+            </span>
+          )}
+        </div>
+      </div>
+    );
+  })()
 }
 
-  <p class="club-roster-jump">
-    <a href={leagueTopPath}>
-      👉 {leagueLabel}トップへ
-    </a>
-  </p>
+  {
+    seasonCandidates.length > 1 && (
+      <div class="club-related-block">
+        <div class="pills club-season-top-pills">
+          {seasonCandidates.map((s) => (
+            <a
+              class={`pill ${s === initialSeason ? "is-active" : ""}`}
+              href={clubUrl({
+                leagueKey: league_key,
+                clubKey: club_key,
+                season: s as any,
+              })}
+            >
+              {seasonShort(s)}
+            </a>
+          ))}
+        </div>
+      </div>
+    )
+  }
 
-  <div class="club-title-divider" aria-hidden="true"></div>
+  </div>
+  {/* summer / winter toggle */}
+  <div
+    class="window-toggle"
+    data-current-season={initialSeason}
+    data-default={defaultWindow}
+    data-season-packs={JSON.stringify(
+      seasonPacks.map((p) => ({
+        season: p.season,
+        hasSummer: p.hasSummer,
+        hasWinter: p.hasWinter,
+        defaultWindow: p.defaultWindow,
+      })),
+    )}
+  >
+    <button
+      type="button"
+      class={`wt-btn ${initialWindow === "summer" ? "is-active" : ""}`}
+      data-window="summer"
+      disabled={!initialPack?.hasSummer}
+      title={!initialPack?.hasSummer ? "データなし" : ""}
+    >
+      夏（summer）
+    </button>
 
-  {/* ✅ H1直下に「リーグピル＋同リーグ一覧＋全リーグ」を配置 */}
+    <button
+      type="button"
+      class={`wt-btn ${initialWindow === "winter" ? "is-active" : ""}`}
+      data-window="winter"
+      disabled={!initialPack?.hasWinter}
+      title={!initialPack?.hasWinter ? "データなし" : ""}
+    >
+      冬（winter）
+    </button>
+    <span class="wt-hint">※ 表示切替（シーズン前半 / 後半）</span>
+  </div>
+
   <div class="club-top-block">
     <div class="club-guide-block" aria-label="関連ページへの導線">
       {
         topLeagueClubLinks.length > 0 && (
           <div class="club-related-block">
-            <div class="club-related-label">🔎 同リーグのクラブを見る</div>
+            <div class="club-related-label">🔎 同リーグ</div>
             <div class="club-nav-row">
               {topLeagueClubLinks.map((item) => (
                 <a class="pill" href={item.href}>
                   {item.label}
                 </a>
               ))}
-              <a class="pill" href={leagueTopPath}>
-                同リーグのクラブ一覧
-              </a>
+
             </div>
           </div>
         )
@@ -1277,7 +1248,7 @@ const topOtherLeaguePills = leaguePills.filter((p) => p.key !== league_key);
       {
         topOtherLeaguePills.length > 0 && (
           <div class="club-related-block">
-            <div class="club-related-label">🔎 他のリーグを見る</div>
+            <div class="club-related-label">🔎 他リーグ</div>
             <div class="club-nav-row">
               {topOtherLeaguePills.map((p) => (
                 <a class="pill" href={`/clubs/${encodeURIComponent(p.key)}/`}>
@@ -1292,8 +1263,14 @@ const topOtherLeaguePills = leaguePills.filter((p) => p.key !== league_key);
     </div>
   </div>
 
-  <div class="club-title-divider" aria-hidden="true"></div>
-
+<div class="club-portal-links">
+  <a href={clubTopPath}>👉 {clubLabel} ポータルページへ</a>
+  {hasLeagueStandingSeason(initialSeason) && (
+    <a href={leagueSeasonPath(initialSeason)}>👉 {leagueLabel} {seasonShort(initialSeason)}順位表へ</a>
+  )}
+  <a href={leagueTopPath}>👉 {leagueLabel}トップへ</a>
+</div>
+</div>
   {
     !clubInMaster || !leagueInMaster || !hasRoster ? (
       <div class="empty">
@@ -1710,8 +1687,8 @@ const topOtherLeaguePills = leaguePills.filter((p) => p.key !== league_key);
         }
 
         const defaultWinFromSeason = setWindowAvailability(initialSeason);
-        const initialWin =
-          qWin === "winter" || qWin === "summer" ? qWin : defaultWinFromSeason;
+        const requestedWin = windowBtns.find((b) => b.getAttribute("data-window") === qWin && !b.disabled);
+        const initialWin = requestedWin ? qWin : defaultWinFromSeason;
         setActive(initialSeason, initialWin);
 
         windowBtns.forEach((b) => {
@@ -2930,5 +2907,48 @@ const topOtherLeaguePills = leaguePills.filter((p) => p.key !== league_key);
   padding: 5px 10px;
   border-radius: 4px;
 }
+
+  </style>
+  <style is:global>
+/* クラブ詳細：代表詳細と共通のコンパクトな情報構成 */
+.club-summary-panel,
+.club-navigation-panel {
+  box-sizing: border-box; min-width: 0; margin: 10px 0 16px;
+  padding: 10px 12px; border-radius: 10px;
+  border: 1px solid color-mix(in srgb, var(--theme-color, #287e57) 30%, #ddd);
+}
+.club-summary-panel { background: color-mix(in srgb, var(--theme-color, #287e57) 6%, #fff); }
+.club-summary-panel .club-meta-block { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 18px; margin: 0; }
+.club-summary-panel .club-meta-row { font-size: 14px; line-height: 1.6; }
+.club-summary-panel .star-block { display: flex; align-items: center; gap: 10px; margin: 8px 0 0; padding: 8px 0 0; border: 0; border-top: 1px solid color-mix(in srgb, var(--theme-color, #287e57) 25%, #ddd); border-radius: 0; background: transparent; min-width: 0; }
+.club-summary-panel .star-title { flex: 0 0 auto; margin: 0; font-size: 13px; }
+.club-summary-panel .star-grid { display: flex; flex-wrap: wrap; gap: 6px; min-width: 0; }
+.club-summary-panel .star-card { min-width: 0; padding: 6px 9px; }
+.club-summary-panel .star-name { font-size: 13px; word-break: normal; }
+.club-summary-panel .star-pos { font-size: 12px; }
+.club-navigation-panel .club-top-block { margin: 6px 0 0; }
+.club-navigation-panel .club-guide-block { gap: 5px; }
+.club-navigation-panel .club-related-block { display: flex; flex-direction: row; align-items: flex-start; gap: 8px; min-width: 0; }
+.club-navigation-panel .club-related-label { flex: 0 0 92px; font-size: 12px; margin: 4px 0 0; }
+.club-navigation-panel .club-nav-row { flex: 1; display: flex; flex-wrap: wrap; gap: 4px; min-width: 0; }
+.club-navigation-panel .club-season-top-pills { gap: 4px; }
+.club-navigation-panel .pill { font-size: 12px; padding: 4px 9px; }
+.club-season-guide { display: grid; grid-template-columns: minmax(0, 1fr); gap: 3px 8px; align-items: center; }
+.club-season-guide > .club-related-label { grid-row: 1 / 3; align-self: end; margin-bottom: 6px; }
+.club-season-guide > .season-jump { grid-column: 1; margin: 0; }
+.club-season-guide > .club-related-block { grid-column: 1; }
+.club-portal-links { display: flex; flex-wrap: wrap; gap: 5px 14px; border-top: 1px solid #ddd; padding-top: 6px; margin-top: 7px; font-size: 12px; }
+@media (max-width: 640px) {
+  .club-summary-panel, .club-navigation-panel { padding: 8px; }
+  .club-summary-panel .star-block { flex-wrap: wrap; gap: 5px; }
+  .club-summary-panel .star-grid { flex-wrap: nowrap; overflow-x: auto; max-width: 100%; }
+  .club-summary-panel .star-card { flex: 0 0 auto; }
+  .club-navigation-panel .club-related-label { flex-basis: 76px; }
+  .club-season-guide { grid-template-columns: minmax(0, 1fr); }
+  .club-navigation-panel .pill { font-size: 12px; padding: 4px 8px; }
+}
+.club-navigation-panel .window-toggle { margin: 8px 0; padding-bottom: 6px; border-bottom: 1px solid #d8e2dc; }
+.club-navigation-panel .club-portal-links a { color: var(--theme-color, #287e57); }
+.club-summary-panel .star-block { background: transparent !important; border-radius: 0 !important; }
   </style>
 </BaseLayout>

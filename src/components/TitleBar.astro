@@ -32,6 +32,9 @@ const resolvedSiteTitle = siteTitle ?? title ?? "";
     </div>
 
     <nav class="titlebar__main-nav" aria-label="主要カテゴリ">
+      <a class="titlebar__main-link titlebar__main-link--about" href="/about/">
+        ⚽サイトについて
+      </a>
       <a class="titlebar__main-link titlebar__main-link--nt" href="/nt/">
         🌍 代表一覧から探す
       </a>
@@ -121,6 +124,12 @@ const resolvedSiteTitle = siteTitle ?? title ?? "";
     gap: 12px;
   }
 
+  .titlebar__main-link--about {
+    background: #555;
+    color: #fff;
+    border: 1px solid #888;
+  }
+
   .titlebar__main-link {
     display: inline-flex;
     align-items: center;
@@ -154,6 +163,30 @@ const resolvedSiteTitle = siteTitle ?? title ?? "";
     border: 1px solid color-mix(in srgb, var(--color-club) 75%, #fff);
   }
 
+  @media (max-width: 1100px) {
+    .titlebar__main-nav {
+      position: static;
+      transform: none;
+      margin-top: 8px;
+      justify-content: flex-end;
+      gap: 8px;
+    }
+  }
+
+  @media (max-width: 520px) {
+    .titlebar__main-link--about {
+      flex: 0 0 auto;
+    }
+
+    .titlebar__main-nav {
+      gap: 4px;
+    }
+
+    .titlebar__main-link {
+      font-size: 10px;
+      padding: 7px 4px;
+    }
+  }
   @media (max-width: 520px) {
     .titlebar__site {
       font-size: 20px;

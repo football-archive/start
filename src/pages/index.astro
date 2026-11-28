@@ -378,11 +378,22 @@ const wcPastEditions = ["2022", "2018", "2014", "2010", "2006", "2002"];
       padding: 14px 18px;
     }
     .subtitle {
-      margin: 0 0 14px;
+      margin: 0 0 12px;
+      padding: 0 2px;
       color: var(--muted);
       line-height: 1.6;
       font-size: 14px;
     }
+    .home-about-link {
+      display: inline-block;
+      margin-top: 5px;
+      color: #b91c1c;
+      font-size: 16px;
+      font-weight: 700;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
 
     /* 2列×3行（PC） */
     .grid {
@@ -1362,6 +1373,14 @@ const wcPastEditions = ["2022", "2018", "2014", "2010", "2006", "2002"];
   </style>
 
   <div class="container">
+      <p class="subtitle">
+        海外サッカーの現在と歴史をつなぐデータベースサイトです。<br />
+        各国代表の大会・招集履歴、海外クラブの歴代シーズン、国際大会、移籍、個人表彰などの記録を掲載しています。<br />
+        日本国内で海外サッカーの観戦が身近になった1990年代後半から現在までの記録を、継続的に収集・更新しています。<br />
+        代表と所属クラブ、国内大会と国際大会、現在と過去などを横断しながら、知りたい情報を素早く辿ることができます。<br />
+        <a href="/about/" class="home-about-link">World Football Archiveについて</a>
+      </p>
+
     <section class="updates">
       <h2>🆕 更新情報</h2>
 
@@ -1455,25 +1474,7 @@ const wcPastEditions = ["2022", "2018", "2014", "2010", "2006", "2002"];
     </section>
 
     <div class="hero">
-      <p class="subtitle">
-        海外サッカーの選手情報を、代表は大会単位、クラブはリーグ別にシーズン単位で整理。<br
-        />
-        各時代や代表⇔所属クラブをサクッと横断可能で、軽く調べたい方からコアなファンまで、知りたい情報に素早くアクセスできるデータベースサイトです。<br
-        />
-        🔥 約30年分のデータを掲載。もちろん最新の情報も随時更新しています。<br
-        />
-        🔥 過去の代表・クラブ間を繋ぎ、「どの時代にどんな選手がいたか」、当時のサッカーシーンを振り返りたい・調べたい方向けにサイトを最適化。<br
-        />
-        📓 各国代表チーム：　FIFAワールドカップ2026はもちろん、過去W杯の歴代メンバー、当時の選手情報も振り返ることができます。<br
-        />
-        📓 海外主要クラブ：　各リーグ別・シーズン別に歴代の登録メンバー、当時の所属選手の情報を遡ることができます。<br
-        />
-        <!--
-        「Wikiよりサッと見れて、Transfermarktより軽快。ニュースを追うより、全体が一目でわかる。<br
-        />
-        FIFAワールドカップの代表チームや、海外クラブ登録メンバーの「今 / あの時」を行き来する、世界サッカーDB。」
-      </p>
--->
+
 
         <div class="grid">
           <!-- 🏆 WCポータルカード -->

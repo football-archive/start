@@ -1,74 +1,74 @@
-parent_id,level,sort_order,id,label,href,visible
-,1,01,top,トップページ | 🆕 更新情報,/,true
-,2,02,update,🆕 更新情報,/,false
-,1,05,award,🏆表彰,/awards/,true
-award,2,06,ballon-dor,🏆歴代バロンドール,/awards/ballon-dor/,true
-,1,10,nt,🌍各国代表一覧・国際大会,/nt/,true
-nt,2,11,iw202611,→ 2026年11月代表ウィーク,/iw/202611/,true
-nt,2,12,iw202609,→ 2026年09月代表ウィーク,/iw/202609/,false
-nt,2,111,afc,⚽ AFCアジアカップ,/afc/2027/,true
-afc,3,112,afc2027,→ アジアカップ2027,/afc/2027/,true
-afc,3,113,afc2023,→ アジアカップ2023,/afc/2023/,false
-afc,3,114,afc2019,→ アジアカップ2019,/afc/2019/,false
-afc,3,115,afc2015,→ アジアカップ2015,/afc/2015/,false
-afc,3,116,afc2011,→ アジアカップ2011,/afc/2011/,false
-afc,3,117,afc2007,→ アジアカップ2007,/afc/2007/,false
-afc,3,118,afc2004,→ アジアカップ2004,/afc/2004/,false
-afc,3,119,afc2000,→ アジアカップ2000,/afc/2000/,false
-nt,2,120,wc,⚽ FIFAワールドカップ,/wc/2026/,true
-wc,3,121,wc2026,→ 2026 北中米,/wc/2026/,true
-wc2026,4,122,wc2026-teams,→ 出場国一覧,/wc/2026/#teams,false
-wc2026,4,123,wc2026-schedule,→ スケジュール・結果,/wc/2026/#schedule,false
-wc2026,4,124,wc2026-groups,→ グループ勝敗表,/wc/2026/#groups,false
-wc2026,4,125,wc2026-rank,→ 得点・アシストランキング,/wc/2026/#rankings,false
-wc2026,3,130,wc-japan,🔴日本代表,/wc/2026/team/日本/,false
-wc,3,130,wc2022,→ 2022 カタール,/wc/2022/,false
-wc,3,140,wc2018,→ 2018 ロシア,/wc/2018/,false
-wc,3,150,wc2014,→ 2014 ブラジル,/wc/2014/,false
-wc,3,160,wc2010,→ 2010 南アフリカ,/wc/2010/,false
-wc,3,170,wc2006,→ 2006 ドイツ,/wc/2006/,false
-wc,3,180,wc2002,→ 2002 日韓,/wc/2002/,false
-nt,2,181,nt-archive,📓歴代強豪国 アーカイブ,/nt/wc/legends/,true
-nt,2,182,nt-teams,代表国一覧,/nt/,false
-clubs,2,201,transfers,🔁 移籍情報,/transfers/,true
-,1,200,clubs,👕 欧州主要リーグ・クラブ,/clubs/,true
-clubs,2,203,club-leagues,▼リーグ一覧,/clubs/,false
-club-leagues,3,210,club-premier,▼プレミアリーグ,/clubs/premier-league/,true
-club-leagues-club,4,211,club-premier-arsenal,→ アーセナル,/clubs/premier-league/club/arsenal/,false
-club-leagues-club,4,212,club-premier-manC,→ マンチェスターC,/clubs/premier-league/club/manchester-city/,false
-club-leagues-club,4,213,club-premier-manU,→ マンチェスターU,/clubs/premier-league/club/manchester-united/,false
-club-leagues-club,4,214,club-premier-liverpool,→ リヴァプール,/clubs/premier-league/club/liverpool/,false
-club-leagues-club,4,215,club-premier-chelsea,→ チェルシー,/clubs/premier-league/club/chelsea/,false
-club-leagues-club,4,216,club-premier-tottenham,→ トッテナム,/clubs/premier-league/club/tottenham-hotspur/,false
-club-leagues,3,220,club-laliga,▼ラ・リーガ,/clubs/laliga/,true
-club-leagues-club,4,221,club-laliga-real-madrid,→ レアル・マドリード,/clubs/laliga/club/real-madrid/,false
-club-leagues-club,4,222,club-laliga-barcelona,→ バルセロナ,/clubs/laliga/club/barcelona/,false
-club-leagues-club,4,223,club-laliga-atletico,→ アトレティコ,/clubs/laliga/club/atletico-madrid/,false
-club-leagues,3,230,club-seriea,▼セリエA,/clubs/serie-a/,true
-club-leagues-club,4,231,club-seriea-milan,→ ACミラン,/clubs/serie-a/club/milan/,false
-club-leagues-club,4,232,club-seriea-juventus,→ ユヴェントス,/clubs/serie-a/club/juventus/,false
-club-leagues-club,4,233,club-seriea-inter,→ インテル・ミラノ,/clubs/serie-a/club/inter/,false
-club-leagues,3,240,club-bundesliga,▼ブンデスリーガ,/clubs/bundesliga/,true
-club-leagues-club,4,241,club-bundesliga-bayern,→ バイエルン,/clubs/bundesliga/club/bayern-munich/,false
-club-leagues,3,250,club-ligue1,▼リーグ・アン,/clubs/ligue-1/,true
-club-leagues,4,251,club-ligue1-psg,→ パリSG,/clubs/ligue-1/club/paris-saint-germain/,false
-club-leagues,3,260,club-eredivisie,▼エールディヴィジ,/clubs/eredivisie/,true
-club-leagues,3,270,club-primeira-liga,▼プリメイラ,/clubs/primeira-liga/,true
-club-leagues,3,280,club-scottish-premiership,▼スコティッシュ,/clubs/scottish-premiership/,true
-clubs,2,290,club-history,📓歴代強豪クラブ アーカイブ,/clubs/history/,true
-,1,185,ucl,👑UEFAチャンピオンズリーグ,/ucl/,true
-ucl,2,186,ucl-seasons,シーズン一覧,/ucl/,false
-ucl-seasons,3,187,ucl-seasons-latest,2026-27,/ucl/2026-27/,true
-ucl-seasons,3,188,ucl-seasons-past-25-26,2025-26,/ucl/2025-26/,false
-ucl-seasons,3,189,ucl-seasons-past-24-25,2024-25,/ucl/2024-25/,false
-,1,190,uel,👑UEFAヨーロッパリーグ,/uel/,true
-uel,2,191,uel-seasons,シーズン一覧,/uel/,false
-uel-seasons,3,192,uel-seasons-latest,2026-27,/uel/2026-27/,true
-uel-seasons,3,193,uel-seasons-past-25-26,2025-26,/uel/2025-26/,false
-uel-seasons,3,194,uel-seasons-past-24-25,2024-25,/uel/2024-25/,false
-,1,195,ecl,👑UEFAカンファレンスリーグ,/ecl/,true
-ecl,2,196,ecl-seasons,シーズン一覧,/ecl/,false
-ecl-seasons,3,197,ecl-seasons-latest,2026-27,/ecl/2026-27/,true
-ecl-seasons,3,198,ecl-seasons-past-25-26,2025-26,/ecl/2025-26/,false
-ecl-seasons,3,199,ecl-seasons-past-24-25,2024-25,/ecl/2024-25/,false
-,1,900,about,サイト情報,/about/,true
+category,category_order,sort_order,parent_id,level,id,label,href,visible
+about,1,10,,1,about,サイトについて,/about/,true
+top,2,10,,1,top,トップページ | 🆕 更新情報,/,true
+top,,20,,2,update,🆕 更新情報,/,false
+award,3,10,,1,award,🏆表彰,/awards/,true
+award,,20,award,2,ballon-dor,🏆歴代バロンドール,/awards/ballon-dor/,true
+nt,4,10,,1,nt,🌍各国代表一覧・国際大会,/nt/,true
+nt,,20,nt,2,iw202611,→ 2026年11月代表ウィーク,/iw/202611/,true
+nt,,30,nt,2,iw202609,→ 2026年09月代表ウィーク,/iw/202609/,false
+nt,,40,nt,2,afc,⚽ AFCアジアカップ,/afc/2027/,true
+nt,,50,afc,3,afc2027,→ アジアカップ2027,/afc/2027/,true
+nt,,60,afc,3,afc2023,→ アジアカップ2023,/afc/2023/,false
+nt,,70,afc,3,afc2019,→ アジアカップ2019,/afc/2019/,false
+nt,,80,afc,3,afc2015,→ アジアカップ2015,/afc/2015/,false
+nt,,90,afc,3,afc2011,→ アジアカップ2011,/afc/2011/,false
+nt,,100,afc,3,afc2007,→ アジアカップ2007,/afc/2007/,false
+nt,,110,afc,3,afc2004,→ アジアカップ2004,/afc/2004/,false
+nt,,120,afc,3,afc2000,→ アジアカップ2000,/afc/2000/,false
+nt,,130,nt,2,wc,⚽ FIFAワールドカップ,/wc/2026/,true
+nt,,140,wc,3,wc2026,→ 2026 北中米,/wc/2026/,true
+nt,,150,wc2026,4,wc2026-teams,→ 出場国一覧,/wc/2026/#teams,false
+nt,,160,wc2026,4,wc2026-schedule,→ スケジュール・結果,/wc/2026/#schedule,false
+nt,,170,wc2026,4,wc2026-groups,→ グループ勝敗表,/wc/2026/#groups,false
+nt,,180,wc2026,4,wc2026-rank,→ 得点・アシストランキング,/wc/2026/#rankings,false
+nt,,190,wc2026,3,wc-japan,🔴日本代表,/wc/2026/team/日本/,false
+nt,,200,wc,3,wc2022,→ 2022 カタール,/wc/2022/,false
+nt,,210,wc,3,wc2018,→ 2018 ロシア,/wc/2018/,false
+nt,,220,wc,3,wc2014,→ 2014 ブラジル,/wc/2014/,false
+nt,,230,wc,3,wc2010,→ 2010 南アフリカ,/wc/2010/,false
+nt,,240,wc,3,wc2006,→ 2006 ドイツ,/wc/2006/,false
+nt,,250,wc,3,wc2002,→ 2002 日韓,/wc/2002/,false
+nt,,260,nt,2,nt-archive,📓歴代強豪国 アーカイブ,/nt/wc/legends/,true
+nt,,270,nt,2,nt-teams,代表国一覧,/nt/,false
+ucl,5,10,,1,ucl,👑UEFAチャンピオンズリーグ,/ucl/,true
+ucl,,20,ucl,2,ucl-seasons,シーズン一覧,/ucl/,false
+ucl,,30,ucl-seasons,3,ucl-seasons-latest,2026-27,/ucl/2026-27/,true
+ucl,,40,ucl-seasons,3,ucl-seasons-past-25-26,2025-26,/ucl/2025-26/,false
+ucl,,50,ucl-seasons,3,ucl-seasons-past-24-25,2024-25,/ucl/2024-25/,false
+uel,6,10,,1,uel,👑UEFAヨーロッパリーグ,/uel/,true
+uel,,20,uel,2,uel-seasons,シーズン一覧,/uel/,false
+uel,,30,uel-seasons,3,uel-seasons-latest,2026-27,/uel/2026-27/,true
+uel,,40,uel-seasons,3,uel-seasons-past-25-26,2025-26,/uel/2025-26/,false
+uel,,50,uel-seasons,3,uel-seasons-past-24-25,2024-25,/uel/2024-25/,false
+ecl,7,10,,1,ecl,👑UEFAカンファレンスリーグ,/ecl/,true
+ecl,,20,ecl,2,ecl-seasons,シーズン一覧,/ecl/,false
+ecl,,30,ecl-seasons,3,ecl-seasons-latest,2026-27,/ecl/2026-27/,true
+ecl,,40,ecl-seasons,3,ecl-seasons-past-25-26,2025-26,/ecl/2025-26/,false
+ecl,,50,ecl-seasons,3,ecl-seasons-past-24-25,2024-25,/ecl/2024-25/,false
+clubs,8,10,,1,clubs,👕 欧州主要リーグ・クラブ,/clubs/,true
+clubs,,20,clubs,2,transfers,🔁 移籍情報,/transfers/,true
+clubs,,30,clubs,2,club-leagues,▼リーグ一覧,/clubs/,false
+clubs,,40,club-leagues,3,club-premier,▼プレミアリーグ,/clubs/premier-league/,true
+clubs,,50,club-leagues-club,4,club-premier-arsenal,→ アーセナル,/clubs/premier-league/club/arsenal/,false
+clubs,,60,club-leagues-club,4,club-premier-manC,→ マンチェスターC,/clubs/premier-league/club/manchester-city/,false
+clubs,,70,club-leagues-club,4,club-premier-manU,→ マンチェスターU,/clubs/premier-league/club/manchester-united/,false
+clubs,,80,club-leagues-club,4,club-premier-liverpool,→ リヴァプール,/clubs/premier-league/club/liverpool/,false
+clubs,,90,club-leagues-club,4,club-premier-chelsea,→ チェルシー,/clubs/premier-league/club/chelsea/,false
+clubs,,100,club-leagues-club,4,club-premier-tottenham,→ トッテナム,/clubs/premier-league/club/tottenham-hotspur/,false
+clubs,,110,club-leagues,3,club-laliga,▼ラ・リーガ,/clubs/laliga/,true
+clubs,,120,club-leagues-club,4,club-laliga-real-madrid,→ レアル・マドリード,/clubs/laliga/club/real-madrid/,false
+clubs,,130,club-leagues-club,4,club-laliga-barcelona,→ バルセロナ,/clubs/laliga/club/barcelona/,false
+clubs,,140,club-leagues-club,4,club-laliga-atletico,→ アトレティコ,/clubs/laliga/club/atletico-madrid/,false
+clubs,,150,club-leagues,3,club-seriea,▼セリエA,/clubs/serie-a/,true
+clubs,,160,club-leagues-club,4,club-seriea-milan,→ ACミラン,/clubs/serie-a/club/milan/,false
+clubs,,170,club-leagues-club,4,club-seriea-juventus,→ ユヴェントス,/clubs/serie-a/club/juventus/,false
+clubs,,180,club-leagues-club,4,club-seriea-inter,→ インテル・ミラノ,/clubs/serie-a/club/inter/,false
+clubs,,190,club-leagues,3,club-bundesliga,▼ブンデスリーガ,/clubs/bundesliga/,true
+clubs,,200,club-leagues-club,4,club-bundesliga-bayern,→ バイエルン,/clubs/bundesliga/club/bayern-munich/,false
+clubs,,210,club-leagues,3,club-ligue1,▼リーグ・アン,/clubs/ligue-1/,true
+clubs,,220,club-leagues,4,club-ligue1-psg,→ パリSG,/clubs/ligue-1/club/paris-saint-germain/,false
+clubs,,230,club-leagues,3,club-eredivisie,▼エールディヴィジ,/clubs/eredivisie/,true
+clubs,,240,club-leagues,3,club-primeira-liga,▼プリメイラ,/clubs/primeira-liga/,true
+clubs,,250,club-leagues,3,club-scottish-premiership,▼スコティッシュ,/clubs/scottish-premiership/,true
+clubs,,260,clubs,2,club-history,📓歴代強豪クラブ アーカイブ,/clubs/history/,true
