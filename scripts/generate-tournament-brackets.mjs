@@ -21,6 +21,7 @@ const TARGETS = [
   { competition: "WC", edition: "2010" },
   { competition: "WC", edition: "2006" },
   { competition: "WC", edition: "2002" },
+  { competition: "WC", edition: "1998" },
   { competition: "AFC", edition: "2027" },
   { competition: "AFC", edition: "2023" },
   { competition: "AFC", edition: "2019" },
