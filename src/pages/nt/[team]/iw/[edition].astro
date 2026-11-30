@@ -158,6 +158,8 @@ if (!country) {
 }
 
 const countryName = country.country_name_ja;
+const pageCallups = loadCallups();
+
 const countryNameByKey = new Map(
   countries.map((row) => [clean(row.country_key), clean(row.country_name_ja)]),
 );
@@ -170,7 +172,7 @@ const countryKeyByName = new Map(
 );
 
 const iwTeamSetForEdition = new Set(
-  loadCallups()
+  pageCallups
     .filter(
       (row: any) =>
         clean(row.competition).toUpperCase() === "IW" &&
@@ -180,7 +182,7 @@ const iwTeamSetForEdition = new Set(
     .filter(Boolean),
 );
 
-const rows = loadCallups()
+const rows = pageCallups
   .filter(
     (row) =>
       clean(row.competition).toUpperCase() === "IW" &&
@@ -203,7 +205,7 @@ const continent = clean((rows[0] as any)?.confederation);
 
 const sameContinentMap = new Map<string, { key: string; name: string }>();
 
-for (const row of loadCallups() as any[]) {
+for (const row of pageCallups as any[]) {
   if (clean(row.confederation) !== continent) continue;
 
   const name = clean(row.country);
@@ -425,7 +427,7 @@ const editionsByPlayer = new Map<
   string,
   { competition: string; edition: string }[]
 >();
-for (const row of loadCallups()) {
+for (const row of pageCallups) {
   const competition = clean(row.competition).toUpperCase();
   if (!["WC", "AFC"].includes(competition)) continue;
   if (normalize(row.country) !== normalize(countryName)) continue;
@@ -465,7 +467,7 @@ const columns = buildNtColumns({
     ),
 });
 
-const countryCallups = loadCallups().filter(
+const countryCallups = pageCallups.filter(
   (row) => normalize(row.country) === normalize(countryName),
 );
 const iwEditions = [

@@ -53,8 +53,10 @@ const { year, country } = Astro.params;
 
 // Astro.params.country は「未エンコードの国名」が入る想定
 const countryName = String(country ?? "").trim();
+const pageCallups = loadCallups();
 
-const rowsAll = loadCallups()
+
+const rowsAll = pageCallups
   .filter((r: any) => String(r.edition ?? "") === String(year))
   .filter((r: any) => String(r.country ?? "").trim() === countryName);
 
@@ -143,7 +145,7 @@ const ntHubCountryKey =
 
 const ntHubHref = ntHubCountryKey ? `/nt/${ntHubCountryKey}/` : "";
 
-const ntRowsForCountry = loadCallups().filter(
+const ntRowsForCountry = pageCallups.filter(
   (r: any) => normKey(r.country ?? "") === normKey(countryName),
 );
 
@@ -266,7 +268,7 @@ const previousResult = String(previousMetaRow?.result_ja ?? "").trim();
 
 const previousHasCallups =
   previousEdition &&
-  loadCallups().some(
+  pageCallups.some(
     (r: any) =>
       String(r.competition ?? "").toUpperCase() === "WC" &&
       String(r.edition ?? "").trim() === String(previousEdition) &&
@@ -338,7 +340,7 @@ const hasNewerNtSnapshot =
 // ※大会ページのグループ/結果が未投入でも、チームページは成立する
 const yearsForCountry = Array.from(
   new Set(
-    loadCallups()
+    pageCallups
       .filter((r: any) => String(r.competition ?? "") === "WC")
       .filter((r: any) => String(r.country ?? "").trim() === countryName)
       .map((r: any) => String(r.edition ?? "").trim())
@@ -356,7 +358,7 @@ const normalize = (s: any) =>
 const playerKey = (r: any) =>
   `${normalize(r.name_en || r.name_ja)}|${normalize(r.birth_date)}`;
 
-const all = loadCallups();
+const all = pageCallups;
 const editionsByPlayer = new Map<
   string,
   { competition: string; edition: string }[]
@@ -379,7 +381,7 @@ for (const r of all) {
 const groups = loadGroups("WC", String(year), "group");
 
 const callupCountrySetForYear = new Set(
-  loadCallups()
+  pageCallups
     .filter((r: any) => String(r.competition ?? "").toUpperCase() === "WC")
     .filter((r: any) => String(r.edition ?? "").trim() === String(year))
     .map((r: any) => normKey(r.country ?? "")),
@@ -462,7 +464,7 @@ const groupLinks = groupRows
 }[];
 
 // callups から同大陸国を作る（2026同大会のみ）
-const continentRowsAll = loadCallups()
+const continentRowsAll = pageCallups
   .filter((r: any) => String(r.competition ?? "").toUpperCase() === "WC")
   .filter((r: any) => String(r.edition ?? "") === String(year))
   .filter(

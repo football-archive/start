@@ -9,11 +9,7 @@ import {
 import { loadClubMaster } from "../../../../../lib/clubMaster";
 import { loadLeagueMaster } from "../../../../../lib/leagueMaster";
 
-import { loadCallups } from "../../../../../lib/callups";
-import {
-  buildRepLabelFromCallups,
-  buildNtLabelFromCallups,
-} from "../../../../../lib/repCandidate";
+import { loadDomesticClubRepLabels } from "../../../../../lib/repCandidate";
 
 import RosterView from "../../../../../components/RosterView.astro";
 
@@ -29,7 +25,6 @@ import {
 
 import { loadLeagueStandings } from "../../../../../lib/leagueStandings";
 
-import { buildRepHistoryLinksFromCallups } from "../../../../../lib/repCandidate";
 
 // ★ country master 読み込み用
 import { parseCsv } from "../../../../../lib/csvSimple";
@@ -669,23 +664,8 @@ const heading = season
   : `${clubLabel} メンバー一覧`;
 
 // ===== 代表（候補）表示：WC2026の最新スナップショットだけを参照 =====
-const callups = loadCallups();
-const {
-  repLinks,
-} = buildRepLabelFromCallups(callups, { competition: "WC", edition: 2026 });
-
-const {
-  ntLabel,
-  maxSnapshot: ntMaxSnapshot,
-} = buildNtLabelFromCallups(callups, {
-  season: initialSeason,
-});
-
-const repHistoryLinks = buildRepHistoryLinksFromCallups(callups, {
-  competition: "WC",
-  excludeEdition: 2026, // WC2026 は既に下段で出てるので除外
-  max: 6,
-});
+const { repLinks, ntLabel, maxSnapshot: ntMaxSnapshot, repHistoryLinks } =
+  loadDomesticClubRepLabels(initialSeason);
 
 const columnsBySeason: Record<string, { summer: any; winter: any }> = {};
 for (const p of seasonPacks) {

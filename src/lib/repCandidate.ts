@@ -1,4 +1,5 @@
 // src/lib/repCandidate.ts
+import { loadCallups } from "./callups";
 import { keyNameBirth } from "./rosterFormat";
 
 const normDate = (s?: string) => {
@@ -265,4 +266,46 @@ export function buildRepHistoryLinksFromCallups(
       };
     });
   };
+}
+
+// Only for the domestic club page: fixed WC options and season-specific labels.
+// Do not cache in dev, so edits to the CSV remain visible.
+function buildClubRepCommon(callups: CallupRow[]) {
+  return {
+    repLinks: buildRepLabelFromCallups(callups, {
+      competition: "WC",
+      edition: 2026,
+    }).repLinks,
+    repHistoryLinks: buildRepHistoryLinksFromCallups(callups, {
+      competition: "WC",
+      excludeEdition: 2026,
+      max: 6,
+    }),
+  };
+}
+let clubRepCommonCache: ReturnType<typeof buildClubRepCommon> | undefined;
+const clubNtLabelCache = new Map<
+  number,
+  ReturnType<typeof buildNtLabelFromCallups>
+>();
+
+export function loadDomesticClubRepLabels(season: string) {
+  if (!import.meta.env.PROD) {
+    const rows = loadCallups();
+    return {
+      ...buildClubRepCommon(rows),
+      ...buildNtLabelFromCallups(rows, { season }),
+    };
+  }
+  const year = clubSeasonEndYear(season);
+  let labels = clubNtLabelCache.get(year);
+  if (!clubRepCommonCache || !labels) {
+    const rows = loadCallups();
+    if (!clubRepCommonCache) clubRepCommonCache = buildClubRepCommon(rows);
+    if (!labels) {
+      labels = buildNtLabelFromCallups(rows, { season });
+      clubNtLabelCache.set(year, labels);
+    }
+  }
+  return { ...clubRepCommonCache, ...labels };
 }
