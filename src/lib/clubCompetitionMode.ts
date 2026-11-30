@@ -74,13 +74,28 @@ function loadLeaguePhaseRows(competition: EuropeanCompetition): any[] {
   return rows;
 }
 
+const modeKey = (...parts: string[]) => JSON.stringify(parts);
+const clean = (v: unknown) => String(v ?? "").trim();
+let squadIndex: Set<string> | null = null;
+let scheduleIndex: Set<string> | null = null;
+
 function hasClubSquad(args: ClubModeArgs): boolean {
-  return loadClubSquads().some(
-    (r) =>
-      String(r.season ?? "").trim() === args.season &&
-      String(r.league_key ?? "").trim() === args.leagueKey &&
-      String(r.club_key ?? "").trim() === args.clubKey,
-  );
+  if (!import.meta.env.PROD) {
+    return loadClubSquads().some(
+      (r) =>
+        clean(r.season) === args.season &&
+        clean(r.league_key) === args.leagueKey &&
+        clean(r.club_key) === args.clubKey,
+    );
+  }
+  if (!squadIndex) {
+    squadIndex = new Set(
+      loadClubSquads().map((r) =>
+        modeKey(clean(r.season), clean(r.league_key), clean(r.club_key)),
+      ),
+    );
+  }
+  return squadIndex.has(modeKey(args.season, args.leagueKey, args.clubKey));
 }
 
 function hasLeaguePhaseClub(
@@ -96,15 +111,27 @@ function hasCompetitionSchedule(
   season: string,
   clubKey: string,
 ): boolean {
-  return loadScheduleRows().some(
-    (r) =>
-      String(r.competition ?? "")
-        .trim()
-        .toUpperCase() === competition &&
-      String(r.edition ?? "").trim() === season &&
-      (String(r.home_key ?? "").trim() === clubKey ||
-        String(r.away_key ?? "").trim() === clubKey),
-  );
+  if (!import.meta.env.PROD) {
+    return loadScheduleRows().some(
+      (r) =>
+        clean(r.competition).toUpperCase() === competition &&
+        clean(r.edition) === season &&
+        (clean(r.home_key) === clubKey || clean(r.away_key) === clubKey),
+    );
+  }
+  if (!scheduleIndex) {
+    scheduleIndex = new Set(
+      loadScheduleRows().flatMap((r) => {
+        const comp = clean(r.competition).toUpperCase();
+        const ed = clean(r.edition);
+        return [
+          modeKey(comp, ed, clean(r.home_key)),
+          modeKey(comp, ed, clean(r.away_key)),
+        ];
+      }),
+    );
+  }
+  return scheduleIndex.has(modeKey(competition, season, clubKey));
 }
 
 // 指定大会のクラブモードが有効か判定

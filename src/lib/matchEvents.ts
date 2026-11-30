@@ -20,12 +20,38 @@ export type MatchEvent = {
 export type GoalRankRow = { player: string; team: string; goals: number };
 export type AssistRankRow = { player: string; team: string; assists: number };
 
+let matchGoalIndex: Map<string, MatchEvent[]> | null = null;
+
+function getMatchCandidates(
+  competition: string,
+  edition: string,
+  matchId: string,
+): MatchEvent[] {
+  if (!import.meta.env.PROD) return loadMatchEvents();
+  if (!matchGoalIndex) {
+    matchGoalIndex = new Map();
+    for (const e of loadMatchEvents()) {
+      const key = JSON.stringify([
+        norm(e.competition),
+        norm(e.edition),
+        norm(e.match_id),
+      ]);
+      const bucket = matchGoalIndex.get(key) ?? [];
+      bucket.push(e);
+      matchGoalIndex.set(key, bucket);
+    }
+  }
+  return (
+    matchGoalIndex.get(JSON.stringify([competition, edition, matchId])) ?? []
+  ).map((e) => ({ ...e }));
+}
+
 export function getMatchGoalEvents(
   competition: string,
   edition: string,
   matchId: string,
 ): MatchEvent[] {
-  return loadMatchEvents()
+  return getMatchCandidates(competition, edition, matchId)
     .filter((e) => {
       if (norm(e.competition) !== competition) return false;
       if (norm(e.edition) !== edition) return false;

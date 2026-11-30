@@ -140,6 +140,8 @@ export function countryFromSlug(slug: string): string {
   return decodeURIComponent(slug);
 }
 
+let callupTeamIndex: Set<string> | null = null;
+
 export function hasCallupTeamPage(params: {
   competition: string;
   edition: string | number;
@@ -151,6 +153,20 @@ export function hasCallupTeamPage(params: {
 
   if (!competition || !edition || !country) return false;
 
+  if (import.meta.env.PROD) {
+    if (!callupTeamIndex) {
+      callupTeamIndex = new Set(
+        loadCallups().map((r) =>
+          JSON.stringify([
+            String(r.competition ?? "").trim(),
+            String(r.edition ?? "").trim(),
+            String(r.country ?? "").trim(),
+          ]),
+        ),
+      );
+    }
+    return callupTeamIndex.has(JSON.stringify([competition, edition, country]));
+  }
   return loadCallups().some(
     (r) =>
       String(r.competition ?? "").trim() === competition &&
