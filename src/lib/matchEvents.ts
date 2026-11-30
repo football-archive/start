@@ -73,11 +73,16 @@ function isMatchDetailScoringEvent(e: MatchEvent) {
   return t === "GOAL" || t === "PK" || t === "OWN_GOAL";
 }
 
+let matchEventsBuildCache: MatchEvent[] | null = null;
+
 export function loadMatchEvents(): MatchEvent[] {
+  if (import.meta.env.PROD && matchEventsBuildCache !== null) {
+    return matchEventsBuildCache.map((r) => ({ ...r }));
+  }
   const csv = readFileSync("src/data/match_events.csv", "utf-8");
   const rows = parseCsv(csv);
 
-  return rows.map((r: any) => ({
+  const result = rows.map((r: any) => ({
     competition: norm(r.competition),
     edition: norm(r.edition),
     match_id: norm(r.match_id),
@@ -92,6 +97,11 @@ export function loadMatchEvents(): MatchEvent[] {
     vs: norm(r.vs), // ★追加
     note: norm(r.note),
   }));
+  if (import.meta.env.PROD) {
+    matchEventsBuildCache = result;
+    return result.map((r) => ({ ...r }));
+  }
+  return result;
 }
 
 export function getGoalRanking(

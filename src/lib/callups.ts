@@ -53,7 +53,12 @@ function pickLatestBySnapshot(rows: CallupRow[]): CallupRow[] {
   return [...map.values()];
 }
 
+let callupsBuildCache: CallupRow[] | null = null;
+
 export function loadCallups(): CallupRow[] {
+  if (import.meta.env.PROD && callupsBuildCache !== null) {
+    return callupsBuildCache.map((r) => ({ ...r }));
+  }
   const csvPath = path.join(process.cwd(), "src", "data", "callups_site.csv");
   const csv = fs.readFileSync(csvPath, "utf-8");
 
@@ -120,6 +125,10 @@ export function loadCallups(): CallupRow[] {
     return true; // そもそもsnapshot_date運用してないデータならそのまま
   });
 
+  if (import.meta.env.PROD) {
+    callupsBuildCache = latestOnly;
+    return latestOnly.map((r) => ({ ...r }));
+  }
   return latestOnly;
 }
 
