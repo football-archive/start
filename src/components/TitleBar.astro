@@ -26,9 +26,14 @@ const resolvedSiteTitle = siteTitle ?? title ?? "";
 
 <header class="titlebar" role="banner">
   <div class="titlebar__inner">
-    <div class="titlebar__titles">
-      <a class="titlebar__site" href={homeHref}>{resolvedSiteTitle}</a>
-      {pageTitle && <div class="titlebar__page">{pageTitle}</div>}
+    <div class="titlebar__brand">
+      <a class="titlebar__logo-link" href={homeHref} aria-label="World Football Archive トップページ">
+        <img class="titlebar__logo" src="/images/wfa-logo.png" width="56" height="56" alt="" />
+      </a>
+      <div class="titlebar__titles">
+        <a class="titlebar__site" href={homeHref}>{resolvedSiteTitle}</a>
+        {pageTitle && <div class="titlebar__page">{pageTitle}</div>}
+      </div>
     </div>
 
     <nav class="titlebar__main-nav" aria-label="主要カテゴリ">
@@ -47,6 +52,7 @@ const resolvedSiteTitle = siteTitle ?? title ?? "";
 
 <style>
   .titlebar {
+    font-family: system-ui;
     position: sticky;
     top: 0;
     left: 0;
@@ -69,6 +75,10 @@ const resolvedSiteTitle = siteTitle ?? title ?? "";
     margin: 0 auto;
     padding: 10px var(--container-pad);
     position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
   }
 
   /* タイトル下の青ライン */
@@ -83,7 +93,30 @@ const resolvedSiteTitle = siteTitle ?? title ?? "";
     opacity: 0.9;
   }
 
+  .titlebar__brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+  }
+
+  .titlebar__logo-link {
+    display: block;
+    flex: 0 0 auto;
+  }
+
+  .titlebar__logo {
+    display: block;
+    width: 56px;
+    height: 56px;
+    object-fit: contain;
+    background: #fff;
+    border-radius: 6px;
+  }
+
   .titlebar__titles {
+    min-width: 0;
+    overflow-wrap: anywhere;
     display: flex;
     flex-direction: column;
     gap: 2px;
@@ -115,10 +148,7 @@ const resolvedSiteTitle = siteTitle ?? title ?? "";
 ========================= */
 
   .titlebar__main-nav {
-    position: absolute;
-    top: 50%;
-    right: var(--container-pad);
-    transform: translateY(-50%);
+    flex: 0 0 auto;
     display: flex;
     align-items: center;
     gap: 12px;
@@ -164,6 +194,11 @@ const resolvedSiteTitle = siteTitle ?? title ?? "";
   }
 
   @media (max-width: 1100px) {
+    .titlebar__inner {
+      flex-direction: column;
+      align-items: stretch;
+      gap: 0;
+    }
     .titlebar__main-nav {
       position: static;
       transform: none;
@@ -174,6 +209,13 @@ const resolvedSiteTitle = siteTitle ?? title ?? "";
   }
 
   @media (max-width: 520px) {
+    .titlebar__logo {
+      width: 40px;
+      height: 40px;
+    }
+    .titlebar__brand {
+      gap: 8px;
+    }
     .titlebar__main-link--about {
       flex: 0 0 auto;
     }
@@ -201,13 +243,14 @@ const resolvedSiteTitle = siteTitle ?? title ?? "";
       transform: none;
       margin-top: 8px;
       width: 100%;
-      gap: 8px;
+      gap: 4px;
+      flex-wrap: wrap;
     }
 
     .titlebar__main-link {
-      flex: 1 1 0;
-      padding: 7px 6px;
-      font-size: 12px;
+      flex: 1 1 auto;
+      padding: 7px 4px;
+      font-size: 10px;
     }
   }
 </style>

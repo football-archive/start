@@ -118,7 +118,7 @@ function normalizeWindow(v: unknown): ClubWindow {
 let clubSquadsCache: ClubSquadRow[] | null = null;
 
 export function loadClubSquads(): ClubSquadRow[] {
-  if (clubSquadsCache !== null) {
+  if (import.meta.env.PROD && clubSquadsCache !== null) {
     return clubSquadsCache;
   }
 
@@ -178,8 +178,8 @@ export function loadClubSquads(): ClubSquadRow[] {
     });
   }
 
-  clubSquadsCache = out;
-  return clubSquadsCache;
+  if (import.meta.env.PROD) clubSquadsCache = out;
+  return out;
 }
 
 export function sortClubRoster(rows?: ClubSquadRow[] | null): ClubSquadRow[] {

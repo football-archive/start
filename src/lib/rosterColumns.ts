@@ -187,7 +187,7 @@ const editionLinksHtml = (
 const groupedEditionLinksHtml = (links: { label: string; href: string }[]) => {
   if (!links?.length) return "";
 
-  const renderGroup = (competition: "WC" | "AFC") => {
+  const renderGroup = (competition: "WC" | "AFC" | "EURO") => {
     const items = links
       .filter((x) => new RegExp(`^${competition}\\d{4}$`).test(x.label))
       .sort((a, b) => Number(b.label.slice(-4)) - Number(a.label.slice(-4)));
@@ -212,6 +212,7 @@ const groupedEditionLinksHtml = (links: { label: string; href: string }[]) => {
   return `<div class="tournament-history-grouped">
     ${renderGroup("WC")}
     ${renderGroup("AFC")}
+    ${renderGroup("EURO")}
   </div>`;
 };
 

@@ -4,11 +4,9 @@ import RosterView from "../../../../components/RosterView.astro";
 import { loadCallups, sortForRoster } from "../../../../lib/callups";
 import { buildNtColumns } from "../../../../lib/rosterColumns";
 import { applyTournamentGA } from "../../../../lib/tournamentPlayerStats";
-import { loadClubMaster } from "../../../../lib/clubMaster";
-import { loadClubSquads } from "../../../../lib/clubSquads";
 import { loadGroups } from "../../../../lib/tournamentGroups";
 import { clubUrl, teamUrl } from "../../../../lib/urls";
-import { parseCsv } from "../../../../lib/csvSimple";
+import { getAfcCallupIndex, getAfcClubIndex, readAfcCsv as readCsv } from "../../../../lib/afcPageData";
 import fs from "node:fs";
 import path from "node:path";
 import { calcAge, toYMD } from "../../../../lib/rosterFormat";
@@ -18,7 +16,7 @@ const norm = (value: unknown) =>
     .trim()
     .replace(/　/g, " ")
     .replace(/\s+/g, " ");
-const allCallups = loadCallups();
+
 
 export function getStaticPaths() {
   // Astro isolates getStaticPaths: define helpers within its scope.
@@ -43,6 +41,8 @@ export function getStaticPaths() {
 
 const year = String(Astro.params.year ?? "").trim();
 const countryName = norm(Astro.params.country);
+const { byCountry, byEdition } = getAfcCallupIndex();
+const allCallups = byCountry.get(countryName) ?? [];
 const rowsAll = allCallups.filter(
   (r) =>
     String(r.competition ?? "").toUpperCase() === "AFC" &&
@@ -84,10 +84,6 @@ const showTournamentStats =
     ),
   );
 
-const readCsv = (name: string) => {
-  const file = path.join(process.cwd(), "src", "data", name);
-  return parseCsv(fs.readFileSync(file, "utf-8"));
-};
 const ntMaster = readCsv("nt_master.csv");
 const countryMaster = readCsv("country_master.csv");
 const metaAll = readCsv("nt_tournament_meta.csv");
@@ -152,27 +148,9 @@ const host = String(meta?.host_ja ?? "").trim();
 // AFC2023のみ2024年開催。それ以外は1月開催を基準に前シーズンへ
 const seasonStartYear = Number(year) - (year === "2023" ? 0 : 1);
 const season = `${seasonStartYear}-${String(seasonStartYear + 1).slice(-2)}`;
-const clubMaster = loadClubMaster();
-const clubSquads = loadClubSquads();
-const squadKeySet = new Set(
-  clubSquads.map(
-    (r) => `${r.season}|||${r.window}|||${r.league_key}|||${r.club_key}`,
-  ),
-);
+const { aliases, squadKeySet } = getAfcClubIndex();
 const normalizeClub = (s: unknown) => norm(s).toLowerCase();
-const resolveClub = (name: string) => {
-  const key = normalizeClub(name);
-  if (!key) return null;
-  return (
-    clubMaster.find((c) =>
-      [
-        c.club_display_ja,
-        c.club_display_en,
-        ...String(c.aliases ?? "").split(/[|,、/]/),
-      ].some((alias) => normalizeClub(alias) === key),
-    ) ?? null
-  );
-};
+const resolveClub = (name: string) => aliases.get(normalizeClub(name)) ?? null;
 const clubLabel = (name: string) => resolveClub(name)?.club_display_ja || name;
 const clubHref = (name: string) => {
   const club = resolveClub(name);
@@ -339,7 +317,7 @@ const resultLabel = (m: MatchRow) => {
   return gf > ga ? "○" : gf < ga ? "●" : "△";
 };
 const afcCallupCountrySet = new Set(
-  allCallups
+  (byEdition.get(year) ?? [])
     .filter(
       (r) =>
         String(r.competition ?? "").toUpperCase() === "AFC" &&
@@ -934,7 +912,7 @@ const topHref = `/afc/${year}/`;
     .afc-team-page .roster-table tbody tr.row-highlight td,
     .afc-team-page .roster-table tbody tr.row-highlight td:first-child,
     .afc-team-page .roster-table tbody tr.row-highlight td:nth-child(2) {
-      background: #f3edfa !important;
+      background: #eee7f4 !important;
     }
 
     /* WC由来の左端ラインをAFC色に変更 */

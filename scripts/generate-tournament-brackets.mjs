@@ -14,6 +14,7 @@ const CONNECTIONS_PATH = path.resolve(
 const OUTPUT_DIR = path.resolve(ROOT, "public/images/brackets");
 
 const TARGETS = [
+  { competition: "EURO", edition: "2024" },
   { competition: "WC", edition: "2026" },
   { competition: "WC", edition: "2022" },
   { competition: "WC", edition: "2018" },
@@ -30,6 +31,7 @@ const TARGETS = [
   { competition: "AFC", edition: "2007" },
   { competition: "AFC", edition: "2004" },
   { competition: "AFC", edition: "2000" },
+  { competition: "EURO", edition: "2024" },
 ];
 
 const COLORS = {
@@ -202,9 +204,15 @@ function renderBracket({
   groupRows,
   connections = [],
 }) {
-  const themeColor = competition === "AFC" ? "#7046a6" : COLORS.theme;
+  const themeColor = ["AFC", "EURO"].includes(competition)
+    ? "#50346b"
+    : COLORS.theme;
   const tournamentName =
-    competition === "AFC" ? "AFCアジアカップ" : "FIFAワールドカップ";
+    competition === "EURO"
+      ? "EURO"
+      : competition === "AFC"
+        ? "AFCアジアカップ"
+        : "FIFAワールドカップ";
   const knockout = matches
     .map((m) => ({ ...m, _stage: normStage(m.stage) }))
     .filter((m) => m._stage);
@@ -622,6 +630,11 @@ function main() {
         r.edition === target.edition &&
         r.stage === "group",
     );
+    if (
+      target.competition === "EURO" &&
+      !matches.some((m) => normStage(m.stage) === "F")
+    )
+      continue;
     const svg = renderBracket({
       ...target,
       matches,

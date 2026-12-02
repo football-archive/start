@@ -79,21 +79,21 @@ const clean = (v: unknown) => String(v ?? "").trim();
 let squadIndex: Set<string> | null = null;
 let scheduleIndex: Set<string> | null = null;
 
+// 開発環境ではCSVの更新時のみインデックスを再構築する。
+let squadFileVersion: string | null = null;
 function hasClubSquad(args: ClubModeArgs): boolean {
+  let version: string | null = null;
   if (!import.meta.env.PROD) {
-    return loadClubSquads().some(
-      (r) =>
-        clean(r.season) === args.season &&
-        clean(r.league_key) === args.leagueKey &&
-        clean(r.club_key) === args.clubKey,
-    );
+    const stat = fs.statSync(path.join(process.cwd(), "src", "data", "club_squads_site.csv"), { bigint: true });
+    version = `${stat.mtimeNs}:${stat.ctimeNs}:${stat.size}:${stat.ino}`;
   }
-  if (!squadIndex) {
+  if (!squadIndex || (!import.meta.env.PROD && version !== squadFileVersion)) {
     squadIndex = new Set(
       loadClubSquads().map((r) =>
         modeKey(clean(r.season), clean(r.league_key), clean(r.club_key)),
       ),
     );
+    squadFileVersion = version;
   }
   return squadIndex.has(modeKey(args.season, args.leagueKey, args.clubKey));
 }
@@ -135,7 +135,10 @@ function hasCompetitionSchedule(
 }
 
 // 指定大会のクラブモードが有効か判定
-export function hasClubEuropeanMode(args: EuropeanModeArgs): boolean {
+export function hasClubEuropeanMode(
+  args: EuropeanModeArgs,
+  hasSquad: (args: ClubModeArgs) => boolean = hasClubSquad,
+): boolean {
   const competition = args.competition;
   const season = String(args.season ?? "").trim();
   const leagueKey = String(args.leagueKey ?? "").trim();
@@ -157,7 +160,7 @@ export function hasClubEuropeanMode(args: EuropeanModeArgs): boolean {
   };
 
   // ① 国内クラブ選手データが存在
-  if (!hasClubSquad(normalizedArgs)) {
+  if (!hasSquad(normalizedArgs)) {
     return false;
   }
 

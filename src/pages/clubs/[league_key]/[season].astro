@@ -9,6 +9,12 @@ import { loadLeagueMaster } from "../../../lib/leagueMaster";
 import { loadClubMaster } from "../../../lib/clubMaster";
 import { clubUrl } from "../../../lib/urls";
 import { loadClubSquads } from "../../../lib/clubSquads";
+import { loadEuropeanLeaguePhaseAll } from "../../../lib/europeanLeaguePhase";
+import {
+  hasClubEuropeanMode,
+  type EuropeanCompetition,
+} from "../../../lib/clubCompetitionMode";
+import { loadCtSeasonMeta } from "../../../lib/ctSeasonMeta";
 
 type LeagueStandingRow = {
   league_key: string;
@@ -366,6 +372,52 @@ const standingsHeading = isInProgressSeason
   ? `${leagueName} ${seasonKey} 順位表`
   : `${leagueName} ${seasonKey} 順位表（最終順位）`;
 
+// 翌年（一覧上の次の掲載年ではなく、暦上の翌シーズン）への導線。
+const seasonMatch = /^(\d{4})-(\d{2})$/.exec(seasonKey);
+const followingSeason =
+  seasonMatch && (Number(seasonMatch[1]) + 1) % 100 === Number(seasonMatch[2])
+    ? `${Number(seasonMatch[1]) + 1}-${String((Number(seasonMatch[1]) + 2) % 100).padStart(2, "0")}`
+    : "";
+const europeanParticipants = new Set(
+  !isInProgressSeason && followingSeason
+    ? loadEuropeanLeaguePhaseAll()
+        .filter((r) => r.season === followingSeason)
+        .map((r) => `${r.competition}|||${r.club_key}`)
+    : [],
+);
+const statusLinks = new Map<string, string>();
+for (const r of standings) {
+  const note = String(r.status_note ?? "").trim();
+  // 備考の先頭の大会名を採用。括弧内の別大会や旧大会は対象外。
+  const match = /^(ECL|UECL|EL|CL)(?=出場|本戦|予選|プレーオフ|\s*PO)/.exec(
+    note,
+  );
+  if (!match || note.includes("圏")) continue;
+  const competition: EuropeanCompetition =
+    match[1] === "CL" ? "UCL" : match[1] === "EL" ? "UEL" : "ECL";
+  const clubKey = String(r.club_key ?? "").trim();
+  if (!europeanParticipants.has(`${competition}|||${clubKey}`)) continue;
+  const portal = `/${competition.toLowerCase()}/${encodeURIComponent(followingSeason)}/`;
+  const hasClubPage =
+    hasClubEuropeanMode({
+      competition,
+      season: followingSeason,
+      leagueKey,
+      clubKey,
+    }) &&
+    (competition !== "UCL" ||
+      loadCtSeasonMeta().some(
+        (m) =>
+          m.season === followingSeason &&
+          m.league_key === leagueKey &&
+          m.club_key === clubKey,
+      ));
+  statusLinks.set(
+    clubKey,
+    hasClubPage ? `${portal}club/${encodeURIComponent(clubKey)}/` : portal,
+  );
+}
+
 function getStatusClass(note: string | undefined) {
   const n = String(note ?? "").trim();
 
@@ -623,7 +675,18 @@ const heading = `${leagueName} ${seasonKey}`;
                     <td class="num">{r.gd || "—"}</td>
                     <td class="num points">{r.points || "—"}</td>
                     <td class={`status ${getStatusClass(r.status_note)}`}>
-                      {r.status_note || "—"}
+                      {statusLinks.has(String(r.club_key ?? "").trim()) ? (
+                        <a
+                          class="european-status-link"
+                          href={statusLinks.get(
+                            String(r.club_key ?? "").trim(),
+                          )}
+                        >
+                          {r.status_note}
+                        </a>
+                      ) : (
+                        r.status_note || "—"
+                      )}
                     </td>
                   </tr>
                 ))}
@@ -978,6 +1041,12 @@ const heading = `${leagueName} ${seasonKey}`;
     .page-club .standings-tbl td.status {
       font-weight: 700;
       font-size: 12px;
+    }
+
+    .page-club .standings-tbl td.status a.european-status-link {
+      color: inherit !important;
+      text-decoration: underline;
+      text-underline-offset: 2px;
     }
 
     /* CL */

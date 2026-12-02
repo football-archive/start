@@ -3,12 +3,12 @@
 <desc id="desc">試合データから自動生成した決勝トーナメント表</desc>
 <rect width="100%" height="100%" fill="#ffffff"/>
 <style>
-    .title{font:700 58px 'Noto Sans JP','Yu Gothic',sans-serif;fill:#7046a6}
+    .title{font:700 58px 'Noto Sans JP','Yu Gothic',sans-serif;fill:#50346b}
     .round{font:700 40px 'Noto Sans JP','Yu Gothic',sans-serif;fill:#fff}
-.team{font:700 29px 'Noto Sans JP','Yu Gothic',sans-serif;fill: #7046a6;}
+.team{font:700 29px 'Noto Sans JP','Yu Gothic',sans-serif;fill: #50346b;}
 .rank{font:400 25px 'Noto Sans JP','Yu Gothic',sans-serif;}
 .score{font:700 29px 'Noto Sans JP','Yu Gothic',sans-serif;}
-    .champ{font:700 48px 'Noto Sans JP','Yu Gothic',sans-serif;fill:#7046a6}
+    .champ{font:700 48px 'Noto Sans JP','Yu Gothic',sans-serif;fill:#50346b}
     .third-title{font:700 38px 'Noto Sans JP','Yu Gothic',sans-serif;fill:#fff}
   </style>
 <text class="title" x="1185" y="64" text-anchor="middle">2019 AFCアジアカップ　決勝トーナメント</text>
@@ -18,7 +18,7 @@
       width="280"
       height="54"
       rx="4"
-      fill="#7046a6"
+      fill="#50346b"
     />
 <text
       class="round"
@@ -33,7 +33,7 @@
       width="280"
       height="54"
       rx="4"
-      fill="#7046a6"
+      fill="#50346b"
     />
 <text
       class="round"
@@ -48,7 +48,7 @@
       width="280"
       height="54"
       rx="4"
-      fill="#7046a6"
+      fill="#50346b"
     />
 <text
       class="round"
@@ -63,7 +63,7 @@
       width="280"
       height="54"
       rx="4"
-      fill="#7046a6"
+      fill="#50346b"
     />
 <text
       class="round"
@@ -78,7 +78,7 @@
       width="280"
       height="54"
       rx="4"
-      fill="#7046a6"
+      fill="#50346b"
     />
 <text
       class="round"
@@ -93,7 +93,7 @@
       width="280"
       height="54"
       rx="4"
-      fill="#7046a6"
+      fill="#50346b"
     />
 <text
       class="round"
@@ -108,7 +108,7 @@
       width="280"
       height="54"
       rx="4"
-      fill="#7046a6"
+      fill="#50346b"
     />
 <text
       class="round"
@@ -231,7 +231,7 @@
 <text class="score" x="1648" y="520" text-anchor="end">4</text>
 <text class="team" x="1392" y="581" style="font-size:29px">アラブ首長国連邦</text>
 <text class="score" x="1648" y="584" text-anchor="end">0</text>
-<rect x="1045" y="485" width="280" height="128" rx="5" fill="#fff" stroke="#7046a6" stroke-width="3"/>
+<rect x="1045" y="485" width="280" height="128" rx="5" fill="#fff" stroke="#50346b" stroke-width="3"/>
 <line x1="1045" y1="549" x2="1325" y2="549" stroke="#e6e1e3" stroke-width="2"/>
 <text class="team" x="1057" y="517" style="font-size:29px">日本</text>
 <text class="score" x="1313" y="520" text-anchor="end">1</text>

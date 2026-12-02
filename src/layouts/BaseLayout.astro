@@ -133,6 +133,7 @@ const orgJsonLd = Astro.site
   ? JSON.stringify({
       "@context": "https://schema.org",
       "@type": "Organization",
+      logo: new URL("/images/wfa-logo.png", Astro.site).toString(),
       name: siteNameSeo,
       url: Astro.site.toString(),
     })
@@ -196,7 +197,7 @@ const isProd = import.meta.env.PROD;
         --color-club: #2f855a; /* クラブ：仮グリーン（試験） */
         --color-awards: #c9a227; /* 表彰：金 */
         /* 大陸選手権 */
-        --color-continental: #7046a6;
+        --color-continental: #50346b;
         --color-afc: var(--color-continental);
         --color-euro: var(--color-continental);
 
@@ -486,7 +487,7 @@ body {
     <meta name="twitter:description" content={metaDescription} />
     <meta name="twitter:image" content={ogImage} />
 
-    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="icon" type="image/png" href="/favicon.png" sizes="96x96" />
 
     {/* ✅ JSON-LD: WebSite / Organization / Breadcrumbs */}
     {

@@ -7,9 +7,7 @@ import {
   filterMatches,
   mdNum,
 } from "../../../lib/competitionSchedule";
-import fs from "node:fs";
-import path from "node:path";
-import { parseCsv } from "../../../lib/csvSimple";
+import { readAfcCsv as readCsv, getAfcCallupIndex } from "../../../lib/afcPageData";
 import {
   getGoalRanking,
   getAssistRanking,
@@ -17,7 +15,6 @@ import {
   addRank,
 } from "../../../lib/matchEvents";
 import { getAwards } from "../../../lib/competitionAwards";
-import { loadCallups } from "../../../lib/callups";
 import { fmtJP } from "../../../lib/updates";
 import { toYMD } from "../../../lib/rosterFormat";
 
@@ -108,11 +105,6 @@ const teams = groupRows
   .filter((t) => t.name && t.route)
   .sort((a, b) => a.group.localeCompare(b.group) || a.slot - b.slot);
 
-const readCsv = (fileName: string) =>
-  parseCsv(
-    fs.readFileSync(path.join(process.cwd(), "src", "data", fileName), "utf-8"),
-  ) as Record<string, string>[];
-
 const countryMaster = readCsv("country_master.csv");
 
 const metaSlugs = new Set(
@@ -158,10 +150,8 @@ const normalizeAwardMatchText = (value: unknown) =>
 const makeAwardCallupKey = (player: unknown) => normalizeAwardMatchText(player);
 
 // AFCの当該大会に登録された代表メンバー
-const afcCallups = (loadCallups() as any[]).filter(
-  (r) =>
-    String(r.competition ?? "").trim() === "AFC" &&
-    String(r.edition ?? "").trim() === String(year),
+const afcCallups = (getAfcCallupIndex().byEdition.get(String(year)) ?? []).filter(
+  (r) => String(r.competition ?? "").trim() === "AFC",
 );
 
 // 当該AFC大会の選手一覧ページが存在する国
@@ -845,7 +835,7 @@ const v = (x: unknown) => String(x ?? "").trim() || "-";
 
   <style is:global>
     .page-afc {
-      --theme-link: var(--color-afc, #7046a6);
+      --theme-link: var(--color-afc, #50346b);
     }
 
     .page-afc .group-grid {
@@ -973,7 +963,7 @@ const v = (x: unknown) => String(x ?? "").trim() || "-";
     }
 
     .page-afc .afc-team-card:hover {
-      background: #f4effa;
+      background: #eee7f4;
       border-color: var(--color-afc);
     }
 
@@ -989,7 +979,7 @@ const v = (x: unknown) => String(x ?? "").trim() || "-";
       flex-shrink: 0;
       padding: 2px 5px;
       border-radius: 5px;
-      background: #f0e8f8;
+      background: #eee7f4;
       color: var(--color-afc);
       font-size: 11px;
     }
@@ -1079,7 +1069,7 @@ const v = (x: unknown) => String(x ?? "").trim() || "-";
     }
 
     .page-afc .afc-page-nav-links a:hover {
-      background: #f4effa;
+      background: #eee7f4;
       border-color: var(--color-afc);
     }
 
@@ -1164,7 +1154,7 @@ const v = (x: unknown) => String(x ?? "").trim() || "-";
     }
 
     .page-afc .afc-ranking-table th {
-      background: #f4effa;
+      background: #eee7f4;
       color: var(--color-afc);
     }
 
@@ -1197,7 +1187,7 @@ const v = (x: unknown) => String(x ?? "").trim() || "-";
     }
 
     .page-afc .afc-awards-table th {
-      background: #f4effa;
+      background: #eee7f4;
       color: var(--color-afc);
       font-weight: 800;
     }
@@ -1362,7 +1352,7 @@ const v = (x: unknown) => String(x ?? "").trim() || "-";
     }
 
     /* ===== ポータル上部：欧州大会・WC準拠 ===== */
-    .page-afc .afc-portal { --afc-accent: var(--color-afc, #7046a6); }
+    .page-afc .afc-portal { --afc-accent: var(--color-afc, #50346b); }
     .page-afc .afc-breadcrumb { display:flex; align-items:center; gap:8px; padding:10px 12px; margin: 12px 0 14px; border:1px solid #e6e6e6; border-radius:14px; background:#fff; color:#666; font-size:12px; }
     .page-afc .afc-breadcrumb a { color:#444; }
     .page-afc .afc-portal h1 { margin: 0 0 8px; font-size:24px; line-height:1.35; }

@@ -45,17 +45,24 @@ import { parseCsv } from "../../../../lib/csvSimple";
 export async function getStaticPaths() {
   const metaRows = loadClubSquads();
 
+  // 同じ判定条件の選手行では判定結果を再利用する。
+  // 元の行順と、後段のクラブ単位の重複除去は維持する。
+  const modeResults = new Map<string, boolean>();
   const targets = metaRows.filter((meta) => {
     const season = String(meta.season ?? "").trim();
     const leagueKey = String(meta.league_key ?? "").trim();
     const clubKey = String(meta.club_key ?? "").trim();
 
-    return hasClubEuropeanMode({
-      competition: "ECL",
-      season,
-      leagueKey,
-      clubKey,
-    });
+    const key = JSON.stringify([season, leagueKey, clubKey]);
+    if (!modeResults.has(key)) {
+      modeResults.set(key, hasClubEuropeanMode({
+        competition: "ECL",
+        season,
+        leagueKey,
+        clubKey,
+      }));
+    }
+    return modeResults.get(key) === true;
   });
 
   const uniqueTargets = [...new Map(targets.map((meta) => [`${meta.season}|||${meta.club_key}`, meta])).values()];
@@ -105,23 +112,22 @@ const ctMeta = findCtSeasonMeta(ctMetaAll, {
 // ECLモードで表示できるシーズン一覧
 // ECLモード有効なシーズンだけ列挙
 // --------------------
-const eclSeasonCandidates = loadClubSquads()
-  .filter((r) => {
-    const targetSeason = String(r.season ?? "").trim();
-
-    return (
+const eclSeasonCandidates = [...new Set(
+  loadClubSquads()
+    .filter((r) =>
       String(r.league_key ?? "").trim() === league_key &&
-      String(r.club_key ?? "").trim() === club_key &&
-      hasClubEuropeanMode({
-      competition: "ECL",
-        season: targetSeason,
-        leagueKey: league_key,
-        clubKey: club_key,
-      })
-    );
-  })
-  .map((r) => String(r.season ?? "").trim())
-  .filter(Boolean);
+      String(r.club_key ?? "").trim() === club_key,
+    )
+    .map((r) => String(r.season ?? "").trim())
+    .filter(Boolean),
+)].filter((targetSeason) =>
+  hasClubEuropeanMode({
+    competition: "ECL",
+    season: targetSeason,
+    leagueKey: league_key,
+    clubKey: club_key,
+  }),
+);
 
 // 念のため重複除去＋新しい順
 const eclSeasons = [...new Set(eclSeasonCandidates)].sort((a, b) =>

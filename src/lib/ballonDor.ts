@@ -5,7 +5,11 @@ import { loadClubSquads, type ClubSquadRow } from "./clubSquads";
 import { loadCallups } from "./callups";
 import { loadClubMaster } from "./clubMaster";
 import { awardUrl, clubUrl, type Season, type Year } from "./urls";
-import { hasClubUclMode } from "./clubCompetitionMode";
+import {
+  hasClubEuropeanMode,
+  type EuropeanCompetition,
+} from "./clubCompetitionMode";
+import { loadCtSeasonMeta } from "./ctSeasonMeta";
 
 export type BallonDorEdition = {
   year: string;
@@ -175,13 +179,40 @@ function targetClubWindows(
   ];
 }
 
+// ページ生成単位でCSVを再利用（開発時も次回表示で再読込）。
+function createAwardContext() {
+  const squads = loadClubSquads();
+  const byPlayer = new Map<string, ClubSquadRow[]>();
+  const clubSeasons = new Set<string>();
+  const key = (...parts: string[]) => JSON.stringify(parts);
+  for (const row of squads) {
+    const name = clean(row.name_ja);
+    const rows = byPlayer.get(name) ?? [];
+    rows.push(row);
+    byPlayer.set(name, rows);
+    clubSeasons.add(key(clean(row.season), clean(row.league_key), clean(row.club_key)));
+  }
+  let callups: ReturnType<typeof loadCallups> | undefined;
+  let meta: ReturnType<typeof loadCtSeasonMeta> | undefined;
+  return {
+    playerRows: (name: string) => byPlayer.get(name) ?? [],
+    hasClub: (season: string, leagueKey: string, clubKey: string) =>
+      clubSeasons.has(key(season, leagueKey, clubKey)),
+    masters: loadClubMaster(),
+    callups: () => (callups ??= loadCallups()),
+    meta: () => (meta ??= loadCtSeasonMeta()),
+  };
+}
+type AwardContext = ReturnType<typeof createAwardContext>;
+
 function latestRowsByWindow(
+  ctx: AwardContext,
   playerName: string,
   edition: BallonDorEdition | undefined,
   year: number,
 ): ClubSquadRow[] {
   const targets = targetClubWindows(edition, year);
-  const all = loadClubSquads();
+  const all = ctx.playerRows(playerName);
   const picked: ClubSquadRow[] = [];
 
   for (const target of targets) {
@@ -229,7 +260,7 @@ function distinctLatestClubs(rows: ClubSquadRow[]): AwardClub[] {
     }));
 }
 
-function fallbackClubs(row: BallonDorRanking): AwardClub[] {
+function fallbackClubs(ctx: AwardContext, row: BallonDorRanking): AwardClub[] {
   /*
    * club1 → club2 の順番を、そのまま表示順として扱う。
    *
@@ -250,8 +281,8 @@ function fallbackClubs(row: BallonDorRanking): AwardClub[] {
     },
   ];
 
-  const masters = loadClubMaster();
-  const squadRows = loadClubSquads();
+  const masters = ctx.masters;
+  const squadRows = ctx.playerRows(clean(row.player_name_ja));
 
   return items
     .filter((item) => clean(item.name))
@@ -304,12 +335,7 @@ function fallbackClubs(row: BallonDorRanking): AwardClub[] {
       const hasClubSeason =
         Boolean(master) &&
         Boolean(overrideSeason) &&
-        squadRows.some(
-          (squad) =>
-            clean(squad.league_key) === clean(master?.league_key) &&
-            clean(squad.club_key) === clean(master?.club_key) &&
-            clean(squad.season) === overrideSeason,
-        );
+        ctx.hasClub(overrideSeason, clean(master?.league_key), clean(master?.club_key));
 
       return {
         name: clean(latestPlayerRow?.club) || overrideName,
@@ -369,11 +395,12 @@ function mergeAwardClubs(
 }
 
 function competitionInfo(
+  ctx: AwardContext,
   competition: string,
   edition: string,
   playerName: string,
 ): Pick<AwardCompetition, "href" | "country"> {
-  const match = loadCallups().find(
+  const match = ctx.callups().find(
     (row) =>
       clean(row.competition) === competition &&
       clean(row.edition) === edition &&
@@ -423,14 +450,14 @@ function competitionInfo(
   };
 }
 
-function competitionsFor(row: BallonDorRanking): AwardCompetition[] {
+function competitionsFor(ctx: AwardContext, row: BallonDorRanking): AwardCompetition[] {
   return [
     [row.competition1, row.edition1],
     [row.competition2, row.edition2],
   ]
     .filter(([competition, edition]) => competition && edition)
     .map(([competition, edition]) => {
-      const info = competitionInfo(competition, edition, row.player_name_ja);
+      const info = competitionInfo(ctx, competition, edition, row.player_name_ja);
 
       return {
         label: `${competition}${edition}`,
@@ -441,6 +468,7 @@ function competitionsFor(row: BallonDorRanking): AwardCompetition[] {
 }
 
 export function buildBallonDorWinnerRows(): BallonDorWinnerRow[] {
+  const ctx = createAwardContext();
   const editions = loadBallonDorEditions();
   const rankings = loadBallonDorRankings();
   const editionByYear = new Map(editions.map((row) => [row.year, row]));
@@ -483,6 +511,7 @@ export function buildBallonDorWinnerRows(): BallonDorWinnerRow[] {
       }
 
       const clubRows = latestRowsByWindow(
+        ctx,
         winner.player_name_ja,
         edition,
         Number(year),
@@ -504,9 +533,9 @@ export function buildBallonDorWinnerRows(): BallonDorWinnerRow[] {
           clean(latestAttributeRow?.position_primary) ||
           winner.position_override,
         clubs: shouldPrioritizeOverride(edition, winner)
-          ? fallbackClubs(winner)
-          : mergeAwardClubs(autoClubs, fallbackClubs(winner)),
-        competitions: competitionsFor(winner),
+          ? fallbackClubs(ctx, winner)
+          : mergeAwardClubs(autoClubs, fallbackClubs(ctx, winner)),
+        competitions: competitionsFor(ctx, winner),
         points: winner.points,
         isCancelled: false,
       };
@@ -552,6 +581,7 @@ export function getBallonDorYears(): string[] {
 }
 
 export function buildBallonDorYearPage(year: string): BallonDorYearPage | null {
+  const ctx = createAwardContext();
   const editions = loadBallonDorEditions();
   const rankings = loadBallonDorRankings();
   const edition = editions.find((row) => row.year === year);
@@ -581,6 +611,7 @@ export function buildBallonDorYearPage(year: string): BallonDorYearPage | null {
 
   const candidates = yearRankings.map((row) => {
     const clubRows = latestRowsByWindow(
+        ctx,
       row.player_name_ja,
       edition,
       Number(year),
@@ -591,8 +622,8 @@ export function buildBallonDorYearPage(year: string): BallonDorYearPage | null {
     const autoClubs = distinctLatestClubs(clubRows);
 
     const clubs = shouldPrioritizeOverride(edition, row)
-      ? fallbackClubs(row)
-      : mergeAwardClubs(autoClubs, fallbackClubs(row));
+      ? fallbackClubs(ctx, row)
+      : mergeAwardClubs(autoClubs, fallbackClubs(ctx, row));
 
     return {
       rank: row.rank,
@@ -602,8 +633,8 @@ export function buildBallonDorYearPage(year: string): BallonDorYearPage | null {
       position:
         clean(latestAttributeRow?.position_primary) || row.position_override,
       clubs,
-      competitions: competitionsFor(row),
-      cupCompetitions: cupCompetitionsFor(row, clubs),
+      competitions: competitionsFor(ctx, row),
+      cupCompetitions: cupCompetitionsFor(ctx, row, clubs),
       points: row.points,
       notes: row.notes,
     };
@@ -624,6 +655,7 @@ export function buildBallonDorYearPage(year: string): BallonDorYearPage | null {
 }
 
 function cupCompetitionsFor(
+  ctx: AwardContext,
   row: BallonDorRanking,
   clubs: AwardClub[],
 ): AwardCupCompetition[] {
@@ -648,7 +680,17 @@ function cupCompetitionsFor(
 
   let href = "";
 
-  if (competition === "UCL" || competition === "CL") {
+  const mode: EuropeanCompetition | undefined = (
+    {
+      UCL: "UCL",
+      CL: "UCL",
+      UEL: "UEL",
+      EL: "UEL",
+      UECL: "ECL",
+      ECL: "ECL",
+    } as Record<string, EuropeanCompetition>
+  )[competition];
+  if (mode) {
     for (const club of clubs) {
       if (!club.href) continue;
 
@@ -665,16 +707,27 @@ function cupCompetitionsFor(
       if (season !== edition && compactSeason !== edition) continue;
 
       if (
-        !hasClubUclMode({
+        !hasClubEuropeanMode({
+          competition: mode,
           season,
           leagueKey,
           clubKey,
-        })
+        }, (args) => ctx.hasClub(args.season, args.leagueKey, args.clubKey))
       ) {
         continue;
       }
 
-      href = `/ucl/${encodeURIComponent(season)}/club/${encodeURIComponent(clubKey)}/`;
+      if (
+        mode === "UCL" &&
+        !ctx.meta().some(
+          (r) =>
+            r.season === season &&
+            r.league_key === leagueKey &&
+            r.club_key === clubKey,
+        )
+      )
+        continue;
+      href = `/${mode.toLowerCase()}/${encodeURIComponent(season)}/club/${encodeURIComponent(clubKey)}/`;
       break;
     }
   }
