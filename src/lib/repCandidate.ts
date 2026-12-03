@@ -33,33 +33,16 @@ export const clubSeasonEndYear = (season?: string) => {
   return startYear + 1;
 };
 
-// callup の edition から活動年を取得
-// IW 202609 → 2026
-// WC 1998   → 1998
-const callupYear = (edition?: string | number) => {
-  const s = String(edition ?? "").trim();
-  const m = s.match(/^(\d{4})/);
-
-  return m ? Number(m[1]) : 0;
-};
-
 export function buildNtLabelFromCallups(
   callups: CallupRow[],
   opts: { season: string },
 ) {
-  const endYear = clubSeasonEndYear(opts.season);
-
   // 選手 -> 国名
   const countryByKey = new Map<string, string>();
 
   let maxSnapshot = "";
 
   for (const r of callups) {
-    const year = callupYear(r.edition);
-
-    // 年が取れない / クラブシーズンより未来なら対象外
-    if (!year || !endYear || year > endYear) continue;
-
     const snap = normDate(String(r.snapshot_date ?? ""));
     if (snap && snap > maxSnapshot) {
       maxSnapshot = snap;
@@ -262,7 +245,7 @@ export function buildRepHistoryLinksFromCallups(
       const { country } = m.get(ed)!;
       return {
         label: `${comp}${toShort(ed)}`, // "WC22"
-        href: `/wc/${ed}/team/${encodeURIComponent(country)}/`,
+        href: `/${comp.toLowerCase()}/${ed}/team/${encodeURIComponent(country)}/`,
       };
     });
   };
@@ -271,41 +254,63 @@ export function buildRepHistoryLinksFromCallups(
 // Only for the domestic club page: fixed WC options and season-specific labels.
 // Do not cache in dev, so edits to the CSV remain visible.
 function buildClubRepCommon(callups: CallupRow[]) {
+  const wcHistory = buildRepHistoryLinksFromCallups(callups, {
+    competition: "WC",
+    excludeEdition: 2026,
+    max: 6,
+  });
+
+  const euroHistory = buildRepHistoryLinksFromCallups(callups, {
+    competition: "EURO",
+    max: 8,
+  });
+
+  const afcHistory = buildRepHistoryLinksFromCallups(callups, {
+    competition: "AFC",
+    max: 6,
+  });
+
   return {
     repLinks: buildRepLabelFromCallups(callups, {
       competition: "WC",
       edition: 2026,
     }).repLinks,
-    repHistoryLinks: buildRepHistoryLinksFromCallups(callups, {
-      competition: "WC",
-      excludeEdition: 2026,
-      max: 6,
-    }),
+
+    repHistoryLinks: (row: { name_en?: string; birth_date?: string }) => [
+      ...wcHistory(row),
+      ...euroHistory(row),
+      ...afcHistory(row),
+    ],
   };
 }
 let clubRepCommonCache: ReturnType<typeof buildClubRepCommon> | undefined;
-const clubNtLabelCache = new Map<
-  number,
-  ReturnType<typeof buildNtLabelFromCallups>
->();
+
+let clubNtLabelCache: ReturnType<typeof buildNtLabelFromCallups> | undefined;
 
 export function loadDomesticClubRepLabels(season: string) {
   if (!import.meta.env.PROD) {
     const rows = loadCallups();
+
     return {
       ...buildClubRepCommon(rows),
       ...buildNtLabelFromCallups(rows, { season }),
     };
   }
-  const year = clubSeasonEndYear(season);
-  let labels = clubNtLabelCache.get(year);
-  if (!clubRepCommonCache || !labels) {
+
+  if (!clubRepCommonCache || !clubNtLabelCache) {
     const rows = loadCallups();
-    if (!clubRepCommonCache) clubRepCommonCache = buildClubRepCommon(rows);
-    if (!labels) {
-      labels = buildNtLabelFromCallups(rows, { season });
-      clubNtLabelCache.set(year, labels);
+
+    if (!clubRepCommonCache) {
+      clubRepCommonCache = buildClubRepCommon(rows);
+    }
+
+    if (!clubNtLabelCache) {
+      clubNtLabelCache = buildNtLabelFromCallups(rows, { season });
     }
   }
-  return { ...clubRepCommonCache, ...labels };
+
+  return {
+    ...clubRepCommonCache,
+    ...clubNtLabelCache,
+  };
 }

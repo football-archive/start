@@ -190,7 +190,9 @@ function createAwardContext() {
     const rows = byPlayer.get(name) ?? [];
     rows.push(row);
     byPlayer.set(name, rows);
-    clubSeasons.add(key(clean(row.season), clean(row.league_key), clean(row.club_key)));
+    clubSeasons.add(
+      key(clean(row.season), clean(row.league_key), clean(row.club_key)),
+    );
   }
   let callups: ReturnType<typeof loadCallups> | undefined;
   let meta: ReturnType<typeof loadCtSeasonMeta> | undefined;
@@ -335,7 +337,11 @@ function fallbackClubs(ctx: AwardContext, row: BallonDorRanking): AwardClub[] {
       const hasClubSeason =
         Boolean(master) &&
         Boolean(overrideSeason) &&
-        ctx.hasClub(overrideSeason, clean(master?.league_key), clean(master?.club_key));
+        ctx.hasClub(
+          overrideSeason,
+          clean(master?.league_key),
+          clean(master?.club_key),
+        );
 
       return {
         name: clean(latestPlayerRow?.club) || overrideName,
@@ -400,12 +406,14 @@ function competitionInfo(
   edition: string,
   playerName: string,
 ): Pick<AwardCompetition, "href" | "country"> {
-  const match = ctx.callups().find(
-    (row) =>
-      clean(row.competition) === competition &&
-      clean(row.edition) === edition &&
-      clean(row.name_ja) === playerName,
-  );
+  const match = ctx
+    .callups()
+    .find(
+      (row) =>
+        clean(row.competition) === competition &&
+        clean(row.edition) === edition &&
+        clean(row.name_ja) === playerName,
+    );
 
   if (!match) {
     return {
@@ -423,15 +431,14 @@ function competitionInfo(
     };
   }
 
-  if (competition === "WC") {
+  if (competition === "WC" || competition === "EURO") {
     return {
-      href: `/wc/${encodeURIComponent(edition)}/team/${encodeURIComponent(country)}/`,
+      href: `/${competition.toLowerCase()}/${encodeURIComponent(edition)}/team/${encodeURIComponent(country)}/`,
       country,
     };
   }
 
   const segmentByCompetition: Record<string, string> = {
-    EURO: "euro",
     COPA: "copa",
     AFC: "afc",
     AFCON: "afcon",
@@ -450,14 +457,22 @@ function competitionInfo(
   };
 }
 
-function competitionsFor(ctx: AwardContext, row: BallonDorRanking): AwardCompetition[] {
+function competitionsFor(
+  ctx: AwardContext,
+  row: BallonDorRanking,
+): AwardCompetition[] {
   return [
     [row.competition1, row.edition1],
     [row.competition2, row.edition2],
   ]
     .filter(([competition, edition]) => competition && edition)
     .map(([competition, edition]) => {
-      const info = competitionInfo(ctx, competition, edition, row.player_name_ja);
+      const info = competitionInfo(
+        ctx,
+        competition,
+        edition,
+        row.player_name_ja,
+      );
 
       return {
         label: `${competition}${edition}`,
@@ -611,7 +626,7 @@ export function buildBallonDorYearPage(year: string): BallonDorYearPage | null {
 
   const candidates = yearRankings.map((row) => {
     const clubRows = latestRowsByWindow(
-        ctx,
+      ctx,
       row.player_name_ja,
       edition,
       Number(year),
@@ -707,24 +722,29 @@ function cupCompetitionsFor(
       if (season !== edition && compactSeason !== edition) continue;
 
       if (
-        !hasClubEuropeanMode({
-          competition: mode,
-          season,
-          leagueKey,
-          clubKey,
-        }, (args) => ctx.hasClub(args.season, args.leagueKey, args.clubKey))
+        !hasClubEuropeanMode(
+          {
+            competition: mode,
+            season,
+            leagueKey,
+            clubKey,
+          },
+          (args) => ctx.hasClub(args.season, args.leagueKey, args.clubKey),
+        )
       ) {
         continue;
       }
 
       if (
         mode === "UCL" &&
-        !ctx.meta().some(
-          (r) =>
-            r.season === season &&
-            r.league_key === leagueKey &&
-            r.club_key === clubKey,
-        )
+        !ctx
+          .meta()
+          .some(
+            (r) =>
+              r.season === season &&
+              r.league_key === leagueKey &&
+              r.club_key === clubKey,
+          )
       )
         continue;
       href = `/${mode.toLowerCase()}/${encodeURIComponent(season)}/club/${encodeURIComponent(clubKey)}/`;

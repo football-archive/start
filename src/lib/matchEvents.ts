@@ -96,7 +96,7 @@ function isGoalEvent(e: MatchEvent) {
 
 function isMatchDetailScoringEvent(e: MatchEvent) {
   const t = upper(e.event_type);
-  return t === "GOAL" || t === "PK" || t === "OWN_GOAL";
+  return t === "GOAL" || t === "PK" || t === "OWN_GOAL" || t === "OG";
 }
 
 let matchEventsBuildCache: MatchEvent[] | null = null;

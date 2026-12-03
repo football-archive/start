@@ -133,19 +133,32 @@ const rep2Html = (
     label: shortLabel(x.label),
   }));
 
-  const linkHtml = allLinks
-    .map((x, i) => {
-      const cls = i === 0 ? "rep2-ed rep2-ed--latest" : "rep2-ed";
+  const renderGroup = (competition: string) => {
+    const items = allLinks.filter((x) => x.label.startsWith(competition));
 
-      const br = i === 3 ? "<br>" : "";
+    if (!items.length) return "";
 
-      return (
-        br +
-        `${i > 0 ? `<span class="rep2-sep">/</span>` : ""}` +
-        `<a class="${cls}" href="${esc(x.href)}">${esc(x.label)}</a>`
-      );
-    })
-    .join("");
+    const years = items
+      .map((x) => {
+        const yearLabel = x.label
+          .slice(competition.length)
+          .replace(/^(\d{4})/, (y) => y.slice(-2));
+
+        return `<a class="tournament-link" href="${esc(x.href)}">${esc(yearLabel)}</a>`;
+      })
+      .join(" / ");
+
+    return `<div class="tournament-history-line">
+      <span class="tournament-history-label is-${competition.toLowerCase()}">${competition}</span>
+      <span class="tournament-history-years">${years}</span>
+    </div>`;
+  };
+
+  const linkHtml = `<div class="tournament-history-grouped">
+    ${renderGroup("WC")}
+    ${renderGroup("AFC")}
+    ${renderGroup("EURO")}
+  </div>`;
 
   return `<div class="rep2">
     ${
@@ -157,7 +170,7 @@ const rep2Html = (
           }</div>`
         : ``
     }
-    ${linkHtml ? `<div class="rep2-links">${linkHtml}</div>` : ``}
+        ${hasAnyLinks ? `<div class="rep2-links">${linkHtml}</div>` : ``}
   </div>`;
 };
 
@@ -204,7 +217,7 @@ const groupedEditionLinksHtml = (links: { label: string; href: string }[]) => {
       .join(" / ");
 
     return `<div class="tournament-history-line">
-      <span class="tournament-history-label">${competition}</span>
+            <span class="tournament-history-label is-${competition.toLowerCase()}">${competition}</span>
       <span class="tournament-history-years">${years}</span>
     </div>`;
   };

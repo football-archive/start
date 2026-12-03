@@ -103,6 +103,10 @@ function getRosterHref(
     return `/afc/${edition}/team/${teamPath}/`;
   }
 
+  if (code === "EURO") {
+    return `/euro/${edition}/team/${teamPath}/`;
+  }
+
   if (code === "IW") {
     return `/nt/${countrySlug}/iw/${edition}/`;
   }
@@ -269,6 +273,14 @@ const publishedWcEditions = new Set(
 const publishedAfcEditions = new Set(
   allCallupRows
     .filter((row) => normalizeCompetition(row.competition) === "AFC")
+    .map((row) => clean(row.edition))
+    .filter(Boolean),
+);
+
+// EURO大会ポータルが存在するedition一覧
+const publishedEuroEditions = new Set(
+  allCallupRows
+    .filter((row) => normalizeCompetition(row.competition) === "EURO")
     .map((row) => clean(row.edition))
     .filter(Boolean),
 );
@@ -595,6 +607,7 @@ const description =
                 "activity-history-row",
                 { "is-tournament": !item.isIw },
                 { "is-afc": item.competition === "AFC" },
+                { "is-euro": item.competition === "EURO" },
                 { "is-iw": item.isIw },
               ]}
             >
@@ -603,7 +616,9 @@ const description =
                 ((item.competition === "WC" &&
                   publishedWcEditions.has(item.edition)) ||
                   (item.competition === "AFC" &&
-                    publishedAfcEditions.has(item.edition))) ? (
+                    publishedAfcEditions.has(item.edition)) ||
+                  (item.competition === "EURO" &&
+                    publishedEuroEditions.has(item.edition))) ? (
                   <a
                     href={`/${getCompetitionInfo(item.competition).segment}/${item.edition}/`}
                     class="activity-history-year-link"
@@ -1306,15 +1321,19 @@ const description =
       opacity: 0.75;
     }
 
-    /* AFC大会行：紫テーマ */
-    .page-nt-country .activity-history-row.is-afc {
+    /* AFC・EURO大会行：紫テーマ */
+    .page-nt-country .activity-history-row.is-afc,
+    .page-nt-country .activity-history-row.is-euro {
       background: #f7f2fc;
       border-left: 3px solid #7046a6;
     }
 
     .page-nt-country .activity-history-row.is-afc .activity-history-label,
     .page-nt-country .activity-history-row.is-afc .activity-history-year-link,
-    .page-nt-country .activity-history-row.is-afc .activity-history-link a {
+    .page-nt-country .activity-history-row.is-afc .activity-history-link a,
+    .page-nt-country .activity-history-row.is-euro .activity-history-label,
+    .page-nt-country .activity-history-row.is-euro .activity-history-year-link,
+    .page-nt-country .activity-history-row.is-euro .activity-history-link a {
       color: #7046a6;
     }
 

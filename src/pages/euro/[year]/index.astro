@@ -266,7 +266,7 @@ const v = (x: unknown) => String(x ?? "").trim() || "-";
         ) : null
       }
     </p>
-
+<!--
     {
       finalizedCountries.length > 0 && (
         <div class="euro-final-summary">
@@ -284,7 +284,7 @@ const v = (x: unknown) => String(x ?? "").trim() || "-";
         </div>
       )
     }
-
+-->
     <div class="euro-page-nav">
       <p class="quick-title">🧭 このページで確認できる内容</p>
       <nav class="euro-page-nav-links" aria-label="ページ内ナビゲーション">
@@ -475,13 +475,13 @@ const v = (x: unknown) => String(x ?? "").trim() || "-";
       <h2>⚽ EURO{year} 日程・試合結果</h2>
       <p class="quick-title" style="margin: 6px 0 10px;">
         EURO{year}の全試合の日程・結果を掲載しています。
-        
+
       </p>
 
       <MatchScheduleTable
         matches={matches}
         heading={`EURO${year} 日程・結果`}
-        showMatchLinks={false}
+        showMatchLinks={true}
       />
     </section>
 
@@ -1229,7 +1229,7 @@ const v = (x: unknown) => String(x ?? "").trim() || "-";
     }
 
     .page-euro .awards-table thead th {
-      background: #f8feuro;
+      background: #eee7f4;
       color: var(--color-euro);
       font-weight: 700;
       white-space: nowrap;

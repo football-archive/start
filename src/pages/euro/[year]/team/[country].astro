@@ -6,7 +6,11 @@ import { buildNtColumns } from "../../../../lib/rosterColumns";
 import { applyTournamentGA } from "../../../../lib/tournamentPlayerStats";
 import { loadGroups } from "../../../../lib/tournamentGroups";
 import { clubUrl, teamUrl } from "../../../../lib/urls";
-import { getEuroCallupIndex, getAfcClubIndex, readAfcCsv as readCsv } from "../../../../lib/afcPageData";
+import {
+  getEuroCallupIndex,
+  getAfcClubIndex,
+  readAfcCsv as readCsv,
+} from "../../../../lib/afcPageData";
 import fs from "node:fs";
 import path from "node:path";
 import { calcAge, toYMD } from "../../../../lib/rosterFormat";
@@ -17,7 +21,6 @@ const norm = (value: unknown) =>
     .replace(/　/g, " ")
     .replace(/\s+/g, " ");
 
-
 export function getStaticPaths() {
   // Astro isolates getStaticPaths: define helpers within its scope.
   const norm = (value: unknown) =>
@@ -27,7 +30,11 @@ export function getStaticPaths() {
       .replace(/\s+/g, " ");
   const seen = new Set<string>();
   return loadCallups()
-    .filter((r) => String(r.competition ?? "").toUpperCase() === "EURO" && String(r.edition) === "2024")
+    .filter(
+      (r) =>
+        String(r.competition ?? "").toUpperCase() === "EURO" &&
+        String(r.edition) === "2024",
+    )
     .filter((r) => {
       const key = `${r.edition}|||${norm(r.country)}`;
       if (!r.edition || !norm(r.country) || seen.has(key)) return false;
@@ -77,7 +84,9 @@ const rows = applyTournamentGA(
 const rowHighlightClass = (r: any) =>
   String(r.notes ?? "").includes("最終メンバー") ? "row-highlight" : "";
 const showTournamentStats =
-  ["1996", "2000", "2004", "2008", "2012", "2016", "2020", "2024"].includes(year) ||
+  ["1996", "2000", "2004", "2008", "2012", "2016", "2020", "2024"].includes(
+    year,
+  ) ||
   rows.some((r) =>
     [r.apps, r.starts, r.goals, r.assists].some(
       (v) => String(v ?? "").trim() !== "",
@@ -237,13 +246,14 @@ const otherEditions = [
     allCallups
       .filter(
         (r) =>
-          String(r.competition ?? "").toUpperCase() === "EURO" && String(r.edition) === "2024" &&
+          String(r.competition ?? "").toUpperCase() === "EURO" &&
+          String(r.edition) === "2024" &&
           norm(r.country) === countryName,
       )
       .map((r) => String(r.edition)),
   ),
 ].sort((a, b) => Number(b) - Number(a));
-// EURO match results: reuse the WC source CSV, but never link to unimplemented match pages.
+// EURO match results: link played matches to their detail pages.
 type MatchRow = {
   id: string;
   slug: string;
@@ -398,38 +408,41 @@ const topHref = `/euro/${year}/`;
     }
 
     <div class="euro-team-overview">
-    <div class="euro-team-meta">
-      {result && <span>🏆 {result}</span>}
-      {coach && <span>🎬 {coach}</span>}
-      <span
-        >👥 掲載{rows.length}名
-        {finalMemberCount > 0 && `（招集${finalMemberCount}名）`}</span
-      >
-    </div>
-    {
-      starRows.length > 0 && (
-        <section class="euro-team-stars" aria-label="注目選手">
-          <h2>🔥 今大会の主力・注目選手</h2>
-          <div class="euro-team-star-grid">
-            {starRows.map((r) => (
-              <div class="euro-team-star">
-                <strong>{r.name_ja || r.name_en}</strong>
-                <span>
-                  {r.position_primary} ／{" "}
-                  {clubHref(String(r.current_club ?? "")) ? (
-                    <a class="club-link" href={clubHref(String(r.current_club ?? ""))}>
-                      {clubLabel(String(r.current_club ?? ""))}
-                    </a>
-                  ) : (
-                    clubLabel(String(r.current_club ?? ""))
-                  )}
-                </span>
-              </div>
-            ))}
-          </div>
-        </section>
-      )
-    }
+      <div class="euro-team-meta">
+        {result && <span>🏆 {result}</span>}
+        {coach && <span>🎬 {coach}</span>}
+        <span
+          >👥 掲載{rows.length}名
+          {finalMemberCount > 0 && `（招集${finalMemberCount}名）`}</span
+        >
+      </div>
+      {
+        starRows.length > 0 && (
+          <section class="euro-team-stars" aria-label="注目選手">
+            <h2>🔥 今大会の主力・注目選手</h2>
+            <div class="euro-team-star-grid">
+              {starRows.map((r) => (
+                <div class="euro-team-star">
+                  <strong>{r.name_ja || r.name_en}</strong>
+                  <span>
+                    {r.position_primary} ／{" "}
+                    {clubHref(String(r.current_club ?? "")) ? (
+                      <a
+                        class="club-link"
+                        href={clubHref(String(r.current_club ?? ""))}
+                      >
+                        {clubLabel(String(r.current_club ?? ""))}
+                      </a>
+                    ) : (
+                      clubLabel(String(r.current_club ?? ""))
+                    )}
+                  </span>
+                </div>
+              ))}
+            </div>
+          </section>
+        )
+      }
     </div>
     {
       euroLineupSrc && (
@@ -512,7 +525,20 @@ const topHref = `/euro/${year}/`;
                         m.away
                       )}
                     </td>
-                    <td>{scoreLabel(m)}</td>
+                    <td>
+                      {m.slug &&
+                      hasScore(m.homeScore) &&
+                      hasScore(m.awayScore) ? (
+                        <a
+                          class="match-link"
+                          href={`/euro/${year}/matches/${encodeURIComponent(m.slug)}/`}
+                        >
+                          {scoreLabel(m)}
+                        </a>
+                      ) : (
+                        scoreLabel(m)
+                      )}
+                    </td>
                     <td>{resultLabel(m)}</td>
                   </tr>
                 ))}
@@ -586,10 +612,10 @@ const topHref = `/euro/${year}/`;
           </section>
         )
       }
-    <nav class="euro-team-links" aria-label="関連ページ">
-      <a href={topHref}>👉EURO{year}大会ポータル</a>
-      {ntHubHref && <a href={ntHubHref}>👉{countryName}代表ポータル</a>}
-    </nav>
+      <nav class="euro-team-links" aria-label="関連ページ">
+        <a href={topHref}>👉EURO{year}大会ポータル</a>
+        {ntHubHref && <a href={ntHubHref}>👉{countryName}代表ポータル</a>}
+      </nav>
     </div>
     <section id="roster" aria-label={`${countryName}代表メンバー一覧`}>
       <h2>👕 代表メンバー・背番号一覧</h2>
@@ -736,6 +762,11 @@ const topHref = `/euro/${year}/`;
     .euro-match-table th {
       background: #f8f8f8;
     }
+    .euro-match-table .match-link {
+      color: var(--theme-color);
+      font-weight: 700;
+      text-decoration: underline;
+    }
     .euro-match-vs {
       padding: 0 6px;
       color: #666;
@@ -831,7 +862,7 @@ const topHref = `/euro/${year}/`;
     /* WC準拠：所属クラブの表示幅 */
     .euro-team-page .club-cell {
       display: inline-block;
-      max-width: 150px;
+      max-width: 130px;
       white-space: normal;
       overflow-wrap: anywhere;
       line-height: 1.35;
@@ -850,9 +881,9 @@ const topHref = `/euro/${year}/`;
     @media (min-width: 769px) {
       .euro-team-page .roster-table th:nth-child(6),
       .euro-team-page .roster-table td:nth-child(6) {
-        width: 160px;
-        min-width: 160px;
-        max-width: 160px;
+        width: 120px;
+        min-width: 120px;
+        max-width: 120px;
         white-space: normal;
         line-height: 1.35;
       }
@@ -870,18 +901,21 @@ const topHref = `/euro/${year}/`;
       flex-direction: column;
       gap: 3px;
       text-align: left;
+      align-items: flex-start;
+      width: 100%;
     }
 
     .euro-team-page .tournament-history-line {
       display: flex;
       align-items: baseline;
       gap: 6px;
-      white-space: nowrap;
+      white-space: normal;
     }
 
     .euro-team-page .tournament-history-label {
       display: inline-block;
       min-width: 30px;
+      flex-shrink: 0;
       font-size: 11px;
       font-weight: 700;
       color: #64748b;
@@ -893,10 +927,26 @@ const topHref = `/euro/${year}/`;
       font-size: 12px;
     }
 
-    .euro-team-page
-      .tournament-history-line:nth-child(2)
-      .tournament-history-label {
-      color: var(--theme-color);
+    /* 招集歴：大会別ラベルカラー */
+    .euro-team-page .tournament-history-label.is-wc {
+      color: #8f1720;
+    }
+
+    .euro-team-page .tournament-history-label.is-euro {
+      color: #8054b3;
+    }
+
+    .euro-team-page .tournament-history-label.is-afc {
+      color: #50346b;
+    }
+
+    /* 招集歴：年度リンクは共通カラー */
+    .euro-team-page .tournament-history-years a.tournament-link {
+      color: #0645ad !important;
+    }
+
+    .euro-team-page .tournament-history-years a.tournament-link:visited {
+      color: #551a8b !important;
     }
 
     /* EURO：出場試合数を少しコンパクトに */
@@ -952,39 +1002,179 @@ const topHref = `/euro/${year}/`;
       background: color-mix(in srgb, var(--theme-color) 7%, white);
     }
     .euro-team-page .euro-team-meta {
-      margin: 0; padding: 0; border: 0;
-      gap: 6px 16px; font-weight: 600; color: var(--theme-color);
+      margin: 0;
+      padding: 0;
+      border: 0;
+      gap: 6px 16px;
+      font-weight: 600;
+      color: var(--theme-color);
     }
     .euro-team-page .euro-team-stars {
-      display: flex; align-items: center; flex-wrap: wrap; gap: 8px 12px;
-      margin: 8px 0 0; padding: 8px 0 0;
-      border: 0; border-top: 1px solid color-mix(in srgb, var(--theme-color) 25%, white);
-      border-radius: 0; background: transparent;
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px 12px;
+      margin: 8px 0 0;
+      padding: 8px 0 0;
+      border: 0;
+      border-top: 1px solid color-mix(in srgb, var(--theme-color) 25%, white);
+      border-radius: 0;
+      background: transparent;
     }
-    .euro-team-page .euro-team-stars h2 { margin: 0; font-size: 14px; }
+    .euro-team-page .euro-team-stars h2 {
+      margin: 0;
+      font-size: 14px;
+    }
     .euro-team-page .euro-team-star-grid {
-      display: flex; flex-wrap: wrap; gap: 8px; min-width: 0;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      min-width: 0;
     }
-    .euro-team-page .euro-team-star { min-width: 150px; padding: 7px 10px; gap: 2px; background: white; font-size: 14px; }
+    .euro-team-page .euro-team-star {
+      min-width: 150px;
+      padding: 7px 10px;
+      gap: 2px;
+      background: white;
+      font-size: 14px;
+    }
     .euro-team-page .euro-team-related {
-      margin: 12px 0; padding: 9px 10px;
+      margin: 12px 0;
+      padding: 9px 10px;
       border: 1px solid color-mix(in srgb, var(--theme-color) 35%, white);
       border-radius: 12px;
     }
     .euro-team-page .euro-team-related-section {
-      display: grid; grid-template-columns: 96px minmax(0, 1fr);
-      align-items: center; gap: 8px; margin: 0 0 4px;
+      display: grid;
+      grid-template-columns: 96px minmax(0, 1fr);
+      align-items: center;
+      gap: 8px;
+      margin: 0 0 4px;
     }
-    .euro-team-page .euro-team-related-section h2 { margin: 0; font-size: 12px; color: var(--theme-color); }
-    .euro-team-page .euro-team-pills { gap: 4px; }
-    .euro-team-page .euro-team-pill { min-height: 22px; padding: 2px 8px; }
-    .euro-team-page .euro-team-pill.is-active { background: var(--theme-color); color: white; }
-    .euro-team-page .euro-team-links { margin: 5px 0 0; padding-top: 6px; border-top: 1px solid #e5e7eb; gap: 6px 14px; }
-    .euro-team-page .euro-team-links a { padding: 0; border: 0; border-radius: 0; font-size: 12px; text-decoration: underline; color: var(--theme-color); }
+    .euro-team-page .euro-team-related-section h2 {
+      margin: 0;
+      font-size: 12px;
+      color: var(--theme-color);
+    }
+    .euro-team-page .euro-team-pills {
+      gap: 4px;
+    }
+    .euro-team-page .euro-team-pill {
+      min-height: 22px;
+      padding: 2px 8px;
+    }
+    .euro-team-page .euro-team-pill.is-active {
+      background: var(--theme-color);
+      color: white;
+    }
+    .euro-team-page .euro-team-links {
+      margin: 5px 0 0;
+      padding-top: 6px;
+      border-top: 1px solid #e5e7eb;
+      gap: 6px 14px;
+    }
+    .euro-team-page .euro-team-links a {
+      padding: 0;
+      border: 0;
+      border-radius: 0;
+      font-size: 12px;
+      text-decoration: underline;
+      color: var(--theme-color);
+    }
     @media (max-width: 480px) {
-      .euro-team-page .euro-team-related-section { grid-template-columns: 76px minmax(0, 1fr); gap: 4px; }
-      .euro-team-page .euro-team-star-grid { width: 100%; }
-      .euro-team-page .euro-team-star { flex: 1 1 135px; min-width: 0; }
+      .euro-team-page .euro-team-related-section {
+        grid-template-columns: 76px minmax(0, 1fr);
+        gap: 4px;
+      }
+      .euro-team-page .euro-team-star-grid {
+        width: 100%;
+      }
+      .euro-team-page .euro-team-star {
+        flex: 1 1 135px;
+        min-width: 0;
+      }
+    }
+    .euro-team-page .roster-table td:has(.tournament-history-grouped) {
+      text-align: left;
+    }
+    .euro-team-page .tournament-history-years {
+      min-width: 0;
+      line-height: 1.5;
+      white-space: normal;
+    }
+    @media (min-width: 769px) {
+      .euro-team-page .roster-table th:nth-child(10),
+      .euro-team-page .roster-table td:nth-child(10) {
+        box-sizing: border-box;
+        width: 80px !important;
+        min-width: 80px !important;
+        max-width: 80px !important;
+        padding-left: 3px;
+        padding-right: 3px;
+      }
+      .euro-team-page .roster-table .note-cell {
+        display: block;
+        max-width: 74px;
+        font-size: 12px;
+        line-height: 1.3;
+        white-space: normal;
+        overflow-wrap: anywhere;
+      }
+    }
+
+    /* PC: 招集歴・備考の折り返し（共通テーブルの nowrap を上書き） */
+    @media (min-width: 769px) {
+      .euro-team-page .roster-block .roster-table th:nth-child(6),
+      .euro-team-page .roster-block .roster-table td:nth-child(6) {
+        box-sizing: border-box;
+        width: 120px !important;
+        min-width: 120px !important;
+        max-width: 120px !important;
+        padding-left: 6px;
+        padding-right: 6px;
+        white-space: normal !important;
+      }
+      .euro-team-page .roster-block .roster-table .tournament-history-grouped {
+        max-width: 133px;
+        min-width: 0;
+      }
+      .euro-team-page .roster-block .roster-table .tournament-history-line {
+        width: 100%;
+        min-width: 0;
+        white-space: normal !important;
+      }
+      .euro-team-page .roster-block .roster-table .tournament-history-years {
+        flex: 1 1 0;
+        min-width: 0;
+        white-space: normal !important;
+        overflow-wrap: anywhere;
+      }
+      .euro-team-page .roster-block .roster-table .tournament-history-years a {
+        display: inline-block;
+        white-space: nowrap;
+        margin: 0 1px;
+      }
+      .euro-team-page .roster-block .roster-table th:nth-child(10),
+      .euro-team-page .roster-block .roster-table td:nth-child(10) {
+        box-sizing: border-box;
+        width: 80px !important;
+        min-width: 80px !important;
+        max-width: 80px !important;
+        padding-left: 3px;
+        padding-right: 3px;
+        white-space: normal !important;
+      }
+      .euro-team-page .roster-block .roster-table .note-cell,
+      .euro-team-page .roster-block .roster-table .note-cell .note-red {
+        font-size: 12px !important;
+        line-height: 1.3;
+        white-space: normal !important;
+        overflow-wrap: anywhere;
+      }
+      .euro-team-page .roster-block .roster-table .note-cell {
+        display: block;
+        max-width: 74px;
+      }
     }
   </style>
 </BaseLayout>

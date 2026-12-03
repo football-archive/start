@@ -106,11 +106,12 @@ for (const m of matches) {
                     const score = formatScore(m);
                     const slug = String((m as any).slug ?? "").trim();
 
-                    if (!showMatchLinks || !slug || !isPlayed(m)) {
+                    const competition = m.competition.toUpperCase();
+                    if (!showMatchLinks || !slug || !isPlayed(m) || !["WC", "EURO"].includes(competition)) {
                       return <b>{score}</b>;
                     }
 
-                    const href = `/wc/${(m as any).edition}/matches/${slug}/`;
+                    const href = `/${competition.toLowerCase()}/${m.edition}/matches/${encodeURIComponent(slug)}/`;
 
                     return (
                       <a class="match-link" href={href}>

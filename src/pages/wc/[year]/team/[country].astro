@@ -55,7 +55,6 @@ const { year, country } = Astro.params;
 const countryName = String(country ?? "").trim();
 const pageCallups = loadCallups();
 
-
 const rowsAll = pageCallups
   .filter((r: any) => String(r.edition ?? "") === String(year))
   .filter((r: any) => String(r.country ?? "").trim() === countryName);
@@ -367,11 +366,12 @@ for (const r of all) {
   const competition = String(r.competition ?? "")
     .trim()
     .toUpperCase();
-  if (!["WC", "AFC"].includes(competition)) continue;
+  if (!["WC", "AFC", "EURO"].includes(competition)) continue;
   if (normKey(r.country ?? "") !== normKey(countryName)) continue;
   const k = playerKey(r);
   const ed = String(r.edition ?? "").trim();
   if (!/^\d{4}$/.test(ed)) continue;
+  if (competition === "EURO" && ed !== "2024") continue;
   const arr = editionsByPlayer.get(k) ?? [];
   if (!arr.some((x) => x.competition === competition && x.edition === ed)) {
     arr.push({ competition, edition: ed });
@@ -1078,106 +1078,107 @@ const heading = `${countryName}代表 ${compLabel}${year}メンバー一覧`;
         )
       }
 
-        <div class="nt-updated-row">
-          <div class="nt-updated">
-            更新日：
-            <span class="updated-date">
-              {currentEditionMaxSnapshot || "—"}
-            </span>
-          </div>
+      <div class="nt-updated-row">
+        <div class="nt-updated">
+          更新日：
+          <span class="updated-date">
+            {currentEditionMaxSnapshot || "—"}
+          </span>
         </div>
-      <section class="nt-overview-panel" aria-label="大会概要">
-      <div class="nt-meta-block">
-        {heroMetaLine && <div class="nt-meta-row">{heroMetaLine}</div>}
-
-        {
-          (fifaRank || previousEdition || isFirstAppearance) && (
-            <div class="nt-meta-row">
-              {fifaRank && <span>🌍 FIFAランク：{fifaRank}位</span>}
-
-              {fifaRank && (previousEdition || isFirstAppearance) && (
-                <span class="nt-meta-sep">｜</span>
-              )}
-
-              {previousEdition && (
-                <span>
-                  ⏪ 前回：{" "}
-                  {previousTournamentHref ? (
-                    <a
-                      class="pill nt-meta-pill nt-meta-pill-inline"
-                      href={previousTournamentHref}
-                    >
-                      {previousEdition}
-                    </a>
-                  ) : (
-                    <span class="pill nt-meta-pill nt-meta-pill-inline is-disabled">
-                      {previousEdition}
-                    </span>
-                  )}
-                  {previousResult ? ` ${previousResult}` : ""}
-                </span>
-              )}
-
-              {!previousEdition && isFirstAppearance && <span>㊗️ 初出場</span>}
-            </div>
-          )
-        }
-
-        {
-          showTeamStats && avgAge && (
-            <div class="nt-meta-row">👥 平均年齢：{avgAge}歳</div>
-          )
-        }
-
-        {
-          showTeamStats && leagueText && (
-            <div class="nt-meta-row">⚽ 5大リーグ所属：{leagueText}</div>
-          )
-        }
-
       </div>
-      <section class="star-block" aria-label="注目選手">
-        <h2 class="star-title">🔥 今大会の主力・注目選手</h2>
+      <section class="nt-overview-panel" aria-label="大会概要">
+        <div class="nt-meta-block">
+          {heroMetaLine && <div class="nt-meta-row">{heroMetaLine}</div>}
 
-        {
-          starRows.length > 0 ? (
-            <div class="star-grid">
-              {starRows.map((r) => {
-                const starClub = getStarClubInfo(r);
+          {
+            (fifaRank || previousEdition || isFirstAppearance) && (
+              <div class="nt-meta-row">
+                {fifaRank && <span>🌍 FIFAランク：{fifaRank}位</span>}
 
-                return (
-                  <div class="star-card">
-                    <div class="star-main">
-                      <div class="star-name">
-                        {r.name_ja || r.name_en || r.name}
-                        <span class="star-pos">
-                          （{r.position_primary || r.position}）
-                        </span>
-                      </div>
+                {fifaRank && (previousEdition || isFirstAppearance) && (
+                  <span class="nt-meta-sep">｜</span>
+                )}
 
-                      {starClub.label && (
-                        <div class="star-club">
-                          {starClub.href ? (
-                            <a class="club-link" href={starClub.href}>
-                              {starClub.label}
-                            </a>
-                          ) : (
-                            <span class="club-link is-text">
-                              {starClub.label}
-                            </span>
-                          )}
+                {previousEdition && (
+                  <span>
+                    ⏪ 前回：{" "}
+                    {previousTournamentHref ? (
+                      <a
+                        class="pill nt-meta-pill nt-meta-pill-inline"
+                        href={previousTournamentHref}
+                      >
+                        {previousEdition}
+                      </a>
+                    ) : (
+                      <span class="pill nt-meta-pill nt-meta-pill-inline is-disabled">
+                        {previousEdition}
+                      </span>
+                    )}
+                    {previousResult ? ` ${previousResult}` : ""}
+                  </span>
+                )}
+
+                {!previousEdition && isFirstAppearance && (
+                  <span>㊗️ 初出場</span>
+                )}
+              </div>
+            )
+          }
+
+          {
+            showTeamStats && avgAge && (
+              <div class="nt-meta-row">👥 平均年齢：{avgAge}歳</div>
+            )
+          }
+
+          {
+            showTeamStats && leagueText && (
+              <div class="nt-meta-row">⚽ 5大リーグ所属：{leagueText}</div>
+            )
+          }
+        </div>
+        <section class="star-block" aria-label="注目選手">
+          <h2 class="star-title">🔥 今大会の主力・注目選手</h2>
+
+          {
+            starRows.length > 0 ? (
+              <div class="star-grid">
+                {starRows.map((r) => {
+                  const starClub = getStarClubInfo(r);
+
+                  return (
+                    <div class="star-card">
+                      <div class="star-main">
+                        <div class="star-name">
+                          {r.name_ja || r.name_en || r.name}
+                          <span class="star-pos">
+                            （{r.position_primary || r.position}）
+                          </span>
                         </div>
-                      )}
+
+                        {starClub.label && (
+                          <div class="star-club">
+                            {starClub.href ? (
+                              <a class="club-link" href={starClub.href}>
+                                {starClub.label}
+                              </a>
+                            ) : (
+                              <span class="club-link is-text">
+                                {starClub.label}
+                              </span>
+                            )}
+                          </div>
+                        )}
+                      </div>
                     </div>
-                  </div>
-                );
-              })}
-            </div>
-          ) : (
-            <div class="star-empty">準備中</div>
-          )
-        }
-      </section>
+                  );
+                })}
+              </div>
+            ) : (
+              <div class="star-empty">準備中</div>
+            )
+          }
+        </section>
       </section>
 
       {
@@ -1254,8 +1255,6 @@ const heading = `${countryName}代表 ${compLabel}${year}メンバー一覧`;
           </section>
         )
       }
-
-
 
       {
         hasTeamMatchResults && (
@@ -1347,9 +1346,7 @@ const heading = `${countryName}代表 ${compLabel}${year}メンバー一覧`;
     {
       (group || groupLinks.length > 0) && (
         <div class="nt-related-block">
-          <div class="nt-related-label">
-            🔎 同グループ
-          </div>
+          <div class="nt-related-label">🔎 同グループ</div>
           <div class="nt-nav-row">
             {group && (
               <a
@@ -1394,9 +1391,7 @@ const heading = `${countryName}代表 ${compLabel}${year}メンバー一覧`;
     {
       yearsForCountry.length > 1 && (
         <div class="nt-related-block">
-          <div class="nt-related-label">
-            🔎 出場大会
-          </div>
+          <div class="nt-related-label">🔎 出場大会</div>
           <div class="pills nt-year-pills">
             {yearsForCountry.map((y) => (
               <a
@@ -1415,9 +1410,7 @@ const heading = `${countryName}代表 ${compLabel}${year}メンバー一覧`;
     {
       (continent || continentLinks.length > 0) && (
         <div class="nt-related-block">
-          <div class="nt-related-label">
-            🔎 同大陸の国
-          </div>
+          <div class="nt-related-label">🔎 同大陸の国</div>
           <div class="nt-nav-row">
             {continent && (
               <a
@@ -1443,7 +1436,11 @@ const heading = `${countryName}代表 ${compLabel}${year}メンバー一覧`;
     }
 
     <div class="nt-portal-links">
-      {ntHubHref && <a href={ntHubHref}>👉 {countryName}代表 ポータルページへ</a>}
+      {
+        ntHubHref && (
+          <a href={ntHubHref}>👉 {countryName}代表 ポータルページへ</a>
+        )
+      }
       <a href={tournamentHref}>👉 {tournamentText} ポータルページへ</a>
     </div>
   </div>
@@ -3567,14 +3564,88 @@ const heading = `${countryName}代表 ${compLabel}${year}メンバー一覧`;
       border-top: 1px solid #e5e7eb;
       font-size: 13px;
     }
-    .page-wc .nt-portal-links a { color: var(--theme-color); }
+    .page-wc .nt-portal-links a {
+      color: var(--theme-color);
+    }
     @media (max-width: 768px) {
       .page-wc .nt-guide-block .nt-related-block {
         grid-template-columns: 1fr;
         gap: 3px;
       }
       .page-wc .nt-overview-panel,
-      .page-wc .nt-guide-block { padding: 8px; }
+      .page-wc .nt-guide-block {
+        padding: 8px;
+      }
     }
-</style>
+
+    /* 招集歴：EURO版と表示形式を統一 */
+    .page-wc .tournament-history-label {
+      display: inline-block;
+      flex-shrink: 0;
+    }
+
+    .page-wc .tournament-history-years {
+      font-size: 12px;
+      white-space: normal;
+    }
+
+    @media (min-width: 769px) {
+      .page-wc .roster-block .roster-table th:nth-child(6),
+      .page-wc .roster-block .roster-table td:nth-child(6) {
+        box-sizing: border-box;
+        width: 120px !important;
+        min-width: 120px !important;
+        max-width: 120px !important;
+        padding-left: 6px;
+        padding-right: 6px;
+        white-space: normal !important;
+      }
+
+      .page-wc .roster-block .roster-table .tournament-history-grouped {
+        max-width: 133px;
+        min-width: 0;
+      }
+
+      .page-wc .roster-block .roster-table .tournament-history-line {
+        width: 100%;
+        min-width: 0;
+        white-space: normal !important;
+      }
+
+      .page-wc .roster-block .roster-table .tournament-history-years {
+        flex: 1 1 0;
+        min-width: 0;
+        white-space: normal !important;
+        overflow-wrap: anywhere;
+      }
+
+      .page-wc .roster-block .roster-table .tournament-history-years a {
+        display: inline-block;
+        white-space: nowrap;
+        margin: 0 1px;
+      }
+    }
+
+        /* 招集歴：大会別ラベルカラー */
+    .page-wc .tournament-history-label.is-wc {
+      color: #8f1720;
+    }
+
+    .page-wc .tournament-history-label.is-euro {
+      color: #8054b3;
+    }
+
+    .page-wc .tournament-history-label.is-afc {
+      color: #50346b;
+    }
+
+    /* 招集歴：年度リンクは共通カラー */
+    .page-wc .tournament-history-years a.tournament-link {
+      color: #0645ad !important;
+    }
+
+    .page-wc .tournament-history-years a.tournament-link:visited {
+      color: #551a8b !important;
+    }
+  </style>
 </BaseLayout>
