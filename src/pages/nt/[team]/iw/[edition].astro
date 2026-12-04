@@ -433,7 +433,6 @@ for (const row of pageCallups) {
   if (normalize(row.country) !== normalize(countryName)) continue;
   const edition = clean(row.edition);
   if (!/^\d{4}$/.test(edition)) continue;
-  if (competition === "EURO" && edition !== "2024") continue;
   const key = playerKey(row);
   const list = editionsByPlayer.get(key) ?? [];
   if (
@@ -536,6 +535,18 @@ const description =
       ※背番号は決まり次第更新します（直近のものを暫定で表示）
     </p>
   </div>
+
+
+  {
+    hasMonthlyIwPortal && (
+      <div class="iw-monthly-notice">
+        <a href={`/iw/${editionKey}/`}>
+          👉 🌍 {formatEdition(editionKey)}{" "}
+          代表ウィーク｜世界各国の試合日程・結果一覧はこちら
+        </a>
+      </div>
+    )
+  }
 
   {
     !isLatestIw && hasNewerSnapshot && (
@@ -657,16 +668,6 @@ const description =
     )
   }
 
-  {
-    hasMonthlyIwPortal && (
-      <div class="iw-monthly-notice">
-        <a href={`/iw/${editionKey}/`}>
-          👉 🌍 {formatEdition(editionKey)}{" "}
-          代表ウィーク｜世界各国の試合日程・結果一覧はこちら
-        </a>
-      </div>
-    )
-  }
 
   <div class="iw-navigation">
     {

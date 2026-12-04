@@ -9,7 +9,10 @@ import {
   filterMatches,
   mdNum,
 } from "../../../lib/competitionSchedule";
-import { readAfcCsv as readCsv, getEuroCallupIndex } from "../../../lib/afcPageData";
+import {
+  readAfcCsv as readCsv,
+  getEuroCallupIndex,
+} from "../../../lib/afcPageData";
 import {
   getGoalRanking,
   getAssistRanking,
@@ -20,14 +23,28 @@ import { getAwards } from "../../../lib/competitionAwards";
 import { fmtJP } from "../../../lib/updates";
 import { toYMD } from "../../../lib/rosterFormat";
 
-const editions = [{ year: "2024", label: "2024" }];
-
 export function getStaticPaths() {
-  return [{ params: { year: "2024" } }];
+  const years = [
+    ...new Set(
+      readCsv("tournament_groups_master.csv")
+        .filter(
+          (r) =>
+            r.tournament === "EURO" &&
+            r.stage === "group" &&
+            /^\d{4}$/.test(r.edition),
+        )
+        .map((r) => r.edition),
+    ),
+  ].sort((a, b) => Number(b) - Number(a));
+  const editions = years.map((year) => ({ year, label: year }));
+  return years.map((year) => ({ params: { year }, props: { editions } }));
 }
+const { editions } = Astro.props;
 
 const year = Astro.params.year;
-const hasBracket = fs.existsSync(path.join(process.cwd(), "public", "images", "brackets", `euro-${year}.svg`));
+const hasBracket = fs.existsSync(
+  path.join(process.cwd(), "public", "images", "brackets", `euro-${year}.svg`),
+);
 const matches = filterMatches(
   loadCompetitionSchedule(),
   "EURO",
@@ -98,9 +115,7 @@ const metaSlugs = new Set(
     .filter(Boolean),
 );
 
-const callupCountries = new Set(
-  getEuroCallupIndex().byCountry.keys(),
-);
+const callupCountries = new Set(getEuroCallupIndex().byCountry.keys());
 
 const ntSlugByCountryName = new Map(
   countryMaster
@@ -119,7 +134,10 @@ const ntSlugByCountryName = new Map(
 // EUROの得点・アシストランキング
 const goalRanking = addRank(getGoalRanking("EURO", String(year)), "goals");
 
-const assistRanking = addRank(getAssistRanking("EURO", String(year)), "assists");
+const assistRanking = addRank(
+  getAssistRanking("EURO", String(year)),
+  "assists",
+);
 
 const eventTeamCount = getEventTeamCount("EURO", String(year));
 const awardRowsRaw = getAwards("EURO", String(year));
@@ -133,9 +151,9 @@ const normalizeAwardMatchText = (value: unknown) =>
 const makeAwardCallupKey = (player: unknown) => normalizeAwardMatchText(player);
 
 // EUROの当該大会に登録された代表メンバー
-const euroCallups = (getEuroCallupIndex().byEdition.get(String(year)) ?? []).filter(
-  (r) => String(r.competition ?? "").trim() === "EURO",
-);
+const euroCallups = (
+  getEuroCallupIndex().byEdition.get(String(year)) ?? []
+).filter((r) => String(r.competition ?? "").trim() === "EURO");
 
 // 当該EURO大会の選手一覧ページが存在する国
 const euroRosterCountries = new Set(
@@ -227,14 +245,20 @@ const topScorers = (() => {
   if (!goalRanking.length) return "—";
   const value = Number(goalRanking[0].goals);
   const leaders = goalRanking.filter((r) => Number(r.goals) === value);
-  const names = leaders.slice(0, 2).map((r) => r.player).join(" / ");
+  const names = leaders
+    .slice(0, 2)
+    .map((r) => r.player)
+    .join(" / ");
   return `${names}${leaders.length > 2 ? ` ほか${leaders.length - 2}名` : ""}（${value}）`;
 })();
 const topAssists = (() => {
   if (!assistRanking.length) return "—";
   const value = Number(assistRanking[0].assists);
   const leaders = assistRanking.filter((r) => Number(r.assists) === value);
-  const names = leaders.slice(0, 2).map((r) => r.player).join(" / ");
+  const names = leaders
+    .slice(0, 2)
+    .map((r) => r.player)
+    .join(" / ");
   return `${names}${leaders.length > 2 ? ` ほか${leaders.length - 2}名` : ""}（${value}）`;
 })();
 const v = (x: unknown) => String(x ?? "").trim() || "-";
@@ -251,10 +275,9 @@ const v = (x: unknown) => String(x ?? "").trim() || "-";
     </nav>
     <h1>EURO{year} 大会ポータル</h1>
 
-
-
     <p class="euro-lead">
       EURO{year}の出場国一覧と各国代表の情報を掲載。
+      {year === "2020" && <span>（2021年6月11日～7月11日開催）</span>}
       🔥この1ページで大会全体を俯瞰することができます。
     </p>
 
@@ -266,7 +289,7 @@ const v = (x: unknown) => String(x ?? "").trim() || "-";
         ) : null
       }
     </p>
-<!--
+    <!--
     {
       finalizedCountries.length > 0 && (
         <div class="euro-final-summary">
@@ -290,32 +313,32 @@ const v = (x: unknown) => String(x ?? "").trim() || "-";
       <nav class="euro-page-nav-links" aria-label="ページ内ナビゲーション">
         <a href="#summary">🏆 大会サマリー</a>
         <a href="#teams">⚽ 出場国一覧</a>
-        <a href="#schedule">🏟 日程・結果</a>
         <a href="#groups">📊 グループ勝敗表</a>
         <a href="#knockout">🏆 決勝トーナメント表</a>
+        <a href="#schedule">🏟 日程・結果</a>
         <a href="#rankings">🥇 得点・アシスト</a>
         <a href="#awards">🏅 大会表彰</a>
       </nav>
     </div>
 
     <div class="euro-edition-row">
-    <span class="euro-switch-label">🔎 大会切替</span>
-    <nav class="euro-editions" aria-label="EURO開催年">
-      {
-        editions.map((edition) => (
-          <a
-            href={`/euro/${edition.year}/`}
-            class:list={[
-              "euro-edition-pill",
-              { "is-active": String(year) === edition.year },
-            ]}
-            aria-current={String(year) === edition.year ? "page" : undefined}
-          >
-            {edition.label}
-          </a>
-        ))
-      }
-    </nav>
+      <span class="euro-switch-label">🔎 大会切替</span>
+      <nav class="euro-editions" aria-label="EURO開催年">
+        {
+          editions.map((edition) => (
+            <a
+              href={`/euro/${edition.year}/`}
+              class:list={[
+                "euro-edition-pill",
+                { "is-active": String(year) === edition.year },
+              ]}
+              aria-current={String(year) === edition.year ? "page" : undefined}
+            >
+              {edition.label}
+            </a>
+          ))
+        }
+      </nav>
     </div>
 
     <section id="summary" class="euro-summary">
@@ -471,20 +494,6 @@ const v = (x: unknown) => String(x ?? "").trim() || "-";
       })();
     </script>
 
-    <section id="schedule" style="margin: 18px 0;">
-      <h2>⚽ EURO{year} 日程・試合結果</h2>
-      <p class="quick-title" style="margin: 6px 0 10px;">
-        EURO{year}の全試合の日程・結果を掲載しています。
-
-      </p>
-
-      <MatchScheduleTable
-        matches={matches}
-        heading={`EURO${year} 日程・結果`}
-        showMatchLinks={true}
-      />
-    </section>
-
     <section id="groups" style="margin: 18px 0;">
       <h2>⚽ EURO{year} グループ勝敗表</h2>
 
@@ -586,37 +595,56 @@ const v = (x: unknown) => String(x ?? "").trim() || "-";
       <h2>🏆 EURO{year} 決勝トーナメント</h2>
 
       <p class="quick-title">
-        {Number(year) >= 2016 ? "ベスト16" : "準々決勝"}から決勝までの組み合わせ・勝ち上がりを掲載しています。
+        {
+          Number(year) >= 2016 ? "ベスト16" : "準々決勝"
+        }から決勝までの組み合わせ・勝ち上がりを掲載しています。
       </p>
 
-      {hasBracket ? <>
-      <div class="euro-bracket-wrap">
-        <img
-          src={`/images/brackets/euro-${year}.svg`}
-          alt={`EURO${year} 決勝トーナメント表`}
-          loading="lazy"
-        />
-      </div>
+      {
+        hasBracket ? (
+          <>
+            <div class="euro-bracket-wrap">
+              <img
+                src={`/images/brackets/euro-${year}.svg`}
+                alt={`EURO${year} 決勝トーナメント表`}
+                loading="lazy"
+              />
+            </div>
 
-      <p class="euro-bracket-open">
-        <a
-          href={`/images/brackets/euro-${year}.svg`}
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          トーナメント表を大きく表示する →
-        </a>
+            <p class="euro-bracket-open">
+              <a
+                href={`/images/brackets/euro-${year}.svg`}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                トーナメント表を大きく表示する →
+              </a>
+            </p>
+          </>
+        ) : (
+          <p>決勝トーナメント表は準備中です。</p>
+        )
+      }
+    </section>
+
+    <section id="schedule" style="margin: 18px 0;">
+      <h2>⚽ EURO{year} 日程・試合結果</h2>
+      <p class="quick-title" style="margin: 6px 0 10px;">
+        EURO{year}の全試合の日程・結果を掲載しています。
       </p>
-      </> : <p>決勝トーナメント表は準備中です。</p>}
+
+      <MatchScheduleTable
+        matches={matches}
+        heading={`EURO${year} 日程・結果`}
+        showMatchLinks={true}
+      />
     </section>
 
     <section id="rankings" class="euro-ranking">
       <h2>⚽ EURO{year} 得点・アシストランキング</h2>
 
       <p class="quick-title" style="margin: 6px 0 10px;">
-        EURO{
-          year
-        }の得点・アシストを試合結果から随時更新していきます。
+        EURO{year}の得点・アシストを試合結果から随時更新していきます。
       </p>
 
       <div class="euro-ranking-grid">
@@ -722,9 +750,7 @@ const v = (x: unknown) => String(x ?? "").trim() || "-";
       <h2>⚽ EURO{year} 表彰</h2>
 
       <p class="quick-title" style="margin: 6px 0 10px;">
-        EURO{
-          year
-        }の個人賞・ベストイレブンなど各表彰を掲載しています。
+        EURO{year}の個人賞・ベストイレブンなど各表彰を掲載しています。
       </p>
 
       {
@@ -732,10 +758,7 @@ const v = (x: unknown) => String(x ?? "").trim() || "-";
           <p class="rank-muted">発表され次第、更新します。</p>
         ) : (
           <div class="awards-table-wrap">
-            <table
-              class="awards-table"
-              aria-label={`EURO${year} 大会表彰`}
-            >
+            <table class="awards-table" aria-label={`EURO${year} 大会表彰`}>
               <thead>
                 <tr>
                   <th>賞</th>
@@ -1314,7 +1337,6 @@ const v = (x: unknown) => String(x ?? "").trim() || "-";
       font-weight: 700;
     }
 
-
     .page-euro .euro-postponement {
       margin: 8px 0 14px;
       color: #c62828;
@@ -1328,45 +1350,195 @@ const v = (x: unknown) => String(x ?? "").trim() || "-";
     }
 
     /* ===== ポータル上部：欧州大会・WC準拠 ===== */
-    .page-euro .euro-portal { --euro-accent: var(--color-euro, #50346b); }
-    .page-euro .euro-breadcrumb { display:flex; align-items:center; gap:8px; padding:10px 12px; margin: 12px 0 14px; border:1px solid #e6e6e6; border-radius:14px; background:#fff; color:#666; font-size:12px; }
-    .page-euro .euro-breadcrumb a { color:#444; }
-    .page-euro .euro-portal h1 { margin: 0 0 8px; font-size:24px; line-height:1.35; }
-    .page-euro .euro-lead { margin:4px 0; color:#666; font-size:14px; line-height:1.6; }
-    .page-euro .euro-postponement { margin:6px 0 8px; font-size:12px; line-height:1.6; }
-    .page-euro .euro-page-nav { margin:10px 0 12px; }
-    .page-euro .euro-page-nav > .quick-title { margin:0 0 6px; font-size:12px; color:#666; }
-    .page-euro .euro-page-nav-links { gap:6px; }
-    .page-euro .euro-page-nav-links a, .page-euro .euro-edition-pill { display:inline-flex; align-items:center; gap:6px; padding:6px 10px; border:1px solid #e6e6e6; color:#111; font-size:12px; line-height:1.15; font-weight:400; text-decoration:none; white-space:nowrap; }
-    .page-euro .euro-page-nav-links a::before, .page-euro .euro-edition-pill::before { content:""; width:7px; height:7px; flex:0 0 7px; border-radius:50%; background:var(--euro-accent); }
-    .page-euro .euro-edition-pill::before { background:#9ca3af; }
-    .page-euro .euro-edition-pill.is-active { background:var(--euro-accent); border-color:var(--euro-accent); color:#fff; font-weight:700; }
-    .page-euro .euro-edition-pill.is-active::before { background:#fff; }
-    .page-euro .euro-edition-row { display:flex; align-items:center; gap:8px; margin:8px 0 14px; }
-    .page-euro .euro-switch-label { flex:0 0 100px; font-size:12px; color:#666; }
-    .page-euro .euro-editions { margin:0; gap:6px; }
-    .page-euro .euro-summary { margin:12px 0 18px; padding:10px 12px; border:1px solid #d8c9e9; border-left:5px solid var(--euro-accent); border-radius:12px; background:#f7f4fa; }
-    .page-euro .euro-summary h2 { margin:0 0 8px; font-size:18px; }
-    .page-euro .euro-summary-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:6px; }
-    .page-euro .euro-summary-grid > div { min-width:0; padding:7px 9px; border:1px solid #e6e6e6; border-radius:8px; background:#fff; }
-    .page-euro .euro-summary-grid span { display:block; color:#777; font-size:11px; }
-    .page-euro .euro-summary-grid strong { display:block; font-size:13px; overflow-wrap:anywhere; }
-    .page-euro .euro-teams { margin:18px 0 24px; }
-    .page-euro .euro-teams h2 { margin:0 0 8px; font-size:20px; }
-    .page-euro .euro-filterbar { padding:10px; margin:8px 0; border:1px solid #e6e6e6; border-radius:12px; background:#fafafa; }
-    .page-euro .euro-filter-row { justify-content:space-between; margin-bottom:8px; font-size:12px; color:#666; }
-    .page-euro #euro-team-search { padding:6px 10px; font-size:12px; }
-    .page-euro .euro-group-filter { margin:0; gap:8px; }
-    .page-euro .euro-pill { padding:5px 10px; font-size:12px; line-height:1.15; }
-    .page-euro .euro-team-card { padding:8px; font-size:13px; }
-    .page-euro .euro-portal section[id] { scroll-margin-top:80px; }
-    @media (max-width:700px) {
-      .page-euro .euro-portal h1 { font-size:20px; }
-      .page-euro .euro-switch-label { flex-basis:76px; }
-      .page-euro .euro-edition-row { align-items:flex-start; }
-      .page-euro .euro-summary-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
-      .page-euro .euro-team-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
-      .page-euro .euro-team-card { flex-wrap:wrap; gap:4px; }
+    .page-euro .euro-portal {
+      --euro-accent: var(--color-euro, #50346b);
+    }
+    .page-euro .euro-breadcrumb {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 12px;
+      margin: 12px 0 14px;
+      border: 1px solid #e6e6e6;
+      border-radius: 14px;
+      background: #fff;
+      color: #666;
+      font-size: 12px;
+    }
+    .page-euro .euro-breadcrumb a {
+      color: #444;
+    }
+    .page-euro .euro-portal h1 {
+      margin: 0 0 8px;
+      font-size: 24px;
+      line-height: 1.35;
+    }
+    .page-euro .euro-lead {
+      margin: 4px 0;
+      color: #666;
+      font-size: 14px;
+      line-height: 1.6;
+    }
+    .page-euro .euro-postponement {
+      margin: 6px 0 8px;
+      font-size: 12px;
+      line-height: 1.6;
+    }
+    .page-euro .euro-page-nav {
+      margin: 10px 0 12px;
+    }
+    .page-euro .euro-page-nav > .quick-title {
+      margin: 0 0 6px;
+      font-size: 12px;
+      color: #666;
+    }
+    .page-euro .euro-page-nav-links {
+      gap: 6px;
+    }
+    .page-euro .euro-page-nav-links a,
+    .page-euro .euro-edition-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 10px;
+      border: 1px solid #e6e6e6;
+      color: #111;
+      font-size: 12px;
+      line-height: 1.15;
+      font-weight: 400;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    .page-euro .euro-page-nav-links a::before,
+    .page-euro .euro-edition-pill::before {
+      content: "";
+      width: 7px;
+      height: 7px;
+      flex: 0 0 7px;
+      border-radius: 50%;
+      background: var(--euro-accent);
+    }
+    .page-euro .euro-edition-pill::before {
+      background: #9ca3af;
+    }
+    .page-euro .euro-edition-pill.is-active {
+      background: var(--euro-accent);
+      border-color: var(--euro-accent);
+      color: #fff;
+      font-weight: 700;
+    }
+    .page-euro .euro-edition-pill.is-active::before {
+      background: #fff;
+    }
+    .page-euro .euro-edition-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin: 8px 0 14px;
+    }
+    .page-euro .euro-switch-label {
+      flex: 0 0 100px;
+      font-size: 12px;
+      color: #666;
+    }
+    .page-euro .euro-editions {
+      margin: 0;
+      gap: 6px;
+    }
+    .page-euro .euro-summary {
+      margin: 12px 0 18px;
+      padding: 10px 12px;
+      border: 1px solid #d8c9e9;
+      border-left: 5px solid var(--euro-accent);
+      border-radius: 12px;
+      background: #f7f4fa;
+    }
+    .page-euro .euro-summary h2 {
+      margin: 0 0 8px;
+      font-size: 18px;
+    }
+    .page-euro .euro-summary-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 6px;
+    }
+    .page-euro .euro-summary-grid > div {
+      min-width: 0;
+      padding: 7px 9px;
+      border: 1px solid #e6e6e6;
+      border-radius: 8px;
+      background: #fff;
+    }
+    .page-euro .euro-summary-grid span {
+      display: block;
+      color: #777;
+      font-size: 11px;
+    }
+    .page-euro .euro-summary-grid strong {
+      display: block;
+      font-size: 13px;
+      overflow-wrap: anywhere;
+    }
+    .page-euro .euro-teams {
+      margin: 18px 0 24px;
+    }
+    .page-euro .euro-teams h2 {
+      margin: 0 0 8px;
+      font-size: 20px;
+    }
+    .page-euro .euro-filterbar {
+      padding: 10px;
+      margin: 8px 0;
+      border: 1px solid #e6e6e6;
+      border-radius: 12px;
+      background: #fafafa;
+    }
+    .page-euro .euro-filter-row {
+      justify-content: space-between;
+      margin-bottom: 8px;
+      font-size: 12px;
+      color: #666;
+    }
+    .page-euro #euro-team-search {
+      padding: 6px 10px;
+      font-size: 12px;
+    }
+    .page-euro .euro-group-filter {
+      margin: 0;
+      gap: 8px;
+    }
+    .page-euro .euro-pill {
+      padding: 5px 10px;
+      font-size: 12px;
+      line-height: 1.15;
+    }
+    .page-euro .euro-team-card {
+      padding: 8px;
+      font-size: 13px;
+    }
+    .page-euro .euro-portal section[id] {
+      scroll-margin-top: 80px;
+    }
+    @media (max-width: 700px) {
+      .page-euro .euro-portal h1 {
+        font-size: 20px;
+      }
+      .page-euro .euro-switch-label {
+        flex-basis: 76px;
+      }
+      .page-euro .euro-edition-row {
+        align-items: flex-start;
+      }
+      .page-euro .euro-summary-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .page-euro .euro-team-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .page-euro .euro-team-card {
+        flex-wrap: wrap;
+        gap: 4px;
+      }
     }
   </style>
 </BaseLayout>

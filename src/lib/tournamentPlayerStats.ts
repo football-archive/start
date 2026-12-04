@@ -30,6 +30,7 @@ const COVERAGE: Record<string, StatsCoverage> = {
   "WC:2002": { goals: true, assists: true },
   "WC:1998": { goals: true, assists: true },
   "EURO:2024": { goals: true, assists: true },
+  "EURO:2020": { goals: true, assists: true },
 };
 
 const norm = (value: unknown) =>

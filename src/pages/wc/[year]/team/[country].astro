@@ -371,7 +371,6 @@ for (const r of all) {
   const k = playerKey(r);
   const ed = String(r.edition ?? "").trim();
   if (!/^\d{4}$/.test(ed)) continue;
-  if (competition === "EURO" && ed !== "2024") continue;
   const arr = editionsByPlayer.get(k) ?? [];
   if (!arr.some((x) => x.competition === competition && x.edition === ed)) {
     arr.push({ competition, edition: ed });

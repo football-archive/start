@@ -14,7 +14,6 @@ const CONNECTIONS_PATH = path.resolve(
 const OUTPUT_DIR = path.resolve(ROOT, "public/images/brackets");
 
 const TARGETS = [
-  { competition: "EURO", edition: "2024" },
   { competition: "WC", edition: "2026" },
   { competition: "WC", edition: "2022" },
   { competition: "WC", edition: "2018" },
@@ -31,7 +30,6 @@ const TARGETS = [
   { competition: "AFC", edition: "2007" },
   { competition: "AFC", edition: "2004" },
   { competition: "AFC", edition: "2000" },
-  { competition: "EURO", edition: "2024" },
 ];
 
 const COLORS = {
@@ -618,7 +616,19 @@ function main() {
     ? parseCsv(fs.readFileSync(CONNECTIONS_PATH, "utf8"))
     : [];
 
-  for (const target of TARGETS) {
+  const euroTargets = [
+    ...new Set(
+      schedule
+        .filter(
+          (r) =>
+            r.competition.toUpperCase() === "EURO" &&
+            /^\d{4}$/.test(r.edition) &&
+            normStage(r.stage) === "F",
+        )
+        .map((r) => r.edition),
+    ),
+  ].map((edition) => ({ competition: "EURO", edition }));
+  for (const target of [...TARGETS, ...euroTargets]) {
     const matches = schedule.filter(
       (r) =>
         r.competition.toUpperCase() === target.competition.toUpperCase() &&

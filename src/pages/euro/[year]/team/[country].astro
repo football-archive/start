@@ -33,7 +33,7 @@ export function getStaticPaths() {
     .filter(
       (r) =>
         String(r.competition ?? "").toUpperCase() === "EURO" &&
-        String(r.edition) === "2024",
+        /^\d{4}$/.test(String(r.edition ?? "").trim()),
     )
     .filter((r) => {
       const key = `${r.edition}|||${norm(r.country)}`;
@@ -81,8 +81,10 @@ const rows = applyTournamentGA(
   countryName,
 );
 // EURO：最終メンバーをハイライト
+const hasMixedRoster = rowsAll.some((r) => String(r.notes ?? "").includes("最終メンバー")) &&
+  rowsAll.some((r) => !String(r.notes ?? "").includes("最終メンバー"));
 const rowHighlightClass = (r: any) =>
-  String(r.notes ?? "").includes("最終メンバー") ? "row-highlight" : "";
+  hasMixedRoster && String(r.notes ?? "").includes("最終メンバー") ? "row-highlight" : "";
 const showTournamentStats =
   ["1996", "2000", "2004", "2008", "2012", "2016", "2020", "2024"].includes(
     year,
@@ -192,7 +194,7 @@ for (const r of allCallups) {
 
   const key = playerKey(r);
   const edition = String(r.edition ?? "").trim();
-  if (!edition || (competition === "EURO" && edition !== "2024")) continue;
+  if (!/^\d{4}$/.test(edition)) continue;
 
   const list = editionsByPlayer.get(key) ?? [];
 
@@ -247,7 +249,7 @@ const otherEditions = [
       .filter(
         (r) =>
           String(r.competition ?? "").toUpperCase() === "EURO" &&
-          String(r.edition) === "2024" &&
+          /^\d{4}$/.test(String(r.edition ?? "").trim()) &&
           norm(r.country) === countryName,
       )
       .map((r) => String(r.edition)),
