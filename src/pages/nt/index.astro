@@ -10,7 +10,7 @@ const heading = "サッカー各国代表一覧";
 const title = "サッカー各国代表一覧｜最新メンバー・背番号・国際大会";
 
 const description =
-  "世界各国のサッカー代表チーム一覧。最新メンバー・背番号・所属クラブ・招集履歴を大陸別に掲載。FIFAワールドカップ、AFCアジアカップなどの国際大会情報もまとめています。";
+  "世界各国のサッカー代表チーム一覧。最新メンバー・背番号・所属クラブ・招集履歴を大陸別に掲載。FIFAワールドカップ、UEFA EURO、AFCアジアカップなどの国際大会情報もまとめています。";
 
 const competitionCards = [
   {
@@ -30,9 +30,9 @@ const competitionCards = [
   {
     code: "EURO",
     name: "UEFA EURO",
-    meta: "2028大会を追加予定",
-    href: "",
-    status: "準備中",
+    meta: "2024大会｜日程・結果・順位表・選手ランキング",
+    href: "/euro/2024/",
+    status: "公開中",
   },
   {
     code: "COPA",
@@ -310,9 +310,13 @@ for (const meta of latestMetaByCountry.values()) {
   const snapshotHref =
     meta.competition === "WC"
       ? `/wc/${encodeURIComponent(meta.edition)}/team/${encodeURIComponent(meta.country)}/`
-      : meta.competition === "IW" && countryKey
-        ? `/nt/${countryKey}/iw/${encodeURIComponent(meta.edition)}/`
-        : "";
+      : meta.competition === "EURO"
+        ? `/euro/${encodeURIComponent(meta.edition)}/team/${encodeURIComponent(meta.country)}/`
+        : meta.competition === "AFC"
+          ? `/afc/${encodeURIComponent(meta.edition)}/team/${encodeURIComponent(meta.country)}/`
+          : meta.competition === "IW" && countryKey
+            ? `/nt/${countryKey}/iw/${encodeURIComponent(meta.edition)}/`
+            : "";
 
   countriesByConfederation.get(conf)!.push({
     ...meta,
@@ -835,7 +839,7 @@ const countrySections = [...countriesByConfederation.entries()]
     }
 
     .page-nt-portal .country-portal-link.is-pending::after {
-      content: " 〔ハブ準備中〕";
+      content: " 〔旧代表〕";
       color: var(--muted);
       font-size: 10px;
       font-weight: 600;
@@ -1019,6 +1023,26 @@ const countrySections = [...countriesByConfederation.entries()]
         padding: 10px 12px;
         font-size: 14px;
       }
+    }
+
+    /* UEFA EURO：紫テーマ */
+    .page-nt-portal .competition-card[href^="/euro/"] {
+      border-color: #cbb9dc;
+      background: #f9f6fc;
+    }
+
+    .page-nt-portal .competition-card[href^="/euro/"] .competition-code {
+      background: #e9e0f2;
+      color: #50346b;
+    }
+
+    .page-nt-portal .competition-card[href^="/euro/"] .competition-status {
+      color: #50346b;
+    }
+
+    .page-nt-portal a.competition-card[href^="/euro/"]:hover {
+      border-color: #50346b;
+      background: #f0e9f7;
     }
   </style>
 </BaseLayout>
