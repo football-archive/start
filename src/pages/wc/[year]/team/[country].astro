@@ -79,12 +79,8 @@ const compLabel = competitionLabel(competition);
 // --------------------
 // メタ1行表示（成績 / 監督）
 //   - 参照：src/data/nt_tournament_meta.csv
-//   - countryName(日本語) -> team_slug は nt_master.csv から解決
+//   - countryName(日本語) -> country_key は country_master.csv から解決
 // --------------------
-type NtMasterRow = {
-  team_slug: string;
-  country_name_ja: string;
-};
 
 type CountryMasterRow = {
   country_key: string;
@@ -114,11 +110,6 @@ function readCsv(fileName: string) {
   return parseCsv(text);
 }
 
-const ntMaster: NtMasterRow[] = readCsv("nt_master.csv").map((r: any) => ({
-  team_slug: String(r.team_slug ?? "").trim(),
-  country_name_ja: String(r.country_name_ja ?? "").trim(),
-}));
-
 const countryMaster: CountryMasterRow[] = readCsv("country_master.csv").map(
   (r: any) => ({
     country_key: String(r.country_key ?? "").trim(),
@@ -132,15 +123,12 @@ const normKey = (s: any) =>
     .replace(/　/g, " ")
     .replace(/\s+/g, " ");
 
-// teamSlug は既存用途のまま nt_master.csv から取得
-const teamSlug =
-  ntMaster.find((r) => normKey(r.country_name_ja) === normKey(countryName))
-    ?.team_slug ?? "";
-
-// 国別代表ハブへのリンクだけ country_master.csv を使う
+// 国キーは country_master.csv から統一取得
 const ntHubCountryKey =
   countryMaster.find((r) => normKey(r.country_name_ja) === normKey(countryName))
     ?.country_key ?? "";
+
+const teamSlug = ntHubCountryKey;
 
 const ntHubHref = ntHubCountryKey ? `/nt/${ntHubCountryKey}/` : "";
 

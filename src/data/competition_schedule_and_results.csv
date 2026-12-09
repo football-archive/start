@@ -967,15 +967,15 @@ UCL-2026-27-LP-096,barcelona-vs-manchester-city,UCL,2026-27,MD096,League Phase,,
 UCL-2026-27-LP-097,bayern-munich-vs-slavia-praha,UCL,2026-27,MD097,League Phase,,LP 第6節,2026-12-08,バイエルン・ミュンヘン,bayern-munich,SKスラヴィア・プラハ,slavia-praha,,3,5,,,,,,2026/12/9
 UCL-2026-27-LP-098,manchester-united-vs-rb-leipzig,UCL,2026-27,MD098,League Phase,,LP 第6節,2026-12-08,マンチェスター・ユナイテッド,manchester-united,RBライプツィヒ,rb-leipzig,,1,1,,,,,,2026/12/9
 UCL-2026-27-LP-099,napoli-vs-club-brugge,UCL,2026-27,MD099,League Phase,,LP 第6節,2026-12-08,SSCナポリ,napoli,クラブ・ブルッヘ,club-brugge,,2,1,,,,,,2026/12/9
-UCL-2026-27-LP-100,real-betis-vs-como,UCL,2026-27,MD100,League Phase,,LP 第6節,2026-12-09,レアル・ベティス,real-betis,コモ1907,como,,,,,,,,,
-UCL-2026-27-LP-101,slovan-bratislava-vs-shakhtar-donetsk,UCL,2026-27,MD101,League Phase,,LP 第6節,2026-12-09,スロヴァン・ブラチスラヴァ,slovan-bratislava,FCシャフタール・ドネツク,shakhtar-donetsk,,,,,,,,,
-UCL-2026-27-LP-102,arsenal-vs-real-madrid,UCL,2026-27,MD102,League Phase,,LP 第6節,2026-12-09,アーセナル,arsenal,レアル・マドリード,real-madrid,,,,,,,,,
-UCL-2026-27-LP-103,borussia-dortmund-vs-inter,UCL,2026-27,MD103,League Phase,,LP 第6節,2026-12-09,ボルシア・ドルトムント,borussia-dortmund,インテル・ミラノ,inter,,,,,,,,,
-UCL-2026-27-LP-104,lask-vs-fenerbahce,UCL,2026-27,MD104,League Phase,,LP 第6節,2026-12-09,LASKリンツ,lask,フェネルバフチェ,fenerbahce,,,,,,,,,
-UCL-2026-27-LP-105,liverpool-vs-porto,UCL,2026-27,MD105,League Phase,,LP 第6節,2026-12-09,リヴァプール,liverpool,FCポルト,porto,,,,,,,,,
-UCL-2026-27-LP-106,psv-vs-atletico-madrid,UCL,2026-27,MD106,League Phase,,LP 第6節,2026-12-09,PSVアイントホーフェン,psv,アトレティコ・マドリード,atletico-madrid,,,,,,,,,
-UCL-2026-27-LP-107,rc-lens-vs-bodo-glimt,UCL,2026-27,MD107,League Phase,,LP 第6節,2026-12-09,RCランス,rc-lens,FKボデ/グリムト,bodo-glimt,,,,,,,,,
-UCL-2026-27-LP-108,stuttgart-vs-lille,UCL,2026-27,MD108,League Phase,,LP 第6節,2026-12-09,VfBシュトゥットガルト,stuttgart,LOSCリール,lille,,,,,,,,,
+UCL-2026-27-LP-100,real-betis-vs-como,UCL,2026-27,MD100,League Phase,,LP 第6節,2026-12-09,レアル・ベティス,real-betis,コモ1907,como,,0,0,,,,,,2026/12/10
+UCL-2026-27-LP-101,slovan-bratislava-vs-shakhtar-donetsk,UCL,2026-27,MD101,League Phase,,LP 第6節,2026-12-09,スロヴァン・ブラチスラヴァ,slovan-bratislava,FCシャフタール・ドネツク,shakhtar-donetsk,,0,3,,,,,,2026/12/10
+UCL-2026-27-LP-102,arsenal-vs-real-madrid,UCL,2026-27,MD102,League Phase,,LP 第6節,2026-12-09,アーセナル,arsenal,レアル・マドリード,real-madrid,,2,4,,,,,,2026/12/10
+UCL-2026-27-LP-103,borussia-dortmund-vs-inter,UCL,2026-27,MD103,League Phase,,LP 第6節,2026-12-09,ボルシア・ドルトムント,borussia-dortmund,インテル・ミラノ,inter,,2,1,,,,,,2026/12/10
+UCL-2026-27-LP-104,lask-vs-fenerbahce,UCL,2026-27,MD104,League Phase,,LP 第6節,2026-12-09,LASKリンツ,lask,フェネルバフチェ,fenerbahce,,2,2,,,,,,2026/12/10
+UCL-2026-27-LP-105,liverpool-vs-porto,UCL,2026-27,MD105,League Phase,,LP 第6節,2026-12-09,リヴァプール,liverpool,FCポルト,porto,,1,2,,,,,,2026/12/10
+UCL-2026-27-LP-106,psv-vs-atletico-madrid,UCL,2026-27,MD106,League Phase,,LP 第6節,2026-12-09,PSVアイントホーフェン,psv,アトレティコ・マドリード,atletico-madrid,,1,1,,,,,,2026/12/10
+UCL-2026-27-LP-107,rc-lens-vs-bodo-glimt,UCL,2026-27,MD107,League Phase,,LP 第6節,2026-12-09,RCランス,rc-lens,FKボデ/グリムト,bodo-glimt,,4,0,,,,,,2026/12/10
+UCL-2026-27-LP-108,stuttgart-vs-lille,UCL,2026-27,MD108,League Phase,,LP 第6節,2026-12-09,VfBシュトゥットガルト,stuttgart,LOSCリール,lille,,0,1,,,,,,2026/12/10
 UCL-2026-27-LP-109,bodo-glimt-vs-atletico-madrid,UCL,2026-27,MD109,League Phase,,LP 第7節,2027-01-19,FKボデ/グリムト,bodo-glimt,アトレティコ・マドリード,atletico-madrid,,,,,,,,,
 UCL-2026-27-LP-110,galatasaray-vs-feyenoord,UCL,2026-27,MD110,League Phase,,LP 第7節,2027-01-19,ガラタサライSK,galatasaray,フェイエノールト,feyenoord,,,,,,,,,
 UCL-2026-27-LP-111,aek-vs-roma,UCL,2026-27,MD111,League Phase,,LP 第7節,2027-01-19,AEKアテネ,aek,ASローマ,roma,,,,,,,,,
@@ -2542,3 +2542,65 @@ EURO-2008-28,spain-vs-italy,EURO,2008,MD028,Quarter-Final,,準々決勝,2008-06-
 EURO-2008-29,germany-vs-turkey,EURO,2008,MD029,Semi-Final,,準決勝,2008-06-25 20:45,ドイツ,ドイツ,トルコ,トルコ,ザンクト・ヤコブ・パルク,3,2,,,,,日時は開催地現地時間（UTC+2）。,2026/12/8
 EURO-2008-30,russia-vs-spain,EURO,2008,MD030,Semi-Final,,準決勝,2008-06-26 20:45,ロシア,ロシア,スペイン,スペイン,エルンスト・ハッペル・シュタディオン,0,3,,,,,日時は開催地現地時間（UTC+2）。,2026/12/8
 EURO-2008-31,germany-vs-spain,EURO,2008,MD031,Final,,決勝,2008-06-29 20:45,ドイツ,ドイツ,スペイン,スペイン,エルンスト・ハッペル・シュタディオン,0,1,,,,,日時は開催地現地時間（UTC+2）。,2026/12/8
+EURO-2004-01,portugal-vs-greece,EURO,2004,MD001,Group-Phase,A,第1節,2004-06-12 17:00,ポルトガル,ポルトガル,ギリシャ,ギリシャ,エスタディオ・ド・ドラゴン,1,2,,,,,日時は開催地現地時間（UTC+1）。,2026/12/9
+EURO-2004-02,spain-vs-russia,EURO,2004,MD002,Group-Phase,A,第1節,2004-06-12 19:45,スペイン,スペイン,ロシア,ロシア,エスタディオ・アルガルヴェ,1,0,,,,,日時は開催地現地時間（UTC+1）。,2026/12/9
+EURO-2004-03,switzerland-vs-croatia,EURO,2004,MD003,Group-Phase,B,第1節,2004-06-13 17:00,スイス,スイス,クロアチア,クロアチア,エスタディオ・ドクトル・マガリャンイス・ペソア,0,0,,,,,日時は開催地現地時間（UTC+1）。,2026/12/9
+EURO-2004-04,france-vs-england,EURO,2004,MD004,Group-Phase,B,第1節,2004-06-13 19:45,フランス,フランス,イングランド,イングランド,エスタディオ・ダ・ルス,2,1,,,,,日時は開催地現地時間（UTC+1）。,2026/12/9
+EURO-2004-05,denmark-vs-italy,EURO,2004,MD005,Group-Phase,C,第1節,2004-06-14 17:00,デンマーク,デンマーク,イタリア,イタリア,エスタディオ・D.アフォンソ・エンリケス,0,0,,,,,日時は開催地現地時間（UTC+1）。,2026/12/9
+EURO-2004-06,sweden-vs-bulgaria,EURO,2004,MD006,Group-Phase,C,第1節,2004-06-14 19:45,スウェーデン,スウェーデン,ブルガリア,ブルガリア,エスタディオ・ジョゼ・アルヴァラーデ,5,0,,,,,日時は開催地現地時間（UTC+1）。,2026/12/9
+EURO-2004-07,germany-vs-netherlands,EURO,2004,MD007,Group-Phase,D,第1節,2004-06-15 19:45,ドイツ,ドイツ,オランダ,オランダ,エスタディオ・ド・ドラゴン,1,1,,,,,日時は開催地現地時間（UTC+1）。,2026/12/9
+EURO-2004-08,czech-republic-vs-latvia,EURO,2004,MD008,Group-Phase,D,第1節,2004-06-15 17:00,チェコ,チェコ,ラトビア,ラトビア,エスタディオ・ムニシパル・デ・アヴェイロ,2,1,,,,,日時は開催地現地時間（UTC+1）。,2026/12/9
+EURO-2004-09,greece-vs-spain,EURO,2004,MD009,Group-Phase,A,第2節,2004-06-16 17:00,ギリシャ,ギリシャ,スペイン,スペイン,エスタディオ・ド・ベッサ,1,1,,,,,日時は開催地現地時間（UTC+1）。,2026/12/9
+EURO-2004-10,russia-vs-portugal,EURO,2004,MD010,Group-Phase,A,第2節,2004-06-16 19:45,ロシア,ロシア,ポルトガル,ポルトガル,エスタディオ・ダ・ルス,0,2,,,,,日時は開催地現地時間（UTC+1）。,2026/12/9
+EURO-2004-11,england-vs-switzerland,EURO,2004,MD011,Group-Phase,B,第2節,2004-06-17 17:00,イングランド,イングランド,スイス,スイス,エスタディオ・シダーデ・デ・コインブラ,3,0,,,,,日時は開催地現地時間（UTC+1）。,2026/12/9
+EURO-2004-12,croatia-vs-france,EURO,2004,MD012,Group-Phase,B,第2節,2004-06-17 19:45,クロアチア,クロアチア,フランス,フランス,エスタディオ・ドクトル・マガリャンイス・ペソア,2,2,,,,,日時は開催地現地時間（UTC+1）。,2026/12/9
+EURO-2004-13,bulgaria-vs-denmark,EURO,2004,MD013,Group-Phase,C,第2節,2004-06-18 17:00,ブルガリア,ブルガリア,デンマーク,デンマーク,エスタディオ・ムニシパル・デ・ブラガ,0,2,,,,,日時は開催地現地時間（UTC+1）。,2026/12/9
+EURO-2004-14,italy-vs-sweden,EURO,2004,MD014,Group-Phase,C,第2節,2004-06-18 19:45,イタリア,イタリア,スウェーデン,スウェーデン,エスタディオ・ド・ドラゴン,1,1,,,,,日時は開催地現地時間（UTC+1）。,2026/12/9
+EURO-2004-15,latvia-vs-germany,EURO,2004,MD015,Group-Phase,D,第2節,2004-06-19 17:00,ラトビア,ラトビア,ドイツ,ドイツ,エスタディオ・ド・ベッサ,0,0,,,,,日時は開催地現地時間（UTC+1）。,2026/12/9
+EURO-2004-16,netherlands-vs-czech-republic,EURO,2004,MD016,Group-Phase,D,第2節,2004-06-19 19:45,オランダ,オランダ,チェコ,チェコ,エスタディオ・ムニシパル・デ・アヴェイロ,2,3,,,,,日時は開催地現地時間（UTC+1）。,2026/12/9
+EURO-2004-17,spain-vs-portugal,EURO,2004,MD017,Group-Phase,A,第3節,2004-06-20 19:45,スペイン,スペイン,ポルトガル,ポルトガル,エスタディオ・ジョゼ・アルヴァラーデ,0,1,,,,,日時は開催地現地時間（UTC+1）。,2026/12/9
+EURO-2004-18,russia-vs-greece,EURO,2004,MD018,Group-Phase,A,第3節,2004-06-20 19:45,ロシア,ロシア,ギリシャ,ギリシャ,エスタディオ・アルガルヴェ,2,1,,,,,日時は開催地現地時間（UTC+1）。,2026/12/9
+EURO-2004-19,croatia-vs-england,EURO,2004,MD019,Group-Phase,B,第3節,2004-06-21 19:45,クロアチア,クロアチア,イングランド,イングランド,エスタディオ・ダ・ルス,2,4,,,,,日時は開催地現地時間（UTC+1）。,2026/12/9
+EURO-2004-20,switzerland-vs-france,EURO,2004,MD020,Group-Phase,B,第3節,2004-06-21 19:45,スイス,スイス,フランス,フランス,エスタディオ・シダーデ・デ・コインブラ,1,3,,,,,日時は開催地現地時間（UTC+1）。,2026/12/9
+EURO-2004-21,italy-vs-bulgaria,EURO,2004,MD021,Group-Phase,C,第3節,2004-06-22 19:45,イタリア,イタリア,ブルガリア,ブルガリア,エスタディオ・D.アフォンソ・エンリケス,2,1,,,,,日時は開催地現地時間（UTC+1）。,2026/12/9
+EURO-2004-22,denmark-vs-sweden,EURO,2004,MD022,Group-Phase,C,第3節,2004-06-22 19:45,デンマーク,デンマーク,スウェーデン,スウェーデン,エスタディオ・ド・ベッサ,2,2,,,,,日時は開催地現地時間（UTC+1）。,2026/12/9
+EURO-2004-23,netherlands-vs-latvia,EURO,2004,MD023,Group-Phase,D,第3節,2004-06-23 19:45,オランダ,オランダ,ラトビア,ラトビア,エスタディオ・ムニシパル・デ・ブラガ,3,0,,,,,日時は開催地現地時間（UTC+1）。,2026/12/9
+EURO-2004-24,germany-vs-czech-republic,EURO,2004,MD024,Group-Phase,D,第3節,2004-06-23 19:45,ドイツ,ドイツ,チェコ,チェコ,エスタディオ・ジョゼ・アルヴァラーデ,1,2,,,,,日時は開催地現地時間（UTC+1）。,2026/12/9
+EURO-2004-25,portugal-vs-england,EURO,2004,MD025,Quarter-Final,,準々決勝,2004-06-24 19:45,ポルトガル,ポルトガル,イングランド,イングランド,エスタディオ・ダ・ルス,2,2,6,5,,,日時は開催地現地時間（UTC+1）。 延長戦後、PK戦で決着。,2026/12/9
+EURO-2004-26,france-vs-greece,EURO,2004,MD026,Quarter-Final,,準々決勝,2004-06-25 19:45,フランス,フランス,ギリシャ,ギリシャ,エスタディオ・ジョゼ・アルヴァラーデ,0,1,,,,,日時は開催地現地時間（UTC+1）。,2026/12/9
+EURO-2004-27,sweden-vs-netherlands,EURO,2004,MD027,Quarter-Final,,準々決勝,2004-06-26 19:45,スウェーデン,スウェーデン,オランダ,オランダ,エスタディオ・アルガルヴェ,0,0,4,5,,,日時は開催地現地時間（UTC+1）。 延長戦後、PK戦で決着。,2026/12/9
+EURO-2004-28,czech-republic-vs-denmark,EURO,2004,MD028,Quarter-Final,,準々決勝,2004-06-27 19:45,チェコ,チェコ,デンマーク,デンマーク,エスタディオ・ド・ドラゴン,3,0,,,,,日時は開催地現地時間（UTC+1）。,2026/12/9
+EURO-2004-29,portugal-vs-netherlands,EURO,2004,MD029,Semi-Final,,準決勝,2004-06-30 19:45,ポルトガル,ポルトガル,オランダ,オランダ,エスタディオ・ジョゼ・アルヴァラーデ,2,1,,,,,日時は開催地現地時間（UTC+1）。,2026/12/9
+EURO-2004-30,greece-vs-czech-republic,EURO,2004,MD030,Semi-Final,,準決勝,2004-07-01 19:45,ギリシャ,ギリシャ,チェコ,チェコ,エスタディオ・ド・ドラゴン,1,0,,,,,日時は開催地現地時間（UTC+1）。 延長戦（シルバーゴール方式）で決着。,2026/12/9
+EURO-2004-31,portugal-vs-greece,EURO,2004,MD031,Final,,決勝,2004-07-04 19:45,ポルトガル,ポルトガル,ギリシャ,ギリシャ,エスタディオ・ダ・ルス,0,1,,,,,日時は開催地現地時間（UTC+1）。,2026/12/9
+EURO-2000-01,belgium-vs-sweden,EURO,2000,MD001,Group-Phase,B,第1節,2000-06-10 20:45,ベルギー,ベルギー,スウェーデン,スウェーデン,キング・ボードワン・スタジアム,2,1,,,,,日時は開催地現地時間（UTC+2）。,2026/12/9
+EURO-2000-02,turkey-vs-italy,EURO,2000,MD002,Group-Phase,B,第1節,2000-06-11 14:30,トルコ,トルコ,イタリア,イタリア,ヘルレドーム,1,2,,,,,日時は開催地現地時間（UTC+2）。,2026/12/9
+EURO-2000-03,france-vs-denmark,EURO,2000,MD003,Group-Phase,D,第1節,2000-06-11 18:00,フランス,フランス,デンマーク,デンマーク,ヤン・ブレイデルスタディオン,3,0,,,,,日時は開催地現地時間（UTC+2）。,2026/12/9
+EURO-2000-04,netherlands-vs-czech-republic,EURO,2000,MD004,Group-Phase,D,第1節,2000-06-11 20:45,オランダ,オランダ,チェコ,チェコ,アムステルダム・アレナ,1,0,,,,,日時は開催地現地時間（UTC+2）。,2026/12/9
+EURO-2000-05,germany-vs-romania,EURO,2000,MD005,Group-Phase,A,第1節,2000-06-12 18:00,ドイツ,ドイツ,ルーマニア,ルーマニア,スタッド・モーリス・デュフラン,1,1,,,,,日時は開催地現地時間（UTC+2）。,2026/12/9
+EURO-2000-06,portugal-vs-england,EURO,2000,MD006,Group-Phase,A,第1節,2000-06-12 20:45,ポルトガル,ポルトガル,イングランド,イングランド,フィリップス・スタディオン,3,2,,,,,日時は開催地現地時間（UTC+2）。,2026/12/9
+EURO-2000-07,spain-vs-norway,EURO,2000,MD007,Group-Phase,C,第1節,2000-06-13 18:00,スペイン,スペイン,ノルウェー,ノルウェー,スタディオン・フェイエノールト,0,1,,,,,日時は開催地現地時間（UTC+2）。,2026/12/9
+EURO-2000-08,yugoslavia-vs-slovenia,EURO,2000,MD008,Group-Phase,C,第1節,2000-06-13 20:45,ユーゴスラビア,ユーゴスラビア,スロベニア,スロベニア,スタッド・デュ・ペイ・ド・シャルルロワ,3,3,,,,,日時は開催地現地時間（UTC+2）。,2026/12/9
+EURO-2000-09,italy-vs-belgium,EURO,2000,MD009,Group-Phase,B,第2節,2000-06-14 20:45,イタリア,イタリア,ベルギー,ベルギー,キング・ボードワン・スタジアム,2,0,,,,,日時は開催地現地時間（UTC+2）。,2026/12/9
+EURO-2000-10,sweden-vs-turkey,EURO,2000,MD010,Group-Phase,B,第2節,2000-06-15 20:45,スウェーデン,スウェーデン,トルコ,トルコ,フィリップス・スタディオン,0,0,,,,,日時は開催地現地時間（UTC+2）。,2026/12/9
+EURO-2000-11,czech-republic-vs-france,EURO,2000,MD011,Group-Phase,D,第2節,2000-06-16 18:00,チェコ,チェコ,フランス,フランス,ヤン・ブレイデルスタディオン,1,2,,,,,日時は開催地現地時間（UTC+2）。,2026/12/9
+EURO-2000-12,denmark-vs-netherlands,EURO,2000,MD012,Group-Phase,D,第2節,2000-06-16 20:45,デンマーク,デンマーク,オランダ,オランダ,スタディオン・フェイエノールト,0,3,,,,,日時は開催地現地時間（UTC+2）。,2026/12/9
+EURO-2000-13,romania-vs-portugal,EURO,2000,MD013,Group-Phase,A,第2節,2000-06-17 18:00,ルーマニア,ルーマニア,ポルトガル,ポルトガル,ヘルレドーム,0,1,,,,,日時は開催地現地時間（UTC+2）。,2026/12/9
+EURO-2000-14,england-vs-germany,EURO,2000,MD014,Group-Phase,A,第2節,2000-06-17 20:45,イングランド,イングランド,ドイツ,ドイツ,スタッド・デュ・ペイ・ド・シャルルロワ,1,0,,,,,日時は開催地現地時間（UTC+2）。,2026/12/9
+EURO-2000-15,slovenia-vs-spain,EURO,2000,MD015,Group-Phase,C,第2節,2000-06-18 18:00,スロベニア,スロベニア,スペイン,スペイン,アムステルダム・アレナ,1,2,,,,,日時は開催地現地時間（UTC+2）。,2026/12/9
+EURO-2000-16,norway-vs-yugoslavia,EURO,2000,MD016,Group-Phase,C,第2節,2000-06-18 20:45,ノルウェー,ノルウェー,ユーゴスラビア,ユーゴスラビア,スタッド・モーリス・デュフラン,0,1,,,,,日時は開催地現地時間（UTC+2）。,2026/12/9
+EURO-2000-17,italy-vs-sweden,EURO,2000,MD017,Group-Phase,B,第3節,2000-06-19 20:45,イタリア,イタリア,スウェーデン,スウェーデン,フィリップス・スタディオン,2,1,,,,,日時は開催地現地時間（UTC+2）。,2026/12/9
+EURO-2000-18,turkey-vs-belgium,EURO,2000,MD018,Group-Phase,B,第3節,2000-06-19 20:45,トルコ,トルコ,ベルギー,ベルギー,キング・ボードワン・スタジアム,2,0,,,,,日時は開催地現地時間（UTC+2）。,2026/12/9
+EURO-2000-19,england-vs-romania,EURO,2000,MD019,Group-Phase,A,第3節,2000-06-20 20:45,イングランド,イングランド,ルーマニア,ルーマニア,スタッド・デュ・ペイ・ド・シャルルロワ,2,3,,,,,日時は開催地現地時間（UTC+2）。,2026/12/9
+EURO-2000-20,portugal-vs-germany,EURO,2000,MD020,Group-Phase,A,第3節,2000-06-20 20:45,ポルトガル,ポルトガル,ドイツ,ドイツ,スタディオン・フェイエノールト,3,0,,,,,日時は開催地現地時間（UTC+2）。,2026/12/9
+EURO-2000-21,slovenia-vs-norway,EURO,2000,MD021,Group-Phase,C,第3節,2000-06-21 18:00,スロベニア,スロベニア,ノルウェー,ノルウェー,ヘルレドーム,0,0,,,,,日時は開催地現地時間（UTC+2）。,2026/12/9
+EURO-2000-22,yugoslavia-vs-spain,EURO,2000,MD022,Group-Phase,C,第3節,2000-06-21 18:00,ユーゴスラビア,ユーゴスラビア,スペイン,スペイン,ヤン・ブレイデルスタディオン,3,4,,,,,日時は開催地現地時間（UTC+2）。,2026/12/9
+EURO-2000-23,denmark-vs-czech-republic,EURO,2000,MD023,Group-Phase,D,第3節,2000-06-21 20:45,デンマーク,デンマーク,チェコ,チェコ,スタッド・モーリス・デュフラン,0,2,,,,,日時は開催地現地時間（UTC+2）。,2026/12/9
+EURO-2000-24,france-vs-netherlands,EURO,2000,MD024,Group-Phase,D,第3節,2000-06-21 20:45,フランス,フランス,オランダ,オランダ,アムステルダム・アレナ,2,3,,,,,日時は開催地現地時間（UTC+2）。,2026/12/9
+EURO-2000-25,portugal-vs-turkey,EURO,2000,MD025,Quarter-Final,,準々決勝,2000-06-24 18:00,ポルトガル,ポルトガル,トルコ,トルコ,アムステルダム・アレナ,2,0,,,,,日時は開催地現地時間（UTC+2）。,2026/12/9
+EURO-2000-26,italy-vs-romania,EURO,2000,MD026,Quarter-Final,,準々決勝,2000-06-24 20:45,イタリア,イタリア,ルーマニア,ルーマニア,キング・ボードワン・スタジアム,2,0,,,,,日時は開催地現地時間（UTC+2）。,2026/12/9
+EURO-2000-27,netherlands-vs-yugoslavia,EURO,2000,MD027,Quarter-Final,,準々決勝,2000-06-25 18:00,オランダ,オランダ,ユーゴスラビア,ユーゴスラビア,スタディオン・フェイエノールト,6,1,,,,,日時は開催地現地時間（UTC+2）。,2026/12/9
+EURO-2000-28,spain-vs-france,EURO,2000,MD028,Quarter-Final,,準々決勝,2000-06-25 20:45,スペイン,スペイン,フランス,フランス,ヤン・ブレイデルスタディオン,1,2,,,,,日時は開催地現地時間（UTC+2）。,2026/12/9
+EURO-2000-29,france-vs-portugal,EURO,2000,MD029,Semi-Final,,準決勝,2000-06-28 20:45,フランス,フランス,ポルトガル,ポルトガル,キング・ボードワン・スタジアム,2,1,,,,,日時は開催地現地時間（UTC+2）。 延長戦（ゴールデンゴール方式）で決着。,2026/12/9
+EURO-2000-30,italy-vs-netherlands,EURO,2000,MD030,Semi-Final,,準決勝,2000-06-29 18:00,イタリア,イタリア,オランダ,オランダ,アムステルダム・アレナ,0,0,3,1,,,日時は開催地現地時間（UTC+2）。 延長戦後、PK戦で決着。,2026/12/9
+EURO-2000-31,france-vs-italy,EURO,2000,MD031,Final,,決勝,2000-07-02 20:00,フランス,フランス,イタリア,イタリア,スタディオン・フェイエノールト,2,1,,,,,日時は開催地現地時間（UTC+2）。 延長戦（ゴールデンゴール方式）で決着。,2026/12/9

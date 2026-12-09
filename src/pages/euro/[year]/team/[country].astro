@@ -95,17 +95,13 @@ const showTournamentStats =
     ),
   );
 
-const ntMaster = readCsv("nt_master.csv");
 const countryMaster = readCsv("country_master.csv");
 const metaAll = readCsv("nt_tournament_meta.csv");
-const teamSlug = String(
-  ntMaster.find((r: any) => norm(r.country_name_ja) === countryName)
-    ?.team_slug ?? "",
-).trim();
 const countryKey = String(
   countryMaster.find((r: any) => norm(r.country_name_ja) === countryName)
     ?.country_key ?? "",
 ).trim();
+const teamSlug = countryKey;
 const ntHubHref = countryKey ? `/nt/${encodeURIComponent(countryKey)}/` : "";
 const meta = metaAll.find(
   (r: any) =>
