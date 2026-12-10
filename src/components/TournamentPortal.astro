@@ -1,0 +1,44 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { getTournamentPortalRows, type PortalCompetition } from "../lib/tournamentPortal";
+const { competition } = Astro.props as { competition: PortalCompetition };
+const names = { WC: "FIFAワールドカップ", EURO: "UEFA EURO（欧州選手権）", AFC: "AFCアジアカップ" };
+const name = names[competition];
+const rows = getTournamentPortalRows(competition);
+const heading = `${name} 歴代大会一覧`;
+const title = `${heading}｜開催国・参加国数・優勝国`;
+const description = `${name}の歴代大会一覧。開催国・参加国数・優勝国から各大会の出場国、代表メンバー、試合日程・結果、順位表、表彰などを確認できます。`;
+---
+<BaseLayout title={title} description={description} bodyClass={`page-${competition.toLowerCase()}`} showPageHeader={true} heading={heading} crumbs={[{label:"トップ",href:"/"},{label:name}]}>
+  <section class="tournament-directory">
+    <h1>{heading}</h1>
+    <p>{description}</p>
+    <h2>歴代大会</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th scope="col">大会年</th><th scope="col">開催国・地域</th><th scope="col" class="count">参加国数</th><th scope="col">優勝国</th></tr></thead>
+        <tbody>
+          {rows.map(row => <tr><th scope="row"><a href={row.href}>{row.year} ›</a></th><td>{row.host}</td><td class="count">{row.participantCount || "—"}</td><td>{row.championHref ? <a href={row.championHref}>{row.champion}</a> : row.champion}</td></tr>)}
+        </tbody>
+      </table>
+    </div>
+    <p class="note">※ WFAに大会別ポータルを掲載している大会を表示しています。</p>
+    {competition === "EURO" && <p class="note">※ EURO2020は2021年開催。</p>}
+  </section>
+</BaseLayout>
+<style>
+  .tournament-directory { width:100%; min-width:0; }
+  p { font-size:14px; line-height:1.7; }
+  h2 { font-size:18px; border-left:4px solid var(--theme-color); padding-left:10px; margin:20px 0 10px; }
+  .table-wrap { overflow-x:auto; }
+  table { width:100%; border-collapse:collapse; font-size:14px; }
+  th,td { border:1px solid #d9d9d9; padding:12px 10px; text-align:left; }
+  thead th { background:var(--theme-color); color:white; }
+  tbody tr:nth-child(even) { background:#f7f7f7; }
+  .count { text-align:center; white-space:nowrap; width:16%; }
+  tbody th { width:20%; white-space:nowrap; }
+  a,a:visited { color:var(--theme-color); text-decoration:underline; }
+  a:hover { text-decoration:none; }
+  .note { font-size:12px; color:#666; }
+  @media(max-width:600px) { th,td { padding:10px 7px; } table { font-size:13px; } }
+</style>

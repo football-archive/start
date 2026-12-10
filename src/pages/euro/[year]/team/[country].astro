@@ -81,10 +81,13 @@ const rows = applyTournamentGA(
   countryName,
 );
 // EURO：最終メンバーをハイライト
-const hasMixedRoster = rowsAll.some((r) => String(r.notes ?? "").includes("最終メンバー")) &&
+const hasMixedRoster =
+  rowsAll.some((r) => String(r.notes ?? "").includes("最終メンバー")) &&
   rowsAll.some((r) => !String(r.notes ?? "").includes("最終メンバー"));
 const rowHighlightClass = (r: any) =>
-  hasMixedRoster && String(r.notes ?? "").includes("最終メンバー") ? "row-highlight" : "";
+  hasMixedRoster && String(r.notes ?? "").includes("最終メンバー")
+    ? "row-highlight"
+    : "";
 const showTournamentStats =
   ["1996", "2000", "2004", "2008", "2012", "2016", "2020", "2024"].includes(
     year,
@@ -388,6 +391,75 @@ const topHref = `/euro/${year}/`;
       背番号・ポジション・当時の所属クラブ・代表デビュー・大会成績を一覧で確認できます。
     </p>
 
+    <div class="euro-team-related" aria-label="関連国・大会への導線">
+      {
+        ownGroup && (
+          <section class="euro-team-related-section">
+            <h2>🔎 同グループ</h2>
+            <div class="euro-team-pills">
+              <a
+                class="euro-team-pill"
+                href={`${topHref}?group=${encodeURIComponent(ownGroup)}#teams`}
+              >
+                🔠 グループ {ownGroup}
+              </a>
+              {sameGroup.map((g) =>
+                relatedTeamHref(g.route) && !g.placeholder ? (
+                  <a class="euro-team-pill" href={relatedTeamHref(g.route)}>
+                    {g.name}
+                  </a>
+                ) : (
+                  <span class="euro-team-pill is-muted">{g.name}</span>
+                ),
+              )}
+            </div>
+          </section>
+        )
+      }
+      {
+        groupLetters.length > 0 && (
+          <section class="euro-team-related-section">
+            <h2>🔎 他グループ</h2>
+            <div class="euro-team-pills">
+              {groupLetters.map((g) => (
+                <a
+                  class={`euro-team-pill ${g === ownGroup ? "is-active" : ""}`}
+                  href={`${topHref}?group=${encodeURIComponent(g)}#teams`}
+                >
+                  {g}
+                </a>
+              ))}
+            </div>
+          </section>
+        )
+      }
+      {
+        otherEditions.length > 1 && (
+          <section class="euro-team-related-section">
+            <h2>🔎 出場大会</h2>
+            <div class="euro-team-pills">
+              {otherEditions.map((ed) => (
+                <a
+                  class={`euro-team-pill ${ed === year ? "is-active" : ""}`}
+                  href={teamUrl({
+                    tournament: "euro",
+                    year: ed as any,
+                    country: countryName,
+                  })}
+                >
+                  {ed}
+                </a>
+              ))}
+            </div>
+          </section>
+        )
+      }
+      <nav class="euro-team-links" aria-label="関連ページ">
+        <a href={topHref}>👉EURO{year}大会ポータル</a>
+        {ntHubHref && <a href={ntHubHref}>👉{countryName}代表ポータル</a>}
+      </nav>
+    </div>
+
     {
       hasNewerSnapshot && ntHubHref && (
         <div class="euro-latest-guide">
@@ -396,6 +468,7 @@ const topHref = `/euro/${year}/`;
         </div>
       )
     }
+
     {
       editionMaxSnapshot && (
         <p class="euro-team-updated">
@@ -547,74 +620,7 @@ const topHref = `/euro/${year}/`;
         </section>
       )
     }
-    <div class="euro-team-related" aria-label="関連国・大会への導線">
-      {
-        ownGroup && (
-          <section class="euro-team-related-section">
-            <h2>🔎 同グループ</h2>
-            <div class="euro-team-pills">
-              <a
-                class="euro-team-pill"
-                href={`${topHref}?group=${encodeURIComponent(ownGroup)}#teams`}
-              >
-                🔠 グループ {ownGroup}
-              </a>
-              {sameGroup.map((g) =>
-                relatedTeamHref(g.route) && !g.placeholder ? (
-                  <a class="euro-team-pill" href={relatedTeamHref(g.route)}>
-                    {g.name}
-                  </a>
-                ) : (
-                  <span class="euro-team-pill is-muted">{g.name}</span>
-                ),
-              )}
-            </div>
-          </section>
-        )
-      }
-      {
-        groupLetters.length > 0 && (
-          <section class="euro-team-related-section">
-            <h2>🔎 他グループ</h2>
-            <div class="euro-team-pills">
-              {groupLetters.map((g) => (
-                <a
-                  class={`euro-team-pill ${g === ownGroup ? "is-active" : ""}`}
-                  href={`${topHref}?group=${encodeURIComponent(g)}#teams`}
-                >
-                  {g}
-                </a>
-              ))}
-            </div>
-          </section>
-        )
-      }
-      {
-        otherEditions.length > 1 && (
-          <section class="euro-team-related-section">
-            <h2>🔎 出場大会</h2>
-            <div class="euro-team-pills">
-              {otherEditions.map((ed) => (
-                <a
-                  class={`euro-team-pill ${ed === year ? "is-active" : ""}`}
-                  href={teamUrl({
-                    tournament: "euro",
-                    year: ed as any,
-                    country: countryName,
-                  })}
-                >
-                  {ed}
-                </a>
-              ))}
-            </div>
-          </section>
-        )
-      }
-      <nav class="euro-team-links" aria-label="関連ページ">
-        <a href={topHref}>👉EURO{year}大会ポータル</a>
-        {ntHubHref && <a href={ntHubHref}>👉{countryName}代表ポータル</a>}
-      </nav>
-    </div>
+
     <section id="roster" aria-label={`${countryName}代表メンバー一覧`}>
       <h2>👕 代表メンバー・背番号一覧</h2>
       <RosterView {rows} {columns} rowClass={rowHighlightClass} />

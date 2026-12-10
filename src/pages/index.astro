@@ -9,12 +9,8 @@ import { loadClubMaster } from "../lib/clubMaster";
 import { loadUpdates } from "../lib/updates";
 import {
   clubsListUrl,
-  tournamentTopUrl,
   DEFAULTS,
   competitionSeasonUrl,
-  competitionClubsUrl,
-  teamsListUrl,
-  teamUrl,
 } from "../lib/urls";
 import {
   getEuropeanSeasons,
@@ -78,11 +74,11 @@ const groupUpdatesByDate = (rows: any[]) =>
 // 全体21件ではなく、代表・クラブそれぞれの表示枠を確保する。
 const ntUpdates = updatesAll
   .filter((u: any) => normalizeUpdateCategory(u.category) === "nt")
-  .slice(0, 20);
+  .slice(0, 9);
 
 const clubUpdates = updatesAll
   .filter((u: any) => normalizeUpdateCategory(u.category) === "club")
-  .slice(0, 30);
+  .slice(0, 11);
 
 const groupedNtUpdates = groupUpdatesByDate(ntUpdates);
 const groupedClubUpdates = groupUpdatesByDate(clubUpdates);
@@ -102,16 +98,6 @@ const callupsWc = callupsAll.filter(
   (r: any) => r.competition === "WC" && String(r.edition) === wcYear,
 );
 
-const japanHref = teamUrl({
-  tournament: "wc",
-  year: wcYear,
-  country: "日本",
-});
-const japanNames = new Set(["日本", "日本代表", "Japan"]);
-const callupsJapan = callupsWc.filter((r: any) =>
-  japanNames.has(String(r.country ?? "").trim()),
-);
-const japanUpdatedAt = ymdToJa(maxYmd(callupsJapan, "snapshot_date"));
 
 const wcUpdatedAt = ymdToJa(maxYmd(callupsWc, "snapshot_date"));
 
@@ -132,7 +118,7 @@ const leagueShortcuts = [
   { label: "ブンデスリーガ", league: "bundesliga" },
   { label: "セリエA", league: "serie-a" },
   { label: "リーグ・アン", league: "ligue-1" },
-  // { label: "エールディヴィジ", league: "eredivisie" },
+  { label: "エールディヴィジ", league: "eredivisie" },
 ];
 
 // ✅ is_publicの型ブレ吸収
@@ -340,13 +326,15 @@ const transfersAll = loadTransfers();
 const transfersUpdatedAt = ymdToJa(maxYmd(transfersAll, "date_iso"));
 
 // WC Top（リンクに必要な場合用。現状 index では未使用でもOK）
-const wcTopHref = tournamentTopUrl({
-  tournament: DEFAULTS.currentWcTournament,
-  year: DEFAULTS.currentWcYear,
-});
+
 
 // いったん準備できた大会の入口
-const wcPastEditions = ["2022", "2018", "2014", "2010", "2006", "2002"];
+const wcPastEditions = ["2026", "2022", "2018", "2014", "2010", "2006", "2002", "1998"];
+const europeanCards = [
+  { key: "ucl", label: "UEFAチャンピオンズリーグ（CL）", season: uclSeason, href: uclHref, count: uclClubCount, updated: uclUpdatedAt },
+  { key: "uel", label: "UEFAヨーロッパリーグ（EL）", season: uelSeason, href: `/uel/${encodeURIComponent(uelSeason)}/`, count: uelRows.length, updated: uelUpdatedAt },
+  { key: "ecl", label: "UEFAカンファレンスリーグ（ECL）", season: eclSeason, href: `/ecl/${encodeURIComponent(eclSeason)}/`, count: eclRows.length, updated: eclUpdatedAt },
+];
 ---
 
 <BaseLayout
@@ -394,59 +382,6 @@ const wcPastEditions = ["2022", "2018", "2014", "2010", "2006", "2002"];
       text-underline-offset: 3px;
     }
 
-
-    /* 2列×3行（PC） */
-    .grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 12px;
-      margin-top: 12px;
-    }
-    @media (min-width: 760px) {
-      .grid {
-        grid-template-columns: 1fr 1fr;
-        grid-template-rows: auto auto auto;
-        column-gap: 12px;
-        row-gap: 12px;
-        align-items: stretch;
-      }
-      .grid-nt-main {
-        grid-column: 1;
-        grid-row: 1;
-      }
-      .grid-club-main {
-        grid-column: 2;
-        grid-row: 1;
-      }
-      .grid-nt-sub1 {
-        grid-column: 1;
-        grid-row: 2;
-      }
-      .grid-club-sub1 {
-        grid-column: 2;
-        grid-row: 2;
-      }
-      .grid-nt-sub2 {
-        grid-column: 1;
-        grid-row: 3;
-      }
-      .grid-club-sub2 {
-        grid-column: 2;
-        grid-row: 3;
-      }
-    }
-
-    /* ==========================
-       Common UI
-    ========================== */
-    .date-red {
-      color: var(--date-red);
-      font-weight: 700;
-    }
-
-    /* ==========================
-   Updates
-========================== */
 
     .updates {
       margin-top: 10px;
@@ -620,758 +555,48 @@ const wcPastEditions = ["2022", "2018", "2014", "2010", "2006", "2002"];
       }
     }
 
-    .quick-title {
-      margin: 0;
-      font-size: 13px;
-      color: var(--muted);
-    }
-
-    .pills {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-    .pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 7px 10px;
-      border-radius: 999px;
-      border: 1px solid var(--border);
-      background: #fff;
-      color: #111;
-      text-decoration: none;
-      font-size: 13px;
-      line-height: 1;
-      transition:
-        transform 0.06s ease,
-        box-shadow 0.06s ease;
-    }
-    .pill:hover {
-      transform: translateY(-1px);
-      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.06);
-    }
-    .pill .dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 999px;
-      background: #111;
-      opacity: 0.35;
-    }
-
-    .see-now {
-      font-size: 13px;
-      color: #111;
-      text-decoration: none;
-      white-space: nowrap;
-    }
-    .see-now:hover {
-      text-decoration: underline;
-    }
-
-    .badge {
-      font-size: 12px;
-      color: #222;
-      border: 1px solid var(--border);
-      padding: 3px 8px;
-      border-radius: 999px;
-      background: #fff;
-      white-space: nowrap;
-    }
-
-    /* ==========================
-       Cards (main)
-    ========================== */
-    .card {
-      background: var(--theme-soft-bg);
-      border: 2px solid var(--theme-soft-border);
-      border-radius: 14px;
-      padding: 16px;
-      color: inherit;
-      display: block;
-      transition:
-        transform 0.06s ease,
-        box-shadow 0.06s ease;
-      cursor: default;
-    }
-    .card:hover {
-      transform: translateY(-1px);
-      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.06);
-    }
-
-    .card-title {
-      display: flex;
-      align-items: baseline;
-      justify-content: space-between;
-      gap: 10px;
-      margin: 0 0 6px;
-      flex-wrap: wrap;
-    }
-
-    /* ✅ タイトル統一（WC/クラブ/サブすべて 18px） */
-    body.page-home .card h2,
-    body.page-home .subcard-title {
-      font-size: 18px;
-      font-weight: 800;
-      margin: 0 0 8px;
-      line-height: 1.25;
-    }
-
-    .card-desc {
-      margin: 0;
-      color: #555;
-      line-height: 1.6;
-    }
-    .card-meta {
-      margin-top: 10px;
-      color: var(--muted);
-      font-size: 12px;
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-    /* “線の下に余白”が欲しければ、線の次のブロックにmargin-topを付ける */
-    .card-portal .portal-links,
-    .card-club .card-shortcuts {
-      margin-top: 12px;
-    }
-    .card-shortcuts {
-      border-top: none;
-      padding-top: 0;
-    }
-    .shortcut-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      margin: 0 0 10px;
-      flex-wrap: wrap;
-    }
-
-    /* ==========================
-       カード上部高さ統一
-    ========================== */
-    .card-head {
-      min-height: 72px; /* ←ここで高さ統一 */
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-    }
-
-    /* 行間を揃える */
-    .card-head p {
-      margin: 0;
-      line-height: 1.45;
-    }
-
-    /* meta 行も揃える */
-    .card-head .card-meta {
-      margin-top: 6px;
-    }
-
-    /* ==========================
-       WC portal (dark face)
-    ========================== */
-    .card-portal {
-      color: #fff;
-      border-color: color-mix(in srgb, var(--theme-color) 70%, #111);
-      background: linear-gradient(
-        135deg,
-        color-mix(in srgb, var(--theme-color) 85%, #000),
-        color-mix(in srgb, var(--theme-color) 75%, #ffffff)
-      );
-      border-radius: 14px;
-      padding: 16px;
-    }
-    .card-portal h2 {
-      margin: 0 0 12px;
-      font-size: 1.3rem; /* 見出しの存在感だけはWCポータル特別 */
-    }
-
-    /* タイトル下の余白を統一（ここが効く） */
-    .page-home .card-h2 {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      margin: 0 0 4px; /* ←ここが“空きすぎ”の本丸 */
-    }
-
-    .page-home .card-ico {
-      display: inline-flex;
-      width: 22px;
-      justify-content: center;
-    }
-
-    /* ==========================
-       カード上部高さ（カード別に統一）
-    ========================== */
-    .card-head {
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-    }
-    .card-portal .card-head {
-      min-height: 72px;
-    }
-    .card-club .card-head {
-      min-height: 76px;
-    } /* まずは同値で揃える */
-
-    /* 行間を揃える */
-    .card-head p {
-      margin: 0;
-      line-height: 1.45;
-    }
-    .card-head .card-meta {
-      margin-top: 6px;
-    }
-
-    /* 区切り線は card-sep 1本に統一 */
-    .card-sep {
-      margin-top: 8px;
-      border-top: 1px dashed var(--border);
-    }
-
-    /* WC内のmetaは白寄せ（※線は持たせない） */
-    .card-portal .card-meta {
-      color: rgba(255, 255, 255, 0.88);
-      padding-bottom: 0;
-      margin-bottom: 0;
-      border: none;
-    }
-    .card-portal .card-meta .date-red {
-      color: #ffd400;
-      font-weight: 800;
-    }
-
-    .card-portal .card-meta .date-red {
-      color: #ffd400; /* WCの中では赤より黄が視認性高い */
-      font-weight: 800;
-    }
-
-    .card-portal .card-meta .badge {
-      background: rgba(255, 255, 255, 0.12);
-      color: rgba(255, 255, 255, 0.92);
-      border-color: rgba(255, 255, 255, 0.25);
-    }
-
-    .portal-links {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    .portal-sub-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-    }
-
-    .portal-sub {
-      width: 100%;
-      text-align: center;
-    }
-
-    .portal-btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      border-radius: 999px;
-      text-decoration: none;
-      transition:
-        transform 0.08s ease,
-        background 0.15s ease,
-        box-shadow 0.15s ease,
-        opacity 0.15s ease;
-    }
-
-    .portal-btn:hover {
-      transform: translateY(-1px);
-    }
-
-    .portal-main {
-      background: #fff;
-      color: #111;
-      font-weight: 800;
-      font-size: 15px;
-      line-height: 1.2;
-      padding: 10px 14px;
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
-    }
-
-    .portal-main:hover {
-      background: rgba(255, 255, 255, 0.92);
-    }
-
-    .portal-sub {
-      background: rgba(255, 255, 255, 0.14);
-      color: #fff;
-      font-weight: 700;
-      font-size: 12px;
-      line-height: 1.2;
-      padding: 6px 8px;
-      opacity: 0.95;
-      width: 100%;
-      text-align: center;
-    }
-
-    .portal-sub:hover {
-      background: rgba(255, 255, 255, 0.24);
-    }
-
-    @media (max-width: 768px) {
-      .grid-nt-main .wc-past-links,
-      .grid-nt-main > .legend-btn {
-        display: none;
-      }
-
-      .wc-mobile-more {
-        display: block;
-        margin-top: 8px;
-        font-size: 13px;
-      }
-
-      .wc-mobile-more a {
-        color: rgba(255, 255, 255, 0.85);
-        font-size: 12px;
-      }
-    }
-
-    /* ==========================
-       Subcards
-    ========================== */
-    .subcard {
-      background: var(--theme-soft-bg);
-      border: 1px solid var(--theme-soft-border);
-      border-radius: 14px;
-      padding: 16px;
-
-      /* サブカードは少し濃い目に（差が出るように） */
-      --theme-soft-bg: color-mix(in srgb, var(--theme-color) 28%, #ffffff);
-      --theme-soft-border: color-mix(
-        in srgb,
-        var(--theme-color) 48%,
-        var(--border)
-      );
-    }
-
-    /* ✅ タイトルは h3 + a で統一（下線は必要なので標準でON） */
-    .subcard-title a {
-      color: inherit;
-      text-decoration: underline;
-      text-underline-offset: 2px;
-    }
-
-    /* 補助文 */
-    .ucl-sub,
-    .jp-sub,
-    .transfer-sub,
-    .euro-sub {
-      margin-top: 6px;
-      margin-bottom: 8px;
-      font-size: 12px;
-      line-height: 1.5;
-      color: var(--muted);
-    }
-
-    /* EURO（リンク無し）も同じ見た目にするため、タイトル用クラスを廃止して subcard-title に寄せる */
-    /* ※HTML側で subcard-title の中身を単なるテキストにしてOK */
-
-    /* ==========================
-       Dark subcards (UCL / Japan)
-    ========================== */
-    .subcard.theme-ucl,
-    .subcard.theme-japan {
-      color: #fff;
-      border-color: rgba(0, 0, 0, 0.25);
-      /* もう一段濃く */
-      --theme-soft-bg: color-mix(in srgb, var(--theme-color) 70%, #ffffff);
-      --theme-soft-border: color-mix(
-        in srgb,
-        var(--theme-color) 88%,
-        var(--border)
-      );
-    }
-    .subcard.theme-ucl .ucl-sub,
-    .subcard.theme-japan .jp-sub {
-      color: rgba(255, 255, 255, 0.85);
-    }
-    /* 濃色カード内リンクの下線色 */
-    .subcard.theme-ucl .subcard-title a,
-    .subcard.theme-japan .subcard-title a {
-      text-decoration-color: rgba(255, 255, 255, 0.75);
-    }
-    .subcard.theme-ucl .subcard-title a:hover,
-    .subcard.theme-japan .subcard-title a:hover {
-      text-decoration-color: #fff;
-    }
-
-    .european-card-stack { display: grid; gap: 12px; align-content: start; min-width: 0; }
-    .european-extra-card.theme-uel { background: #f5cba7; color: #713b10; }
-    .european-extra-card.theme-ecl { background: #c5e5d1; color: #14532d; }
-    .european-extra-card .ucl-sub { color: inherit; }
-
-    /* Footer */
-    .footer {
-      margin-top: 18px;
-      font-size: 12px;
-      font-weight: 600;
-      color: #111;
-    }
-
-    .jp-history {
-      margin-top: 10px;
-    }
-
-    .jp-history a {
-      display: inline-block;
-      padding: 6px 12px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.18);
-      font-weight: 700;
-      font-size: 13px;
-      text-decoration: none;
-      transition: 0.15s ease;
-    }
-
-    .jp-history a:hover {
-      background: rgba(255, 255, 255, 0.28);
-      transform: translateY(-1px);
-    }
-
-    .legend-btn {
-      display: block;
-      margin-top: 10px;
-      padding: 10px;
-      text-align: center;
-      font-weight: 700;
-      background: #ffd400;
-      color: #000;
-      border-radius: 8px;
-      text-decoration: none;
-    }
-
-    /* 日本カード内でも強豪国ボタンと同じ見た目にする（上書き優先） */
-    .jp-box .legend-btn {
-      background: #ffd400;
-      color: #111;
-      border: 1px solid rgba(0, 0, 0, 0.12);
-      text-decoration: none;
-    }
-
-    /* もし青カード側の a の padding / radius が崩すなら念のため固定 */
-    .jp-box .legend-btn {
-      background: #ffd400 !important;
-      color: #111 !important;
-
-      display: block;
-      text-align: center;
-
-      font-size: 16px; /* ← ここが重要 */
-      font-weight: 700; /* 太さ */
-      line-height: 1; /* 高さブレ防止 */
-
-      padding: 12px 16px; /* 強豪国と同じ体感サイズ */
-      border-radius: 10px;
-    }
-
-    /* 共通：アイコンの見た目 */
-    .card-ico {
-      display: inline-block;
-      margin-right: 6px;
-      font-size: 0.95em;
-      line-height: 1;
-      vertical-align: -0.08em;
-      opacity: 0.95;
-    }
-
-    /* 色分け（好みで調整OK） */
-    .ico-wc {
-      color: #d4af37;
-    } /* ゴールド */
-    .ico-jp {
-      color: #d11a2a;
-    } /* 日の丸レッド */
-    .ico-club {
-      color: #166534 !important;
-    }
-    .ico-ucl {
-      color: #eab308;
-    } /* ゴールド寄り */
-    .ico-euro {
-      color: #1f4ed8;
-    } /* EUブルー */
-    .ico-transfer {
-      color: #ea580c;
-    } /* オレンジ */
-
-    .card-ico {
-      font-family:
-        "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", sans-serif;
-    }
-
-    .theme-club .card-h2 .card-ico {
-      color: #166534 !important;
-    }
-
-    /* 👕だけは単色化しやすいフォントに寄せる（環境によっては効果あり） */
-    .ico-club {
-      font-family:
-        "Segoe UI Symbol", "Noto Sans Symbols2", "Arial Unicode MS", sans-serif !important;
-      color: #166534 !important;
-    }
-
-    .theme-wc {
-      background: linear-gradient(180deg, #9f1d2c 0%, #7f1622 100%);
-    }
-
-    .theme-club {
-      background: linear-gradient(180deg, #7fa293 0%, #5f8273 100%) !important;
-    }
-
-    .theme-japan {
-      background: linear-gradient(180deg, #4f6fa3 0%, #324f80 100%) !important;
-    }
-
-    .theme-ucl {
-      background: linear-gradient(180deg, #4c5b79 0%, #2f3e5a 100%) !important;
-    }
-
-    .theme-euro {
-      background: linear-gradient(180deg, #cfd5de 0%, #aeb7c4 100%) !important;
-    }
-
-    .transfer-box {
-      background: linear-gradient(180deg, #9fb8aa 0%, #7f9e90 100%);
-    }
-
-    .card,
-    .subcard {
-      position: relative;
-      overflow: hidden;
-      transition:
-        transform 120ms ease,
-        box-shadow 120ms ease;
-    }
-
-    .card:hover,
-    .subcard:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.15);
-    }
-
-    .card::before,
-    .subcard::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      pointer-events: none;
-      background: linear-gradient(
-        180deg,
-        rgba(255, 255, 255, 0.14) 0%,
-        rgba(255, 255, 255, 0.04) 38%,
-        rgba(0, 0, 0, 0.06) 100%
-      );
-    }
-
-    /* ✅ WCカード内：代表ポータル導線 */
-    .grid-nt-main .nt-portal-row {
-      margin-top: 8px;
-    }
-
-    .grid-nt-main .nt-portal-btn {
-      display: block;
-      text-decoration: none;
-      color: inherit;
-      border: 1px solid rgba(0, 0, 0, 0.14);
-      background: rgba(255, 255, 255, 0.12);
-      border-radius: 12px;
-      padding: 10px 12px;
-      font-size: 13px;
-      font-weight: 800;
-      line-height: 1.35;
-    }
-
-    .grid-nt-main .nt-portal-btn:hover {
-      border-color: color-mix(
-        in srgb,
-        var(--color-wc) 35%,
-        rgba(0, 0, 0, 0.14)
-      );
-      box-shadow: 0 10px 22px rgba(0, 0, 0, 0.1);
-    }
-
-    /* ✅ WCカード内：過去大会ミニ導線 */
-    .grid-nt-main .wc-past-links {
-      margin-top: 8px;
-      padding-top: 8px;
-      border-top: 1px dashed rgba(255, 255, 255, 0.35);
-    }
-
-    .grid-nt-main .wc-past-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      margin-bottom: 8px;
-      flex-wrap: wrap;
-    }
-
-    .grid-nt-main .wc-past-label {
-      font-size: 13px;
-      font-weight: 800;
-      color: rgba(255, 255, 255, 0.9);
-      letter-spacing: 0.02em;
-    }
-
-    .grid-nt-main .wc-past-note {
-      font-size: 11px;
-      color: rgba(255, 255, 255, 0.72);
-    }
-
-    .grid-nt-main .wc-past-pills {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .grid-nt-main .wc-past-pill {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      min-width: 64px;
-      padding: 8px 14px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.2);
-      border: 1px solid rgba(255, 255, 255, 0.26);
-      color: #fff;
-      text-decoration: none;
-      font-size: 13px;
-      font-weight: 800;
-      line-height: 1;
-      transition:
-        transform 0.06s ease,
-        background 0.12s ease,
-        box-shadow 0.12s ease;
-    }
-
-    .grid-nt-main .wc-past-pill:hover {
-      transform: translateY(-1px);
-      background: rgba(255, 255, 255, 0.24);
-      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
-    }
-
-    .jp-sub a {
-      color: #fff;
-      font-weight: 700;
-      text-decoration: underline;
-      text-underline-offset: 2px;
-    }
-
-    .jp-sub a:hover {
-      opacity: 0.9;
-    }
-
-    .jp-opponents {
-      margin-top: 10px;
-      font-size: 13px;
-      line-height: 1.65;
-    }
-
-    .jp-opponents-title {
-      font-weight: 700;
-      margin: 8px 0 6px;
-    }
-
-    .jp-opponents-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 4px;
-      align-items: center;
-      margin-top: 2px;
-    }
-
-    .jp-opponents-row.small {
-      font-size: 12px;
-    }
-
-    .jp-opponents-label {
-      font-weight: 700;
-      color: rgba(255, 255, 255, 0.9);
-      margin-right: 2px;
-    }
-
-    .jp-opponents .sep {
-      color: rgba(255, 255, 255, 0.45);
-      margin: 0 2px;
-    }
-
-    .jp-opponents .muted {
-      color: rgba(255, 255, 255, 0.82);
-      text-decoration: underline;
-      text-underline-offset: 2px;
-    }
-
-    .jp-opponents a {
-      color: #fff;
-      font-weight: 700;
-      text-decoration: underline;
-      text-underline-offset: 2px;
-    }
-
-    .jp-opponents a:hover {
-      opacity: 0.9;
-    }
-
-    .club-season-links {
-      margin-top: 10px;
-    }
-
-    .season-link-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px 12px;
-      margin-top: 4px;
-    }
-
-    .season-link {
-      font-size: 13px;
-      color: #111;
-      text-decoration: underline;
-      text-underline-offset: 3px;
-    }
-
-    .card-club .card-desc,
-    .card-club .quick-title {
-      color: rgba(17, 17, 17, 0.78);
-    }
-
-    .card-club .season-link {
-      color: #163a2b;
-      font-weight: 600;
-      text-decoration: underline;
-      text-underline-offset: 3px;
-    }
-
-    .card-club .season-link:hover {
-      color: #0f2a1f;
-    }
-
-    .card-club .see-now {
-      color: #163a2b;
-      font-weight: 700;
-    }
-
-    .card-club .see-now:hover {
-      color: #0f2a1f;
-    }
 
-    .card-club .club-season-links .quick-title {
-      color: #163a2b;
-      font-weight: 700;
+    .page-home .home-catalog { margin-top: 18px; }
+    .home-catalog > h2 { font-size: 19px; margin: 0 0 10px; }
+    .home-catalog-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 10px; }
+    .home-group { padding: 8px 12px; border-radius: 5px; background: var(--accent); color: white; font-weight: 800; text-align: center; }
+    .home-group-nt, .home-nt { --accent: var(--color-nt,#8b1a1a); }
+    .home-group-club, .home-club { --accent: var(--color-nav-club,#247b80); }
+    .home-wc { --accent: var(--color-wc,#7a1f2b); }
+    .home-euro, .home-afc { --accent: var(--color-continental,#50346b); }
+    .home-ucl { --accent: var(--color-ucl,#0a1f44); }
+    .home-uel { --accent: var(--color-uel,#e87516); --ink: #87400d; }
+    .home-ecl { --accent: var(--color-ecl,#15803d); --ink: #166534; }
+    .home-award { --accent: var(--color-awards,#c9a227); --ink: #73570b; }
+    .home-transfer { --accent: var(--color-nav-transfer,#b83280); }
+    .home-tile { min-width: 0; padding: 13px 14px; border: 1px solid color-mix(in srgb,var(--accent) 45%,white); border-top: 3px solid var(--accent); border-radius: 7px; background: color-mix(in srgb,var(--accent) 7%,white); color: #222; }
+    .home-tile h3 { margin: 0 0 6px; font-size: 17px; line-height: 1.4; color: var(--ink,var(--accent)); }
+    .home-tile p { margin: 5px 0; font-size: 13px; line-height: 1.5; color: #444; }
+    .home-tile a, .home-tile a:visited { color: var(--ink,var(--accent)); text-decoration: underline; text-underline-offset: 2px; }
+    .home-tile a:hover { text-decoration-thickness: 2px; }
+    .home-tile .home-main-link, .home-tile .home-main-link:visited { display: block; margin: 9px 0; padding: 8px; border-radius: 5px; background: var(--accent); color: white; text-align: center; font-weight: 700; text-decoration: none; }
+    .home-links { display: flex; flex-wrap: wrap; gap: 6px 12px; margin-top: 8px; font-size: 13px; }
+    .home-tile .home-year, .home-tile .home-year:visited { display: inline-block; padding: 5px 9px; border: 1px solid var(--accent); border-radius: 4px; background: white; font-weight: 700; }
+    .home-meta { font-size: 12px !important; }
+    .home-meta .date-red { color: #b91c1c; font-weight: 700; }
+    .home-footer { margin: 18px 0 0; font-size: 12px; color: #555; }
+    @media(min-width:760px) {
+      .home-group-nt { grid-area: 1 / 1; } .home-group-club { grid-area: 1 / 2; }
+      .home-nt { grid-area: 2 / 1; } .home-club { grid-area: 2 / 2; }
+      .home-wc { grid-area: 3 / 1; } .home-ucl { grid-area: 3 / 2; }
+      .home-euro { grid-area: 4 / 1; } .home-uel { grid-area: 4 / 2; }
+      .home-afc { grid-area: 5 / 1; } .home-ecl { grid-area: 5 / 2; }
+      .home-award { grid-area: 6 / 1; } .home-transfer { grid-area: 6 / 2; }
+    }
+    @media(max-width:759px) {
+      .home-catalog-grid { grid-template-columns: minmax(0,1fr); }
+      .home-group-club { grid-row: 6; }
+      .home-group-nt { grid-row: 1; }
+      .home-nt { grid-row: 2; } .home-wc { grid-row: 3; } .home-euro { grid-row: 4; } .home-afc { grid-row: 5; }
+      .home-club { grid-row: 7; } .home-ucl { grid-row: 8; } .home-uel { grid-row: 9; } .home-ecl { grid-row: 10; } .home-transfer { grid-row: 11; } .home-award { grid-row: 12; }
+      .home-tile { padding: 11px 12px; } .home-tile h3 { font-size: 16px; }
     }
   </style>
-
   <div class="container">
       <p class="subtitle">
         海外サッカーの現在と歴史をつなぐデータベースサイトです。<br />
@@ -1473,362 +698,67 @@ const wcPastEditions = ["2022", "2018", "2014", "2010", "2006", "2002"];
       }
     </section>
 
-    <div class="hero">
-
-
-        <div class="grid">
-          <!-- 🏆 WCポータルカード -->
-          <div class="card card-portal theme-wc grid-nt-main">
-            <h2 class="card-h2">
-              <span class="card-ico ico-wc" aria-hidden="true">🏆</span>
-              FIFAワールドカップ2026
-            </h2>
-            <div class="card-head">
-              <p class="wc-desc">
-                代表チームの最新メンバー、スケジュールはコチラから。
-              </p>
-              <div class="card-meta">
-                <span
-                  >代表更新：<span class="date-red">{wcUpdatedAt}</span></span
-                >
-                <span>出場：{wcTeamCount}カ国 / {wcPlayerCount}選手</span>
-              </div>
-            </div>
-            <div class="card-sep" aria-hidden="true"></div>
-
-            <div class="portal-links">
-              <a href={wcTopHref} class="portal-btn portal-main"
-                >出場国・代表メンバー一覧</a
-              >
-              <a href={`${wcTopHref}#schedule`} class="portal-btn portal-main"
-                >試合日程・結果</a
-              >
-
-              <div class="portal-sub-grid">
-                <a href={`${wcTopHref}#groups`} class="portal-btn portal-sub"
-                  >グループリーグ勝敗表</a
-                >
-                <a href={`${wcTopHref}#rankings`} class="portal-btn portal-sub"
-                  >得点・アシストランキング</a
-                >
-                <a href={`${wcTopHref}#awards`} class="portal-btn portal-sub"
-                  >表彰</a
-                >
-              </div>
-            </div>
-
-            <!-- ✅ 追加：代表ポータル導線（チーム軸の入口） -->
-            <div class="nt-portal-row">
-              <!--
-              <a class="nt-portal-btn" href="/nt">
-                強豪国・日本代表・各国あゆみを見る
-              </a>
-              -->
-            </div>
-
-            <!-- ✅ 追加：過去大会ミニ導線 -->
-            <div class="wc-past-links">
-              <div class="wc-past-head">
-                <div class="wc-past-label">過去大会</div>
-                <div class="wc-past-note">大会ページを見る</div>
-              </div>
-
-              <div class="wc-past-pills">
-                {
-                  wcPastEditions.map((edition) => (
-                    <a
-                      class="wc-past-pill"
-                      href={tournamentTopUrl({
-                        tournament: "wc",
-                        year: edition,
-                      })}
-                    >
-                      {edition}
-                    </a>
-                  ))
-                }
-              </div>
-            </div>
-
-            <a class="legend-btn" href="/nt/wc/legends/">
-              強豪国代表　W杯のあゆみ（歴代代表メンバー）
-            </a>
-          </div>
-
-          <!-- row1 col2: CLUB main -->
-          <div class="card card-club theme-club grid-club-main">
-            <h2 class="card-h2">
-              <span class="card-ico ico-club" aria-hidden="true">👕</span>
-              2026-27 主要クラブ 登録メンバー(スカッド)
-            </h2>
-            <div class="card-head">
-              <p class="card-desc">
-                最新シーズンの登録選手を、クラブ別・リーグ別に。
-              </p>
-              <div class="card-meta">
-                <span
-                  >順位表更新：<span class="date-red">{updatedAtClub}</span
-                  ></span
-                >
-                <span>
-                  クラブ：{clubsLeagueCount}リーグ / {clubsClubCount}クラブ / {
-                    clubsPlayerCount
-                  }選手
-                </span>
-              </div>
-            </div>
-            <div class="card-sep" aria-hidden="true"></div>
-
-            <div class="card-shortcuts">
-              <div class="shortcut-head">
-                <p class="quick-title">⚡ショートカット：主要リーグから探す</p>
-                <a class="see-now" href={clubsListUrl()}>クラブ一覧へ →</a>
-              </div>
-
-              <div class="pills">
-                {
-                  leagueShortcutsVisible.map((x) => (
-                    <a
-                      class="pill"
-                      href={leagueHref(x.league)}
-                      aria-label={`${x.label} のクラブ一覧へ`}
-                    >
-                      <span class="dot" aria-hidden="true" />
-                      {x.label}
-                    </a>
-                  ))
-                }
-                <a
-                  class="pill"
-                  href={clubsListUrl()}
-                  aria-label="全リーグのクラブ一覧へ"
-                >
-                  <span class="dot" aria-hidden="true"></span>
-                  全リーグ
-                </a>
-              </div>
-              {/* ▼ 最新シーズン順位表 導線 */}
-              <div class="club-season-links">
-                <p class="quick-title">📊最新シーズン順位表：</p>
-                <div class="season-link-row">
-                  {
-                    leagueShortcutsVisible.map((x) => (
-                      <a
-                        href={`/clubs/${x.league}/${DEFAULTS.currentClubSeason}/`}
-                        class="season-link"
-                      >
-                        {x.label}
-                      </a>
-                    ))
-                  }
-                </div>
-              </div>
-
-              <a class="legend-btn" href="/clubs/history/">
-                欧州強豪クラブのあゆみ（歴代メンバー）
-              </a>
-            </div>
-          </div>
-
-          <!-- row2 col1: Japan -->
-          <div class="subcard jp-box theme-japan grid-nt-sub1">
-            <h3 class="subcard-title">
-              <a href={japanHref}>
-                <span class="card-ico ico-jp" aria-hidden="true">🔴</span>
-                SAMURAI BLUE（日本代表）
-              </a>
-            </h3>
-
-            <div class="jp-sub">
-              <a href="/wc/2026/team/日本/">日本代表メンバー一覧</a><br />
-              更新：<span class="date-red">{japanUpdatedAt}</span>
-            </div>
-
-            <div class="jp-opponents">
-              <div class="jp-opponents-title">🔥 今後の対戦予定</div>
-
-              <div class="jp-opponents-row">
-                <span class="jp-opponents-label">3月：</span>
-                <a
-                  href={teamUrl({
-                    tournament: "wc",
-                    year: "2026",
-                    country: "スコットランド",
-                  })}
-                  title="スコットランド代表メンバー一覧"
-                >
-                  スコットランド
-                </a>
-                <span class="sep">｜</span>
-                <a
-                  href={teamUrl({
-                    tournament: "wc",
-                    year: "2026",
-                    country: "イングランド",
-                  })}
-                  title="イングランド代表メンバー一覧"
-                >
-                  イングランド
-                </a>
-                <span class="sep">｜</span>
-                <span class="jp-opponents-label">5月：</span>
-                <a
-                  href={teamUrl({
-                    tournament: "wc",
-                    year: "2026",
-                    country: "アイスランド",
-                  })}
-                  title="アイスランド代表メンバー一覧"
-                >
-                  アイスランド
-                </a>
-              </div>
-
-              <div class="jp-opponents-row">
-                <span class="jp-opponents-label">W杯GL：</span>
-                <a
-                  href={teamUrl({
-                    tournament: "wc",
-                    year: "2026",
-                    country: "オランダ",
-                  })}
-                  title="オランダ代表メンバー一覧"
-                >
-                  オランダ
-                </a>
-                <span class="sep">｜</span>
-                <a
-                  href={teamUrl({
-                    tournament: "wc",
-                    year: "2026",
-                    country: "チュニジア",
-                  })}
-                  title="チュニジア代表メンバー一覧"
-                >
-                  チュニジア
-                </a>
-                <span class="sep">｜</span>
-                <a
-                  href={teamUrl({
-                    tournament: "wc",
-                    year: "2026",
-                    country: "スウェーデン",
-                  })}
-                  title="スウェーデン"
-                >
-                  スウェーデン
-                </a>
-              </div>
-
-              <div class="jp-opponents-row small">
-                <!--
-                <a
-                  href="/wc/2026/team/ポーランド"
-                  title="ポーランド代表メンバー一覧"
-                >
-                  ポーランド
-                </a>
-                <span class="sep">｜</span>
-                <a
-                  href="/wc/2026/team/スウェーデン"
-                  title="スウェーデン代表メンバー一覧"
-                >
-                  スウェーデン
-                </a>
-                <span class="sep">｜</span>
-                <a
-                  href="/wc/2026/team/ウクライナ"
-                  title="ウクライナ代表メンバー一覧"
-                >
-                  ウクライナ
-                </a>
-                <span class="sep">｜</span>
-                <a
-                  href="/wc/2026/team/アルバニア"
-                  title="アルバニア代表メンバー一覧"
-                >
-                  アルバニア
-                </a>
-                -->
-              </div>
-            </div>
-
-            <!-- ★追加：歴代WC導線 -->
-            <div class="jp-history">
-              <a class="legend-btn" href="/nt/japan/wc/"
-                >日本代表　W杯のあゆみ（歴代代表メンバー）</a
-              >
-            </div>
-          </div>
-
-          <!-- UEFA 3大会 -->
-          <div class="grid-club-sub1 european-card-stack">
-<div class="subcard ucl-box theme-ucl">
-            <h3 class="subcard-title">
-              <a href={uclHref}>
-                <span class="card-ico ico-ucl" aria-hidden="true">👑</span>
-                UEFAチャンピオンズリーグ(CL) {uclSeason}
-              </a>
-            </h3>
-            <div class="ucl-sub">
-              出場クラブ・組み合わせ・順位表・日程結果<br />
-              更新：<span class="date-red">{uclUpdatedAt}</span>　参加：{
-                uclClubCount
-              }クラブ
-            </div>
-          </div>
-            { uelSeason && (
-              <div class="subcard theme-uel european-extra-card">
-                <h3 class="subcard-title"><a href={`/uel/${encodeURIComponent(uelSeason)}/`}>🏆 UEFAヨーロッパリーグ(EL) {uelSeason}</a></h3>
-                <div class="ucl-sub">出場クラブ・組み合わせ・順位表・日程結果<br />更新：<span class="date-red">{uelUpdatedAt}</span>　参加：{uelRows.length}クラブ</div>
-              </div>
-            ) }
-            { eclSeason && (
-              <div class="subcard theme-ecl european-extra-card">
-                <h3 class="subcard-title"><a href={`/ecl/${encodeURIComponent(eclSeason)}/`}>🏆 UEFAカンファレンスリーグ(ECL) {eclSeason}</a></h3>
-                <div class="ucl-sub">出場クラブ・組み合わせ・順位表・日程結果<br />更新：<span class="date-red">{eclUpdatedAt}</span>　参加：{eclRows.length}クラブ</div>
-              </div>
-            ) }
-          </div>
-
-          <div class="subcard award-box theme-award grid-nt-sub2">
-            <h3 class="subcard-title">
-              <a href="/awards/ballon-dor/">
-                <span class="card-ico" aria-hidden="true">🏆</span>
-                バロンドール｜歴代受賞者・候補者
-              </a>
-            </h3>
-
-            <div class="award-sub">歴代受賞者・候補者を年別に一覧で掲載</div>
-          </div>
-
-          <!-- row3 col2: Transfers -->
-          <div class="subcard transfer-box theme-club grid-club-sub2">
-            <h3 class="subcard-title">
-              <a href="/transfers/">
-                <span class="card-ico ico-transfer" aria-hidden="true">🔁</span>
-                2026-27冬 主な移籍一覧
-              </a>
-            </h3>
-            <div class="transfer-sub">
-              夏の主要選手の移籍はコチラから一覧で！<br />
-              更新：<span class="date-red">{transfersUpdatedAt}</span>
-            </div>
-          </div>
-        </div>
-
-        <div class="footer">
-          ※ 各更新日は、代表・クラブそれぞれの最新データ反映日を示しています。
-        </div>
-
-        <div
-          style="margin-top:28px; text-align:center; font-size:13px; color:#666;"
-        >
-          <a href="/about/"
-            >World Football Archive について（このサイトの概要）</a
-          >
-        </div>
-      </p>
+    <section class="home-catalog" aria-label="コンテンツ一覧">
+      <h2>⚽ コンテンツ一覧</h2>
+      <div class="home-catalog-grid">
+        <div class="home-group home-group-nt">各国代表</div>
+        <div class="home-group home-group-club">海外クラブ</div>
+        <article class="home-tile home-nt">
+          <h3><a href="/nt/">🌍 各国代表・代表ウィーク</a></h3>
+          <p>最新招集メンバー・背番号・代表活動履歴</p>
+          <a class="home-main-link" href="/nt/">各国代表一覧へ</a>
+          <div class="home-links"><a href="/iw/">代表ウィーク</a><a href="/nt/japan/">日本代表</a><a href="/nt/fifa-ranking/">FIFAランキング</a></div>
+        </article>
+        <article class="home-tile home-club">
+          <h3><a href={clubsListUrl()}>👕 各国リーグ・クラブ</a></h3>
+          <p class="home-meta">{clubsLeagueCount}リーグ / {clubsClubCount}クラブ / {clubsPlayerCount}選手</p>
+          <a class="home-main-link" href={clubsListUrl()}>海外クラブ一覧へ</a>
+          <div class="home-links">{leagueShortcutsVisible.map(x => <a href={leagueHref(x.league)}>{x.label}</a>)}</div>
+          <p class="home-meta">順位表更新：<span class="date-red">{updatedAtClub}</span></p>
+          <div class="home-links">{leagueShortcutsVisible.map(x => <a href={`/clubs/${x.league}/${DEFAULTS.currentClubSeason}/`}>{x.label}順位表</a>)}</div>
+          <div class="home-links"><a href="/clubs/history/">欧州強豪クラブのあゆみ（歴代メンバー）</a></div>
+        </article>
+        <article class="home-tile home-wc">
+          <h3><a href="/wc/">🏆 FIFAワールドカップ</a></h3>
+          <p>歴代大会・代表メンバー・試合結果・大会成績</p>
+          <div class="home-links">{wcPastEditions.map(year => <a class="home-year" href={`/wc/${year}/`}>{year}</a>)}</div>
+          <p class="home-meta">{wcYear}年大会：掲載 {wcTeamCount}カ国 / {wcPlayerCount}選手　更新：<span class="date-red">{wcUpdatedAt}</span></p>
+          <div class="home-links"><a href="/wc/">大会一覧</a><a href="/nt/wc/legends/">強豪国代表のW杯のあゆみ</a><a href="/nt/japan/wc/">日本代表のW杯のあゆみ</a></div>
+        </article>
+        <article class="home-tile home-euro">
+          <h3><a href="/euro/">🏆 UEFA EURO</a></h3>
+          <p>1996～2024年大会・代表メンバー・試合結果・得点・アシスト</p>
+          <div class="home-links"><a href="/euro/">大会一覧へ</a></div>
+        </article>
+        <article class="home-tile home-afc">
+          <h3><a href="/afc/">🏆 AFCアジアカップ</a></h3>
+          <p>歴代大会・代表メンバー・試合結果・大会成績</p>
+          <div class="home-links"><a href="/afc/">大会一覧へ</a></div>
+        </article>
+        {europeanCards.map(c => (
+          <article class={`home-tile home-${c.key}`}>
+            <h3><a href={`/${c.key}/`}>🏆 {c.label}</a></h3>
+            <p>出場クラブ・組み合わせ・順位表・日程結果</p>
+            {c.season && c.count > 0 && <p class="home-meta">{c.season} ｜ {c.count}クラブ　更新：<span class="date-red">{c.updated}</span></p>}
+            <div class="home-links">{c.season && c.count > 0 && <a href={c.href}>最新大会</a>}<a href={`/${c.key}/`}>大会一覧</a></div>
+          </article>
+        ))}
+        <article class="home-tile home-award">
+          <h3><a href="/awards/ballon-dor/">🏅 バロンドール</a></h3>
+          <p>1998～2026年・歴代受賞者・候補者</p>
+          <div class="home-links"><a href="/awards/ballon-dor/">バロンドール一覧</a><a href="/awards/">表彰一覧</a></div>
+        </article>
+        <article class="home-tile home-transfer">
+          <h3><a href="/transfers/">🔁 海外サッカー移籍一覧</a></h3>
+          <p>夏・冬の主要選手移籍情報</p>
+          <p class="home-meta">更新：<span class="date-red">{transfersUpdatedAt}</span></p>
+          <div class="home-links"><a href="/transfers/">移籍一覧へ</a></div>
+        </article>
+      </div>
+      <p class="home-footer">※ 各更新日は、掲載データの更新日を示しています。</p>
+    </section>
+    <div style="margin-top:28px; text-align:center; font-size:13px; color:#666;">
+      <a href="/about/">World Football Archive について（このサイトの概要）</a>
     </div>
   </div>
 </BaseLayout>

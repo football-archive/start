@@ -639,8 +639,8 @@ const parseNote = (value) => {
       position: sticky;
       top: 0;
       z-index: 5; /* 1→5くらいに上げる */
-      background: var(--roster-head-bg, #fff7cc);
-      border-bottom: 1px solid var(--roster-head-border, #f1c40f);
+      background: var(--roster-head-bg, #e4b2cf);
+      border-bottom: 1px solid var(--roster-head-border, #d08ab2);
       padding: 10px 10px;
       text-align: left;
       white-space: nowrap;
@@ -660,7 +660,7 @@ const parseNote = (value) => {
     }
 
     tbody tr:hover td {
-      background: #fffdf3;
+      background: color-mix(in srgb, var(--theme-color) 5%, #fff);
     }
 
     .mono {
@@ -753,7 +753,7 @@ const parseNote = (value) => {
     }
 
     .club-link {
-      color: var(--theme-color);
+      color: var(--color-club);
       text-decoration: underline;
       font-weight: 800;
     }
@@ -763,7 +763,7 @@ const parseNote = (value) => {
     }
 
     .page-transfer td .club-link {
-      color: var(--theme-color);
+      color: var(--color-club);
       text-decoration: underline;
       font-weight: 700;
       white-space: normal;
@@ -807,9 +807,9 @@ const parseNote = (value) => {
     }
 
     .transfer-tab.is-active {
-      background: var(--roster-head-bg, #fff7cc);
+      background: var(--roster-head-bg, #e4b2cf);
       color: #111;
-      border-color: var(--roster-head-border, #f1c40f);
+      border-color: var(--roster-head-border, #d08ab2);
     }
 
     .transfer-panel[hidden] {
@@ -828,8 +828,8 @@ const parseNote = (value) => {
       gap: 4px 8px;
       margin: -2px 0 14px;
       padding: 9px 12px;
-      border-left: 4px solid var(--theme-color, #2f855a);
-      background: #f7faf8;
+      border-left: 4px solid var(--theme-color, #b83280);
+      background: color-mix(in srgb, var(--theme-color) 6%, #fff);
       color: #444;
       font-size: 14px;
       line-height: 1.6;

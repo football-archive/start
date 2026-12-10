@@ -1,0 +1,21 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { publishedIwEditions } from "../../lib/iwPublishedEditions";
+const title = "サッカー代表ウィーク（IW）歴代一覧｜国際Aマッチ日程・結果";
+const editions = [...new Set(publishedIwEditions)].sort().reverse();
+---
+<BaseLayout title={title} description="サッカー各国代表の代表ウィーク（International Window）を年月別に掲載。国際Aマッチの日程・結果、各国の招集メンバーを確認できます。" bodyClass="page-wc" showPageHeader={true} crumbs={[{label:"トップ",href:"/"},{label:"各国代表",href:"/nt/"},{label:"代表ウィーク一覧"}]}>
+  <h1>サッカー代表ウィーク（IW）歴代一覧</h1>
+  <p>各国代表の活動期間別に、国際Aマッチの日程・結果や招集メンバーを確認できます。</p>
+  <h2>掲載年月</h2>
+  <ul class="iw-editions">
+    {editions.map(e => <li><a href={`/iw/${e}/`}>{e.slice(0,4)}年{Number(e.slice(4,6))}月 代表ウィーク</a></li>)}
+  </ul>
+  <p class="note">※ WFAで公開している代表ウィークを掲載しています。</p>
+</BaseLayout>
+<style>
+.iw-editions { list-style:none; padding:0; border:1px solid #ddd; background:#fff; }
+.iw-editions li + li { border-top:1px solid #ddd; }
+.iw-editions a, .iw-editions a:visited { display:block; padding:12px; color:var(--color-nt); font-weight:700; text-decoration:underline; }
+.note { font-size:12px; color:#666; }
+</style>

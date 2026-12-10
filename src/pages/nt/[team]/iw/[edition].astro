@@ -433,6 +433,7 @@ for (const row of pageCallups) {
   if (normalize(row.country) !== normalize(countryName)) continue;
   const edition = clean(row.edition);
   if (!/^\d{4}$/.test(edition)) continue;
+  if (competition === "EURO" && edition !== "2024") continue;
   const key = playerKey(row);
   const list = editionsByPlayer.get(key) ?? [];
   if (
@@ -536,6 +537,32 @@ const description =
     </p>
   </div>
 
+      <div class="iw-navigation">
+    {
+      iwEditions.length > 1 && (
+        <nav class="iw-edition-nav" aria-label="IW招集期間の切り替え">
+          <strong>🔎 招集期間</strong>
+          <div class="iw-edition-pills">
+            {iwEditions.map((ed) => (
+              <a
+                class={`iw-edition-pill ${ed === editionKey ? "is-active" : ""}`}
+                aria-current={ed === editionKey ? "page" : undefined}
+                href={`/nt/${teamSlug}/iw/${ed}/`}
+              >
+                {formatEdition(ed)}
+              </a>
+            ))}
+          </div>
+        </nav>
+      )
+    }
+    <div class="iw-portal-link">
+      <a href={`/nt/${teamSlug}/`}>
+        👉 {countryName}代表 ポータルページへ
+      </a>
+      <a href="/nt/"> 🔎 各国代表一覧から探す </a>
+    </div>
+  </div>
 
   {
     hasMonthlyIwPortal && (
@@ -558,6 +585,8 @@ const description =
       </div>
     )
   }
+
+
 
   {
     latestSnapshot && (
@@ -667,34 +696,6 @@ const description =
       </div>
     )
   }
-
-
-  <div class="iw-navigation">
-    {
-      iwEditions.length > 1 && (
-        <nav class="iw-edition-nav" aria-label="IW招集期間の切り替え">
-          <strong>🔎 招集期間</strong>
-          <div class="iw-edition-pills">
-            {iwEditions.map((ed) => (
-              <a
-                class={`iw-edition-pill ${ed === editionKey ? "is-active" : ""}`}
-                aria-current={ed === editionKey ? "page" : undefined}
-                href={`/nt/${teamSlug}/iw/${ed}/`}
-              >
-                {formatEdition(ed)}
-              </a>
-            ))}
-          </div>
-        </nav>
-      )
-    }
-    <div class="iw-portal-link">
-      <a href={`/nt/${teamSlug}/`}>
-        👉 {countryName}代表 ポータルページへ
-      </a>
-      <a href="/nt/"> 🔎 各国代表一覧から探す </a>
-    </div>
-  </div>
 
   {
     iwLineupImageSrc && (
@@ -1745,7 +1746,7 @@ const description =
       }
     }
 
-        /* 招集歴：大会別ラベルカラー */
+    /* 招集歴：大会別ラベルカラー */
     .page-nt-iw .tournament-history-label.is-wc {
       color: #8f1720;
     }

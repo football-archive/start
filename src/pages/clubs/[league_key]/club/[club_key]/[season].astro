@@ -773,6 +773,174 @@ const topOtherLeaguePills = leaguePills.filter((p) => p.key !== league_key);
   )
 }
 
+
+<div class="club-navigation-panel" aria-label="関連ページへの導線">
+  <div class="club-season-guide">
+
+{
+  initialPack && (() => {
+    const seasonIndex = seasonCandidates.findIndex(
+      (s) => s === initialSeason
+    );
+
+    const prevSeason =
+      seasonIndex >= 0 && seasonIndex < seasonCandidates.length - 1
+        ? seasonCandidates[seasonIndex + 1]
+        : "";
+
+    const nextSeason =
+      seasonIndex > 0
+        ? seasonCandidates[seasonIndex - 1]
+        : "";
+
+    return (
+      <div
+        class="season-jump"
+        data-nav-season={initialSeason}
+      >
+        <div class="season-jump-inner">
+          {nextSeason ? (
+            <a
+              class="season-jump-link is-next"
+              href={clubUrl({
+                leagueKey: league_key,
+                clubKey: club_key,
+                season: nextSeason as any,
+              })}
+            >
+              ⬅️ 次シーズンへ（{seasonShort(nextSeason)}）
+            </a>
+          ) : (
+            <span class="season-jump-link is-disabled">
+              ⬅️ 次シーズンへ
+            </span>
+          )}
+
+          {prevSeason ? (
+            <a
+              class="season-jump-link is-prev"
+              href={clubUrl({
+                leagueKey: league_key,
+                clubKey: club_key,
+                season: prevSeason as any,
+              })}
+            >
+              前シーズンへ（{seasonShort(prevSeason)}） ➡️
+            </a>
+          ) : (
+            <span class="season-jump-link is-disabled">
+              前シーズンへ ➡️
+            </span>
+          )}
+        </div>
+      </div>
+    );
+  })()
+}
+
+  {
+    seasonCandidates.length > 1 && (
+      <div class="club-related-block">
+        <div class="pills club-season-top-pills">
+          {seasonCandidates.map((s) => (
+            <a
+              class={`pill ${s === initialSeason ? "is-active" : ""}`}
+              href={clubUrl({
+                leagueKey: league_key,
+                clubKey: club_key,
+                season: s as any,
+              })}
+            >
+              {seasonShort(s)}
+            </a>
+          ))}
+        </div>
+      </div>
+    )
+  }
+
+  </div>
+  {/* summer / winter toggle */}
+  <div
+    class="window-toggle"
+    data-current-season={initialSeason}
+    data-default={defaultWindow}
+    data-season-packs={JSON.stringify(
+      seasonPacks.map((p) => ({
+        season: p.season,
+        hasSummer: p.hasSummer,
+        hasWinter: p.hasWinter,
+        defaultWindow: p.defaultWindow,
+      })),
+    )}
+  >
+    <button
+      type="button"
+      class={`wt-btn ${initialWindow === "summer" ? "is-active" : ""}`}
+      data-window="summer"
+      disabled={!initialPack?.hasSummer}
+      title={!initialPack?.hasSummer ? "データなし" : ""}
+    >
+      夏（summer）
+    </button>
+
+    <button
+      type="button"
+      class={`wt-btn ${initialWindow === "winter" ? "is-active" : ""}`}
+      data-window="winter"
+      disabled={!initialPack?.hasWinter}
+      title={!initialPack?.hasWinter ? "データなし" : ""}
+    >
+      冬（winter）
+    </button>
+    <span class="wt-hint">※ 表示切替（シーズン前半 / 後半）</span>
+  </div>
+
+  <div class="club-top-block">
+    <div class="club-guide-block" aria-label="関連ページへの導線">
+      {
+        topLeagueClubLinks.length > 0 && (
+          <div class="club-related-block">
+            <div class="club-related-label">🔎 同リーグ</div>
+            <div class="club-nav-row">
+              {topLeagueClubLinks.map((item) => (
+                <a class="pill" href={item.href}>
+                  {item.label}
+                </a>
+              ))}
+
+            </div>
+          </div>
+        )
+      }
+
+      {
+        topOtherLeaguePills.length > 0 && (
+          <div class="club-related-block">
+            <div class="club-related-label">🔎 他リーグ</div>
+            <div class="club-nav-row">
+              {topOtherLeaguePills.map((p) => (
+                <a class="pill" href={`/clubs/${encodeURIComponent(p.key)}/`}>
+                  <span class="dot" aria-hidden="true" />
+                  {p.label}
+                </a>
+              ))}
+            </div>
+          </div>
+        )
+      }
+    </div>
+  </div>
+
+<div class="club-portal-links">
+  <a href={clubTopPath}>👉 {clubLabel} ポータルページへ</a>
+  {hasLeagueStandingSeason(initialSeason) && (
+    <a href={leagueSeasonPath(initialSeason)}>👉 {leagueLabel} {seasonShort(initialSeason)}順位表へ</a>
+  )}
+  <a href={leagueTopPath}>👉 {leagueLabel}トップへ</a>
+</div>
+</div>
+
 {
   (hasUclMode || hasUelMode || hasEclMode) && (
     <div class="club-mode-switch">
@@ -1085,172 +1253,6 @@ const topOtherLeaguePills = leaguePills.filter((p) => p.key !== league_key);
   }
 
 
-<div class="club-navigation-panel" aria-label="関連ページへの導線">
-  <div class="club-season-guide">
-
-{
-  initialPack && (() => {
-    const seasonIndex = seasonCandidates.findIndex(
-      (s) => s === initialSeason
-    );
-
-    const prevSeason =
-      seasonIndex >= 0 && seasonIndex < seasonCandidates.length - 1
-        ? seasonCandidates[seasonIndex + 1]
-        : "";
-
-    const nextSeason =
-      seasonIndex > 0
-        ? seasonCandidates[seasonIndex - 1]
-        : "";
-
-    return (
-      <div
-        class="season-jump"
-        data-nav-season={initialSeason}
-      >
-        <div class="season-jump-inner">
-          {nextSeason ? (
-            <a
-              class="season-jump-link is-next"
-              href={clubUrl({
-                leagueKey: league_key,
-                clubKey: club_key,
-                season: nextSeason as any,
-              })}
-            >
-              ⬅️ 次シーズンへ（{seasonShort(nextSeason)}）
-            </a>
-          ) : (
-            <span class="season-jump-link is-disabled">
-              ⬅️ 次シーズンへ
-            </span>
-          )}
-
-          {prevSeason ? (
-            <a
-              class="season-jump-link is-prev"
-              href={clubUrl({
-                leagueKey: league_key,
-                clubKey: club_key,
-                season: prevSeason as any,
-              })}
-            >
-              前シーズンへ（{seasonShort(prevSeason)}） ➡️
-            </a>
-          ) : (
-            <span class="season-jump-link is-disabled">
-              前シーズンへ ➡️
-            </span>
-          )}
-        </div>
-      </div>
-    );
-  })()
-}
-
-  {
-    seasonCandidates.length > 1 && (
-      <div class="club-related-block">
-        <div class="pills club-season-top-pills">
-          {seasonCandidates.map((s) => (
-            <a
-              class={`pill ${s === initialSeason ? "is-active" : ""}`}
-              href={clubUrl({
-                leagueKey: league_key,
-                clubKey: club_key,
-                season: s as any,
-              })}
-            >
-              {seasonShort(s)}
-            </a>
-          ))}
-        </div>
-      </div>
-    )
-  }
-
-  </div>
-  {/* summer / winter toggle */}
-  <div
-    class="window-toggle"
-    data-current-season={initialSeason}
-    data-default={defaultWindow}
-    data-season-packs={JSON.stringify(
-      seasonPacks.map((p) => ({
-        season: p.season,
-        hasSummer: p.hasSummer,
-        hasWinter: p.hasWinter,
-        defaultWindow: p.defaultWindow,
-      })),
-    )}
-  >
-    <button
-      type="button"
-      class={`wt-btn ${initialWindow === "summer" ? "is-active" : ""}`}
-      data-window="summer"
-      disabled={!initialPack?.hasSummer}
-      title={!initialPack?.hasSummer ? "データなし" : ""}
-    >
-      夏（summer）
-    </button>
-
-    <button
-      type="button"
-      class={`wt-btn ${initialWindow === "winter" ? "is-active" : ""}`}
-      data-window="winter"
-      disabled={!initialPack?.hasWinter}
-      title={!initialPack?.hasWinter ? "データなし" : ""}
-    >
-      冬（winter）
-    </button>
-    <span class="wt-hint">※ 表示切替（シーズン前半 / 後半）</span>
-  </div>
-
-  <div class="club-top-block">
-    <div class="club-guide-block" aria-label="関連ページへの導線">
-      {
-        topLeagueClubLinks.length > 0 && (
-          <div class="club-related-block">
-            <div class="club-related-label">🔎 同リーグ</div>
-            <div class="club-nav-row">
-              {topLeagueClubLinks.map((item) => (
-                <a class="pill" href={item.href}>
-                  {item.label}
-                </a>
-              ))}
-
-            </div>
-          </div>
-        )
-      }
-
-      {
-        topOtherLeaguePills.length > 0 && (
-          <div class="club-related-block">
-            <div class="club-related-label">🔎 他リーグ</div>
-            <div class="club-nav-row">
-              {topOtherLeaguePills.map((p) => (
-                <a class="pill" href={`/clubs/${encodeURIComponent(p.key)}/`}>
-                  <span class="dot" aria-hidden="true" />
-                  {p.label}
-                </a>
-              ))}
-            </div>
-          </div>
-        )
-      }
-    </div>
-  </div>
-
-<div class="club-portal-links">
-  <a href={clubTopPath}>👉 {clubLabel} ポータルページへ</a>
-  {hasLeagueStandingSeason(initialSeason) && (
-    <a href={leagueSeasonPath(initialSeason)}>👉 {leagueLabel} {seasonShort(initialSeason)}順位表へ</a>
-  )}
-  <a href={leagueTopPath}>👉 {leagueLabel}トップへ</a>
-</div>
-</div>
   {
     !clubInMaster || !leagueInMaster || !hasRoster ? (
       <div class="empty">
@@ -3015,6 +3017,11 @@ const topOtherLeaguePills = leaguePills.filter((p) => p.key !== league_key);
         min-width: 0;
         max-width: 120px;
       }
+    }
+
+        .page-club .rep2-team a,
+    .page-club .rep2-team a:visited {
+      color: var(--color-nt, #8b1a1a);
     }
   </style>
 </BaseLayout>

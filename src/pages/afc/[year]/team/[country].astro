@@ -383,6 +383,75 @@ const topHref = `/afc/${year}/`;
       背番号・ポジション・当時の所属クラブ・代表デビュー・大会成績を一覧で確認できます。
     </p>
 
+    <div class="afc-team-related" aria-label="関連国・大会への導線">
+      {
+        ownGroup && (
+          <section class="afc-team-related-section">
+            <h2>🔎 同グループ</h2>
+            <div class="afc-team-pills">
+              <a
+                class="afc-team-pill"
+                href={`${topHref}?group=${encodeURIComponent(ownGroup)}#teams`}
+              >
+                🔠 グループ {ownGroup}
+              </a>
+              {sameGroup.map((g) =>
+                relatedTeamHref(g.route) && !g.placeholder ? (
+                  <a class="afc-team-pill" href={relatedTeamHref(g.route)}>
+                    {g.name}
+                  </a>
+                ) : (
+                  <span class="afc-team-pill is-muted">{g.name}</span>
+                ),
+              )}
+            </div>
+          </section>
+        )
+      }
+      {
+        groupLetters.length > 0 && (
+          <section class="afc-team-related-section">
+            <h2>🔎 他グループ</h2>
+            <div class="afc-team-pills">
+              {groupLetters.map((g) => (
+                <a
+                  class={`afc-team-pill ${g === ownGroup ? "is-active" : ""}`}
+                  href={`${topHref}?group=${encodeURIComponent(g)}#teams`}
+                >
+                  {g}
+                </a>
+              ))}
+            </div>
+          </section>
+        )
+      }
+      {
+        otherEditions.length > 1 && (
+          <section class="afc-team-related-section">
+            <h2>🔎 出場大会</h2>
+            <div class="afc-team-pills">
+              {otherEditions.map((ed) => (
+                <a
+                  class={`afc-team-pill ${ed === year ? "is-active" : ""}`}
+                  href={teamUrl({
+                    tournament: "afc",
+                    year: ed as any,
+                    country: countryName,
+                  })}
+                >
+                  {ed}
+                </a>
+              ))}
+            </div>
+          </section>
+        )
+      }
+      <nav class="afc-team-links" aria-label="関連ページ">
+        <a href={topHref}>👉AFC{year}大会ポータル</a>
+        {ntHubHref && <a href={ntHubHref}>👉{countryName}代表ポータル</a>}
+      </nav>
+    </div>
+
     {
       hasNewerSnapshot && ntHubHref && (
         <div class="afc-latest-guide">
@@ -391,6 +460,7 @@ const topHref = `/afc/${year}/`;
         </div>
       )
     }
+
     {
       editionMaxSnapshot && (
         <p class="afc-team-updated">
@@ -529,74 +599,7 @@ const topHref = `/afc/${year}/`;
         </section>
       )
     }
-    <div class="afc-team-related" aria-label="関連国・大会への導線">
-      {
-        ownGroup && (
-          <section class="afc-team-related-section">
-            <h2>🔎 同グループ</h2>
-            <div class="afc-team-pills">
-              <a
-                class="afc-team-pill"
-                href={`${topHref}?group=${encodeURIComponent(ownGroup)}#teams`}
-              >
-                🔠 グループ {ownGroup}
-              </a>
-              {sameGroup.map((g) =>
-                relatedTeamHref(g.route) && !g.placeholder ? (
-                  <a class="afc-team-pill" href={relatedTeamHref(g.route)}>
-                    {g.name}
-                  </a>
-                ) : (
-                  <span class="afc-team-pill is-muted">{g.name}</span>
-                ),
-              )}
-            </div>
-          </section>
-        )
-      }
-      {
-        groupLetters.length > 0 && (
-          <section class="afc-team-related-section">
-            <h2>🔎 他グループ</h2>
-            <div class="afc-team-pills">
-              {groupLetters.map((g) => (
-                <a
-                  class={`afc-team-pill ${g === ownGroup ? "is-active" : ""}`}
-                  href={`${topHref}?group=${encodeURIComponent(g)}#teams`}
-                >
-                  {g}
-                </a>
-              ))}
-            </div>
-          </section>
-        )
-      }
-      {
-        otherEditions.length > 1 && (
-          <section class="afc-team-related-section">
-            <h2>🔎 出場大会</h2>
-            <div class="afc-team-pills">
-              {otherEditions.map((ed) => (
-                <a
-                  class={`afc-team-pill ${ed === year ? "is-active" : ""}`}
-                  href={teamUrl({
-                    tournament: "afc",
-                    year: ed as any,
-                    country: countryName,
-                  })}
-                >
-                  {ed}
-                </a>
-              ))}
-            </div>
-          </section>
-        )
-      }
-      <nav class="afc-team-links" aria-label="関連ページ">
-        <a href={topHref}>👉AFC{year}大会ポータル</a>
-        {ntHubHref && <a href={ntHubHref}>👉{countryName}代表ポータル</a>}
-      </nav>
-    </div>
+
     <section id="roster" aria-label={`${countryName}代表メンバー一覧`}>
       <h2>👕 代表メンバー・背番号一覧</h2>
       <RosterView {rows} {columns} rowClass={rowHighlightClass} />

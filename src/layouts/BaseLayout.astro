@@ -1,4 +1,5 @@
 ---
+import CategoryNav from "../components/CategoryNav.astro";
 import TitleBar from "../components/TitleBar.astro";
 import SiteHeader from "../components/SiteHeader.astro";
 import SideNav from "../components/SideNav.astro";
@@ -194,6 +195,8 @@ const isProd = import.meta.env.PROD;
         --color-wc: #7a1f2b; /* WC：ワインレッド（暫定） */
         --color-nt: #8b1a1a; /* 代表：ワインレッド */
         --color-japan: #1f4fa3; /* 日本：SAMURAI BLUE */
+        --color-nav-club: #247b80;
+        --color-nav-transfer: #b83280;
         --color-club: #2f855a; /* クラブ：仮グリーン（試験） */
         --color-awards: #c9a227; /* 表彰：金 */
         /* 大陸選手権 */
@@ -259,6 +262,16 @@ body {
       }
       body.page-club {
         --theme-color: var(--color-club-accent);
+      }
+      /* 移籍：ナビと共通のマゼンタ（page-club のレイアウトは維持） */
+      body.page-transfer {
+        --theme-color: var(--color-nav-transfer);
+        --theme-pill-active-bg: var(--theme-color);
+        --theme-pill-active-text: #fff;
+        --theme-pill-border: color-mix(in srgb, var(--theme-color) 30%, #fff);
+        --theme-pill-hover-bg: color-mix(in srgb, var(--theme-color) 8%, #fff);
+        --roster-head-bg: var(--theme-table-head-bg);
+        --roster-head-border: var(--theme-table-head-border);
       }
       body.page-euro {
         --theme-color: var(--color-euro);
@@ -512,6 +525,7 @@ body {
     <SideNav />
     <main class="app-main">
       <div class="page-wrap">
+        <CategoryNav />
 
             {
               showPageHeader && (

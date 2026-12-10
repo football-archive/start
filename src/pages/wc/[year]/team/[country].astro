@@ -1043,6 +1043,114 @@ const heading = `${countryName}代表 ${compLabel}${year}メンバー一覧`;
         )
       }
 
+      <div class="nt-guide-block" aria-label="関連ページへの導線">
+        {
+          (group || groupLinks.length > 0) && (
+            <div class="nt-related-block">
+              <div class="nt-related-label">🔎 同グループ</div>
+              <div class="nt-nav-row">
+                {group && (
+                  <a
+                    class="pill"
+                    href={`/wc/${year}/?group=${encodeURIComponent(group)}#teams`}
+                  >
+                    🔠 グループ {group}
+                  </a>
+                )}
+
+                {groupLinks.map((item) =>
+                  item.href ? (
+                    <a class="pill nt-related-pill" href={item.href}>
+                      {item.label}
+                    </a>
+                  ) : (
+                    <span class="pill nt-related-pill is-muted">
+                      {item.label}
+                    </span>
+                  ),
+                )}
+              </div>
+            </div>
+          )
+        }
+
+        {
+          allGroupLetters.length > 0 && (
+            <div class="nt-related-block">
+              <div class="nt-related-label">🔎 他グループ</div>
+              <div class="nt-nav-row">
+                {allGroupLetters.map((g) => (
+                  <a
+                    class={`pill nt-related-pill ${String(g) === String(group) ? "is-active" : ""}`}
+                    href={`/wc/${year}/?group=${encodeURIComponent(g)}#teams`}
+                  >
+                    {g}
+                  </a>
+                ))}
+              </div>
+            </div>
+          )
+        }
+        {
+          yearsForCountry.length > 1 && (
+            <div class="nt-related-block">
+              <div class="nt-related-label">🔎 出場大会</div>
+              <div class="pills nt-year-pills">
+                {yearsForCountry.map((y) => (
+                  <a
+                    class={`pill ${String(y) === String(year) ? "is-active" : ""}`}
+                    href={`/wc/${y}/team/${encodeURIComponent(countryName)}/`}
+                  >
+                    <span class="dot" aria-hidden="true" />
+                    {y}
+                  </a>
+                ))}
+              </div>
+            </div>
+          )
+        }
+
+        {
+          (continent || continentLinks.length > 0) && (
+            <div class="nt-related-block">
+              <div class="nt-related-label">🔎 同大陸の国</div>
+              <div class="nt-nav-row">
+                {continent && (
+                  <a
+                    class="pill"
+                    href={`/wc/${year}/?continent=${encodeURIComponent(continent)}#teams`}
+                  >
+                    🌍 {continent}
+                  </a>
+                )}
+
+                {continentLinks.map((item) =>
+                  item.href ? (
+                    <a class="pill nt-related-pill" href={item.href}>
+                      {item.label}
+                    </a>
+                  ) : (
+                    <span class="pill nt-related-pill is-muted">
+                      {item.label}
+                    </span>
+                  ),
+                )}
+              </div>
+            </div>
+          )
+        }
+
+        <div class="nt-portal-links">
+          {
+            ntHubHref && (
+              <a href={ntHubHref}>👉 {countryName}代表 ポータルページへ</a>
+            )
+          }
+          <a href={tournamentHref}>👉 {tournamentText} ポータルページへ</a>
+        </div>
+      </div>
+
+
       {
         ntHubHref && hasNewerNtSnapshot && (
           <div class="nt-latest-guide">
@@ -1326,113 +1434,6 @@ const heading = `${countryName}代表 ${compLabel}${year}メンバー一覧`;
       }
     </div>
   </section>
-
-  <div class="nt-guide-divider" aria-hidden="true"></div>
-
-  <div class="nt-guide-block" aria-label="関連ページへの導線">
-    {
-      (group || groupLinks.length > 0) && (
-        <div class="nt-related-block">
-          <div class="nt-related-label">🔎 同グループ</div>
-          <div class="nt-nav-row">
-            {group && (
-              <a
-                class="pill"
-                href={`/wc/${year}/?group=${encodeURIComponent(group)}#teams`}
-              >
-                🔠 グループ {group}
-              </a>
-            )}
-
-            {groupLinks.map((item) =>
-              item.href ? (
-                <a class="pill nt-related-pill" href={item.href}>
-                  {item.label}
-                </a>
-              ) : (
-                <span class="pill nt-related-pill is-muted">{item.label}</span>
-              ),
-            )}
-          </div>
-        </div>
-      )
-    }
-
-    {
-      allGroupLetters.length > 0 && (
-        <div class="nt-related-block">
-          <div class="nt-related-label">🔎 他グループ</div>
-          <div class="nt-nav-row">
-            {allGroupLetters.map((g) => (
-              <a
-                class={`pill nt-related-pill ${String(g) === String(group) ? "is-active" : ""}`}
-                href={`/wc/${year}/?group=${encodeURIComponent(g)}#teams`}
-              >
-                {g}
-              </a>
-            ))}
-          </div>
-        </div>
-      )
-    }
-    {
-      yearsForCountry.length > 1 && (
-        <div class="nt-related-block">
-          <div class="nt-related-label">🔎 出場大会</div>
-          <div class="pills nt-year-pills">
-            {yearsForCountry.map((y) => (
-              <a
-                class={`pill ${String(y) === String(year) ? "is-active" : ""}`}
-                href={`/wc/${y}/team/${encodeURIComponent(countryName)}/`}
-              >
-                <span class="dot" aria-hidden="true" />
-                {y}
-              </a>
-            ))}
-          </div>
-        </div>
-      )
-    }
-
-    {
-      (continent || continentLinks.length > 0) && (
-        <div class="nt-related-block">
-          <div class="nt-related-label">🔎 同大陸の国</div>
-          <div class="nt-nav-row">
-            {continent && (
-              <a
-                class="pill"
-                href={`/wc/${year}/?continent=${encodeURIComponent(continent)}#teams`}
-              >
-                🌍 {continent}
-              </a>
-            )}
-
-            {continentLinks.map((item) =>
-              item.href ? (
-                <a class="pill nt-related-pill" href={item.href}>
-                  {item.label}
-                </a>
-              ) : (
-                <span class="pill nt-related-pill is-muted">{item.label}</span>
-              ),
-            )}
-          </div>
-        </div>
-      )
-    }
-
-    <div class="nt-portal-links">
-      {
-        ntHubHref && (
-          <a href={ntHubHref}>👉 {countryName}代表 ポータルページへ</a>
-        )
-      }
-      <a href={tournamentHref}>👉 {tournamentText} ポータルページへ</a>
-    </div>
-  </div>
-
-  <div class="nt-guide-divider" aria-hidden="true"></div>
 
   <section id="roster" aria-label={`${countryName}代表メンバー一覧`}>
     <RosterView {rows} {columns} rowClass={rowHighlightClass} />
@@ -3613,7 +3614,7 @@ const heading = `${countryName}代表 ${compLabel}${year}メンバー一覧`;
       }
     }
 
-        /* 招集歴：大会別ラベルカラー */
+    /* 招集歴：大会別ラベルカラー */
     .page-wc .tournament-history-label.is-wc {
       color: #8f1720;
     }

@@ -1,0 +1,213 @@
+---
+type Tab = { label: string; href: string; color: string; dark?: boolean };
+const groups: (Tab & { children: Tab[] })[] = [
+  {
+    label: "各国代表一覧",
+    href: "/nt/",
+    color: "var(--color-nt)",
+    children: [
+      { label: "代表ウィーク", href: "/iw/", color: "var(--color-nt)" },
+      { label: "ワールドカップ", href: "/wc/", color: "var(--color-wc)" },
+      { label: "EURO", href: "/euro/", color: "var(--color-euro)" },
+      { label: "アジアカップ", href: "/afc/", color: "var(--color-afc)" },
+    ],
+  },
+  {
+    label: "海外クラブ一覧",
+    href: "/clubs/",
+    color: "var(--color-nav-club)",
+    children: [
+      { label: "各国リーグ", href: "/clubs/", color: "var(--color-nav-club)" },
+      { label: "UEFA CL", href: "/ucl/", color: "var(--color-ucl)" },
+      {
+        label: "UEFA EL",
+        href: "/uel/",
+        color: "var(--color-uel)",
+        dark: true,
+      },
+      { label: "UEFA ECL", href: "/ecl/", color: "var(--color-ecl)" },
+      {
+        label: "移籍一覧",
+        href: "/transfers/",
+        color: "var(--color-nav-transfer)",
+      },
+    ],
+  },
+  {
+    label: "表彰一覧",
+    href: "/awards/",
+    color: "var(--color-awards)",
+    dark: true,
+    children: [
+      {
+        label: "バロンドール",
+        href: "/awards/ballon-dor/",
+        color: "var(--color-awards)",
+        dark: true,
+      },
+    ],
+  },
+];
+const pathname = Astro.url.pathname.replace(/\/+$/, "") + "/";
+const activePath = /^\/nt\/[^/]+\/iw\//.test(pathname) ? "/iw/" : pathname;
+const matches = (href: string) => activePath.startsWith(href);
+const exact = (href: string) => (pathname === href ? "page" : undefined);
+---
+
+<div class="category-shell">
+  <nav class="category-nav" aria-label="共通カテゴリナビ" tabindex="0">
+    <div class="category-track">
+      {
+        groups.map((group) => {
+          const active =
+            matches(group.href) ||
+            group.children.some((child) => matches(child.href));
+          return (
+            <div
+              class="category-group"
+              style={`--weight:${group.children.length}`}
+            >
+              <a
+                class:list={["category-parent", { active, dark: group.dark }]}
+                style={`--tab-color:${group.color}`}
+                href={group.href}
+                aria-current={exact(group.href)}
+              >
+                {group.label}
+              </a>
+              <div class="category-children">
+                {group.children.map((child) => (
+                  <a
+                    class:list={[
+                      "category-child",
+                      { active: matches(child.href), dark: child.dark },
+                    ]}
+                    style={`--tab-color:${child.color}`}
+                    href={child.href}
+                    aria-current={exact(child.href)}
+                  >
+                    {child.label}
+                  </a>
+                ))}
+              </div>
+            </div>
+          );
+        })
+      }
+    </div>
+  </nav>
+  <div class="category-hint" aria-hidden="true">
+    ← 横にスライドしてカテゴリを切替 →
+  </div>
+</div>
+<style>
+  .category-shell {
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 0;
+    padding: 6px;
+    background: #c8cdd2;
+    border: 1px solid #b8bec5;
+    border-radius: 4px;
+    margin: 0 0 12px;
+  }
+  .category-nav {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    overflow-x: auto;
+    margin: 0;
+    padding-bottom: 3px;
+    scrollbar-width: thin;
+  }
+  .category-track {
+    display: flex;
+    gap: 4px;
+    width: max-content;
+    min-width: 100%;
+  }
+  .category-group {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    flex: var(--weight) 0 auto;
+  }
+  .category-children {
+    display: flex;
+    gap: 1px;
+    flex: 1;
+  }
+  .category-nav a {
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--tab-color);
+    color: white;
+    text-decoration: none;
+    font-weight: 700;
+    white-space: nowrap;
+    line-height: 1.2;
+  }
+  .category-nav a:visited {
+    color: white;
+  }
+  .category-nav a.dark,
+  .category-nav a.dark:visited {
+    color: #171717;
+  }
+  .category-parent {
+    min-height: 24px;
+    font-size: 13px;
+    padding: 4px 10px;
+  }
+  .category-child {
+    flex: 1 0 auto;
+    min-width: 54px;
+    min-height: 36px;
+    padding: 7px 12px;
+    font-size: 14px;
+  }
+  .category-nav a.active {
+    box-shadow: inset 0 0 0 2px #fff0a6;
+  }
+  .category-nav a:hover {
+    filter: brightness(1.12);
+    text-decoration: underline;
+  }
+  .category-nav a:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: -4px;
+  }
+  @media (max-width: 640px) {
+    .category-child {
+      min-height: 40px;
+    }
+    .category-parent {
+      min-height: 28px;
+    }
+  }
+  .category-hint {
+    display: none;
+  }
+  @media (max-width: 640px) {
+    .category-shell {
+      min-width: 0;
+      margin-bottom: 12px;
+    }
+    .category-nav {
+      margin-bottom: 0;
+    }
+    .category-child {
+      padding-inline: 9px;
+    }
+    .category-hint {
+      display: block;
+      text-align: right;
+      font-size: 11px;
+      color: #666;
+      line-height: 1.4;
+      margin-top: 3px;
+    }
+  }
+</style>

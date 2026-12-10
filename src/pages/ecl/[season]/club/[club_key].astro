@@ -554,6 +554,43 @@ const heading = `${clubLabel} ECL ${season} メンバー・選手成績・試合
           メンバー、リーグフェーズの組み合わせ・対戦相手、試合日程・結果を掲載しています。
         </p>
 
+        <nav class="ecl-navigation" aria-label="関連ページ">
+          {eclSeasons.length > 1 && (
+            <div class="ecl-nav-row">
+              <span class="ecl-nav-label">🔎 ECL出場シーズン</span>
+              <div class="ecl-season-pills">
+                {eclSeasons.map((s) => (
+                  <a
+                    class={`ecl-season-pill ${s === season ? "is-active" : ""}`}
+                    href={eclClubUrl(s)}
+                  >
+                    {seasonShort(s)}
+                  </a>
+                ))}
+              </div>
+            </div>
+          )}
+          {domesticLeagueLinks.length > 0 && (
+            <div class="ecl-nav-row">
+              <span class="ecl-nav-label">🔎 国内リーグ</span>
+              <div class="ecl-league-pills">
+                {domesticLeagueLinks.map((item) => (
+                  <a
+                    class="ecl-league-pill"
+                    href={`/clubs/${encodeURIComponent(item.key)}/`}
+                  >
+                    {item.label}
+                  </a>
+                ))}
+              </div>
+            </div>
+          )}
+          <div class="ecl-nav-portals">
+            <a href={clubTopUrl}>👉 {clubLabel} ポータルページへ</a>
+            <a href={eclSeasonTopUrl}>👉 ECL {seasonShort(season)}トップへ</a>
+          </div>
+        </nav>
+
         <div class="club-mode-switch">
           <span class="club-mode-current">-- ECLモード表示中 --</span>
 
@@ -668,43 +705,6 @@ const heading = `${clubLabel} ECL ${season} メンバー・選手成績・試合
             </div>
           </section>
         )}
-
-        <nav class="ecl-navigation" aria-label="関連ページ">
-          {eclSeasons.length > 1 && (
-            <div class="ecl-nav-row">
-              <span class="ecl-nav-label">🔎 ECL出場シーズン</span>
-              <div class="ecl-season-pills">
-                {eclSeasons.map((s) => (
-                  <a
-                    class={`ecl-season-pill ${s === season ? "is-active" : ""}`}
-                    href={eclClubUrl(s)}
-                  >
-                    {seasonShort(s)}
-                  </a>
-                ))}
-              </div>
-            </div>
-          )}
-          {domesticLeagueLinks.length > 0 && (
-            <div class="ecl-nav-row">
-              <span class="ecl-nav-label">🔎 国内リーグ</span>
-              <div class="ecl-league-pills">
-                {domesticLeagueLinks.map((item) => (
-                  <a
-                    class="ecl-league-pill"
-                    href={`/clubs/${encodeURIComponent(item.key)}/`}
-                  >
-                    {item.label}
-                  </a>
-                ))}
-              </div>
-            </div>
-          )}
-          <div class="ecl-nav-portals">
-            <a href={clubTopUrl}>👉 {clubLabel} ポータルページへ</a>
-            <a href={eclSeasonTopUrl}>👉 ECL {seasonShort(season)}トップへ</a>
-          </div>
-        </nav>
 
         {roster.length > 0 ? (
           <RosterView
@@ -1394,6 +1394,10 @@ const heading = `${clubLabel} ECL ${season} メンバー・選手成績・試合
   }
 
   /* ===== 代表列：大会別招集歴 ===== */
+  :global(.page-uel .rep2-team a),
+  :global(.page-uel .rep2-team a:visited) {
+    color: var(--color-nt, #8b1a1a);
+  }
 
   :global(.roster-table .rep2) {
     max-width: 120px;
