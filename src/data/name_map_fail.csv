@@ -26,7 +26,7 @@ Abdelhamid Ait Boudlal|2006-04-16,no_ja,2026-08-20T19:29:43.934Z
 Abdellatif Ramdane|2001-05-19,api_error,2026-11-06T23:58:04.324Z
 Abdelmouhib Chamakh|2001-08-25,api_error,2026-09-19T21:09:01.489Z
 Abdennour Iheb Belhocini|1996-08-18,api_error,2026-11-06T23:56:46.235Z
-Abdenour Amachaibou|1987-01-22,api_error,2026-09-23T15:10:10.640Z
+Abdenour Amachaibou|1987-01-22,no_ja,2026-12-14T15:24:44.013Z
 Abderrahmane Bekkour|2003-07-22,notfound,2026-11-06T23:56:46.234Z
 Abderrahmane Medjadel|1998-07-01,no_ja,2026-11-06T23:56:46.236Z
 Abderrahmane Meziane|1994-03-07,api_error,2026-11-06T23:56:46.235Z
@@ -146,7 +146,7 @@ Adrian Benedyczak|2000-11-24,api_error,2026-11-07T21:32:04.787Z
 Adrián Corral|2003-01-05,notfound,2026-12-13T21:50:23.115Z
 Adrián Cova|2001-02-13,no_ja,2026-09-16T22:22:05.345Z
 Adrián Dela|1999-02-26,notfound,2026-08-16T18:22:03.865Z
-Adrian Fein|1999-03-18,no_ja,2026-04-10T18:59:41.190Z
+Adrian Fein|1999-03-18,api_error,2026-12-14T16:10:44.130Z
 Adrian Fiala|2005-05-02,no_ja,2026-11-04T17:04:03.479Z
 Adrian Gantenbein|2001-04-18,no_ja,2026-08-27T15:53:05.693Z
 Adrian Lahdo|2007-12-26,no_ja,2026-08-19T17:59:05.215Z
@@ -205,7 +205,7 @@ Ahmed Hany|1997-05-19,notfound,2026-11-09T22:20:06.187Z
 Ahmed Hasan|2001-09-24,no_ja,2026-11-05T20:34:03.492Z
 Ahmed Kendouci|1999-06-22,api_error,2026-11-06T23:56:46.236Z
 Ahmed Kouka|2001-07-04,api_error,2026-11-09T22:20:06.187Z
-Ahmed Madouni|1980-10-04,api_error,2026-09-23T15:10:10.640Z
+Ahmed Madouni|1980-10-04,no_ja,2026-12-14T15:24:44.013Z
 Ahmed Maknzi|2001-09-24,api_error,2026-09-19T22:14:02.033Z
 Ahmed Qasem|2003-07-12,api_error,2026-11-05T20:34:03.492Z
 Ahmed Suhail|1999-02-08,no_ja,2026-11-09T22:46:01.973Z
@@ -235,7 +235,7 @@ Akim Zedadka|1995-05-30,no_ja,2026-09-03T18:57:45.008Z
 Ákos Onódi|2001-09-02,no_ja,2026-04-12T15:54:50.808Z
 Al Hassan Touré|2000-05-30,no_ja,2026-11-09T22:36:05.746Z
 Al-Hashmi Al-Hussain|2003-08-15,api_error,2026-09-21T17:56:01.649Z
-Alaa Bakir|2001-01-15,no_ja,2026-09-23T15:06:24.995Z
+Alaa Bakir|2001-01-15,api_error,2026-12-14T15:20:46.210Z
 Alaa Ghram|2001-07-24,no_ja,2026-09-19T21:09:01.489Z
 Alaa Hejji|1995-12-03,notfound,2026-09-16T19:35:11.792Z
 Aladji Bamba|2006-07-14,no_ja,2026-04-09T16:48:03.739Z
@@ -243,6 +243,7 @@ Alagie Saine|2003-01-20,api_error,2026-11-06T23:04:03.028Z
 Alai Ghasem|2003-02-16,no_ja,2026-11-05T20:34:03.492Z
 Alain Eizmendi|1990-06-10,api_error,2026-12-13T22:14:24.035Z
 Alain Oyarzun|1993-09-27,api_error,2026-12-13T22:11:03.332Z
+Alain Sutter|1968-01-22,api_error,2026-12-14T16:13:44.916Z
 Alain Taho|2007-04-30,api_error,2026-11-08T13:03:44.209Z
 Alan Cervantes|1998-01-17,api_error,2026-11-06T23:22:24.462Z
 Alan Dzabana|1997-03-25,no_ja,2026-09-02T17:13:43.099Z
@@ -414,13 +415,14 @@ Alex Tóth|2005-10-23,api_error,2026-09-15T15:21:00.955Z
 Alex|1977-07-20,notfound,2026-10-25T20:29:07.995Z
 Alex|1982-06-17,notfound,2026-03-16T12:08:04.218Z
 Alexander Aravena|2002-09-06,api_error,2026-11-05T20:40:03.882Z
-Alexander Bade|1970-08-25,api_error,2026-09-23T15:10:10.640Z
+Alexander Bade|1970-08-25,no_ja,2026-12-14T15:24:44.012Z
 Alexander Bernhardsson|1998-09-08,no_ja,2026-09-17T18:57:01.996Z
-Alexander Bugera|1978-08-08,no_ja,2026-04-14T15:56:28.788Z
+Alexander Bugera|1978-08-08,api_error,2026-12-14T16:13:44.915Z
 Alexander Esswein|1990-03-25,api_error,2026-04-18T15:56:37.895Z
 Alexander Groiß|1998-07-01,no_ja,2026-04-18T16:00:59.479Z
-Alexander Klitzpera|1977-10-19,no_ja,2026-04-14T15:56:28.788Z
-Alexander Lungwitz|2000-08-04,no_ja,2026-04-10T18:59:41.190Z
+Alexander Klitzpera|1977-10-19,api_error,2026-12-14T16:13:44.915Z
+Alexander Kuschmann|1979-08-21,api_error,2026-12-14T15:24:44.014Z
+Alexander Lungwitz|2000-08-04,no_ja,2026-12-14T16:10:44.130Z
 Alexander Meyer|1991-04-13,notfound,2026-01-24T18:14:42.861Z
 Alexander Røssing-Lelesiit|2007-01-20,no_ja,2026-08-01T19:08:05.256Z
 Alexander Sorge|1993-04-21,no_ja,2026-04-14T16:08:26.308Z
@@ -461,6 +463,7 @@ Alfon González|1999-05-04,no_ja,2026-07-25T16:02:06.126Z
 Alfonso Barco|2001-12-07,api_error,2026-11-06T23:09:04.480Z
 Alfonso Herrero|1994-04-21,api_error,2026-08-21T18:37:01.124Z
 Alfonso Montero|2007-02-23,no_ja,2026-12-13T19:46:03.946Z
+Alfred Nijhuis|1966-03-23,api_error,2026-12-14T15:26:06.009Z
 Alfredo Bifulco|1997-01-19,no_ja,2026-04-14T17:01:27.097Z
 Alhassane Bangoura|2004-12-12,api_error,2026-09-16T19:39:23.542Z
 Alhassane Soumah|1996-03-02,api_error,2026-12-13T19:49:03.735Z
@@ -575,7 +578,7 @@ Amoori Faisal|2005-05-01,api_error,2026-11-05T20:34:03.492Z
 Amorim|2005-05-18,no_ja,2026-08-16T19:04:05.534Z
 Amos Nasha|1995-09-04,no_ja,2026-04-13T15:43:04.440Z
 Amos Nondi|1999-02-10,no_ja,2026-11-07T00:31:25.436Z
-Amos Sasy|1979-01-21,api_error,2026-09-23T15:12:05.453Z
+Amos Sasy|1979-01-21,api_error,2026-12-14T15:24:44.013Z
 Amos Wanjala|2006-03-28,notfound,2026-11-07T00:31:25.434Z
 Amourricho van Axel Dongen|2004-09-29,api_error,2026-04-18T16:44:51.592Z
 Amr El Gazar|1999-09-20,notfound,2026-11-09T22:20:06.187Z
@@ -709,7 +712,7 @@ Anthony Mounier|1987-09-27,api_error,2026-04-14T16:42:20.112Z
 Anthony Musaba|2000-12-06,no_ja,2026-11-07T00:21:26.186Z
 Anthony Partipilo|1994-10-27,no_ja,2026-04-12T16:01:19.881Z
 Anthony Patterson|2000-05-10,notfound,2026-01-24T18:09:28.517Z
-Anthony Pavlesic|2006-01-31,no_ja,2026-04-10T18:58:47.690Z
+Anthony Pavlesic|2006-01-31,no_ja,2026-12-14T16:10:44.128Z
 Anthony Racioppi|1998-12-31,api_error,2026-11-05T21:01:03.211Z
 Anto Grgic|1996-11-28,no_ja,2026-04-14T16:23:04.645Z
 Antoine Hainaut|2002-02-18,no_ja,2026-04-12T16:00:54.382Z
@@ -725,7 +728,7 @@ Antonino Bernardini|1974-06-21,api_error,2026-12-13T20:57:23.858Z
 Antonio Alemán|2001-01-27,api_error,2026-12-13T21:50:23.115Z
 Antonio Caracciolo|1990-06-30,no_ja,2026-08-04T16:41:23.223Z
 Antonio Cioffi|2002-12-19,no_ja,2026-04-10T19:03:04.213Z
-Antônio da Silva|1978-06-13,api_error,2026-09-23T15:06:24.995Z
+Antônio da Silva|1978-06-13,no_ja,2026-12-14T15:20:46.210Z
 Antonio Espigares|2004-09-05,no_ja,2026-04-12T19:27:42.233Z
 Antonio Esposito|1990-09-05,no_ja,2026-04-18T16:02:13.688Z
 Antonio Gala|2004-06-07,notfound,2026-12-13T20:08:43.385Z
@@ -744,7 +747,7 @@ Antonio Romano|1996-03-23,no_ja,2026-04-14T17:01:27.097Z
 Antonio Rozzi|1994-05-28,api_error,2026-09-14T20:20:02.906Z
 Antonio Sánchez|1997-04-22,notfound,2026-08-01T20:13:04.458Z
 Antonio Vergara|2003-01-16,no_ja,2026-01-24T18:21:07.325Z
-Antonios Papadopoulos|1999-09-10,api_error,2026-09-23T15:06:24.995Z
+Antonios Papadopoulos|1999-09-10,no_ja,2026-12-14T15:20:46.209Z
 Antonis Aidonis|2001-05-22,no_ja,2026-04-14T16:08:53.561Z
 Antonis Tsiftsis|1999-07-21,no_ja,2026-11-07T21:35:06.003Z
 Antoniu Roca|2002-09-05,no_ja,2026-07-24T20:05:03.107Z
@@ -858,7 +861,7 @@ Aydın Yılmaz|1988-01-29,no_ja,2026-12-13T17:40:24.102Z
 Aykut Erçetin|1982-09-14,api_error,2026-12-13T17:40:24.102Z
 Aylan Benyahia-Tani|2005-07-19,notfound,2026-04-12T17:00:58.415Z
 Ayman Aourir|2004-10-06,no_ja,2026-04-10T19:05:19.673Z
-Ayman Azhil|2001-04-10,no_ja,2026-09-23T15:06:24.995Z
+Ayman Azhil|2001-04-10,api_error,2026-12-14T15:20:46.209Z
 Ayman Kari|2004-11-19,no_ja,2026-04-10T18:59:41.190Z
 Aymen Abdennour|1989-08-06,api_error,2026-04-12T16:53:08.146Z
 Aymen Sliti|2006-03-24,no_ja,2026-04-09T17:00:29.454Z
@@ -888,10 +891,10 @@ Bafétimbi Gomis|1985-08-06,api_error,2026-04-12T16:53:08.146Z
 Baha'a Faisal|1995-05-30,api_error,2026-09-21T17:40:41.277Z
 Bahmed Deuff|2006-03-10,no_ja,2026-08-15T20:25:00.189Z
 Bailey Cadamarteri|2005-05-09,api_error,2026-11-06T23:34:05.644Z
-Bajram Sadrijaj|1986-08-10,api_error,2026-09-23T15:06:24.995Z
+Bajram Sadrijaj|1986-08-10,api_error,2026-12-14T15:20:46.210Z
 Balázs Tóth|1997-09-04,api_error,2026-11-03T22:47:01.502Z
 Baldur Kári Helgason|2005-02-08,notfound,2026-11-04T15:14:00.983Z
-Bálint Bajner|1990-11-18,api_error,2026-09-23T15:06:24.995Z
+Bálint Bajner|1990-11-18,no_ja,2026-12-14T15:20:46.210Z
 Balsa Sekulic|1998-06-10,api_error,2026-09-21T21:41:40.949Z
 Balthazar Pierret|2000-05-15,no_ja,2026-08-16T18:22:03.865Z
 Bamba Dieng|2000-03-23,notfound,2026-01-24T18:45:31.186Z
@@ -904,7 +907,7 @@ Baptiste Guillaume|1995-06-16,api_error,2026-09-03T19:01:23.246Z
 Bara Sapoko Ndiaye|2007-12-31,api_error,2026-09-18T20:05:02.574Z
 Baran Aksaka|2003-01-29,notfound,2026-12-13T17:34:44.514Z
 Baran Demiroğlu|2005-05-02,api_error,2026-12-13T17:34:44.515Z
-Barbaros Barut|1983-01-26,no_ja,2026-04-14T15:56:28.787Z
+Barbaros Barut|1983-01-26,no_ja,2026-12-14T16:13:44.915Z
 Barel Mouko|1979-04-05,no_ja,2026-09-03T19:03:22.223Z
 Barış Zeren|1999-03-08,api_error,2026-12-13T17:38:24.683Z
 Barna Tóth|1995-03-13,no_ja,2026-11-03T22:47:01.502Z
@@ -918,10 +921,11 @@ Bartosz Zelazowski|2005-04-25,api_error,2026-11-24T15:52:54.873Z
 Bartosz Żelazowski|2005-04-25,no_ja,2026-11-24T15:52:54.873Z
 Bartuğ Elmaz|2003-02-19,api_error,2026-12-13T17:34:44.516Z
 Başar Önal|2004-07-06,no_ja,2026-08-16T18:27:42.642Z
+Bashiru Gambo|1978-09-24,api_error,2026-12-14T15:24:44.014Z
 Basiala Amongo|1998-12-29,api_error,2026-11-07T00:21:26.186Z
 Bassam Shakir|1999-05-17,notfound,2026-11-05T20:34:03.492Z
 Bassco Soyer|2006-10-17,api_error,2026-11-06T23:09:04.480Z
-Bastian Pinske|1978-09-19,api_error,2026-09-23T15:12:05.453Z
+Bastian Pinske|1978-09-19,notfound,2026-12-14T15:24:44.014Z
 Basty Kyeremateng|1987-02-03,no_ja,2026-04-18T16:16:29.412Z
 Bathusi Aubaas|1995-05-14,api_error,2026-11-05T21:10:42.356Z
 Batista Mendy|2000-01-12,no_ja,2026-07-25T16:02:06.126Z
@@ -976,7 +980,7 @@ Benjamin Brantlind|2008-08-15,api_error,2026-08-20T19:32:02.516Z
 Benjamín Chandía|2002-11-25,api_error,2026-11-05T20:40:03.882Z
 Benjamin Fredrick|2005-05-28,api_error,2026-11-07T21:19:05.098Z
 Benjamín Garay|2000-04-19,notfound,2026-04-12T19:26:57.563Z
-Benjamin Knoche|1978-10-11,api_error,2026-09-23T15:12:05.453Z
+Benjamin Knoche|1978-10-11,api_error,2026-12-14T15:24:44.013Z
 Benjamin Lade|2006-06-28,api_error,2026-11-24T15:50:03.836Z
 Benjamin Leroy|1989-04-07,no_ja,2026-08-04T16:51:43.481Z
 Benjamin Onwuachi|1984-04-09,no_ja,2026-04-18T15:36:49.401Z
@@ -993,7 +997,7 @@ Berk Balaban|2000-01-01,api_error,2026-12-13T17:34:44.516Z
 Berk Beyhan|2004-10-29,api_error,2026-11-03T23:04:03.635Z
 Berk Ünsal|1994-08-06,api_error,2026-12-13T17:40:24.102Z
 Berkan Kutlu|1998-01-25,no_ja,2026-12-13T16:46:44.985Z
-Berkant Göktan|1980-12-12,no_ja,2026-04-14T15:56:28.788Z
+Berkant Göktan|1980-12-12,api_error,2026-12-14T16:13:44.915Z
 Berke Özer|2000-05-25,no_ja,2026-09-18T19:48:44.921Z
 Bernabé Barragán|1993-02-18,no_ja,2026-12-13T21:54:24.356Z
 Bernard Iwa|2000-05-16,notfound,2026-09-21T18:00:41.912Z
@@ -1001,7 +1005,7 @@ Bernard Lambourde|1971-05-11,no_ja,2026-03-19T20:34:18.984Z
 Bernard Nguene|2006-08-04,no_ja,2026-11-24T15:52:54.873Z
 Bernardo Rosa|2000-09-20,no_ja,2026-04-13T15:41:10.541Z
 Bernardo|1995-05-14,api_error,2026-11-24T15:50:03.836Z
-Bernd Meier|1972-02-11,api_error,2026-09-23T15:10:10.640Z
+Bernd Meier|1972-02-11,api_error,2026-12-14T15:24:44.013Z
 Besfort Zeneli|2002-11-21,api_error,2026-09-17T18:57:01.996Z
 Betim Fazliji|1999-04-25,no_ja,2026-11-09T22:11:03.866Z
 Beto|1998-01-31,notfound,2026-08-01T18:57:06.040Z
@@ -1026,12 +1030,14 @@ Birhan Vatansever|1997-04-25,notfound,2026-12-13T17:38:24.683Z
 Birnir Snaer Ingason|1996-12-04,api_error,2026-11-04T15:14:00.983Z
 Bittor Alkiza|1970-10-26,api_error,2026-12-13T22:16:24.373Z
 Björn Hardley|2002-12-19,api_error,2026-08-17T18:04:22.097Z
+Björn Mehnert|1976-08-24,no_ja,2026-12-14T15:26:06.009Z
 Blaise Kouassi|1975-02-02,notfound,2026-11-06T23:12:04.507Z
 Bledian Krasniqi|2001-06-17,no_ja,2026-11-09T22:11:03.866Z
 Bleon Kurtulus|2007-06-24,api_error,2026-11-09T22:11:03.866Z
 Blondy Nna Noukeu|2001-05-31,notfound,2026-10-30T18:21:04.183Z
 Boaz Ngalamulume|2000-09-24,api_error,2026-11-07T00:21:26.186Z
 Bodin Tomasevic|2006-05-12,no_ja,2026-09-21T21:41:40.948Z
+Bodo Schmidt|1967-09-03,no_ja,2026-12-14T15:12:24.275Z
 Bogdan Lobonț|1978-01-18,api_error,2026-04-14T16:47:07.533Z
 Bogdan Racovițan|2000-06-06,no_ja,2026-11-08T13:07:02.736Z
 Bojan Dimoski|2001-11-23,no_ja,2026-11-03T22:42:03.835Z
@@ -1057,7 +1063,7 @@ Botirali Ergashev|1995-06-23,no_ja,2026-09-20T16:05:00.383Z
 Boubacar Copa|1979-12-30,notfound,2026-11-06T23:12:04.510Z
 Bouchaib Arrassi|2000-01-06,no_ja,2026-11-05T20:52:03.362Z
 Boukary Dramé|1985-07-22,api_error,2026-04-14T16:42:20.112Z
-Boy Deul|1987-08-30,no_ja,2026-04-14T15:56:28.787Z
+Boy Deul|1987-08-30,api_error,2026-12-14T16:13:44.915Z
 Boy Kemper|1999-06-21,api_error,2026-04-18T16:49:42.621Z
 Boy Waterman|1984-01-24,api_error,2026-04-18T16:30:20.486Z
 Brad Lyons|1997-05-26,api_error,2026-11-04T23:46:04.368Z
@@ -1085,7 +1091,7 @@ Bremer|1997-03-18,notfound,2026-01-24T18:22:02.969Z
 Brennan Camp|2000-10-12,no_ja,2026-04-13T16:02:17.060Z
 Brenner|2000-01-16,notfound,2026-01-24T18:30:33.075Z
 Breno Bidon|2005-02-20,no_ja,2026-09-09T18:30:59.738Z
-Breno|1989-10-13,notfound,2026-04-14T15:56:28.787Z
+Breno|1989-10-13,api_error,2026-12-14T16:13:44.915Z
 Brian Barboza|2008-05-14,notfound,2026-11-06T23:16:24.876Z
 Brian Bayeye|2000-06-30,no_ja,2026-11-07T00:21:26.185Z
 Brian Bwire|2000-06-19,no_ja,2026-11-07T00:31:25.433Z
@@ -1215,9 +1221,11 @@ Carlos Sánchez|1978-01-19,notfound,2026-04-14T15:53:47.267Z
 Carlos Sejas|2004-01-10,api_error,2026-11-08T23:43:43.565Z
 Carlos Sosa|1995-08-02,notfound,2026-11-04T04:55:22.926Z
 Carlos Vivas|2002-04-04,api_error,2026-09-16T22:22:05.345Z
+Carsten Lakies|1971-01-08,api_error,2026-12-14T16:13:44.915Z
+Carsten Wolters|1969-07-25,no_ja,2026-12-14T15:07:02.921Z
 Cas Odenthal|2000-09-26,no_ja,2026-08-03T20:15:44.857Z
 Casper Sloth|1992-03-26,no_ja,2026-09-23T18:24:03.780Z
-Cassiano Kiala|2009-01-11,no_ja,2026-04-10T18:58:47.690Z
+Cassiano Kiala|2009-01-11,no_ja,2026-12-14T16:10:44.128Z
 Cassio Cardoselli|1998-07-26,api_error,2026-09-14T20:18:23.387Z
 Cássio|1987-06-06,notfound,2026-02-19T16:18:58.654Z
 Cassius Mailula|2001-06-12,no_ja,2026-11-05T21:11:46.827Z
@@ -1227,7 +1235,7 @@ Cătălin Cîrjan|2002-12-01,api_error,2026-11-08T13:07:02.738Z
 Ceadach O'Neill|2008-04-10,notfound,2026-11-04T23:46:04.368Z
 Cedric Decoire|1994-05-15,no_ja,2026-09-21T18:00:41.914Z
 Cédric Si Mohammed|1985-01-09,api_error,2026-11-06T23:56:46.234Z
-Cedric van der Gun|1979-05-05,api_error,2026-09-23T15:10:10.640Z
+Cedric van der Gun|1979-05-05,api_error,2026-12-14T15:24:44.013Z
 Celil Yüksel|1998-01-01,api_error,2026-12-13T17:38:24.683Z
 Celso Ayala|1970-08-20,api_error,2026-05-09T19:49:05.091Z
 Cem Türkmen|2002-03-29,no_ja,2026-04-10T19:09:29.715Z
@@ -1306,7 +1314,7 @@ Christian Bravo|2006-07-19,no_ja,2026-11-05T20:40:03.882Z
 Christian Capone|1999-04-28,no_ja,2026-04-14T17:02:23.188Z
 Christian D'Urso|1997-07-26,api_error,2026-09-13T20:40:04.565Z
 Christian Dalle Mura|2002-02-02,no_ja,2026-04-12T16:02:31.532Z
-Christian Eggert|1986-01-16,no_ja,2026-09-23T15:10:10.640Z
+Christian Eggert|1986-01-16,api_error,2026-12-14T15:24:44.013Z
 Christian Garofalo|2007-01-04,api_error,2026-08-19T17:59:43.131Z
 Christian Gómez|2000-05-18,api_error,2026-12-13T21:50:23.115Z
 Christian Gomis|2000-08-09,api_error,2026-08-27T15:53:05.693Z
@@ -1318,8 +1326,9 @@ Christian Mora|1997-12-31,notfound,2026-04-14T17:02:23.188Z
 Christian Ngando|1993-12-29,api_error,2026-09-02T17:15:44.131Z
 Christian Ordóñez|2004-07-24,no_ja,2026-08-04T16:37:44.111Z
 Christian Rasmussen|2003-01-19,api_error,2026-04-18T16:44:51.592Z
-Christian Saba|1978-12-29,no_ja,2026-04-14T15:56:28.787Z
+Christian Saba|1978-12-29,api_error,2026-12-14T16:13:44.915Z
 Christian Saydee|2002-05-10,no_ja,2026-04-13T16:02:17.060Z
+Christian Timm|1979-02-27,api_error,2026-12-14T15:26:06.009Z
 Christian Träsch|1987-09-01,api_error,2026-04-14T16:27:54.539Z
 Christian Walton|1995-11-09,no_ja,2026-04-10T18:57:37.026Z
 Christian Wetklo|1980-01-11,no_ja,2026-04-11T16:59:50.157Z
@@ -1331,9 +1340,9 @@ Christopher Ainsworth|2005-08-31,notfound,2026-11-06T23:34:05.644Z
 Christopher Attys|2001-03-13,api_error,2026-09-21T17:31:00.190Z
 Christopher Bonsu Baah|2004-12-14,no_ja,2026-09-19T17:11:23.027Z
 Christopher Jullien|1993-03-22,api_error,2026-04-18T16:25:32.118Z
-Christopher Kullmann|1986-09-19,no_ja,2026-09-23T15:06:24.995Z
+Christopher Kullmann|1986-09-19,api_error,2026-12-14T15:20:46.210Z
 Christopher Martins|1997-02-19,api_error,2026-09-02T17:09:44.176Z
-Christopher Nöthe|1988-01-03,no_ja,2026-09-23T15:10:10.640Z
+Christopher Nöthe|1988-01-03,api_error,2026-12-14T15:24:44.013Z
 Christopher Olivier|2006-01-31,no_ja,2026-04-14T16:08:26.308Z
 Christopher Rocchia|1998-02-01,api_error,2026-04-12T16:53:08.146Z
 Christopher Wreh|1975-05-14,no_ja,2026-04-18T16:00:59.479Z
@@ -1453,7 +1462,7 @@ Damil Dankerlui|1996-08-24,api_error,2026-04-18T16:49:42.621Z
 Damion Downs|2004-07-06,no_ja,2026-11-04T23:54:54.936Z
 Damir Muminovic|1990-05-13,api_error,2026-11-04T15:14:00.983Z
 Damir Redzic|2003-03-23,no_ja,2026-11-03T22:47:01.502Z
-Damir Vrancic|1985-10-04,no_ja,2026-09-23T15:10:10.639Z
+Damir Vrancic|1985-10-04,api_error,2026-12-14T15:20:46.210Z
 Damola Ajayi|2005-12-27,no_ja,2026-04-09T17:04:53.106Z
 Dan Agyei|1997-06-01,no_ja,2026-11-09T22:14:05.925Z
 Dan Ballard|1999-09-22,api_error,2026-09-15T15:31:19.845Z
@@ -1503,7 +1512,7 @@ Daniël Deen|2003-02-13,api_error,2026-08-17T17:59:03.550Z
 Daniel Denoon|2004-01-28,no_ja,2026-08-04T16:41:23.223Z
 Daniel Fagiani|1974-01-22,api_error,2026-12-13T21:45:22.978Z
 Daniel Gleiber|2005-02-01,no_ja,2026-08-03T20:15:44.856Z
-Daniel Gordon|1985-01-16,api_error,2026-09-23T15:10:10.639Z
+Daniel Gordon|1985-01-16,api_error,2026-12-14T15:20:46.210Z
 Daniel Green|1997-06-10,notfound,2026-11-06T23:34:05.644Z
 Daniel Grimshaw|1998-01-16,api_error,2026-08-17T18:02:23.153Z
 Daníel Hafsteinsson|1999-11-12,api_error,2026-11-04T15:14:00.983Z
@@ -1543,7 +1552,7 @@ Daniele Pedrelli|1988-05-16,no_ja,2026-04-18T16:16:29.412Z
 Daniele Quieto|2005-10-22,no_ja,2026-04-10T19:00:57.675Z
 Daniele Sommariva|1997-07-18,no_ja,2026-08-15T20:07:44.055Z
 Daniele Verde|1996-06-20,api_error,2026-04-14T16:47:07.533Z
-Daniels Ontuzans|2000-03-07,no_ja,2026-04-10T18:59:41.190Z
+Daniels Ontuzans|2000-03-07,api_error,2026-12-14T16:10:44.130Z
 Daniil Fomin|1997-03-02,api_error,2026-09-20T15:04:59.796Z
 Daniil Galyata|2007-02-02,api_error,2026-11-06T23:29:05.414Z
 Danijel Petkovic|1993-05-25,no_ja,2026-09-21T21:41:40.948Z
@@ -1629,7 +1638,7 @@ David Kopacz|1999-05-29,no_ja,2026-04-14T16:23:04.645Z
 David Kozel|2001-11-28,no_ja,2026-11-07T21:29:04.857Z
 David Krcik|1999-06-28,api_error,2026-11-04T17:04:03.479Z
 David Lalhlansanga|2001-11-27,api_error,2026-11-09T22:43:04.628Z
-David Lelle|2003-03-09,no_ja,2026-09-23T15:06:24.995Z
+David Lelle|2003-03-09,no_ja,2026-12-14T15:20:46.209Z
 David Livermore|1980-05-20,no_ja,2026-04-18T16:00:59.479Z
 David López|1989-10-09,notfound,2026-07-25T16:02:06.126Z
 David López|2003-02-03,notfound,2026-08-03T14:56:22.840Z
@@ -1652,7 +1661,7 @@ David Sousa|1980-02-03,no_ja,2026-04-14T15:53:47.267Z
 David Tavares|1999-03-19,no_ja,2026-11-04T15:06:42.218Z
 David Toshevski|2001-07-16,no_ja,2026-11-03T22:42:03.835Z
 David Turnbull|1999-07-10,api_error,2026-04-18T16:25:32.118Z
-David Vrzogic|1989-08-10,no_ja,2026-09-23T15:06:24.995Z
+David Vrzogic|1989-08-10,no_ja,2026-12-14T15:20:46.210Z
 David Wieser|2002-02-13,no_ja,2026-04-10T19:00:57.675Z
 David Zec|2000-01-05,no_ja,2026-11-03T22:57:44.900Z
 Davide Agazzi|1993-06-02,no_ja,2026-04-14T17:02:23.188Z
@@ -1720,7 +1729,7 @@ Denis Hergheligiu|1999-12-09,no_ja,2026-04-14T17:02:23.188Z
 Denis Petro|1999-06-18,api_error,2026-09-14T20:18:23.387Z
 Denis Visinsky|2003-03-21,no_ja,2026-09-18T18:22:02.201Z
 Denis Višinský|2003-03-21,api_error,2026-09-18T18:22:02.201Z
-Deniz Sahin|1977-08-08,notfound,2026-09-23T15:12:05.453Z
+Deniz Sahin|1977-08-08,api_error,2026-12-14T15:24:44.013Z
 Deniz Zeitler|2006-12-13,notfound,2026-11-24T15:50:03.836Z
 Dennis Borkowski|2002-01-26,no_ja,2026-04-14T16:07:43.214Z
 Dennis Cirkin|2002-04-06,no_ja,2026-08-01T20:13:04.457Z
@@ -1728,9 +1737,11 @@ Dennis Curatolo|2004-04-03,notfound,2026-04-10T19:00:57.675Z
 Dennis Eckert Ayensa|1997-01-09,api_error,2026-09-21T17:22:00.340Z
 Dennis Esposito|1988-01-25,no_ja,2026-04-18T16:16:29.412Z
 Dennis Gentenaar|1975-09-30,api_error,2026-09-23T15:10:10.640Z
-Dennis Grassow|1971-10-10,no_ja,2026-04-14T15:56:28.788Z
+Dennis Grassow|1971-10-10,api_error,2026-12-14T16:13:44.915Z
 Dennis Politic|2000-03-05,no_ja,2026-11-08T13:07:02.738Z
+Dennis Vogt|1978-05-20,no_ja,2026-12-14T15:26:06.009Z
 Dennis Vos|2001-11-28,no_ja,2026-04-18T17:59:50.352Z
+Dennis Weiland|1974-08-30,no_ja,2026-12-14T15:26:06.009Z
 Denny Gropper|1999-03-16,api_error,2026-11-06T23:40:06.033Z
 Denzel Hall|2001-05-22,api_error,2026-04-18T16:35:10.627Z
 Denzel Jubitana|1999-05-06,notfound,2026-09-21T17:53:20.512Z
@@ -1776,7 +1787,7 @@ Diego Gavilán|1980-03-01,api_error,2026-09-21T12:09:11.884Z
 Diego Gómez|2003-03-27,notfound,2026-02-03T18:59:51.067Z
 Diego González|2003-01-07,api_error,2026-09-21T12:09:11.884Z
 Diego Ifrán|1987-06-08,api_error,2026-12-13T22:14:24.035Z
-Diego Klimowicz|1974-07-06,api_error,2026-09-23T15:10:10.640Z
+Diego Klimowicz|1974-07-06,no_ja,2026-12-14T15:24:44.012Z
 Diego Medina|2002-01-13,api_error,2026-11-08T23:43:43.565Z
 Diego Mella|1993-02-01,no_ja,2026-04-18T16:01:44.939Z
 Diego Mesén|1999-03-28,no_ja,2026-11-06T23:52:23.209Z
@@ -1805,7 +1816,7 @@ Dimitar Mitrovski|1999-01-28,api_error,2026-11-03T22:42:03.835Z
 Dimitar Sheytanov|1999-03-15,no_ja,2026-11-03T23:04:03.635Z
 Dimitar Velkovski|1995-01-22,api_error,2026-11-03T23:04:03.635Z
 Dimitri Lavalée|1997-01-13,no_ja,2026-04-11T16:59:01.873Z
-Dimitri Oberlin|1997-09-27,no_ja,2026-04-10T18:59:41.190Z
+Dimitri Oberlin|1997-09-27,api_error,2026-12-14T16:10:44.130Z
 Dimitrios Keramitsis|2004-07-01,api_error,2026-09-13T20:37:04.703Z
 Dimitrios Kourbelis|1993-11-02,api_error,2026-09-20T15:49:02.470Z
 Dimo Krastev|2003-02-10,no_ja,2026-04-12T16:02:31.533Z
@@ -1850,9 +1861,9 @@ Dominik Franke|1998-10-05,no_ja,2026-04-14T16:08:26.308Z
 Dominik Javorcek|2002-11-02,no_ja,2026-11-04T17:04:03.479Z
 Dominik Marczuk|2003-11-01,api_error,2026-11-07T21:32:04.786Z
 Dominik Prpić|2004-05-19,no_ja,2026-08-15T20:28:59.423Z
-Dominik Reimann|1997-06-18,no_ja,2026-09-23T15:06:24.995Z
+Dominik Reimann|1997-06-18,api_error,2026-12-14T15:20:46.210Z
 Dominik Takac|1999-01-12,no_ja,2026-11-04T17:04:03.479Z
-Dominik Wanner|1999-05-04,api_error,2026-09-23T15:06:24.995Z
+Dominik Wanner|1999-05-04,no_ja,2026-12-14T15:20:46.209Z
 Dominique Simon|2000-07-29,no_ja,2026-09-21T17:31:00.190Z
 Don-Angelo Konadu|2006-05-03,no_ja,2026-04-09T17:00:29.454Z
 Donát Bárány|2000-09-04,no_ja,2026-11-03T22:47:01.502Z
@@ -1866,7 +1877,7 @@ Dor Turgeman|2003-10-24,api_error,2026-11-06T23:40:06.033Z
 Dorgeles Nene|2002-12-23,no_ja,2026-11-02T23:50:45.897Z
 Dorian Grange|1996-05-10,notfound,2026-09-02T17:13:43.099Z
 Doryan Rodríguez|2003-01-18,no_ja,2026-11-06T23:53:01.921Z
-Dr Philipp Laux|1973-01-25,api_error,2026-09-23T15:12:05.453Z
+Dr Philipp Laux|1973-01-25,notfound,2026-12-14T15:24:44.014Z
 Dragan Mladenovic|1976-02-16,api_error,2026-12-13T22:16:24.373Z
 Drazen Brncic|1971-07-17,no_ja,2026-04-18T15:43:19.240Z
 Drissa Camara|2002-02-18,no_ja,2026-04-12T16:00:54.382Z
@@ -1969,7 +1980,7 @@ Elia Plicco|2007-02-01,no_ja,2026-08-15T20:01:41.895Z
 Elia Tantalocchi|2004-06-30,notfound,2026-04-12T16:03:35.141Z
 Elias Bakatukanda|2004-04-13,no_ja,2026-08-27T15:50:25.772Z
 Elias Baum|2005-10-26,no_ja,2026-08-01T20:17:04.396Z
-Elias Benkara|2007-04-29,no_ja,2026-11-06T23:56:46.234Z
+Elias Benkara|2007-04-29,no_ja,2026-12-14T15:20:46.209Z
 Elias Bördner|2002-02-18,no_ja,2026-04-11T16:55:56.322Z
 Elias Etringer|2007-11-24,no_ja,2026-08-27T15:55:27.165Z
 Elias Lahti|2009-01-09,notfound,2026-08-27T15:49:42.686Z
@@ -2003,7 +2014,7 @@ Elvis Kabashi|1994-02-20,no_ja,2026-12-13T19:49:03.735Z
 Elyh Harrison|2006-02-19,api_error,2026-08-17T18:04:22.097Z
 Elysée Logbo|2004-05-06,no_ja,2026-08-16T18:59:00.556Z
 Eman Kospo|2007-05-17,no_ja,2026-05-09T17:32:04.353Z
-Emanuel Bentil|1978-12-03,no_ja,2026-04-14T15:56:28.788Z
+Emanuel Bentil|1978-12-03,api_error,2026-12-14T16:13:44.915Z
 Emanuel Mammana|1996-02-10,api_error,2026-09-02T17:13:43.099Z
 Emanuele Barsotti|1979-03-05,notfound,2026-04-18T17:58:45.469Z
 Emanuele Ndoj|1996-11-20,api_error,2026-04-14T16:51:56.769Z
@@ -2094,7 +2105,8 @@ Erawan Garnier|2006-01-05,api_error,2026-11-04T23:36:43.656Z
 Eray İşcan|1991-07-19,api_error,2026-12-13T17:38:24.683Z
 Erblin Osmani|2009-05-19,api_error,2026-11-09T22:11:03.866Z
 Ercan Şirin|2000-02-08,no_ja,2026-12-13T17:38:24.683Z
-Erdal Öztürk|1996-02-07,no_ja,2026-04-10T18:59:41.190Z
+Erdal Eraslan|1977-09-17,notfound,2026-12-14T15:07:02.922Z
+Erdal Öztürk|1996-02-07,no_ja,2026-12-14T16:10:44.130Z
 Eren Elmalı|2000-07-07,no_ja,2026-09-18T19:48:44.920Z
 Eric Ayiah|2000-03-06,no_ja,2026-04-12T17:28:13.305Z
 Eric Bauthéac|1987-08-24,api_error,2026-09-03T19:01:23.246Z
@@ -2102,7 +2114,7 @@ Eric Botteghin|1987-08-31,api_error,2026-04-18T16:35:10.627Z
 Eric da Silva Moreira|2006-05-03,no_ja,2026-08-15T20:32:22.737Z
 Eric Grimes|1995-02-04,api_error,2026-09-23T18:24:03.780Z
 Eric Lanini|1994-02-25,no_ja,2026-12-13T19:49:03.735Z
-Eric Oelschlägel|1995-09-20,api_error,2026-09-23T15:06:24.995Z
+Eric Oelschlägel|1995-09-20,no_ja,2026-12-14T15:20:46.209Z
 Eric Puerto|2002-10-28,api_error,2026-08-21T18:35:01.072Z
 Eric Smith|1997-01-08,notfound,2026-01-24T18:19:23.689Z
 Eric-Junior Bocat|1999-07-16,no_ja,2026-09-03T18:57:45.010Z
@@ -2386,6 +2398,7 @@ Francesco Rossi|1991-04-27,notfound,2026-08-04T16:37:44.110Z
 Francesco Scardina|1981-12-11,no_ja,2026-04-18T15:36:49.401Z
 Francesco Semeraro|2001-05-01,api_error,2026-09-13T20:40:04.565Z
 Francesco Teti|1979-08-08,notfound,2026-04-18T17:58:45.469Z
+Francis Bugri|1980-11-09,no_ja,2026-12-14T15:26:06.008Z
 Francis de Vries|1994-11-28,no_ja,2026-09-15T15:39:41.303Z
 Francis Durán|1988-04-28,notfound,2026-04-14T16:00:57.437Z
 Francis Onyeka|2007-04-29,api_error,2026-08-27T15:55:27.165Z
@@ -2398,7 +2411,7 @@ Francisco Silva|2005-11-20,no_ja,2026-04-11T16:56:41.560Z
 Francisco Torres|1987-10-29,notfound,2026-11-04T23:54:54.935Z
 Franck Bambock|1995-04-07,no_ja,2026-04-18T15:32:17.603Z
 Franck Béria|1983-05-23,api_error,2026-09-03T19:01:23.246Z
-Franck Evina|2000-07-05,no_ja,2026-04-10T18:59:41.190Z
+Franck Evina|2000-07-05,no_ja,2026-12-14T16:10:44.130Z
 Franck Songo'o|1987-05-14,api_error,2026-09-26T15:24:05.993Z
 Franco Florio|1976-04-18,api_error,2026-12-13T20:58:42.307Z
 Franco Umeh|2005-01-26,notfound,2026-04-10T18:57:37.026Z
@@ -2407,11 +2420,12 @@ François Dulysse|1999-04-13,no_ja,2026-11-08T13:00:22.522Z
 François Mughe|2004-06-16,no_ja,2026-04-12T16:06:25.401Z
 Franjo Prce|1996-01-07,api_error,2026-09-14T20:18:23.387Z
 Frank Feller|2004-01-07,notfound,2026-08-01T19:11:27.972Z
-Frank Gerster|1976-04-15,no_ja,2026-04-14T15:56:28.788Z
+Frank Gerster|1976-04-15,no_ja,2026-12-14T16:13:44.915Z
 Frank Lehmann|1989-04-29,no_ja,2026-08-27T15:55:27.165Z
 Frank Odhiambo|2002-10-29,notfound,2026-11-07T00:31:25.435Z
+Frank Riethmann|1975-12-09,no_ja,2026-12-14T15:07:02.921Z
 Frank Tsadjout|1999-07-28,no_ja,2026-12-13T20:08:43.385Z
-Frank Wiblishauser|1977-10-18,no_ja,2026-04-14T15:56:28.788Z
+Frank Wiblishauser|1977-10-18,no_ja,2026-12-14T15:03:45.607Z
 Frankarlos Benítez|2004-05-03,no_ja,2026-09-16T22:22:05.345Z
 Frankie Ealing|2004-07-14,no_ja,2026-04-12T15:54:50.809Z
 Franklin Flores|1996-05-18,api_error,2026-11-03T00:02:46.135Z
@@ -2448,7 +2462,7 @@ Gabriel Charpentier|1999-05-17,no_ja,2026-04-12T16:01:19.881Z
 Gabriel Índio|2008-07-26,no_ja,2026-08-21T18:31:40.290Z
 Gabriel Leiva|1994-08-27,api_error,2026-11-06T23:53:01.921Z
 Gabriel Lunetta|1996-08-10,no_ja,2026-04-14T17:02:23.188Z
-Gabriel Marusic|2003-03-03,no_ja,2026-04-10T18:59:41.190Z
+Gabriel Marusic|2003-03-03,api_error,2026-12-14T16:10:44.129Z
 Gabriel Misehouy|2005-07-18,api_error,2026-04-18T16:44:51.593Z
 Gabriel Pereira|2002-07-02,notfound,2026-09-14T20:15:02.803Z
 Gabriel Pires|1993-09-18,api_error,2026-12-13T19:49:03.735Z
@@ -2639,7 +2653,7 @@ Godwin Antwi|1988-06-07,no_ja,2026-04-14T16:00:57.437Z
 Godwin Obaje|1996-03-12,api_error,2026-11-07T21:19:05.099Z
 Gökay Güney|1999-05-19,no_ja,2026-12-13T17:34:44.515Z
 Gökdeniz Gürpüz|2006-02-25,no_ja,2026-12-13T17:08:02.028Z
-Göktan Gürpüz|2003-01-22,api_error,2026-09-23T15:06:24.995Z
+Göktan Gürpüz|2003-01-22,api_error,2026-12-14T15:20:46.209Z
 Golib Gaybullaev|1996-01-22,no_ja,2026-11-08T23:48:03.576Z
 Gonçalo Esteves|2004-02-27,no_ja,2026-04-11T16:56:41.560Z
 Gonçalo Oliveira|2006-07-04,no_ja,2026-08-20T19:29:43.934Z
@@ -2671,14 +2685,15 @@ Guido Marilungo|1989-08-09,api_error,2026-04-14T16:42:20.112Z
 Guilherme Fernandes|2001-03-28,no_ja,2026-04-12T15:54:50.809Z
 Guilherme|1991-04-05,notfound,2026-11-09T22:46:01.974Z
 Guillaume Renault|2002-03-17,notfound,2026-04-10T19:03:56.681Z
-Guillaume Warmuz|1970-05-22,api_error,2026-09-23T15:10:10.640Z
-Guille Bueno|2002-09-18,api_error,2026-09-23T15:06:24.995Z
+Guillaume Warmuz|1970-05-22,api_error,2026-12-14T15:24:44.013Z
+Guille Bueno|2002-09-18,no_ja,2026-12-14T15:20:46.209Z
 Guillermo Martínez|1995-03-15,api_error,2026-09-18T17:20:03.010Z
 Guillermo Villalobos|2001-06-07,api_error,2026-11-06T23:52:23.209Z
 Guillermo Viscarra|1993-02-07,no_ja,2026-11-08T23:43:43.565Z
 Guilmar Centella|2005-03-26,api_error,2026-11-08T23:45:23.616Z
 Gun-hee Kim|2002-09-16,api_error,2026-09-15T22:31:41.947Z
 Günay Güvenç|1991-06-25,no_ja,2026-12-13T16:25:03.299Z
+Günter Kutowski|1965-08-02,no_ja,2026-12-14T15:12:24.277Z
 Gurmeet Singh|1999-12-03,no_ja,2026-11-09T22:40:24.435Z
 Gurpreet Singh Sandhu|1992-02-03,api_error,2026-11-09T22:40:24.435Z
 Gustav Lundgren|1995-04-18,no_ja,2026-09-17T18:57:01.996Z
@@ -2729,6 +2744,7 @@ Hamzat Ojediran|2003-11-14,no_ja,2026-08-15T20:01:41.896Z
 Haniff Wesonga|2003-01-01,api_error,2026-11-07T00:31:25.436Z
 Hannes Hermann|2005-03-23,no_ja,2026-08-01T20:19:02.714Z
 Hannibal|2003-01-21,notfound,2026-02-24T15:36:44.715Z
+Hans Pflügler|1960-03-27,api_error,2026-12-14T16:13:44.916Z
 Hans Viktor Gudmundsson|1996-09-09,api_error,2026-11-04T15:14:00.983Z
 Haobam Tomba Singh|2004-02-01,api_error,2026-11-09T22:43:04.628Z
 Haris Medunjanin|1985-03-08,api_error,2026-11-03T00:12:48.318Z
@@ -2780,7 +2796,7 @@ Heinz Müller|1978-05-30,no_ja,2026-04-11T16:59:50.157Z
 Helgi Gudjónsson|1999-08-04,no_ja,2026-11-04T15:14:00.983Z
 Hélio Varela|2002-05-03,no_ja,2026-09-19T21:37:44.825Z
 Heltone Kayembe|2001-03-16,notfound,2026-11-07T00:21:26.185Z
-Hendry Blank|2004-08-21,api_error,2026-09-23T15:06:24.995Z
+Hendry Blank|2004-08-21,no_ja,2026-12-14T15:20:46.209Z
 Hennes Behrens|2005-01-19,no_ja,2026-08-15T20:17:42.100Z
 Henoc Inonga|1993-11-01,notfound,2026-11-07T00:21:26.185Z
 Henoc Lolendo Masanga|2004-12-22,notfound,2026-11-07T00:21:26.185Z
@@ -3026,7 +3042,7 @@ Ivan De Santis|1997-05-21,no_ja,2026-12-13T20:08:43.385Z
 Iván Jaime|2000-09-26,api_error,2026-08-21T17:37:40.437Z
 Ivan Jordan Nana|2007-02-17,api_error,2026-10-30T18:22:02.276Z
 Ivan Kalyuzhnyi|1998-01-21,no_ja,2026-11-05T20:43:43.867Z
-Ivan Lucic|1995-03-23,no_ja,2026-04-14T15:56:28.786Z
+Ivan Lucic|1995-03-23,no_ja,2026-12-14T16:10:44.130Z
 Iván Marcano|1987-06-23,api_error,2026-04-14T16:47:07.533Z
 Ivan Marconi|1989-10-25,no_ja,2026-04-18T16:16:29.412Z
 Iván Márquez|1994-06-09,api_error,2026-04-18T16:40:01.481Z
@@ -3160,7 +3176,7 @@ Jamie Bowden|2001-07-09,notfound,2026-04-09T17:04:53.107Z
 Jamie Cassidy|1977-11-21,no_ja,2026-04-14T16:00:57.437Z
 Jamie Cumming|1999-09-04,no_ja,2026-04-09T17:04:53.105Z
 Jamie Knight-Lebel|2004-12-24,no_ja,2026-11-04T04:51:03.420Z
-Jamie Lawrence|2002-11-10,no_ja,2026-04-10T18:59:41.190Z
+Jamie Lawrence|2002-11-10,api_error,2026-12-14T16:10:44.129Z
 Jamie McDonnell|2004-02-16,api_error,2026-11-04T23:46:04.368Z
 Jamie McGrath|1996-09-30,api_error,2026-11-06T23:44:05.189Z
 Jamie Reid|1994-07-15,api_error,2026-11-04T23:46:04.368Z
@@ -3171,17 +3187,17 @@ Jamoi Topey|2000-01-13,api_error,2026-11-06T23:34:05.644Z
 Jamone Lyle|2009-07-10,api_error,2026-11-06T23:37:02.120Z
 Jan Bürger|2007-03-10,no_ja,2026-08-15T20:36:00.863Z
 Jan Chramosta|1990-10-12,no_ja,2026-11-07T21:29:04.856Z
-Jan Derek Sørensen|1971-12-28,no_ja,2026-09-23T15:12:05.453Z
+Jan Derek Sørensen|1971-12-28,api_error,2026-12-14T15:24:44.014Z
 Jan Faberski|2006-04-22,api_error,2026-04-18T16:44:51.592Z
 Jan Gyamerah|1995-06-18,api_error,2026-08-27T15:55:27.165Z
 Jan Koller|1973-03-30,api_error,2026-09-23T15:10:10.640Z
 Jan Leszczyński|2007-04-12,ambiguous,2026-08-18T20:06:25.312Z
-Jan Mauersberger|1985-06-17,no_ja,2026-04-14T15:56:28.787Z
+Jan Mauersberger|1985-06-17,api_error,2026-12-14T16:13:44.915Z
 Jan Oliveras|2004-07-07,no_ja,2026-09-13T20:37:04.703Z
 Jan Olschowsky|2001-11-18,no_ja,2026-08-16T20:21:23.756Z
 Jan Plug|2005-04-02,no_ja,2026-08-16T19:02:22.867Z
 Jan Salas|2005-08-10,no_ja,2026-04-12T17:28:13.305Z
-Jan Schlösser|1982-09-27,notfound,2026-04-14T15:56:28.787Z
+Jan Schlösser|1982-09-27,api_error,2026-12-14T16:13:44.915Z
 Jan Schöppner|1999-06-12,no_ja,2026-08-15T20:07:44.055Z
 Jan Schröder|2003-04-15,notfound,2026-04-11T16:55:56.322Z
 Jan Sebek|1991-03-31,no_ja,2026-03-19T20:33:39.437Z
@@ -3194,7 +3210,7 @@ Jandro Orellana|2000-08-07,no_ja,2026-04-10T18:58:47.690Z
 Janik Bachmann|1996-05-06,api_error,2026-08-27T15:53:05.693Z
 Jankat Yılmaz|2004-08-16,notfound,2026-12-13T16:25:03.298Z
 Janner Corozo|1995-09-08,api_error,2026-11-09T22:06:24.669Z
-Jannik Bandowski|1994-03-30,no_ja,2026-09-23T15:06:24.995Z
+Jannik Bandowski|1994-03-30,api_error,2026-12-14T15:20:46.210Z
 Jannik Horz|2003-04-14,notfound,2026-04-11T16:55:56.322Z
 Jannik Robatsch|2004-12-28,no_ja,2026-08-01T19:11:27.972Z
 Jannik Schuster|2006-05-16,no_ja,2026-08-21T17:37:40.436Z
@@ -3264,13 +3280,14 @@ Jean-Gilles Hnamuko|1996-03-02,notfound,2026-09-21T18:00:41.914Z
 Jean-Jacques Katrawa|1999-08-02,no_ja,2026-09-21T18:00:41.912Z
 Jean-Jacques Tizie|1973-05-05,notfound,2026-11-06T23:12:04.510Z
 Jean-Louis Leca|1985-09-21,no_ja,2026-04-12T19:26:57.562Z
+Jean-Pierre Papin|1963-11-05,api_error,2026-12-14T16:13:44.916Z
 Jeancy Mboma Kinda|2000-10-03,notfound,2026-11-07T00:21:26.185Z
 Jearl Margaritha|2000-04-10,api_error,2026-09-21T17:35:42.137Z
 Jed Wallace|1994-03-29,notfound,2026-04-13T16:01:28.524Z
 Jeevan Badwal|2006-03-11,api_error,2026-11-04T04:51:03.420Z
 Jeferson Caraballo|2002-05-08,notfound,2026-11-04T04:55:22.926Z
 Jefferson Brenes|1997-04-13,no_ja,2026-11-06T23:52:23.209Z
-Jeffrey Aubynn|1977-05-12,no_ja,2026-04-14T15:56:28.788Z
+Jeffrey Aubynn|1977-05-12,no_ja,2026-12-14T16:13:44.915Z
 Jeffrey Sarpong|1988-08-03,no_ja,2026-12-13T22:14:24.035Z
 Jeffry Miranda|2002-09-03,no_ja,2026-11-03T00:03:44.932Z
 Jehad Muntasser|1978-07-26,no_ja,2026-04-18T16:00:59.479Z
@@ -3419,8 +3436,8 @@ Joffrey Bazié|2003-10-27,api_error,2026-09-03T18:57:45.009Z
 Jofre Mateu|1980-01-24,no_ja,2026-04-14T15:54:46.354Z
 Johan Audel|1983-12-12,no_ja,2026-04-14T17:00:08.370Z
 Johannes Flum|1987-12-14,no_ja,2026-04-14T16:07:43.213Z
-Johannes Focher|1990-01-20,api_error,2026-09-23T15:06:24.995Z
-Johannes Schenk|2003-01-13,no_ja,2026-04-10T18:58:47.690Z
+Johannes Focher|1990-01-20,no_ja,2026-12-14T15:20:46.210Z
+Johannes Schenk|2003-01-13,no_ja,2026-12-14T16:10:44.129Z
 Johannes Siebeking|2006-03-02,api_error,2026-08-27T15:53:05.692Z
 John Donald|2000-09-25,notfound,2026-08-03T20:12:01.802Z
 John Halls|1982-02-14,no_ja,2026-04-18T16:00:59.479Z
@@ -3452,12 +3469,12 @@ Jonah Sticker|2004-05-08,no_ja,2026-08-27T15:58:06.756Z
 Jonas Adjetey|2003-12-13,no_ja,2026-09-19T17:05:45.151Z
 Jonas Auer|2000-08-05,no_ja,2026-11-02T23:47:05.513Z
 Jonas Harder|2005-09-30,no_ja,2026-04-12T16:01:19.882Z
-Jonas Hupe|1999-12-01,api_error,2026-09-23T15:06:24.995Z
+Jonas Hupe|1999-12-01,no_ja,2026-12-14T15:20:46.209Z
 Jonas Nickisch|2004-05-21,notfound,2026-04-14T16:07:43.214Z
 Jonas Svensson|1993-03-06,api_error,2026-04-18T16:40:01.481Z
 Jonas Thern|1967-03-20,api_error,2026-12-13T20:57:23.858Z
 Jonathan Afolabi|2000-01-14,no_ja,2026-04-18T17:59:24.654Z
-Jonathan Asp Jensen|2006-01-14,api_error,2026-08-21T18:37:01.123Z
+Jonathan Asp Jensen|2006-01-14,api_error,2026-12-14T16:10:44.128Z
 Jonathan Delaplace|1986-03-20,api_error,2026-09-03T19:03:22.223Z
 Jonathan Do Marcolino|2006-05-10,api_error,2026-08-20T19:29:43.934Z
 Jonathan Dresaj|2000-03-15,api_error,2026-09-21T21:41:40.949Z
@@ -3466,7 +3483,7 @@ Jonathan Fischer|2001-11-09,no_ja,2026-08-16T18:25:44.610Z
 Jonathan Flatt|1994-09-12,no_ja,2026-04-13T16:01:28.522Z
 Jonathan Fonkel|2005-04-15,api_error,2026-09-21T17:53:20.513Z
 Jonathan Khemdee|2002-05-09,no_ja,2026-11-04T23:36:43.654Z
-Jonathan Meier|1999-11-11,no_ja,2026-04-10T18:59:41.190Z
+Jonathan Meier|1999-11-11,no_ja,2026-12-14T16:10:44.130Z
 Jonathan Nanizayamo|1991-06-05,api_error,2026-12-13T22:14:24.035Z
 Jonathan Norbye|2007-03-26,no_ja,2026-08-01T19:00:47.609Z
 Jonathan Panzo|2000-10-25,api_error,2026-08-28T17:24:05.351Z
@@ -3501,7 +3518,7 @@ Jordi Gómez|1985-05-24,no_ja,2026-04-14T15:53:47.267Z
 Jordi Lardín|1973-06-04,api_error,2026-12-13T21:45:22.978Z
 Jordi López|1981-02-28,no_ja,2026-04-14T15:53:47.267Z
 Jordi Osei-Tutu|1998-10-02,api_error,2026-08-17T18:02:23.153Z
-Jordi Paulina|2004-09-23,api_error,2026-09-23T15:06:24.995Z
+Jordi Paulina|2004-09-23,api_error,2026-12-14T15:20:46.209Z
 Jordy Alcívar|1999-08-05,api_error,2026-09-20T16:46:42.313Z
 Jordy Caicedo|1997-11-18,no_ja,2026-09-20T16:46:42.313Z
 Jordy Gaspar|1997-04-23,api_error,2026-09-02T17:13:43.099Z
@@ -3509,6 +3526,7 @@ Jordy Makengo|2001-08-03,api_error,2026-09-11T21:45:01.460Z
 Jordy Wehrmann|1999-03-25,api_error,2026-04-18T16:35:10.627Z
 Jorès Rahou|2003-02-02,no_ja,2026-04-12T17:00:58.416Z
 Jörg Heinrich|1969-12-06,api_error,2026-09-23T15:12:05.453Z
+Jörg Sauerland|1976-12-24,api_error,2026-12-14T15:07:02.921Z
 Jorge Álvarez|1998-01-28,api_error,2026-11-03T00:02:46.135Z
 Jorge Benguché|1996-05-21,api_error,2026-11-03T00:03:44.932Z
 Jorge Cabello|2004-04-25,no_ja,2026-08-21T17:42:59.447Z
@@ -3529,7 +3547,7 @@ Joris Kenon|1998-01-29,no_ja,2026-09-21T18:00:41.914Z
 Joris Kramer|1996-08-02,api_error,2026-04-18T16:40:01.481Z
 Jorkaeff Azofeifa|2001-02-09,api_error,2026-11-06T23:52:23.209Z
 Jorn Berkhout|2002-03-18,api_error,2026-04-18T16:35:10.627Z
-Jörn Neumeister|1987-05-07,no_ja,2026-09-23T15:10:10.640Z
+Jörn Neumeister|1987-05-07,no_ja,2026-12-14T15:24:44.013Z
 Josan|1989-12-03,notfound,2026-07-24T20:06:43.243Z
 Joscha Wosz|2002-07-20,no_ja,2026-04-14T16:07:43.214Z
 José Aguilera|2002-02-25,notfound,2026-11-03T00:02:46.135Z
@@ -3613,6 +3631,7 @@ Jota Silva|1999-08-01,api_error,2026-08-28T17:24:05.350Z
 Jotha Pérez|1982-06-06,notfound,2026-04-14T15:53:47.267Z
 Jourdain Fletcher|1998-08-23,notfound,2026-11-06T23:37:02.120Z
 Jovan Ivanisevic|2005-01-19,api_error,2026-11-04T04:51:03.420Z
+Jovan Kirovski|1976-03-18,api_error,2026-12-14T15:26:06.009Z
 Jovan Manev|2001-01-25,api_error,2026-11-03T22:42:03.835Z
 Jovani Welch|1999-12-07,api_error,2026-11-05T20:28:05.019Z
 Jovanny Bolívar|2001-12-16,no_ja,2026-09-16T22:22:05.346Z
@@ -3639,7 +3658,7 @@ Juan David Sánchez|2005-10-06,api_error,2026-09-16T22:22:05.345Z
 Juan Domínguez|1983-12-29,api_error,2026-12-13T22:16:24.373Z
 Juan Espínola|1994-11-02,api_error,2026-11-08T12:53:24.144Z
 Juan Familia-Castillo|2000-01-13,api_error,2026-04-18T16:40:01.481Z
-Juan Fernández|1980-03-05,notfound,2026-09-23T15:10:10.640Z
+Juan Fernández|1980-03-05,api_error,2026-12-14T15:24:44.013Z
 Juan Godoy|1993-06-23,api_error,2026-11-08T23:43:43.565Z
 Juan Gómez|1971-01-25,api_error,2026-12-13T22:01:01.666Z
 Juan González|1972-05-27,api_error,2026-12-13T21:42:03.480Z
@@ -3690,6 +3709,7 @@ Julien Lopez|1992-03-01,no_ja,2026-08-16T19:39:03.384Z
 Julien Serrano|1998-02-13,no_ja,2026-04-12T17:28:13.305Z
 Julio Cáceres|1979-10-05,api_error,2026-05-09T19:47:01.400Z
 Julio Cascante|1993-10-03,api_error,2026-09-21T13:25:59.795Z
+Júlio César|1963-03-08,api_error,2026-12-14T15:07:02.921Z
 Júlio César|1978-11-18,notfound,2026-04-14T15:53:47.267Z
 Julio Daguer|2008-02-22,no_ja,2026-11-06T23:16:24.876Z
 Julio Díaz|2005-01-10,no_ja,2026-08-21T17:41:01.470Z
@@ -3715,10 +3735,10 @@ Justin Bourgault|2005-09-14,no_ja,2026-08-16T18:22:03.866Z
 Justin de Haas|2000-02-01,api_error,2026-04-18T16:30:20.486Z
 Justin Devenny|2003-10-11,no_ja,2026-02-03T15:32:43.769Z
 Justin Diehl|2004-11-27,notfound,2026-08-03T14:56:22.841Z
-Justin Janitzek|2004-02-10,notfound,2026-04-10T18:58:47.690Z
+Justin Janitzek|2004-02-10,no_ja,2026-12-14T16:10:44.129Z
 Justin Kalumba|2004-12-25,no_ja,2026-08-15T20:21:20.813Z
 Justin Lerma|2008-05-05,api_error,2026-08-17T16:35:57.288Z
-Justin Njinmah|2000-11-15,no_ja,2026-09-23T15:06:24.995Z
+Justin Njinmah|2000-11-15,api_error,2026-12-14T15:20:46.209Z
 Justin Smith|2003-02-04,notfound,2026-11-04T04:51:03.420Z
 Jusuf Gazibegovic|2000-03-11,api_error,2026-11-03T00:12:48.318Z
 Kaan Arslan|2001-01-28,api_error,2026-12-13T17:34:44.516Z
@@ -3775,6 +3795,7 @@ Karl Hein|2002-04-13,notfound,2026-01-24T18:15:32.752Z
 Karlo Ziger|2001-05-11,no_ja,2026-04-09T17:04:53.104Z
 Karol Czubak|2000-01-25,api_error,2026-11-07T21:32:04.787Z
 Karoy Anderson|2004-10-01,api_error,2026-11-06T23:37:02.120Z
+Karsten Baumann|1969-10-14,api_error,2026-12-14T15:26:06.009Z
 Kas de Wit|2003-07-26,api_error,2026-04-18T16:40:01.481Z
 Kasey Bos|2004-05-08,no_ja,2026-09-18T19:01:01.872Z
 Kasper Boogaard|2006-01-29,no_ja,2026-08-15T20:39:59.231Z
@@ -3880,7 +3901,7 @@ Keyliane Abdallah|2006-04-05,api_error,2026-08-20T19:28:35.269Z
 Keyrol Figueroa|2006-08-31,api_error,2026-11-03T00:03:44.932Z
 Khadim Ndiaye|2000-04-12,no_ja,2026-04-10T19:03:56.682Z
 Khaimin Lhungdim|2000-05-07,notfound,2026-11-09T22:43:04.628Z
-Khaled Narey|1994-07-23,api_error,2026-09-23T15:06:24.995Z
+Khaled Narey|1994-07-23,api_error,2026-12-14T15:20:46.210Z
 Khaled Sobhi|1995-05-04,no_ja,2026-09-17T17:56:03.513Z
 Khalid Aït Ouarkhane|2000-04-22,api_error,2026-11-05T20:52:03.362Z
 Khalid Al-Ghannam|2000-11-07,api_error,2026-09-16T19:35:11.792Z
@@ -3907,7 +3928,7 @@ Kike Hermoso|1999-08-10,no_ja,2026-04-12T15:55:35.537Z
 Kike Royo|1991-06-14,notfound,2026-12-13T22:14:24.035Z
 Kilian Belazzoug|2006-07-18,api_error,2026-11-06T23:58:04.324Z
 Kilian Fischer|2000-10-12,no_ja,2026-08-03T15:00:03.815Z
-Kilian Senkbeil|1999-05-22,no_ja,2026-04-10T18:59:41.190Z
+Kilian Senkbeil|1999-05-22,no_ja,2026-12-14T16:10:44.130Z
 Killian Cahill|2003-11-03,api_error,2026-11-06T23:44:05.190Z
 Killian Phillips|2002-03-30,no_ja,2026-11-06T23:44:05.189Z
 Killian Prouchet|2005-01-23,notfound,2026-04-12T17:01:39.884Z
@@ -3927,6 +3948,7 @@ Kjell Peersman|2004-05-21,api_error,2026-04-18T16:30:20.486Z
 Kjetil Haug|1998-06-12,no_ja,2026-08-15T20:21:20.813Z
 Klevi Qefalija|2003-12-12,api_error,2026-11-08T13:03:44.209Z
 Klisman Cake|1999-05-02,no_ja,2026-11-08T13:03:44.208Z
+Knut Reinhardt|1968-04-27,api_error,2026-12-14T15:07:02.922Z
 Koba Koindredi|2001-10-27,api_error,2026-04-10T19:26:41.432Z
 Kobei Moore|2004-11-30,notfound,2026-04-11T17:00:14.594Z
 Kobi Henry|2004-04-26,no_ja,2026-04-12T17:01:39.883Z
@@ -4044,7 +4066,7 @@ Leandro Hernández|2005-06-13,no_ja,2026-11-05T20:40:03.882Z
 Leandro Merencia|2005-07-01,notfound,2026-09-21T17:35:42.137Z
 Leandro Padilla|2009-10-21,notfound,2026-11-03T00:02:46.135Z
 Leandro Rodríguez|1992-11-19,no_ja,2026-04-14T16:00:17.870Z
-Léandro|1977-04-26,notfound,2026-09-23T15:12:05.453Z
+Léandro|1977-04-26,api_error,2026-12-14T15:24:44.013Z
 Leard Sadriu|2001-04-22,no_ja,2026-11-09T22:11:03.866Z
 Leart Paçarada|1994-10-08,no_ja,2026-11-09T22:11:03.866Z
 Lebo Mothiba|1996-01-28,api_error,2026-09-03T19:01:23.246Z
@@ -4061,7 +4083,7 @@ Lefteris Lyratzis|2000-02-22,api_error,2026-04-18T16:40:01.481Z
 Leigh Griffiths|1990-08-20,api_error,2026-04-18T16:25:32.118Z
 Leigh Kavanagh|2003-12-27,no_ja,2026-04-10T18:57:37.025Z
 Lennard Hartjes|2003-04-07,api_error,2026-04-18T16:35:10.627Z
-Lennard Maloney|1999-10-08,api_error,2026-09-23T15:06:24.995Z
+Lennard Maloney|1999-10-08,no_ja,2026-12-14T15:20:46.209Z
 Lenny Pidgeley|1984-02-07,no_ja,2026-03-19T20:33:39.438Z
 Lenny Pintor|2000-08-05,api_error,2026-09-02T17:09:44.176Z
 Léo Baptistão|1992-08-26,api_error,2026-12-13T21:54:24.356Z
@@ -4079,7 +4101,7 @@ Leon Avdullahu|2004-02-23,api_error,2026-09-19T20:56:01.675Z
 Leon Bätge|1997-07-09,no_ja,2026-04-14T16:02:15.319Z
 Leon Bergsma|1997-01-25,api_error,2026-04-18T16:49:42.621Z
 Leon Chiwome|2006-01-10,no_ja,2026-04-13T15:44:16.022Z
-Leon Klanac|2007-03-01,no_ja,2026-08-01T20:13:04.458Z
+Leon Klanac|2007-03-01,no_ja,2026-12-14T16:10:44.126Z
 Leon Knight|1982-09-16,no_ja,2026-03-19T20:34:18.984Z
 Leon Köhl|2004-02-17,notfound,2026-04-10T19:05:19.673Z
 Leon Koß|2006-09-12,notfound,2026-04-14T16:07:43.213Z
@@ -4101,7 +4123,7 @@ Leonardo Viviani|2007-09-21,api_error,2026-11-08T23:43:43.565Z
 Leonardo Zabala|2002-05-23,api_error,2026-11-08T23:43:43.565Z
 Leonardo|1969-09-05,notfound,2026-03-17T21:50:15.205Z
 Leonel Pilipauskas|1975-05-18,api_error,2026-12-13T21:43:44.568Z
-Leopold Zingerle|1994-04-10,no_ja,2026-08-01T19:00:47.609Z
+Leopold Zingerle|1994-04-10,api_error,2026-12-14T16:10:44.130Z
 Lequincio Zeefuik|2004-11-26,api_error,2026-04-18T16:35:10.627Z
 Lerin Duarte|1990-08-11,api_error,2026-04-18T16:49:42.622Z
 Lesly de Sa|1993-04-02,api_error,2026-04-18T16:52:08.151Z
@@ -4131,7 +4153,7 @@ Liam Hughes|2001-08-19,api_error,2026-08-17T18:02:23.153Z
 Liam Kitching|1999-09-25,api_error,2026-09-23T18:24:03.779Z
 Liam McAlinden|1993-09-26,no_ja,2026-04-13T16:01:28.526Z
 Liam McCarron|2001-03-07,api_error,2026-09-23T18:20:24.443Z
-Liam Morrison|2003-04-07,no_ja,2026-04-10T18:59:41.190Z
+Liam Morrison|2003-04-07,api_error,2026-12-14T16:10:44.129Z
 Liam Shaw|2001-03-12,no_ja,2026-04-18T17:58:45.470Z
 Liam van Gelderen|2001-03-23,no_ja,2026-09-21T17:53:20.512Z
 Libasse Gueye|2003-07-05,notfound,2026-11-05T21:34:44.605Z
@@ -4147,7 +4169,7 @@ Lindrit Kamberi|1999-10-07,no_ja,2026-11-09T22:11:03.866Z
 Lindsay Rose|1992-02-08,no_ja,2026-09-02T17:13:43.099Z
 Lino Sousa|2005-01-19,no_ja,2026-08-15T20:39:59.231Z
 Linus Güther|2010-04-08,no_ja,2026-08-27T15:49:06.707Z
-Lion Semic|2003-09-13,api_error,2026-09-23T15:06:24.995Z
+Lion Semic|2003-09-13,api_error,2026-12-14T15:20:46.209Z
 Lionel Mpasi-Nzau|1994-08-01,no_ja,2026-08-20T19:33:02.753Z
 Lionel Potillon|1974-02-10,no_ja,2026-12-13T22:16:24.373Z
 Lionel Voufack|2007-10-07,notfound,2026-04-14T16:07:43.213Z
@@ -4219,13 +4241,13 @@ Louis Mouquet|2004-07-21,notfound,2026-04-10T18:59:41.190Z
 Louis Mouton|2002-06-03,no_ja,2026-08-04T16:48:06.957Z
 Louis Munteanu|2002-06-16,no_ja,2026-11-08T13:07:02.738Z
 Louis Nganioni|1995-06-03,api_error,2026-09-02T17:13:43.099Z
-Louis Ngwat-Mahop|1987-09-16,no_ja,2026-04-14T15:56:28.787Z
+Louis Ngwat-Mahop|1987-09-16,api_error,2026-12-14T16:13:44.915Z
 Louis Oppie|2002-05-17,no_ja,2026-08-01T19:11:27.972Z
 Louis Torres|2001-04-29,no_ja,2026-04-12T17:27:49.545Z
 Loun Srdanovic|2006-08-04,ambiguous,2026-09-03T18:57:45.010Z
 Love Arrhov|2008-05-17,no_ja,2026-08-01T20:17:04.396Z
 Lovend's Delinois|2004-10-05,api_error,2026-11-08T13:00:22.522Z
-Lovro Zvonarek|2005-05-08,no_ja,2026-04-10T18:58:47.690Z
+Lovro Zvonarek|2005-05-08,no_ja,2026-12-14T16:10:44.129Z
 Luan Capani|2000-05-29,api_error,2026-09-14T20:18:23.387Z
 Luan Peres|1994-07-19,no_ja,2026-04-12T16:06:25.402Z
 Lubomir Belko|2002-02-04,no_ja,2026-11-04T17:04:03.479Z
@@ -4245,7 +4267,7 @@ Luca Coccolo|1998-02-23,no_ja,2026-12-13T19:46:03.947Z
 Luca Connell|2001-04-20,no_ja,2026-04-18T17:59:24.654Z
 Luca Crecco|1995-09-06,no_ja,2026-09-14T20:18:23.387Z
 Luca Crescenzi|1992-04-02,no_ja,2026-09-14T20:18:23.388Z
-Luca Denk|2003-03-02,no_ja,2026-04-10T18:58:47.690Z
+Luca Denk|2003-03-02,no_ja,2026-12-14T16:10:44.129Z
 Luca Erlein|2007-07-05,no_ja,2026-11-24T15:50:03.836Z
 Luca Falbo|2000-02-21,api_error,2026-09-14T20:15:02.803Z
 Luca Franchini|1983-12-31,no_ja,2026-04-18T16:17:37.777Z
@@ -4279,7 +4301,7 @@ Luca Schnellbacher|1994-05-06,api_error,2026-08-27T15:55:27.166Z
 Luca Scicchitano|1984-09-17,notfound,2026-04-18T15:36:49.401Z
 Luca Sirch|1999-06-14,api_error,2026-08-27T15:55:27.165Z
 Luca Stanga|2002-01-23,notfound,2026-12-13T20:08:43.385Z
-Luca Unbehaun|2001-02-27,no_ja,2026-09-23T15:06:24.995Z
+Luca Unbehaun|2001-02-27,api_error,2026-12-14T15:20:46.209Z
 Luca Valzania|1996-03-05,no_ja,2026-04-14T17:02:23.188Z
 Luca Vozar|2007-05-06,api_error,2026-08-27T15:53:05.693Z
 Luca Weinhandl|2009-01-11,no_ja,2026-11-02T23:47:05.515Z
@@ -4291,7 +4313,7 @@ Lucas Blondel|1996-09-14,no_ja,2026-11-05T21:01:03.211Z
 Lucas Cañizares|2002-05-10,no_ja,2026-04-10T18:58:22.773Z
 Lucas Cepeda|2002-10-31,api_error,2026-09-17T18:23:03.753Z
 Lucas Chávez|2003-04-17,no_ja,2026-11-08T23:43:43.565Z
-Lucas Copado|2004-01-10,no_ja,2026-04-10T18:59:41.190Z
+Lucas Copado|2004-01-10,api_error,2026-12-14T16:10:44.129Z
 Lucas Da Cunha|2001-06-09,notfound,2026-09-18T16:51:07.554Z
 Lucas De Bolle|2002-10-22,no_ja,2026-04-13T15:40:27.867Z
 Lucas de Vega|2000-01-16,no_ja,2026-04-10T18:58:47.690Z
@@ -4308,7 +4330,7 @@ Lucas Noubi|2005-01-15,api_error,2026-08-21T18:35:01.072Z
 Lucas Perrin|1998-11-19,api_error,2026-04-12T16:53:08.146Z
 Lucas Pratto|1988-06-04,api_error,2026-04-18T16:35:10.627Z
 Lucas Romero|2002-08-29,api_error,2026-09-21T12:10:03.826Z
-Lucas Scholl|1996-07-05,no_ja,2026-04-14T15:56:28.787Z
+Lucas Scholl|1996-07-05,api_error,2026-12-14T16:10:44.130Z
 Lucas Shlimon|2003-02-15,api_error,2026-11-05T20:34:03.492Z
 Lucas Stassin|2004-11-29,api_error,2026-11-09T22:15:05.622Z
 Lucas Taibo|2006-03-02,no_ja,2026-04-11T16:56:41.560Z
@@ -4379,18 +4401,18 @@ Luka Topalović|2006-02-23,no_ja,2026-04-10T19:00:57.675Z
 Lukas Ambros|2004-06-05,api_error,2026-11-07T21:29:04.857Z
 Lukas Cerv|2001-04-10,no_ja,2026-09-18T18:22:02.200Z
 Lukas Fahrnberger|2001-01-08,no_ja,2026-04-11T16:55:56.322Z
-Lukas Görtler|1994-06-15,no_ja,2026-04-14T15:56:28.787Z
+Lukas Görtler|1994-06-15,api_error,2026-12-14T16:10:44.130Z
 Lukas Hornicek|2002-07-13,api_error,2026-09-18T18:22:02.200Z
 Lukas Jungwirth|2004-04-30,no_ja,2026-11-02T23:47:05.514Z
 Lukas Kelly-Heald|2005-03-18,no_ja,2026-11-03T22:34:01.721Z
 Lukas Krüger|2000-01-20,no_ja,2026-04-14T16:08:26.307Z
-Lukas Kruse|1983-07-09,api_error,2026-09-23T15:06:24.995Z
+Lukas Kruse|1983-07-09,api_error,2026-12-14T15:20:46.210Z
 Lúkas Petersson|2004-02-09,api_error,2026-09-19T22:36:20.971Z
 Lukas Petkov|2000-11-01,api_error,2026-08-27T15:55:27.166Z
 Lukas Pinckert|2000-01-22,api_error,2026-08-27T15:55:27.165Z
-Lukas Raeder|1993-12-30,no_ja,2026-04-14T15:56:28.787Z
+Lukas Raeder|1993-12-30,api_error,2026-12-14T16:10:44.130Z
 Lukas Rupp|1991-01-08,api_error,2026-04-14T16:27:54.538Z
-Lukas Schneller|2001-10-26,no_ja,2026-04-10T18:59:41.190Z
+Lukas Schneller|2001-10-26,no_ja,2026-12-14T16:10:44.129Z
 Lukas Spendlhofer|1993-06-02,no_ja,2026-04-18T16:00:17.827Z
 Lukas Ullrich|2004-03-16,no_ja,2026-08-01T20:19:02.714Z
 Lukas Vorlicky|2002-01-18,no_ja,2026-04-10T19:03:56.681Z
@@ -4431,7 +4453,7 @@ Mahamadou Doumbia|2004-05-15,api_error,2026-11-02T23:50:45.897Z
 Mahamadou Nagida|2005-06-28,api_error,2026-09-08T15:30:00.244Z
 Mahamadou Sissoko|2004-11-26,api_error,2026-11-02T23:50:45.897Z
 Maher Carrizo|2006-02-19,no_ja,2026-04-14T15:52:13.224Z
-Mahir Saglik|1983-01-18,api_error,2026-09-23T15:12:05.453Z
+Mahir Saglik|1983-01-18,api_error,2026-12-14T15:24:44.013Z
 Mahmoud Abunada|2000-02-05,notfound,2026-09-21T17:56:01.650Z
 Mahmoud Bentayg|1999-10-30,no_ja,2026-11-05T20:52:03.362Z
 Mahmoud El Wensh|1995-06-01,api_error,2026-11-09T22:20:06.187Z
@@ -4478,6 +4500,7 @@ Malik Karaahmet|2000-01-18,api_error,2026-12-13T17:38:24.683Z
 Malik Mothersille|2003-10-23,no_ja,2026-11-06T23:34:05.644Z
 Malik Pimpong|2008-01-01,no_ja,2026-08-26T16:10:02.163Z
 Malik Talabidi|2001-07-16,no_ja,2026-04-14T16:07:43.214Z
+Mallam Yahaya|1974-12-31,no_ja,2026-12-14T15:12:24.277Z
 Mallik Wilks|1998-12-15,no_ja,2026-09-23T18:24:03.779Z
 Malte Metzelder|1982-05-19,api_error,2026-09-23T15:12:05.452Z
 Mama Baldé|1995-11-06,notfound,2026-08-15T20:13:00.136Z
@@ -4499,6 +4522,7 @@ Mamede|2002-03-18,notfound,2026-04-11T16:56:41.560Z
 Mamour Ndiaye|2005-10-22,api_error,2026-11-05T21:34:44.605Z
 Manaf Younis|1996-11-16,notfound,2026-09-19T22:14:02.032Z
 Mandi|1989-03-01,notfound,2026-04-14T15:52:40.813Z
+Manfred Binz|1965-09-22,api_error,2026-12-14T15:26:06.009Z
 Manfred Ugalde|2002-05-25,api_error,2026-11-06T23:52:23.209Z
 Manfredi Sclopis|1993-02-06,api_error,2026-12-13T19:49:03.735Z
 Manglenthang Kipgen|2005-06-03,no_ja,2026-11-09T22:43:04.628Z
@@ -4523,26 +4547,28 @@ Manvir Singh|1995-11-06,no_ja,2026-11-09T22:43:04.628Z
 Manzur Okwaro|2006-03-23,api_error,2026-11-07T00:31:25.434Z
 Mapou Yanga-Mbiwa|1989-05-15,api_error,2026-09-13T20:40:04.566Z
 Marc Aguado|2000-02-22,no_ja,2026-07-25T16:02:06.126Z
+Marc Arnold|1970-09-19,no_ja,2026-12-14T15:26:06.009Z
 Marc Baró|1999-08-23,no_ja,2026-04-12T15:55:35.537Z
 Marc Bola|1997-12-09,no_ja,2026-08-16T20:21:23.757Z
 Marc Carmona|2001-01-08,notfound,2026-04-12T19:26:57.564Z
 Marc Diouf|1998-11-20,notfound,2026-09-18T20:05:02.573Z
 Marc Domènech|2006-12-01,no_ja,2026-04-12T17:28:13.306Z
-Marc Heitmeier|1985-03-18,api_error,2026-09-23T15:10:10.640Z
+Marc Heitmeier|1985-03-18,api_error,2026-12-14T15:24:44.013Z
 Marc Laird|1986-01-23,no_ja,2026-04-18T15:32:17.603Z
 Marc Leonard|2001-12-19,no_ja,2026-04-10T18:57:37.025Z
 Marc Pubill|2003-06-20,notfound,2026-01-24T18:10:17.265Z
 Marc Santos|2010-11-09,notfound,2026-08-21T17:42:59.447Z
 Marc Vidal|2000-02-14,no_ja,2026-08-01T20:13:04.457Z
-Marc Ziegler|1976-06-13,api_error,2026-09-23T15:06:24.995Z
+Marc Ziegler|1976-06-13,no_ja,2026-12-14T15:20:46.210Z
 Marçal|1989-02-19,api_error,2026-09-02T17:09:44.176Z
-Marcel Großkreutz|1985-09-05,no_ja,2026-09-23T15:10:10.640Z
+Marcel Großkreutz|1985-09-05,no_ja,2026-12-14T15:24:44.013Z
 Marcel Hoffmeier|1999-07-15,api_error,2026-08-27T15:58:06.756Z
 Marcel Johnen|2002-10-11,no_ja,2026-04-10T19:05:19.674Z
 Marcel Lavinier|2000-12-16,no_ja,2026-04-09T17:04:53.106Z
 Marcel Reguła|2006-10-26,api_error,2026-11-07T21:32:04.787Z
 Marcel Ruiz|2000-10-26,api_error,2026-09-18T17:20:03.010Z
 Marcel Wenig|2004-05-04,no_ja,2026-04-11T16:55:56.322Z
+Marcel Witeczek|1968-10-18,api_error,2026-12-14T15:04:46.414Z
 Marcelino Núñez|2000-03-01,api_error,2026-09-17T18:23:03.753Z
 Marcello Lambrughi|1978-09-14,no_ja,2026-12-13T20:43:44.564Z
 Marcelo Morales|2003-06-06,api_error,2026-11-05T20:40:03.882Z
@@ -4569,6 +4595,7 @@ Marco Gabrielli|1982-03-25,notfound,2026-04-18T15:43:19.240Z
 Marco Huamán|2002-09-25,api_error,2026-11-06T23:09:04.480Z
 Marco Landucci|1964-03-25,notfound,2026-12-13T20:50:03.496Z
 Marco Libra|2008-03-21,no_ja,2026-09-04T18:51:45.792Z
+Marco Löring|1982-02-21,api_error,2026-12-14T15:26:06.009Z
 Marco Milanese|1998-07-31,no_ja,2026-04-14T17:01:27.097Z
 Marco Modolo|1989-03-23,no_ja,2026-04-18T16:16:29.412Z
 Marco Molla|2002-06-19,no_ja,2026-04-12T16:03:11.576Z
@@ -4581,7 +4608,7 @@ Marco Piovanelli|1974-04-07,api_error,2026-12-13T21:08:03.138Z
 Marco Pissardo|1998-01-08,no_ja,2026-04-10T19:01:49.828Z
 Marco Pompetti|2000-05-22,no_ja,2026-04-12T16:04:58.947Z
 Marco Raina|2002-05-25,api_error,2026-12-13T19:46:03.947Z
-Marco Rente|1997-02-25,no_ja,2026-09-23T15:06:24.995Z
+Marco Rente|1997-02-25,no_ja,2026-12-14T15:20:46.209Z
 Marco Richter|1997-11-24,api_error,2026-04-10T19:29:07.432Z
 Marco Rojas|1991-11-05,api_error,2026-04-14T16:27:54.539Z
 Marco Sangalli|1992-02-07,api_error,2026-12-13T22:14:24.035Z
@@ -4603,7 +4630,7 @@ Marcus Antonsson|1991-05-08,api_error,2026-09-23T18:24:03.779Z
 Marcus Caldeira|2004-10-14,no_ja,2026-11-04T04:51:03.420Z
 Marcus Müller|2002-08-20,no_ja,2026-04-11T16:59:01.871Z
 Marcus Pürk|1974-09-21,api_error,2026-12-13T22:00:03.251Z
-Marcus Steegmann|1981-02-04,api_error,2026-09-23T15:10:10.640Z
+Marcus Steegmann|1981-02-04,api_error,2026-12-14T15:24:44.013Z
 Marcus Younis|2005-07-03,api_error,2026-11-09T22:36:05.746Z
 Marek Bartos|1996-10-13,no_ja,2026-11-04T17:04:03.479Z
 Marek Hamsik|1987-07-27,api_error,2026-04-14T16:32:44.170Z
@@ -4668,9 +4695,10 @@ Marko Simun|2001-06-16,no_ja,2026-09-21T21:41:40.949Z
 Marko Tuci|1998-12-04,api_error,2026-09-21T21:41:40.948Z
 Marko Vesovic|1991-08-28,api_error,2026-09-21T21:41:40.949Z
 Marko Vukcevic|1993-06-07,api_error,2026-09-21T21:41:40.949Z
-Markus Brzenska|1984-05-25,api_error,2026-09-23T15:10:10.640Z
-Markus Grünberger|1984-08-29,notfound,2026-04-14T15:56:28.787Z
-Markus Münch|1972-09-07,no_ja,2026-04-14T15:56:28.788Z
+Markus Brzenska|1984-05-25,api_error,2026-12-14T15:24:44.013Z
+Markus Grünberger|1984-08-29,api_error,2026-12-14T16:13:44.915Z
+Markus Münch|1972-09-07,no_ja,2026-12-14T15:03:45.607Z
+Markus Oberleitner|1973-08-16,no_ja,2026-12-14T16:13:44.915Z
 Marlon Mustapha|2001-05-24,no_ja,2026-08-19T17:59:05.216Z
 Marlon Ramírez|1994-04-17,api_error,2026-11-03T00:02:46.135Z
 Marlon van de Wetering|2007-11-26,api_error,2026-11-06T23:37:02.120Z
@@ -4694,6 +4722,7 @@ Martin Georgiev|2005-09-24,api_error,2026-11-03T23:04:03.635Z
 Martin Harnik|1987-06-10,api_error,2026-04-14T16:27:54.538Z
 Martin James|2008-02-14,no_ja,2026-08-27T15:50:25.772Z
 Martin Jedlicka|1998-01-24,api_error,2026-11-07T21:29:04.856Z
+Martin Kree|1965-01-27,api_error,2026-12-14T15:07:02.921Z
 Martín Krug|2006-07-09,no_ja,2026-09-18T19:14:04.438Z
 Martin Minchev|2001-04-22,api_error,2026-11-03T23:04:03.636Z
 Martin Ndzie|2003-01-16,api_error,2026-10-30T18:21:04.183Z
@@ -4833,7 +4862,7 @@ Matteo Momentè|1987-02-26,no_ja,2026-04-18T16:17:11.301Z
 Matteo Motta|2005-02-10,notfound,2026-04-10T19:00:29.448Z
 Matteo Palma|2008-03-13,no_ja,2026-08-15T19:57:43.626Z
 Matteo Pelatti|1978-03-17,api_error,2026-12-13T20:43:44.564Z
-Matteo Pérez Vinlöf|2005-12-18,no_ja,2026-04-10T18:58:47.690Z
+Matteo Pérez Vinlöf|2005-12-18,api_error,2026-12-14T16:10:44.129Z
 Matteo Pivotto|1974-09-05,api_error,2026-12-13T20:57:23.858Z
 Matteo Placida|1978-08-22,no_ja,2026-12-13T20:43:44.564Z
 Matteo Plaia|2006-03-29,notfound,2026-09-13T20:37:04.703Z
@@ -4852,8 +4881,9 @@ Matthew Craig|2003-04-16,no_ja,2026-04-09T17:04:53.106Z
 Matthew Healy|2002-04-12,api_error,2026-11-06T23:44:05.190Z
 Matthew Sheridan|2004-05-09,api_error,2026-11-03T22:34:01.722Z
 Matthew Whittingham|2004-10-21,notfound,2026-04-13T15:44:16.023Z
+Matthias Born|1972-03-09,api_error,2026-12-14T16:13:44.916Z
 Matthias da Silva|2007-12-01,no_ja,2026-09-02T17:09:44.176Z
-Matthias Kleinsteiber|1978-01-05,api_error,2026-09-23T15:10:10.640Z
+Matthias Kleinsteiber|1978-01-05,no_ja,2026-12-14T15:07:02.921Z
 Matthias Köbbing|1997-05-28,no_ja,2026-08-01T20:17:04.397Z
 Matthias Schwarz|1987-12-28,no_ja,2026-04-14T17:00:31.264Z
 Matthias Seidl|2001-01-24,api_error,2026-11-02T23:47:05.515Z
@@ -4888,7 +4918,7 @@ Matus Kmet|2000-06-27,no_ja,2026-11-04T17:04:03.479Z
 Matvey Kislyak|2005-07-26,api_error,2026-11-10T14:22:22.693Z
 Matvey Lukin|2004-04-27,api_error,2026-11-10T14:22:22.693Z
 Matviy Ponomarenko|2006-01-11,api_error,2026-09-18T16:38:45.679Z
-Maurice Krattenmacher|2005-08-11,api_error,2026-08-27T15:55:27.165Z
+Maurice Krattenmacher|2005-08-11,api_error,2026-12-14T16:10:44.128Z
 Maurício Magalhães Prado|2001-06-22,no_ja,2026-09-21T12:10:03.826Z
 Mauricio Pinilla|1984-02-04,api_error,2026-04-14T16:42:20.112Z
 Maurício|1988-09-20,api_error,2026-09-14T20:18:23.387Z
@@ -4914,8 +4944,8 @@ Max Merrick|2005-11-10,no_ja,2026-04-09T17:03:33.882Z
 Max Moerstedt|2006-01-15,api_error,2026-11-24T15:50:03.836Z
 Max O'Leary|1996-10-10,api_error,2026-11-06T23:44:05.189Z
 Max Rosenfelder|2003-02-10,no_ja,2026-04-08T17:02:01.157Z
-Max Schmitt|2006-01-18,ambiguous,2026-04-10T18:58:47.690Z
-Max Scholze|2005-04-30,no_ja,2026-04-10T18:58:47.690Z
+Max Schmitt|2006-01-18,ambiguous,2026-12-14T16:10:44.128Z
+Max Scholze|2005-04-30,api_error,2026-12-14T16:10:44.129Z
 Max Taylor|2000-01-10,no_ja,2026-04-09T17:03:33.882Z
 Max Winter|2001-02-16,no_ja,2026-04-14T16:08:26.307Z
 Max Woltman|2003-08-20,api_error,2026-08-17T18:02:23.153Z
@@ -4937,9 +4967,9 @@ Maximilian Brüll|2002-08-26,no_ja,2026-04-14T17:00:31.264Z
 Maximilian Ibrahimović|2006-09-22,no_ja,2026-04-14T15:52:13.224Z
 Maximilian Kinzig|2003-12-04,no_ja,2026-08-26T16:11:13.716Z
 Maximilian Neutgens|2004-03-03,notfound,2026-04-10T19:05:19.673Z
-Maximilian Riedmüller|1988-01-04,no_ja,2026-04-14T15:56:28.787Z
+Maximilian Riedmüller|1988-01-04,no_ja,2026-12-14T16:13:44.915Z
 Maximilian Rohr|1995-06-27,api_error,2026-08-27T15:55:27.165Z
-Maximilian Zaiser|1999-03-08,no_ja,2026-04-10T18:59:41.190Z
+Maximilian Zaiser|1999-03-08,api_error,2026-12-14T16:10:44.130Z
 Maximiliano Gutiérrez|2004-05-03,no_ja,2026-11-05T20:40:03.882Z
 Maximiliano Romero|1999-01-09,api_error,2026-04-18T16:30:20.486Z
 Máximo Mamani|2005-04-22,notfound,2026-11-08T23:45:23.616Z
@@ -5008,8 +5038,9 @@ Michael Forbes|2004-04-29,api_error,2026-11-04T23:46:04.368Z
 Michael Jordan|1986-04-07,notfound,2026-04-18T16:00:59.479Z
 Michael Ndiweni|2003-12-02,no_ja,2026-04-13T15:40:27.867Z
 Michael Olakigbe|2004-04-25,notfound,2026-04-13T16:00:20.630Z
-Michael Parensen|1986-06-24,no_ja,2026-09-23T15:10:10.640Z
-Michael Ratajczak|1982-04-16,api_error,2026-09-23T15:12:05.453Z
+Michael Parensen|1986-06-24,api_error,2026-12-14T15:24:44.013Z
+Michael Probst|1962-11-20,notfound,2026-12-14T15:04:46.414Z
+Michael Ratajczak|1982-04-16,no_ja,2026-12-14T15:24:44.014Z
 Michael Scarf|1999-05-10,notfound,2026-04-14T17:01:27.097Z
 Michael Svoboda|1998-10-15,no_ja,2026-09-15T18:04:59.004Z
 Michael Tait|2001-01-29,no_ja,2026-04-12T15:54:50.809Z
@@ -5452,10 +5483,10 @@ Nicolao Cardoso|1991-10-12,api_error,2026-04-14T16:37:31.698Z
 Nicolas Azambuja|2008-03-28,notfound,2026-11-06T23:16:24.876Z
 Nicolás Capaldo|1998-09-14,notfound,2026-09-16T19:43:44.114Z
 Nicolas de Préville|1991-01-08,api_error,2026-09-03T19:01:23.246Z
-Nicolas Feldhahn|1986-08-14,no_ja,2026-04-10T18:59:41.190Z
+Nicolas Feldhahn|1986-08-14,api_error,2026-12-14T16:10:44.129Z
 Nicolas Glaus|2002-05-10,no_ja,2026-04-14T16:08:53.560Z
 Nicolas Haas|1996-01-23,api_error,2026-04-14T16:37:31.699Z
-Nicolas Jüllich|1990-03-27,no_ja,2026-04-14T15:56:28.787Z
+Nicolas Jüllich|1990-03-27,api_error,2026-12-14T16:13:44.915Z
 Nicolas La Vigna|1997-06-20,notfound,2026-04-14T17:02:23.188Z
 Nicolas Lemaître|1997-01-12,no_ja,2026-08-20T19:29:43.934Z
 Nicolas Milanovic|2001-11-14,no_ja,2026-11-09T22:36:05.746Z
@@ -5490,7 +5521,7 @@ Nikita Demchenko|2002-09-06,notfound,2026-11-06T23:29:05.414Z
 Nikita Korzun|1995-03-06,api_error,2026-09-21T21:29:00.408Z
 Nikita Krivtsov|2002-08-18,api_error,2026-11-10T14:23:04.448Z
 Nikita Stoinov|2005-08-24,api_error,2026-11-06T23:40:06.031Z
-Niklas Jessen|2003-09-04,no_ja,2026-09-23T15:06:24.995Z
+Niklas Jessen|2003-09-04,no_ja,2026-12-14T15:20:46.209Z
 Niklas Kölle|1999-11-17,no_ja,2026-04-11T16:59:01.873Z
 Niklas Mohr|2004-07-23,no_ja,2026-08-27T15:58:06.756Z
 Niklas Moisander|1985-09-29,api_error,2026-04-18T16:49:42.622Z
@@ -5520,13 +5551,13 @@ Nils Reichmuth|2002-02-22,api_error,2026-11-05T20:40:03.882Z
 Nils Rossen|2004-08-01,api_error,2026-04-18T16:44:51.592Z
 Nils Stendera|2000-09-30,no_ja,2026-04-11T16:55:56.322Z
 Nils Zätterström|2005-03-29,no_ja,2026-08-16T19:04:05.534Z
-Nils-Eric Johansson|1980-01-13,no_ja,2026-04-14T15:56:28.788Z
+Nils-Eric Johansson|1980-01-13,api_error,2026-12-14T16:13:44.915Z
 Nino Fancito|2004-09-30,notfound,2026-09-21T17:35:42.137Z
 Nino Marcelli|2005-05-29,api_error,2026-11-04T17:04:03.479Z
 Nir Bitton|1991-10-30,api_error,2026-04-18T16:25:32.118Z
 Nishan Velupillay|2001-05-07,api_error,2026-09-18T19:01:01.872Z
 Niv Eliasi|2002-02-21,api_error,2026-11-06T23:40:06.033Z
-Nizamettin Çalışkan|1987-03-20,no_ja,2026-09-23T15:10:10.640Z
+Nizamettin Çalışkan|1987-03-20,api_error,2026-12-14T15:24:44.013Z
 Nizar Al-Rashdan|1999-03-23,no_ja,2026-09-21T17:40:41.277Z
 Njegos Petrovic|1999-07-18,api_error,2026-09-19T19:05:24.900Z
 Nkosinathi Sibisi|1995-09-22,notfound,2026-09-09T15:14:00.208Z
@@ -5559,7 +5590,7 @@ Nodar Lominadze|2002-04-04,api_error,2026-11-07T00:01:04.241Z
 Nodari Kalichava|2000-11-24,api_error,2026-11-07T00:01:04.241Z
 Noé Carrillo|2006-12-28,api_error,2026-08-21T18:37:01.123Z
 Noé Lebreton|2004-04-22,no_ja,2026-08-15T20:28:59.423Z
-Noel Aseko|2005-11-22,no_ja,2026-04-10T18:58:47.690Z
+Noel Aseko|2005-11-22,api_error,2026-12-14T16:10:44.128Z
 Noël Aséko|2005-11-22,no_ja,2026-08-26T16:10:02.163Z
 Noel Atom|2005-01-05,no_ja,2026-04-10T18:57:37.025Z
 Noel Futkeu|2002-12-06,no_ja,2026-08-27T15:55:27.166Z
@@ -5613,7 +5644,7 @@ Olakunle Olusegun|2002-04-23,no_ja,2026-11-07T21:19:05.099Z
 Olamilekan Adedayo|2001-08-09,notfound,2026-11-07T21:19:05.099Z
 Olcan Adın|1985-09-30,api_error,2026-12-13T17:40:24.102Z
 Ole Didrik Blomberg|2000-06-12,api_error,2026-09-15T15:56:22.940Z
-Ole Pohlmann|2001-04-05,api_error,2026-09-23T15:06:24.995Z
+Ole Pohlmann|2001-04-05,no_ja,2026-12-14T15:20:46.209Z
 Oleg Luzhnyi|1968-08-05,notfound,2026-04-18T16:00:59.479Z
 Oleg Ocheretko|2003-05-25,notfound,2026-11-05T20:43:43.867Z
 Oleksandr Andriyevskyi|1994-06-25,api_error,2026-11-05T20:43:43.868Z
@@ -5798,17 +5829,17 @@ Patrick Bauer|1992-10-28,no_ja,2026-04-14T17:00:31.264Z
 Patrick Beach|2003-08-06,api_error,2026-09-18T19:01:01.873Z
 Patrick Cregg|1986-02-21,no_ja,2026-04-18T16:00:59.479Z
 Patrick Finger|2001-01-01,no_ja,2026-04-11T16:55:56.322Z
-Patrick Fritsch|1998-12-21,notfound,2026-09-23T15:06:24.995Z
+Patrick Fritsch|1998-12-21,api_error,2026-12-14T15:20:46.210Z
 Patrick Funk|1990-02-11,api_error,2026-04-14T16:27:54.539Z
 Patrick Herrmann|1991-02-12,api_error,2026-04-14T16:32:44.170Z
 Patrick Kalambay|1984-01-06,api_error,2026-12-13T20:13:43.855Z
 Patrick Kelly|2004-10-02,api_error,2026-11-04T23:46:04.368Z
-Patrick Kohlmann|1983-02-25,api_error,2026-09-23T15:10:10.640Z
+Patrick Kohlmann|1983-02-25,no_ja,2026-12-14T15:24:44.013Z
 Patrick Mainka|1994-11-06,no_ja,2026-08-04T16:34:03.047Z
 Patrick Maswanganyi|1998-04-04,api_error,2026-11-05T21:10:42.356Z
-Patrick Mölzl|1980-12-28,no_ja,2026-04-14T15:56:28.788Z
+Patrick Mölzl|1980-12-28,no_ja,2026-12-14T16:13:44.915Z
 Patrick Müller|1976-12-17,api_error,2026-09-02T17:15:44.131Z
-Patrick Njambe|1987-10-24,api_error,2026-09-23T15:10:10.639Z
+Patrick Njambe|1987-10-24,api_error,2026-12-14T15:20:46.210Z
 Patrick Nkoa|1999-07-11,no_ja,2026-10-30T18:21:04.183Z
 Patrick Nwadike|1998-08-29,api_error,2026-11-08T13:00:22.522Z
 Patrick Osterhage|2000-02-01,no_ja,2026-04-08T17:02:01.157Z
@@ -5846,7 +5877,7 @@ Paul Smyth|1997-09-10,api_error,2026-11-04T23:46:04.368Z
 Paul Teather|1977-12-26,no_ja,2026-04-14T15:55:15.883Z
 Paul Tierney|1982-09-15,no_ja,2026-04-14T15:55:15.882Z
 Paul Tschernuth|2002-01-20,no_ja,2026-08-01T19:11:27.972Z
-Paul Will|1999-03-01,notfound,2026-04-10T18:59:41.190Z
+Paul Will|1999-03-01,api_error,2026-12-14T16:10:44.130Z
 Paulinho|1992-11-09,api_error,2026-04-10T19:26:41.432Z
 Paulinho|1997-12-25,api_error,2026-08-17T18:02:23.153Z
 Paulinho|2000-07-15,notfound,2026-02-28T18:27:23.613Z
@@ -5909,7 +5940,7 @@ Philipp Prosenik|1993-03-03,api_error,2026-12-13T20:12:01.038Z
 Philipp Sander|1998-02-21,no_ja,2026-08-01T19:08:05.256Z
 Philipp Schulz|2005-05-25,no_ja,2026-04-11T16:59:01.873Z
 Phillip Tietz|1997-07-09,no_ja,2026-08-04T16:34:03.047Z
-Phillipp Steinhart|1992-07-07,no_ja,2026-04-14T15:56:28.786Z
+Phillipp Steinhart|1992-07-07,no_ja,2026-12-14T16:10:44.130Z
 Phitiwat Sookjitthammakul|1995-02-01,notfound,2026-11-04T23:36:43.655Z
 Picha Autra|1996-01-07,api_error,2026-11-04T23:36:43.656Z
 Pichitchai Sienkrathok|2003-03-18,notfound,2026-11-04T23:36:43.654Z
@@ -6001,7 +6032,7 @@ Rahim Ibrahim|2001-06-10,api_error,2026-11-09T22:14:05.924Z
 Rahul Bheke|1990-12-06,api_error,2026-09-09T14:48:02.287Z
 Rai Lima|2000-04-08,api_error,2026-11-08T23:45:23.616Z
 Raif Adam|2005-09-07,no_ja,2026-08-27T15:55:27.166Z
-Raif Husic|1996-02-05,no_ja,2026-04-14T15:56:28.787Z
+Raif Husic|1996-02-05,no_ja,2026-12-14T16:13:44.915Z
 Raimane Daou|2004-11-20,no_ja,2026-04-12T16:06:25.401Z
 Rajiv van La Parra|1991-06-04,api_error,2026-04-13T16:00:03.799Z
 Rajmund Molnár|2002-08-28,no_ja,2026-11-03T22:47:01.502Z
@@ -6078,7 +6109,7 @@ Rémy Labeau Lascary|2003-03-03,no_ja,2026-08-15T20:13:00.136Z
 Remy Rees-Dottin|2006-03-06,no_ja,2026-04-13T16:00:33.519Z
 Rémy Riou|1987-08-06,api_error,2026-09-02T17:09:44.176Z
 Rémy Vercoutre|1980-06-26,api_error,2026-09-02T17:13:43.099Z
-Rémy Vita|2001-04-01,no_ja,2026-04-10T18:59:41.190Z
+Rémy Vita|2001-04-01,no_ja,2026-12-14T16:10:44.129Z
 Renaldo Cephas|1999-12-18,api_error,2026-11-06T23:34:05.644Z
 Renaldo Leaner|1998-02-12,api_error,2026-09-09T15:17:23.745Z
 Renato Buso|1969-12-19,api_error,2026-12-13T21:07:03.815Z
@@ -6203,7 +6234,7 @@ Roberto Trashorras|1981-02-28,no_ja,2026-04-14T15:54:46.354Z
 Roberto|1986-02-10,notfound,2026-12-13T21:56:24.436Z
 Robin Hranac|2000-01-29,api_error,2026-08-26T16:09:04.514Z
 Robin Lathouwers|2000-03-09,api_error,2026-04-18T16:40:01.481Z
-Robin Lisewski|2006-02-13,notfound,2026-09-23T15:06:24.994Z
+Robin Lisewski|2006-02-13,notfound,2026-12-14T15:20:46.209Z
 Robin Risser|2004-12-02,no_ja,2026-04-09T16:46:22.235Z
 Robin Yalçın|1994-01-25,api_error,2026-04-14T16:27:54.539Z
 Robino Gordon|2005-11-14,notfound,2026-11-06T23:34:05.644Z
@@ -6215,7 +6246,7 @@ Rockson Yeboah|2004-08-02,api_error,2026-11-09T22:14:05.924Z
 Rocky Bushiri|1999-11-30,no_ja,2026-09-11T21:44:02.987Z
 Rocky Nyikeine|1992-05-26,api_error,2026-09-21T18:00:41.913Z
 Rod Fanni|1981-12-06,api_error,2026-04-12T16:53:08.146Z
-Rodney Elongo-Yombo|2001-07-27,no_ja,2026-09-23T15:06:24.995Z
+Rodney Elongo-Yombo|2001-07-27,api_error,2026-12-14T15:20:46.209Z
 Rodney Sneijder|1991-03-03,api_error,2026-04-18T16:52:08.152Z
 Rodolph Austin|1985-06-01,api_error,2026-09-23T18:26:04.660Z
 Rodri Alonso|2003-01-04,notfound,2026-04-12T19:27:42.233Z
@@ -6243,6 +6274,7 @@ Roman Begunov|1993-03-22,no_ja,2026-11-06T23:29:05.414Z
 Roman Cerepkai|2002-04-06,api_error,2026-11-04T17:04:03.479Z
 Román Davis|2008-01-08,api_error,2026-09-16T22:22:05.345Z
 Roman Dixon|2004-12-26,notfound,2026-04-13T16:02:17.060Z
+Roman Grill|1966-03-01,no_ja,2026-12-14T15:04:46.414Z
 Roman Karolewicz|2005-03-03,notfound,2026-04-12T17:27:49.544Z
 Roman Macek|1997-04-18,api_error,2026-11-07T21:29:04.856Z
 Román Vega|2004-01-01,api_error,2026-09-16T19:43:44.114Z
@@ -6303,6 +6335,7 @@ Rúben Pina|2000-01-20,no_ja,2026-11-04T15:06:42.218Z
 Ruben Providence|2001-07-07,no_ja,2026-09-13T20:37:04.703Z
 Rubén Quintanilla|2002-04-03,no_ja,2026-04-12T19:26:57.562Z
 Rubén Sánchez|2001-02-04,notfound,2026-01-24T18:11:27.031Z
+Rubén Sosa|1966-04-25,api_error,2026-12-14T15:12:24.277Z
 Rubio|1976-05-17,notfound,2026-04-14T15:53:47.267Z
 Rudy Kohon|2004-05-23,notfound,2026-04-12T15:54:50.809Z
 Rudy Matondo|2008-03-13,no_ja,2026-08-16T18:25:44.610Z
@@ -6325,7 +6358,7 @@ Ryan Fosso|2002-06-17,api_error,2026-10-30T18:21:04.183Z
 Ryan Fulton|1996-05-23,no_ja,2026-04-14T15:56:28.788Z
 Ryan Glover|2000-11-09,no_ja,2026-04-13T16:02:17.060Z
 Ryan Huddart|1997-03-06,no_ja,2026-04-18T15:45:56.525Z
-Ryan Johansson|2001-02-15,no_ja,2026-04-10T18:59:41.190Z
+Ryan Johansson|2001-02-15,api_error,2026-12-14T16:10:44.130Z
 Ryan Johnson|1996-10-02,no_ja,2026-11-04T23:46:04.368Z
 Ryan Mahuta|2002-07-07,notfound,2026-11-09T22:24:38.552Z
 Ryan Manning|1996-06-14,no_ja,2026-11-06T23:44:05.188Z
@@ -6433,7 +6466,7 @@ Samson Tijani|2002-05-17,api_error,2026-11-07T21:22:24.106Z
 Samu Becerra|2006-06-01,no_ja,2026-08-01T18:57:06.041Z
 Samuel Amo-Ameyaw|2006-07-18,no_ja,2026-08-04T16:48:06.957Z
 Samuel Ballet|2001-03-12,api_error,2026-11-05T21:01:03.211Z
-Samuel Bamba|2004-02-13,no_ja,2026-09-23T15:06:24.995Z
+Samuel Bamba|2004-02-13,api_error,2026-12-14T15:20:46.209Z
 Samuel Dahl|2003-03-04,notfound,2026-01-24T18:54:10.466Z
 Samuel Essende|1998-01-23,api_error,2026-11-07T00:21:26.185Z
 Samuel Friday James|2006-04-05,notfound,2026-11-07T21:22:24.106Z
@@ -6488,7 +6521,7 @@ Sardorbek Bakhromov|2005-02-16,api_error,2026-11-08T23:48:03.576Z
 Saringkan Promsupa|1997-03-29,api_error,2026-11-04T23:36:43.654Z
 Sascha Britschgi|2006-08-27,api_error,2026-09-17T18:39:22.971Z
 Sascha Horvath|1996-08-22,api_error,2026-11-02T23:47:05.514Z
-Sascha Rammel|1985-03-11,notfound,2026-09-23T15:10:10.640Z
+Sascha Rammel|1985-03-11,api_error,2026-12-14T15:24:44.013Z
 Saviour Isaac|2002-01-01,api_error,2026-11-07T21:22:24.106Z
 Sayed Abu Farkhi|2006-05-11,no_ja,2026-11-06T23:40:06.033Z
 Sayfallah Ltaief|2000-04-22,api_error,2026-09-19T21:09:01.489Z
@@ -6501,6 +6534,7 @@ Scott Wootton|1991-09-12,no_ja,2026-09-23T18:24:03.780Z
 Scotty Sadzoute|1998-04-29,api_error,2026-09-03T19:01:23.246Z
 Se-jong Ju|1990-10-30,api_error,2026-09-15T22:31:00.215Z
 Sead Hajrovic|1993-06-04,no_ja,2026-04-18T15:45:56.525Z
+Sead Kapetanovic|1972-01-21,api_error,2026-12-14T15:24:44.014Z
 Sean Dulic|2005-06-05,no_ja,2026-11-24T15:50:03.836Z
 Sean Dundee|1972-12-07,no_ja,2026-04-14T16:00:57.437Z
 Sean Friars|1979-05-15,no_ja,2026-04-14T16:00:57.437Z
@@ -6518,7 +6552,7 @@ Sébastian Breza|1998-03-15,notfound,2026-04-12T16:03:11.576Z
 Sebastian Carlsén|1991-01-09,no_ja,2026-04-18T16:02:13.688Z
 Sebastián Gallegos|1992-01-18,api_error,2026-12-13T21:56:24.436Z
 Sebastián Herrera|1995-01-23,api_error,2026-11-03T22:42:03.836Z
-Sebastian Hille|1980-10-19,no_ja,2026-09-23T15:10:10.639Z
+Sebastian Hille|1980-10-19,no_ja,2026-12-14T15:24:44.011Z
 Sebastian Klaas|1998-06-30,api_error,2026-08-27T15:58:06.756Z
 Sebastian Kneißl|1983-01-13,no_ja,2026-03-19T20:34:18.984Z
 Sebastián Mella|2005-07-31,no_ja,2026-11-05T20:40:03.882Z
@@ -6692,7 +6726,7 @@ Siyaband Ageed|2001-07-03,api_error,2026-11-05T20:34:03.492Z
 Siyabonga Mashinini|2003-01-23,notfound,2026-11-05T21:10:42.356Z
 Siyabonga Ngezana|1997-07-15,notfound,2026-11-05T21:10:42.356Z
 Slawomir Abramowicz|2004-06-09,api_error,2026-11-07T21:32:04.787Z
-Slawomir Wojciechowski|1973-09-06,no_ja,2026-04-14T15:56:28.788Z
+Slawomir Wojciechowski|1973-09-06,no_ja,2026-12-14T16:13:44.915Z
 Slobodan Rubežić|2000-03-21,no_ja,2026-09-21T21:41:40.948Z
 Sodiq Ismaila|2003-08-13,notfound,2026-11-07T21:19:05.098Z
 Sofian Kiyine|1997-10-02,no_ja,2026-09-14T20:15:02.803Z
@@ -6707,7 +6741,7 @@ Soner Gönül|1997-06-11,no_ja,2026-12-13T17:38:24.683Z
 Songwut Kraikruan|2001-06-11,notfound,2026-11-04T23:36:43.654Z
 Sonny Perkins|2004-02-10,api_error,2026-09-23T18:20:24.441Z
 Sontje Hansen|2002-05-18,api_error,2026-09-21T17:35:42.137Z
-Sören Pirson|1985-08-27,api_error,2026-09-23T15:10:10.640Z
+Sören Pirson|1985-08-27,api_error,2026-12-14T15:24:44.013Z
 Soriba Diaoune|2007-08-14,no_ja,2026-09-03T18:57:45.009Z
 Sota Hirayama|1985-06-06,api_error,2026-10-25T03:42:23.427Z
 Sotiris Alexandropoulos|2001-11-26,api_error,2026-04-10T19:26:41.433Z
@@ -6739,12 +6773,13 @@ Steeven Willems|1990-08-31,api_error,2026-09-03T19:03:22.224Z
 Stefan Ashkovski|1992-02-24,no_ja,2026-11-03T22:42:03.835Z
 Ștefan Baiaram|2002-12-31,no_ja,2026-11-08T13:07:02.738Z
 Stefan Bukinac|2005-07-08,no_ja,2026-09-19T19:05:24.900Z
-Stefan Demuth|1984-10-18,api_error,2026-09-23T15:12:05.453Z
+Stefan Demuth|1984-10-18,api_error,2026-12-14T15:24:44.013Z
 Stefan Despotovski|2003-01-23,api_error,2026-11-03T22:42:03.835Z
 Stefan Dzodic|2005-03-15,api_error,2026-09-19T19:05:24.900Z
 Stefan Hierländer|1991-02-03,no_ja,2026-04-14T16:08:26.308Z
 Stefán Ingi Sigurdarson|2001-01-27,api_error,2026-11-04T15:14:00.984Z
 Stefan Johansen|1991-01-08,api_error,2026-04-13T15:54:15.178Z
+Stefan Malonek|1975-09-04,notfound,2026-12-14T15:07:02.921Z
 Stefan Malz|1972-06-15,no_ja,2026-04-18T16:00:59.479Z
 Stefan Milic|2000-07-06,api_error,2026-09-21T21:41:40.948Z
 Stefan Mugosa|1992-02-26,api_error,2026-09-21T21:41:40.949Z
@@ -6773,9 +6808,10 @@ Stefano Pergolizzi|1978-01-03,notfound,2026-04-18T15:36:49.401Z
 Stefano Romano|1982-08-10,notfound,2026-04-18T15:36:49.401Z
 Stefano Rondinella|1983-08-06,notfound,2026-04-18T15:36:49.401Z
 Steinar Nilsen|1972-05-01,no_ja,2026-04-18T15:43:19.240Z
+Steinar Pedersen|1975-06-06,no_ja,2026-12-14T15:07:02.921Z
 Stepan Chaloupek|2003-03-08,no_ja,2026-09-18T18:22:02.199Z
-Stephan Fürstner|1987-09-11,no_ja,2026-04-14T15:56:28.787Z
-Stephan Kling|1981-03-22,no_ja,2026-04-14T15:56:28.787Z
+Stephan Fürstner|1987-09-11,api_error,2026-12-14T16:13:44.915Z
+Stephan Kling|1981-03-22,no_ja,2026-12-14T16:13:44.915Z
 Stephan Zagadou|2008-10-24,no_ja,2026-08-16T19:39:03.384Z
 Stéphane Biakolo|1982-03-08,no_ja,2026-04-18T16:20:45.042Z
 Stéphane Cueni|2001-03-14,api_error,2026-11-04T15:06:42.218Z
@@ -6811,7 +6847,7 @@ Sung-yun Gu|1994-06-27,notfound,2026-09-15T22:31:00.216Z
 Suphan Thongsong|1994-08-26,api_error,2026-11-04T23:36:43.654Z
 Suresh Singh|2000-08-07,api_error,2026-11-09T22:40:24.435Z
 Sven Michel|1990-07-15,api_error,2026-08-27T15:58:06.756Z
-Sven Scheuer|1971-01-19,no_ja,2026-04-14T15:56:28.788Z
+Sven Scheuer|1971-01-19,no_ja,2026-12-14T15:03:45.607Z
 Sven Schipplock|1988-11-08,api_error,2026-04-14T16:32:44.170Z
 Sven van Beek|1994-07-28,api_error,2026-04-18T16:35:10.627Z
 Svetoslav Vutsov|2002-07-09,no_ja,2026-11-03T23:04:03.634Z
@@ -6845,13 +6881,13 @@ Tamar Svetlin|2001-07-30,api_error,2026-11-03T22:57:44.901Z
 Tamás Nikitscher|1999-11-03,api_error,2026-11-03T22:47:01.502Z
 Tamás Szűcs|2005-01-16,no_ja,2026-11-03T22:47:01.502Z
 Tammer Bany|2003-10-19,api_error,2026-09-21T17:40:41.277Z
-Tammo Harder|1994-01-04,api_error,2026-09-23T15:06:24.995Z
+Tammo Harder|1994-01-04,api_error,2026-12-14T15:20:46.210Z
 Tani Oluwaseyi|2000-05-15,no_ja,2026-09-15T22:46:41.213Z
 Taofeek Otaniyi|2006-06-11,api_error,2026-11-07T21:22:24.106Z
 Taras Mykhavko|2005-05-30,no_ja,2026-11-05T20:43:43.867Z
 Tarek Alaa|2002-01-05,api_error,2026-09-17T17:57:43.799Z
 Tarek Bousseder|2000-11-28,notfound,2026-11-06T23:56:46.236Z
-Tarek Buchmann|2005-02-28,no_ja,2026-04-10T18:58:47.690Z
+Tarek Buchmann|2005-02-28,no_ja,2026-12-14T16:10:44.128Z
 Tarik Gidaree|2003-05-08,notfound,2026-04-13T16:02:17.060Z
 Tariqe Fosu|1995-11-05,no_ja,2026-04-13T16:00:20.630Z
 Tarık Çamdal|1991-03-24,no_ja,2026-12-13T17:38:24.683Z
@@ -6926,9 +6962,11 @@ Thomas Bolis|1998-08-02,no_ja,2026-04-14T17:02:23.188Z
 Thomas Eisfeld|1993-01-18,no_ja,2026-04-18T15:45:56.525Z
 Thomas Foket|1994-09-25,api_error,2026-04-12T16:57:56.420Z
 Thomas Fontaine|1991-05-08,no_ja,2026-09-02T17:13:43.099Z
+Thomas Franck|1971-02-24,no_ja,2026-12-14T15:12:24.277Z
 Thomas Geyer|1991-03-06,no_ja,2026-04-14T17:00:31.264Z
 Thomas Giaquinto|2000-03-20,notfound,2026-04-12T19:26:57.564Z
 Thomas Gillier|2004-05-28,no_ja,2026-11-05T20:40:03.881Z
+Thomas Hengen|1974-09-22,api_error,2026-12-14T15:26:06.009Z
 Thomas Jørgensen|2005-09-30,api_error,2026-09-15T16:06:42.184Z
 Thomas Kristensen|2002-01-17,no_ja,2026-08-19T18:00:40.316Z
 Thomas Reinders|2004-01-11,api_error,2026-04-18T16:40:01.481Z
@@ -6967,9 +7005,9 @@ Tim Philipp|2005-12-21,api_error,2026-11-24T15:50:03.836Z
 Tim Schnitzer|2008-02-07,api_error,2026-08-26T16:11:00.119Z
 Tim Sebastian|1984-01-17,no_ja,2026-04-14T16:08:26.308Z
 Tim Siersleben|2000-03-09,no_ja,2026-08-01T19:11:27.972Z
-Timo Achenbach|1982-09-03,no_ja,2026-09-23T15:12:05.453Z
+Timo Achenbach|1982-09-03,no_ja,2026-12-14T15:24:44.014Z
 Timo Becker|1997-03-25,api_error,2026-08-27T15:53:05.692Z
-Timo Kern|1990-01-16,no_ja,2026-04-10T18:59:41.190Z
+Timo Kern|1990-01-16,api_error,2026-12-14T16:10:44.129Z
 Timo Letschert|1993-05-25,api_error,2026-04-18T16:40:01.481Z
 Timo Schlieck|2006-03-02,no_ja,2026-04-14T16:07:43.214Z
 Timofey Simanenka|2006-11-27,no_ja,2026-11-06T23:29:05.414Z
@@ -6997,6 +7035,7 @@ Tobias Lawal|2000-06-07,no_ja,2026-09-15T18:04:59.004Z
 Tobias Paliscak|2007-10-25,no_ja,2026-11-04T17:04:03.479Z
 Tobias Rathgeb|1982-05-03,api_error,2026-04-14T16:27:54.539Z
 Tobias Sana|1989-07-11,api_error,2026-04-18T16:52:08.151Z
+Tobias Schäper|1979-10-24,api_error,2026-12-14T15:26:06.009Z
 Tobias Stirl|2000-04-17,no_ja,2026-04-14T16:01:49.548Z
 Tobias Storm|2004-07-04,no_ja,2026-08-21T17:37:40.436Z
 Tobias van den Elshout|2007-02-02,no_ja,2026-08-21T17:37:40.436Z
@@ -7020,8 +7059,8 @@ Tom Moustier|2002-05-02,no_ja,2026-04-12T16:06:25.402Z
 Tom Negrel|2003-04-13,no_ja,2026-09-03T18:57:45.009Z
 Tom Pearce|1998-04-12,api_error,2026-09-23T18:20:24.444Z
 Tom Pouilly|2003-06-18,no_ja,2026-04-12T17:27:49.544Z
-Tom Ritzy Hülsmann|2004-04-11,no_ja,2026-04-10T18:58:47.690Z
-Tom Rothe|2004-10-29,no_ja,2026-09-23T15:06:24.995Z
+Tom Ritzy Hülsmann|2004-04-11,api_error,2026-12-14T16:10:44.128Z
+Tom Rothe|2004-10-29,api_error,2026-12-14T15:20:46.209Z
 Tom Watson|2006-04-08,notfound,2026-01-24T18:09:28.517Z
 Tom Wilson-Brown|2004-10-05,notfound,2026-04-13T15:43:04.441Z
 Tom Wisbereit|2007-11-17,api_error,2026-08-26T16:11:00.119Z
@@ -7036,6 +7075,7 @@ Tomás Pérez|2005-08-26,no_ja,2026-08-15T20:32:22.737Z
 Tomas Rigo|2002-07-03,no_ja,2026-11-04T17:04:03.479Z
 Tomás Rodríguez|1999-03-09,api_error,2026-09-18T19:14:04.438Z
 Tomas Švedkauskas|1994-06-22,api_error,2026-09-13T20:42:03.618Z
+Tomas Tomic|1977-01-10,no_ja,2026-12-14T15:04:46.414Z
 Tomas Vestenicky|1996-04-06,api_error,2026-09-13T20:42:03.618Z
 Tomas Vlcek|2001-02-28,no_ja,2026-11-07T21:29:04.856Z
 Tommaso Berti|2004-03-07,api_error,2026-11-07T05:22:01.774Z
@@ -7113,7 +7153,7 @@ Tyler Denton|1995-09-06,api_error,2026-09-23T18:20:24.444Z
 Tyler Dibling|2006-02-17,notfound,2026-01-24T18:09:28.517Z
 Tyler Fletcher|2007-03-19,no_ja,2026-09-15T14:49:40.792Z
 Tyler Fredricson|2005-02-23,no_ja,2026-04-07T20:36:48.676Z
-Tyler Meiser|2007-03-01,notfound,2026-09-23T15:06:24.995Z
+Tyler Meiser|2007-03-01,notfound,2026-12-14T15:20:46.209Z
 Tyler Onyango|2003-03-04,no_ja,2026-04-13T16:02:43.795Z
 Tyler Roberts|1999-01-12,api_error,2026-09-23T18:20:24.443Z
 Tylon Smith|2005-05-09,no_ja,2026-09-09T15:14:00.208Z
@@ -7254,7 +7294,7 @@ Vladimír Darida|1990-08-08,api_error,2026-09-18T18:22:02.201Z
 Vladimir Jovovic|1994-10-26,no_ja,2026-09-21T21:41:40.949Z
 Vladimir Nazarov|2002-06-08,no_ja,2026-09-20T16:05:00.383Z
 Vladimir Nikolov|2001-02-07,api_error,2026-09-21T21:36:20.546Z
-Vladimir Rankovic|1993-06-27,no_ja,2026-04-14T15:56:28.787Z
+Vladimir Rankovic|1993-06-27,no_ja,2026-12-14T16:13:44.915Z
 Vladimir Screciu|2000-01-13,no_ja,2026-11-08T13:07:02.737Z
 Vladislav Kalinin|2002-01-14,api_error,2026-11-06T23:29:05.414Z
 Vladyslav Kabaev|1995-09-01,api_error,2026-11-05T20:43:43.867Z
@@ -7401,7 +7441,7 @@ Yevgen Cheberko|1998-01-23,notfound,2026-11-05T20:43:43.867Z
 Yevgen Volynets|1993-08-26,notfound,2026-11-05T20:43:43.867Z
 Yira Sor|2000-07-24,api_error,2026-11-07T21:22:24.106Z
 Yllan Okou|2002-12-23,no_ja,2026-04-11T16:55:56.323Z
-Ylli Sallahi|1994-04-06,no_ja,2026-04-14T15:56:28.787Z
+Ylli Sallahi|1994-04-06,no_ja,2026-12-14T16:13:44.915Z
 Yo-han Go|1988-03-10,api_error,2026-09-15T22:31:00.215Z
 Yoan Bearune|2002-03-22,api_error,2026-09-21T18:00:41.914Z
 Yoan Stoyanov|2001-05-22,api_error,2026-11-03T23:04:03.636Z
