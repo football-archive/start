@@ -1391,85 +1391,28 @@ const topOtherLeaguePills = leaguePills.filter((p) => p.key !== league_key);
   );
 })()}
 
-{initialPack && (() => {
-  const pastSeasons = seasonCandidates
-    .filter((s) => seasonStart(s) < seasonStart(initialSeason))
-    .slice(0, 4);
+{initialPack && (
+  <section
+    class="season-reco"
+    aria-label={`${clubLabel}の歴代シーズン`}
+  >
+    <div class="season-reco-title">
+      {clubLabel}の歴代シーズン
+    </div>
 
-  if (!pastSeasons.length) return null;
+    <div class="season-reco-links">
+      <a href={clubTopPath}>
+        👉 {clubLabel}の全シーズンを見る
+      </a>
+    </div>
 
-  return (
-    <section
-      class="season-reco"
-      data-season={initialSeason}
-      data-season-reco-window="summer"
-      style={`display:${initialWindow === "summer" ? "" : "none"}`}
-      aria-label={`過去シーズン導線（夏 ${initialSeason}）`}
-    >
-      <div class="season-reco-title">このチームの過去シーズン</div>
-
-      <div class="season-reco-links">
-        {pastSeasons.map((s, idx) => (
-          <>
-            {idx > 0 && <span class="season-reco-sep"> / </span>}
-            <a
-              href={clubUrl({
-                leagueKey: league_key,
-                clubKey: club_key,
-                season: s as any,
-              })}
-            >
-              {s}
-            </a>
-          </>
-        ))}
-      </div>
-
-      <div class="season-reco-more">
-        <a href={leagueTopPath}>{leagueLabel}のクラブ一覧へ</a>
-      </div>
-    </section>
-  );
-})()}
-
-{initialPack && (() => {
-  const pastSeasons = seasonCandidates
-    .filter((s) => seasonStart(s) < seasonStart(initialSeason))
-    .slice(0, 4);
-
-  return (
-    <section
-      class="season-reco"
-      data-season={initialSeason}
-      data-season-reco-window="winter"
-      style={`display:${initialWindow === "winter" ? "" : "none"}`}
-      aria-label={`過去シーズン導線（冬 ${initialSeason}）`}
-    >
-      <div class="season-reco-title">このチームの過去シーズン</div>
-
-      <div class="season-reco-links">
-        {pastSeasons.map((s, idx) => (
-          <>
-            {idx > 0 && <span class="season-reco-sep"> / </span>}
-            <a
-              href={clubUrl({
-                leagueKey: league_key,
-                clubKey: club_key,
-                season: s as any,
-              })}
-            >
-              {s}
-            </a>
-          </>
-        ))}
-      </div>
-
-      <div class="season-reco-more">
-        <a href={leagueTopPath}>{leagueLabel}のクラブ一覧へ</a>
-      </div>
-    </section>
-  );
-})()}
+    <div class="season-reco-more">
+      <a href={leagueTopPath}>
+        {leagueLabel}のクラブ一覧へ
+      </a>
+    </div>
+  </section>
+)}
       </>
     )
   }
