@@ -1,4 +1,7 @@
 ---
+import "../../../../styles/wfa-match-mobile.css";
+import MatchPair from "../../../../components/MatchPair.astro";
+import ClubColor from "../../../../components/ClubColor.astro";
 import BaseLayout from "../../../../layouts/BaseLayout.astro";
 
 import { loadClubMaster } from "../../../../lib/clubMaster";
@@ -540,7 +543,7 @@ const heading = `${clubLabel} EL ${season} メンバー・選手成績・試合�
   heading={heading}
 >
   <h1 class="uel-club-title">
-    {heading}
+    <ClubColor clubKey={club_key} size={26} />{heading}
   </h1>
 
   {
@@ -614,7 +617,7 @@ const heading = `${clubLabel} EL ${season} メンバー・選手成績・試合�
             <h2 class="match-results-title">📅 今大会の試合結果</h2>
 
             <div class="match-results-table-wrap">
-              <table class="match-results-table">
+              <table class="match-results-table wfa-match-mobile">
                 <thead>
                   <tr>
                     <th>日時</th>
@@ -641,41 +644,7 @@ const heading = `${clubLabel} EL ${season} メンバー・選手成績・試合�
                         <td class="match-result-stage">{stage}</td>
 
                         <td class="match-result-game">
-                          <div class="match-result-game-line">
-                            <span class="match-team match-team-home">
-                              {homeHref ? (
-                                <a href={homeHref}>{m.home}</a>
-                              ) : (
-                                <span
-                                  class:list={{
-                                    "match-team-current":
-                                      m.home_key === club_key,
-                                  }}
-                                >
-                                  {m.home}
-                                </span>
-                              )}
-                            </span>
-
-                            <span class="match-vs" aria-hidden="true">
-                              vs
-                            </span>
-
-                            <span class="match-team match-team-away">
-                              {awayHref ? (
-                                <a href={awayHref}>{m.away}</a>
-                              ) : (
-                                <span
-                                  class:list={{
-                                    "match-team-current":
-                                      m.away_key === club_key,
-                                  }}
-                                >
-                                  {m.away}
-                                </span>
-                              )}
-                            </span>
-                          </div>
+                          <MatchPair home={m.home} away={m.away} homeKey={m.home_key} awayKey={m.away_key} homeCurrent={m.home_key === club_key} awayCurrent={m.away_key === club_key} homeHref={homeHref} awayHref={awayHref} />
                         </td>
 
                         <td class="match-result-score">

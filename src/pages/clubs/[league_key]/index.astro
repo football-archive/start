@@ -1,4 +1,6 @@
 ---
+import ClubColor from "../../../components/ClubColor.astro";
+import LeagueFlag from "../../../components/LeagueFlag.astro";
 import BaseLayout from "../../../layouts/BaseLayout.astro";
 
 import { loadClubSquads } from "../../../lib/clubSquads";
@@ -409,7 +411,7 @@ const heading = leagueName;
   heading=""
 >
   <h1 class="page-title">
-    {leagueName}｜クラブ一覧・順位表・最新メンバー
+    <LeagueFlag league={leagueKey} />{leagueName}｜クラブ一覧・順位表・最新メンバー
   </h1>
   <p class="clubs-desc">
     {leagueName}のクラブ一覧・順位表・シーズン別データをまとめています。
@@ -422,14 +424,14 @@ const heading = leagueName;
 
     <div class="pills league-pills">
       <a class="pill is-active" href={`/clubs/${leagueKey}/`}>
-        <span class="dot"></span>{leagueName}
+        <LeagueFlag league={leagueKey} />{leagueName}
       </a>
 
       {
         leaguePills.map((p) => (
           <a class="pill" href={p.href}>
             <span class="dot" />
-            {p.label}
+            <LeagueFlag league={p.league_key} />{p.label}
           </a>
         ))
       }
@@ -495,7 +497,7 @@ const heading = leagueName;
 
   <section style="margin: 18px 0;">
     <h2 class="sec-title">
-      ⚽ {leagueName} クラブ一覧
+      <LeagueFlag league={leagueKey} />{leagueName} クラブ一覧
     </h2>
     <p class="clubListGuide">
       👇各クラブポータルページの入口です。シーズンごとのリーグ戦成績・歴代監督・メンバー一覧などを確認できます。
@@ -507,7 +509,7 @@ const heading = leagueName;
           <li class="clubRow">
             <div class="clubLinkWrap">
               <a class="clubPortalLink" href={it.portalHref}>
-                {it.name}
+                <ClubColor clubKey={it.club_key} />{it.name}
               </a>
               {it.href ? (
                 <a class="clubSubLink" href={it.href}>

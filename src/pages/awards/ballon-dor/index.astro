@@ -1,4 +1,7 @@
 ---
+import ClubColor from "../../../components/ClubColor.astro";
+import { clubKeyForColor } from "../../../lib/clubColors";
+import NationalityFlags from "../../../components/NationalityFlags.astro";
 import BaseLayout from "../../../layouts/BaseLayout.astro";
 import {
   buildBallonDorWinnerRows,
@@ -115,7 +118,7 @@ const latestUpdate = latestUpdateRaw ? formatDateJP(latestUpdateRaw) : "";
                             <span class="mobile-meta-separator">｜</span>
                           )}
 
-                          {row.nationality && <span>{row.nationality}</span>}
+                          {row.nationality && <span><NationalityFlags value={row.nationality} /></span>}
                         </div>
 
                         {row.clubs.length > 0 && (
@@ -123,10 +126,10 @@ const latestUpdate = latestUpdateRaw ? formatDateJP(latestUpdateRaw) : "";
                             {row.clubs.map((club) =>
                               club.href ? (
                                 <a class="club-link" href={club.href}>
-                                  {club.name}
+                                  <ClubColor clubKey={clubKeyForColor(club.name, club.href)} size={18} />{club.name}
                                 </a>
                               ) : (
-                                <span>{club.name}</span>
+                                <span><ClubColor clubKey={clubKeyForColor(club.name)} size={18} />{club.name}</span>
                               ),
                             )}
                           </div>
@@ -137,7 +140,7 @@ const latestUpdate = latestUpdateRaw ? formatDateJP(latestUpdateRaw) : "";
 
                   <td class="position-cell">{row.position || "－"}</td>
 
-                  <td class="nationality-cell">{row.nationality || "－"}</td>
+                  <td class="nationality-cell">{row.nationality ? <NationalityFlags value={row.nationality} /> : "－"}</td>
 
                   <td class="club-cell">
                     {row.clubs.length ? (
@@ -145,10 +148,10 @@ const latestUpdate = latestUpdateRaw ? formatDateJP(latestUpdateRaw) : "";
                         {row.clubs.map((club) =>
                           club.href ? (
                             <a class="club-link" href={club.href}>
-                              {club.name}
+                              <ClubColor clubKey={clubKeyForColor(club.name, club.href)} size={18} />{club.name}
                             </a>
                           ) : (
-                            <span>{club.name}</span>
+                            <span><ClubColor clubKey={clubKeyForColor(club.name)} size={18} />{club.name}</span>
                           ),
                         )}
                       </span>

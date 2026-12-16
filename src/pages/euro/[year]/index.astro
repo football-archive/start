@@ -1,4 +1,5 @@
 ---
+import CountryFlag from "../../../components/CountryFlag.astro";
 import fs from "node:fs";
 import path from "node:path";
 import BaseLayout from "../../../layouts/BaseLayout.astro";
@@ -391,7 +392,7 @@ const v = (x: unknown) => String(x ?? "").trim() || "-";
 
             const content = (
               <>
-                <strong>{team.name}</strong>
+                <strong><CountryFlag country={team.name} size={20} />{team.name}</strong>
                 <span class="euro-team-meta">
                   <span class="euro-team-badge">grp {team.group}</span>
                   {finalizedCountrySet.has(team.name) && (
@@ -562,10 +563,10 @@ const v = (x: unknown) => String(x ?? "").trim() || "-";
                                     )!
                                   }
                                 >
-                                  {r.country_name_ja}
+                                  <CountryFlag country={r.country_name_ja} size={18} />{r.country_name_ja}
                                 </a>
                               ) : (
-                                <span>{r.country_name_ja}</span>
+                                <span><CountryFlag country={r.country_name_ja} size={18} />{r.country_name_ja}</span>
                               )}
                             </td>
                             <td>{v(r.played)}</td>
@@ -679,9 +680,9 @@ const v = (x: unknown) => String(x ?? "").trim() || "-";
                         <td>{r.player}</td>
                         <td>
                           {countryHref ? (
-                            <a href={countryHref}>{r.team}</a>
+                            <a href={countryHref}><CountryFlag country={r.team} size={18} />{r.team}</a>
                           ) : (
-                            <span>{r.team}</span>
+                            <span><CountryFlag country={r.team} size={18} />{r.team}</span>
                           )}
                         </td>
                         <td>
@@ -727,9 +728,9 @@ const v = (x: unknown) => String(x ?? "").trim() || "-";
                         <td>{r.player}</td>
                         <td>
                           {countryHref ? (
-                            <a href={countryHref}>{r.team}</a>
+                            <a href={countryHref}><CountryFlag country={r.team} size={18} />{r.team}</a>
                           ) : (
-                            <span>{r.team}</span>
+                            <span><CountryFlag country={r.team} size={18} />{r.team}</span>
                           )}
                         </td>
                         <td>
@@ -800,9 +801,9 @@ const v = (x: unknown) => String(x ?? "").trim() || "-";
 
                       <td>
                         {countryHref ? (
-                          <a href={countryHref}>{r.team}</a>
+                          <a href={countryHref}><CountryFlag country={r.team} size={18} />{r.team}</a>
                         ) : (
-                          <span>{r.team}</span>
+                          <span><CountryFlag country={r.team} size={18} />{r.team}</span>
                         )}
                       </td>
 

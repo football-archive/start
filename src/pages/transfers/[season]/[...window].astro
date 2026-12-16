@@ -1,4 +1,6 @@
 ---
+import ClubColor from "../../../components/ClubColor.astro";
+import LeagueFlag from "../../../components/LeagueFlag.astro";
 import BaseLayout from "../../../layouts/BaseLayout.astro";
 import { loadTransfers } from "../../../lib/transfers";
 import { loadLeagueMaster } from "../../../lib/leagueMaster";
@@ -553,7 +555,7 @@ const parseNote = (value) => {
             aria-label={`${leagueLabel(l)} の移籍一覧へ`}
           >
             <span class="dot" aria-hidden="true" />
-            {leagueLabel(l)}
+            <LeagueFlag league={l} />{leagueLabel(l)}
           </a>
         ))
       }
@@ -587,7 +589,7 @@ const parseNote = (value) => {
     activeTransferWindow && (
       <div class="transfer-window-info">
         <span class="transfer-window-label">
-          📅 {leagueLabel(activeLeague)}の移籍期間：
+          📅 <LeagueFlag league={activeLeague} />{leagueLabel(activeLeague)}の移籍期間：
         </span>
 
         <span class="transfer-window-dates">
@@ -969,19 +971,19 @@ const parseNote = (value) => {
                         <td class="club-cell">
                           {clubHref(r, "from") ? (
                             <a class="club-link" href={clubHref(r, "from")}>
-                              {clubText(r, "from")}
+                              <ClubColor clubKey={r.from_club_key} />{clubText(r, "from")}
                             </a>
                           ) : (
-                            clubText(r, "from")
+                            <><ClubColor clubKey={r.from_club_key} />{clubText(r, "from")}</>
                           )}
                         </td>
                         <td class="club-cell">
                           {clubHref(r, "to") ? (
                             <a class="club-link" href={clubHref(r, "to")}>
-                              {clubText(r, "to")}
+                              <ClubColor clubKey={r.to_club_key} />{clubText(r, "to")}
                             </a>
                           ) : (
-                            clubText(r, "to")
+                            <><ClubColor clubKey={r.to_club_key} />{clubText(r, "to")}</>
                           )}
                         </td>
                         <td class="note">
@@ -1035,19 +1037,19 @@ const parseNote = (value) => {
                       <td class="club-cell">
                         {clubHref(r, "from") ? (
                           <a class="club-link" href={clubHref(r, "from")}>
-                            {clubText(r, "from")}
+                            <ClubColor clubKey={r.from_club_key} />{clubText(r, "from")}
                           </a>
                         ) : (
-                          clubText(r, "from")
+                          <><ClubColor clubKey={r.from_club_key} />{clubText(r, "from")}</>
                         )}
                       </td>
                       <td class="club-cell">
                         {clubHref(r, "to") ? (
                           <a class="club-link" href={clubHref(r, "to")}>
-                            {clubText(r, "to")}
+                            <ClubColor clubKey={r.to_club_key} />{clubText(r, "to")}
                           </a>
                         ) : (
-                          clubText(r, "to") || "—"
+                          <><ClubColor clubKey={r.to_club_key} />{clubText(r, "to") || "—"}</>
                         )}
                       </td>
                       <td class="note">{r.note}</td>

@@ -1,4 +1,5 @@
 ---
+import CountryFlag from "../../../components/CountryFlag.astro";
 import BaseLayout from "../../../layouts/BaseLayout.astro";
 import fs from "node:fs";
 import path from "node:path";
@@ -259,7 +260,7 @@ const latestNtLegendsUpdate = (() => {
                 {idx + 1}
               </div>
               <div class="c-name" role="cell">
-                {it.label}
+                <CountryFlag country={it.slug} size={18} />{it.label}
               </div>
               <div class="c-win" role="cell">
                 {it.wins}
@@ -285,7 +286,7 @@ const latestNtLegendsUpdate = (() => {
           {tier1.map((it) => (
             <a class="card" href={`/nt/${encodeURIComponent(it.slug)}/wc/`}>
               <div class="top">
-                <div class="name">{it.label}代表</div>
+                <div class="name"><CountryFlag country={it.slug} size={18} />{it.label}代表</div>
                 <div class="badges">
                   <span class="badge">出場 {it.appearances}</span>
                   <span class="badge win">優勝 {it.wins}</span>
@@ -315,7 +316,7 @@ const latestNtLegendsUpdate = (() => {
           {tier2.map((it) => (
             <a class="card" href={`/nt/${encodeURIComponent(it.slug)}/wc/`}>
               <div class="top">
-                <div class="name">{it.label}代表</div>
+                <div class="name"><CountryFlag country={it.slug} size={18} />{it.label}代表</div>
                 <div class="badges">
                   <span class="badge">出場 {it.appearances}</span>
                   <span class="badge win">優勝 {it.wins}</span>

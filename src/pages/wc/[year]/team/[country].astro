@@ -1,4 +1,7 @@
 ---
+import "../../../../styles/wfa-match-mobile.css";
+import MatchPair from "../../../../components/MatchPair.astro";
+import CountryFlag from "../../../../components/CountryFlag.astro";
 import BaseLayout from "../../../../layouts/BaseLayout.astro";
 import RosterView from "../../../../components/RosterView.astro";
 
@@ -1007,7 +1010,7 @@ const heading = `${countryName}代表 ${compLabel}${year}メンバー一覧`;
 
   <section class="nt-hero" aria-label="代表ページ見出し">
     <div class="nt-hero-main">
-      <h1 class="nt-hero-title">
+      <h1 class="nt-hero-title"><CountryFlag country={countryName} size={32} />
         {countryName}代表 {compLabel}{
           year
         }メンバー一覧｜背番号・ポジション・所属クラブ・代表歴・得点・アシスト
@@ -1357,7 +1360,7 @@ const heading = `${countryName}代表 ${compLabel}${year}メンバー一覧`;
             <h2 class="match-results-title">📅 今大会の試合結果</h2>
 
             <div class="match-results-table-wrap">
-              <table class="match-results-table">
+              <table class="match-results-table wfa-match-mobile">
                 <thead>
                   <tr>
                     <th>日時</th>
@@ -1381,27 +1384,7 @@ const heading = `${countryName}代表 ${compLabel}${year}メンバー一覧`;
                         <td class="match-result-date">{m.datetime_local}</td>
                         <td class="match-result-stage">{venueLabel}</td>
                         <td class="match-result-game">
-                          <div class="match-result-game-line">
-                            <span class="match-team match-team-home">
-                              {homeHref ? (
-                                <a href={homeHref}>{shortTeamName(m.home)}</a>
-                              ) : (
-                                <span>{shortTeamName(m.home)}</span>
-                              )}
-                            </span>
-
-                            <span class="match-vs" aria-hidden="true">
-                              vs
-                            </span>
-
-                            <span class="match-team match-team-away">
-                              {awayHref ? (
-                                <a href={awayHref}>{shortTeamName(m.away)}</a>
-                              ) : (
-                                <span>{shortTeamName(m.away)}</span>
-                              )}
-                            </span>
-                          </div>
+                          <MatchPair home={shortTeamName(m.home)} away={shortTeamName(m.away)} homeCountry={m.home} awayCountry={m.away} homeHref={homeHref} awayHref={awayHref} />
                         </td>
 
                         <td class="match-result-score">

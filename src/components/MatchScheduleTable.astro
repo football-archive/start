@@ -1,4 +1,5 @@
 ---
+import MatchPair from "./MatchPair.astro";
 // src/components/MatchScheduleTable.astro
 import type { MatchRow } from "../lib/competitionSchedule";
 import { formatScore, isPlayed } from "../lib/competitionSchedule";
@@ -96,9 +97,12 @@ for (const m of matches) {
 
                 {/* ✅ home / vs / away を揃える */}
                 <td class="col-match">
-                  <span class="team home">{(m as any).home}</span>
-                  <span class="vs">vs</span>
-                  <span class="team away">{(m as any).away}</span>
+                  <MatchPair home={(m as any).home} away={(m as any).away}
+                    homeCountry={["WC", "EURO", "AFC"].includes(m.competition.toUpperCase()) ? (m as any).home : undefined}
+                    awayCountry={["WC", "EURO", "AFC"].includes(m.competition.toUpperCase()) ? (m as any).away : undefined}
+                    homeKey={["UCL", "UEL", "ECL"].includes(m.competition.toUpperCase()) ? m.homeKey : undefined}
+                    awayKey={["UCL", "UEL", "ECL"].includes(m.competition.toUpperCase()) ? m.awayKey : undefined}
+                    />
                 </td>
 
                 <td class="col-score">
@@ -208,10 +212,8 @@ for (const m of matches) {
 
   /* 対戦セル */
   .match-schedule td.col-match {
-    display: grid;
-    grid-template-columns: 1fr 34px 1fr;
-    align-items: center;
-    gap: 6px;
+    font-weight: 700;
+    white-space: normal;
   }
   .match-schedule td.col-match .team {
     font-weight: 700;
@@ -281,10 +283,7 @@ for (const m of matches) {
 
     /* ✅ 対戦セル：縦積み（2段表示） */
     .match-schedule td.col-match {
-      display: flex !important;
-      flex-direction: column;
-      align-items: center;
-      gap: 4px;
+      display: table-cell !important;
       white-space: normal !important;
       overflow: visible !important; /* ← ellipsis対策で入れたhiddenを解除 */
     }
@@ -316,6 +315,19 @@ for (const m of matches) {
     }
   }
 
+  @media (max-width: 640px) {
+    .match-schedule table.schedule { display:block; width:100%; }
+    .match-schedule table.schedule thead { display:none; }
+    .match-schedule table.schedule tbody { display:block; }
+    .match-schedule table.schedule tbody tr:not(.stage-row) { display:grid; grid-template-columns:minmax(0,1fr) auto auto; gap:0 8px; padding:6px 4px; border-top:1px solid var(--border,#e6e6e6); }
+    .match-schedule table.schedule tbody tr:not(.stage-row) td { border:0; padding:3px 0; width:auto; min-width:0; }
+    .match-schedule table.schedule tbody tr:not(.stage-row) .col-dt { grid-area:1/1; text-align:left; }
+    .match-schedule table.schedule tbody tr:not(.stage-row) .col-gr { grid-area:1/2; }
+    .match-schedule table.schedule tbody tr:not(.stage-row) .col-score { grid-area:1/3; }
+    .match-schedule table.schedule tbody tr:not(.stage-row) .col-match { grid-area:2/1/3/4; display:block !important; }
+    .match-schedule table.schedule .stage-row { display:block; }
+    .match-schedule table.schedule .stage-row td { display:block; }
+  }
   /* アンカーのズレ対策（ヘッダー固定用） */
   .match-schedule {
     scroll-margin-top: 72px;

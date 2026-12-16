@@ -1,0 +1,13 @@
+/* Compact match results: mobile only, opt-in on the six team/club tables. */
+@media (max-width: 640px) {
+  table.wfa-match-mobile.wfa-match-mobile { display:block !important; width:100% !important; min-width:0 !important; max-width:100%; }
+  table.wfa-match-mobile.wfa-match-mobile thead { display:none !important; }
+  table.wfa-match-mobile.wfa-match-mobile tbody { display:block !important; width:100%; }
+  table.wfa-match-mobile.wfa-match-mobile tbody tr { display:grid !important; grid-template-columns:minmax(0,1fr) auto auto auto; align-items:center; gap:4px 8px; padding:8px 0; border-bottom:1px solid #e5e7eb; }
+  table.wfa-match-mobile.wfa-match-mobile tbody tr > td { display:block !important; width:auto !important; min-width:0 !important; max-width:none !important; padding:2px 0 !important; border:0 !important; overflow:visible !important; white-space:normal !important; font-size:12px; }
+  table.wfa-match-mobile.wfa-match-mobile tbody tr > td:nth-child(1) { grid-area:1/1; text-align:left; }
+  table.wfa-match-mobile.wfa-match-mobile tbody tr > td:nth-child(2) { grid-area:1/2; }
+  table.wfa-match-mobile.wfa-match-mobile tbody tr > td:nth-child(3) { grid-area:2/1/3/5; text-align:center; }
+  table.wfa-match-mobile.wfa-match-mobile tbody tr > td:nth-child(4) { grid-area:1/3; font-weight:700; }
+  table.wfa-match-mobile.wfa-match-mobile tbody tr > td:nth-child(5) { grid-area:1/4; }
+}

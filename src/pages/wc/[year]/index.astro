@@ -1,4 +1,5 @@
 ---
+import CountryFlag from "../../../components/CountryFlag.astro";
 // src/pages/wc/[year]/index.astro
 import BaseLayout from "../../../layouts/BaseLayout.astro";
 
@@ -16,15 +17,13 @@ import {
 } from "../../../lib/competitionSchedule";
 
 import {
-  getGoalRanking,
-  getAssistRanking,
   getEventTeamCount,
   addRank,
 } from "../../../lib/matchEvents";
 
 import { getAwards } from "../../../lib/competitionAwards";
 
-import { applyTournamentGA } from "../../../lib/tournamentPlayerStats";
+import { applyTournamentGA, loadTournamentRankings } from "../../../lib/tournamentPlayerStats";
 
 // --------------------
 // getStaticPaths：callups に存在する edition を自動列挙
@@ -66,11 +65,13 @@ const teamCount = getEventTeamCount("WC", year);
 
 const showGARank = isCurrentEdition ? teamCount >= 1 : teamCount >= 20;
 
+const tournamentRankings = loadTournamentRankings("WC", year);
+
 const goalRank = showGARank
-  ? addRank(getGoalRanking("WC", String(year)), "goals")
+  ? addRank(tournamentRankings.goals, "goals")
   : [];
 const assistRank = showGARank
-  ? addRank(getAssistRanking("WC", String(year)), "assists")
+  ? addRank(tournamentRankings.assists, "assists")
   : [];
 
 const all = loadCompetitionSchedule();
@@ -347,7 +348,7 @@ for (const r of filtered as any[]) {
 
 // 代表ページと同じGA補完処理を適用
 const awardCallups = Array.from(awardCallupsByTeam.entries()).flatMap(
-  ([team, teamRows]) => applyTournamentGA(teamRows, "WC", String(year), team),
+  ([team, teamRows]) => applyTournamentGA(teamRows, "WC", String(year), team, tournamentRankings),
 );
 
 const callupByAwardKey = new Map<string, any>();
@@ -768,10 +769,7 @@ const pageDesc = isCurrentEdition
 
     /* 対戦表示（あなたの “home / vs / away” 版のまま） */
     .page-wc .matches-wrap td.col-match {
-      display: grid;
-      grid-template-columns: 1fr 34px 1fr;
-      align-items: center;
-      gap: 6px;
+      display: table-cell;
     }
     .page-wc .matches-wrap td.col-match .team.home {
       text-align: right;
@@ -792,10 +790,7 @@ const pageDesc = isCurrentEdition
     }
 
     .page-wc td.col-match {
-      display: grid;
-      grid-template-columns: 1fr 34px 1fr; /* 真ん中を固定幅に */
-      align-items: center;
-      gap: 6px;
+      display: table-cell;
     }
 
     .page-wc td.col-match .team.home {
@@ -1503,12 +1498,12 @@ const pageDesc = isCurrentEdition
             return href ? (
               <a class="pill" href={href}>
                 <span class="dot" aria-hidden="true" />
-                {country}
+                <CountryFlag country={country} size={18} />{country}
               </a>
             ) : (
               <span class="pill" aria-disabled="true">
                 <span class="dot" aria-hidden="true" />
-                {country}
+                <CountryFlag country={country} size={18} />{country}
               </span>
             );
           })}
@@ -1680,7 +1675,7 @@ const pageDesc = isCurrentEdition
                 <div class="row1">
                   <div class="name">
                     <span class="status-dot q" aria-hidden="true" />
-                    {country}
+                    <CountryFlag country={country} size={20} />{country}
                   </div>
                 </div>
                 <div class="meta">
@@ -1731,7 +1726,7 @@ const pageDesc = isCurrentEdition
                 <div class="row1">
                   <div class="name">
                     <span class="status-dot p" aria-hidden="true" />
-                    {country}
+                    <CountryFlag country={country} size={20} />{country}
                   </div>
                 </div>
                 <div class="meta">
@@ -1779,7 +1774,7 @@ const pageDesc = isCurrentEdition
                 <div class="row1">
                   <div class="name">
                     <span class="status-dot e" aria-hidden="true" />
-                    {country}
+                    <CountryFlag country={country} size={20} />{country}
                   </div>
                 </div>
                 <div class="meta">
@@ -1849,9 +1844,9 @@ const pageDesc = isCurrentEdition
                     {it.is_placeholder ? (
                       <span class="placeholder">{it.name}</span>
                     ) : hasTeamPage(it.name) ? (
-                      <a href={teamHref(it.name)}>{it.name}</a>
+                      <a href={teamHref(it.name)}><CountryFlag country={it.name} size={18} />{it.name}</a>
                     ) : (
-                      <span>{it.name}</span>
+                      <span><CountryFlag country={it.name} size={18} />{it.name}</span>
                     )}
                   </li>
                 ))}
@@ -1901,10 +1896,10 @@ const pageDesc = isCurrentEdition
                                     String(r.country_name_ja ?? "").trim(),
                                   )}
                                 >
-                                  {r.country_name_ja}
+                                  <CountryFlag country={r.country_name_ja} size={18} />{r.country_name_ja}
                                 </a>
                               ) : (
-                                <span>{r.country_name_ja}</span>
+                                <span><CountryFlag country={r.country_name_ja} size={18} />{r.country_name_ja}</span>
                               )}
                             </td>
                             <td>{v(r.played)}</td>
@@ -2015,9 +2010,9 @@ const pageDesc = isCurrentEdition
                         <td>{r.player}</td>
                         <td>
                           {hasTeamPage(r.team) ? (
-                            <a href={teamHref(r.team)}>{r.team}</a>
+                            <a href={teamHref(r.team)}><CountryFlag country={r.team} size={18} />{r.team}</a>
                           ) : (
-                            <span>{r.team}</span>
+                            <span><CountryFlag country={r.team} size={18} />{r.team}</span>
                           )}
                         </td>
                         <td class="num">
@@ -2053,9 +2048,9 @@ const pageDesc = isCurrentEdition
                         <td>{r.player}</td>
                         <td>
                           {hasTeamPage(r.team) ? (
-                            <a href={teamHref(r.team)}>{r.team}</a>
+                            <a href={teamHref(r.team)}><CountryFlag country={r.team} size={18} />{r.team}</a>
                           ) : (
-                            <span>{r.team}</span>
+                            <span><CountryFlag country={r.team} size={18} />{r.team}</span>
                           )}
                         </td>
                         <td class="num">
@@ -2133,9 +2128,9 @@ const pageDesc = isCurrentEdition
 
                       <td>
                         {hasTeamPage(r.team) ? (
-                          <a href={teamHref(r.team)}>{r.team}</a>
+                          <a href={teamHref(r.team)}><CountryFlag country={r.team} size={18} />{r.team}</a>
                         ) : (
-                          <span>{r.team}</span>
+                          <span><CountryFlag country={r.team} size={18} />{r.team}</span>
                         )}
                       </td>
 

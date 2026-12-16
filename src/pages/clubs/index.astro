@@ -1,4 +1,6 @@
 ---
+import ClubColor from "../../components/ClubColor.astro";
+import LeagueFlag from "../../components/LeagueFlag.astro";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 
 import { loadClubSquads } from "../../lib/clubSquads";
@@ -294,7 +296,7 @@ const sections = leagueKeys.map((lk) => {
       {
         pillLeagues.map((p) => (
           <a class="leagueCard" href={`/clubs/${p.league_key}/`}>
-            {p.label}
+            <LeagueFlag league={p.league_key} />{p.label}
           </a>
         ))
       }
@@ -307,7 +309,7 @@ const sections = leagueKeys.map((lk) => {
     pillLeagues.map((p) => (
       <a class="pill" data-league={p.league_key} href={p.href}>
         <span class="dot" aria-hidden="true" />
-        {p.label}
+        <LeagueFlag league={p.league_key} />{p.label}
       </a>
     ))
   }
@@ -321,7 +323,7 @@ const sections = leagueKeys.map((lk) => {
     sections.map((s) => (
       <section data-league={s.league_key} style="margin: 18px 0;">
         <h2 class="league-section-title">
-          ⚽ {s.leagueLabel} ({s.count})
+          <LeagueFlag league={s.league_key} />{s.leagueLabel} ({s.count})
         </h2>
 
         <ul class="clubGrid">
@@ -329,7 +331,7 @@ const sections = leagueKeys.map((lk) => {
             <li class="clubRow">
               <div class="clubLinkWrap">
                 <a class="clubPortalLink" href={it.portalHref}>
-                  {it.name}
+                  <ClubColor clubKey={it.club_key} />{it.name}
                 </a>
                 <a class="clubSubLink" href={it.href}>
                   {s.latestSeason} 最新メンバー{" "}

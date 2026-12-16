@@ -1,0 +1,16 @@
+---
+import { clubColor } from "../lib/clubColors";
+const { clubKey, size = 18 } = Astro.props;
+const c = clubColor(clubKey);
+---
+{c && <svg class="wfa-club-color" width={size} height={size} viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+  <rect x="1" y="1" width="22" height="22" rx="2" fill={c.primary} />
+  {c.pattern === "stripes" && [4, 11, 18].map(x => <rect x={x} y="2" width="3" height="20" fill={c.secondary} />)}
+  {c.pattern === "halves" && <rect x="12" y="2" width="10" height="20" fill={c.secondary} />}
+  {c.pattern === "sleeves" && <><rect x="2" y="2" width="4" height="20" fill={c.secondary} /><rect x="18" y="2" width="4" height="20" fill={c.secondary} /></>}
+  {c.pattern === "solid" && <rect x="2" y="18" width="20" height="4" fill={c.secondary} />}
+  <rect x="1" y="1" width="22" height="22" rx="2" fill="none" stroke="currentColor" stroke-opacity="0.28" />
+</svg>}
+<style>
+.wfa-club-color { display: inline-block; vertical-align: -0.18em; margin-inline-end: 4px; flex-shrink: 0; }
+</style>

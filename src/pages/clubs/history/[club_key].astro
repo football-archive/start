@@ -1,4 +1,5 @@
 ---
+import LeagueFlag from "../../../components/LeagueFlag.astro";
 import BaseLayout from "../../../layouts/BaseLayout.astro";
 
 import fs from "node:fs";
@@ -307,7 +308,7 @@ const description = `${clubNameJa}の国内リーグにおける歩みを、シ�
         <div class="chips">
           <div class="chip">
             <span class="k">リーグ</span>
-            <span class="v">{leagueName}</span>
+            <span class="v"><LeagueFlag league={leagueKey} />{leagueName}</span>
           </div>
 
           <div class="chip">

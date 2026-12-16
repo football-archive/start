@@ -1,4 +1,5 @@
 ---
+import CountryFlag from "../../../components/CountryFlag.astro";
 import BaseLayout from "../../../layouts/BaseLayout.astro";
 import { parseCsv } from "../../../lib/csvSimple";
 import { loadNtDecadePlayers } from "../../../lib/ntDecadePlayers";
@@ -555,7 +556,7 @@ const description =
   ]}
   heading={heading}
 >
-  <h1 class="country-page-title">{heading}</h1>
+  <h1 class="country-page-title"><CountryFlag country={countryJa} size={32} />{heading}</h1>
 
   <div class="lead">
     {
@@ -689,7 +690,7 @@ const description =
         <div class="same-continent-pills">
           {sameContinentCountries.map((item) => (
             <a class="same-continent-pill" href={`/nt/${item.country_key}/`}>
-              {item.country_name_ja}代表
+              <CountryFlag country={item.country_key} size={18} />{item.country_name_ja}代表
             </a>
           ))}
         </div>

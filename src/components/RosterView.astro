@@ -67,6 +67,7 @@ const thClass = (c: any) =>
   [
     c.align === "center" ? "center" : c.align === "right" ? "right" : "",
     c.mobileHidden ? "mobile-hidden" : "",
+    `roster-col-${c.key}`,
   ]
     .filter(Boolean)
     .join(" ");

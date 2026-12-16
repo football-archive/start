@@ -78,11 +78,21 @@ export type TournamentGAIssue = {
   reason: "PLAYER_NOT_FOUND" | "DUPLICATE_NAME";
 };
 
+type TournamentRankings = {
+  goals: ReturnType<typeof getGoalRanking>;
+  assists: ReturnType<typeof getAssistRanking>;
+};
+
+export function loadTournamentRankings(competition: string, edition: string): TournamentRankings {
+  return { goals: getGoalRanking(competition, edition), assists: getAssistRanking(competition, edition) };
+}
+
 export function checkTournamentGAMatching<T extends GARow>(
   rows: T[],
   competition: string,
   edition: string,
   team: string,
+  rankings: TournamentRankings = loadTournamentRankings(competition, edition),
 ): TournamentGAIssue[] {
   const issues: TournamentGAIssue[] = [];
   const index = buildPlayerIndex(rows);
@@ -101,12 +111,12 @@ export function checkTournamentGAMatching<T extends GARow>(
     });
   };
 
-  for (const row of getGoalRanking(competition, edition)) {
+  for (const row of rankings.goals) {
     if (norm(row.team) !== norm(team)) continue;
     check(row.player, row.goals, "G");
   }
 
-  for (const row of getAssistRanking(competition, edition)) {
+  for (const row of rankings.assists) {
     if (norm(row.team) !== norm(team)) continue;
     check(row.player, row.assists, "A");
   }
@@ -119,6 +129,7 @@ export function applyTournamentGA<T extends GARow>(
   competition: string,
   edition: string,
   team: string,
+  rankings?: TournamentRankings,
 ): T[] {
   const key = `${competition.toUpperCase()}:${edition}`;
   const coverage = COVERAGE[key];
@@ -131,11 +142,13 @@ export function applyTournamentGA<T extends GARow>(
     return rows;
   }
 
+  const resolvedRankings = rankings ?? loadTournamentRankings(competition, edition);
   const issues = checkTournamentGAMatching(
     rows,
     competition,
     edition,
     team,
+    resolvedRankings,
   ).filter(
     (issue) =>
       (issue.stat === "G" && coverage.goals) ||
@@ -164,7 +177,7 @@ export function applyTournamentGA<T extends GARow>(
   const assists = new Map<number, number>();
 
   if (coverage.goals) {
-    for (const r of getGoalRanking(competition, edition)) {
+    for (const r of resolvedRankings.goals) {
       if (norm(r.team) !== norm(team)) continue;
 
       const playerIndex = [...(index.get(norm(r.player)) ?? [])][0];
@@ -175,7 +188,7 @@ export function applyTournamentGA<T extends GARow>(
   }
 
   if (coverage.assists) {
-    for (const r of getAssistRanking(competition, edition)) {
+    for (const r of resolvedRankings.assists) {
       if (norm(r.team) !== norm(team)) continue;
 
       const playerIndex = [...(index.get(norm(r.player)) ?? [])][0];

@@ -1,0 +1,7 @@
+---
+import CountryFlag from "./CountryFlag.astro";
+import { splitNationalities } from "../lib/countryFlags";
+const { value } = Astro.props;
+const parts = splitNationalities(String(value ?? ""));
+---
+{parts.map((part, i) => <>{i > 0 && " / "}<CountryFlag country={part} size={18} />{part}</>)}

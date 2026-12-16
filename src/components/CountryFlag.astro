@@ -1,0 +1,6 @@
+---
+import { countryFlagSrc } from "../lib/countryFlags";
+const { country, size = 20 } = Astro.props;
+const src = countryFlagSrc(country);
+---
+{src && <img class="wfa-country-flag" src={src} alt="" width={size} height={Math.round(size * 0.75)} />}

@@ -1,4 +1,5 @@
 ---
+import CountryFlag from "../../components/CountryFlag.astro";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import { loadCallups } from "../../lib/callups";
 import { parseCsv } from "../../lib/csvSimple";
@@ -395,7 +396,7 @@ const countrySections = [...countriesByConfederation.entries()]
           {currentIwCountries.map((item, idx) => (
             <>
               {idx > 0 ? "・" : ""}
-              <a href={item.href}>👕{item.country}代表</a>
+              <a href={item.href}>👕<CountryFlag country={item.country} />{item.country}代表</a>
             </>
           ))}
         </div>
@@ -463,11 +464,11 @@ const countrySections = [...countriesByConfederation.entries()]
                 <div class="country-link-wrap">
                   {item.portalHref ? (
                     <a class="country-portal-link" href={item.portalHref}>
-                      {item.country}代表
+                      <CountryFlag country={item.country} />{item.country}代表
                     </a>
                   ) : (
                     <span class="country-portal-link is-pending">
-                      {item.country}代表
+                      <CountryFlag country={item.country} />{item.country}代表
                     </span>
                   )}
                   {item.snapshotHref ? (

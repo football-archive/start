@@ -1,4 +1,6 @@
 ---
+import ClubColor from "../../../../../components/ClubColor.astro";
+import LeagueFlag from "../../../../../components/LeagueFlag.astro";
 import BaseLayout from "../../../../../layouts/BaseLayout.astro";
 
 import {
@@ -757,7 +759,7 @@ const topOtherLeaguePills = leaguePills.filter((p) => p.key !== league_key);
       data-title-season={initialSeason}
     >
       <h2 class="club-hero-title">
-        {clubLabel} {seasonLong(initialSeason)}{" "}
+        <ClubColor clubKey={club_key} size={26} />{clubLabel} {seasonLong(initialSeason)}{" "}
         メンバー一覧｜背番号・ゴール・アシスト・代表歴
       </h2>
 
@@ -922,7 +924,7 @@ const topOtherLeaguePills = leaguePills.filter((p) => p.key !== league_key);
               {topOtherLeaguePills.map((p) => (
                 <a class="pill" href={`/clubs/${encodeURIComponent(p.key)}/`}>
                   <span class="dot" aria-hidden="true" />
-                  {p.label}
+                  <LeagueFlag league={p.key} />{p.label}
                 </a>
               ))}
             </div>
@@ -935,9 +937,9 @@ const topOtherLeaguePills = leaguePills.filter((p) => p.key !== league_key);
 <div class="club-portal-links">
   <a href={clubTopPath}>👉 {clubLabel} ポータルページへ</a>
   {hasLeagueStandingSeason(initialSeason) && (
-    <a href={leagueSeasonPath(initialSeason)}>👉 {leagueLabel} {seasonShort(initialSeason)}順位表へ</a>
+    <a href={leagueSeasonPath(initialSeason)}>👉 <LeagueFlag league={league_key} />{leagueLabel} {seasonShort(initialSeason)}順位表へ</a>
   )}
-  <a href={leagueTopPath}>👉 {leagueLabel}トップへ</a>
+  <a href={leagueTopPath}>👉 <LeagueFlag league={league_key} />{leagueLabel}トップへ</a>
 </div>
 </div>
 
@@ -1347,7 +1349,7 @@ const topOtherLeaguePills = leaguePills.filter((p) => p.key !== league_key);
       </div>
 
       <div class="league-reco-more">
-        <a href={leagueTopPath}>← {leagueLabel}リーグトップへ</a>
+        <a href={leagueTopPath}>← <LeagueFlag league={league_key} />{leagueLabel}リーグトップへ</a>
       </div>
     </section>
   );
@@ -1385,7 +1387,7 @@ const topOtherLeaguePills = leaguePills.filter((p) => p.key !== league_key);
       </div>
 
       <div class="league-reco-more">
-        <a href={leagueTopPath}>{leagueLabel}のクラブ一覧へ</a>
+        <a href={leagueTopPath}><LeagueFlag league={league_key} />{leagueLabel}のクラブ一覧へ</a>
       </div>
     </section>
   );
@@ -1408,7 +1410,7 @@ const topOtherLeaguePills = leaguePills.filter((p) => p.key !== league_key);
 
     <div class="season-reco-more">
       <a href={leagueTopPath}>
-        {leagueLabel}のクラブ一覧へ
+        <LeagueFlag league={league_key} />{leagueLabel}のクラブ一覧へ
       </a>
     </div>
   </section>

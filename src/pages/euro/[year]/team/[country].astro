@@ -1,4 +1,7 @@
 ---
+import "../../../../styles/wfa-match-mobile.css";
+import MatchPair from "../../../../components/MatchPair.astro";
+import CountryFlag from "../../../../components/CountryFlag.astro";
 import BaseLayout from "../../../../layouts/BaseLayout.astro";
 import RosterView from "../../../../components/RosterView.astro";
 import { loadCallups, sortForRoster } from "../../../../lib/callups";
@@ -386,7 +389,7 @@ const topHref = `/euro/${year}/`;
   heading={`${countryName}代表 EURO${year}メンバー一覧`}
 >
   <main class="euro-team-page">
-    <h1>{countryName}代表 EURO{year} メンバー一覧</h1>
+    <h1><CountryFlag country={countryName} size={32} />{countryName}代表 EURO{year} メンバー一覧</h1>
     <p class="euro-team-intro">
       背番号・ポジション・当時の所属クラブ・代表デビュー・大会成績を一覧で確認できます。
     </p>
@@ -406,7 +409,7 @@ const topHref = `/euro/${year}/`;
               {sameGroup.map((g) =>
                 relatedTeamHref(g.route) && !g.placeholder ? (
                   <a class="euro-team-pill" href={relatedTeamHref(g.route)}>
-                    {g.name}
+                    <CountryFlag country={g.name} size={18} />{g.name}
                   </a>
                 ) : (
                   <span class="euro-team-pill is-muted">{g.name}</span>
@@ -566,7 +569,7 @@ const topHref = `/euro/${year}/`;
         <section class="euro-team-matches" aria-label="今大会の試合結果">
           <h2>📅 今大会の試合結果</h2>
           <div class="euro-match-scroll">
-            <table class="euro-match-table">
+            <table class="euro-match-table wfa-match-mobile">
               <thead>
                 <tr>
                   <>
@@ -584,17 +587,7 @@ const topHref = `/euro/${year}/`;
                     <td>{m.datetime}</td>
                     <td>{stageLabel(m)}</td>
                     <td>
-                      {opponentHref(m.home) ? (
-                        <a href={opponentHref(m.home)}>{m.home}</a>
-                      ) : (
-                        m.home
-                      )}
-                      <span class="euro-match-vs"> vs </span>
-                      {opponentHref(m.away) ? (
-                        <a href={opponentHref(m.away)}>{m.away}</a>
-                      ) : (
-                        m.away
-                      )}
+                      <MatchPair home={m.home} away={m.away} homeCountry={m.home} awayCountry={m.away} homeHref={opponentHref(m.home)} awayHref={opponentHref(m.away)} />
                     </td>
                     <td>
                       {m.slug &&

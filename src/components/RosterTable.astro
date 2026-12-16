@@ -233,6 +233,92 @@ const vars = `--roster-min-width:${minWidthPx}px;--roster-max-height:${maxHeight
     z-index: 7;
   }
 
+  /* PC: compact fixed-length columns; keep sticky offsets in sync. */
+  @media (min-width: 769px) {
+    .roster-block .roster-table :is(thead, tbody) :is(th, td).roster-col-no {
+      width: 36px;
+      min-width: 36px;
+      max-width: 36px;
+      padding-inline: 4px;
+    }
+    .roster-block .roster-table :is(thead, tbody) :is(th, td).roster-col-pos {
+      width: 44px;
+      min-width: 44px;
+      max-width: 44px;
+      left: 36px;
+      padding-inline: 4px;
+    }
+    .roster-block .roster-table :is(th, td):is(.roster-col-age, .roster-col-height) {
+      width: 1%;
+      padding-inline: 5px;
+    }
+    .roster-block .roster-table td:is(.roster-col-club, .roster-col-nat, .roster-col-nt) {
+      text-align: left;
+    }
+  }
+
+  /* Desktop allocation by semantic column key (age may be absent).
+     Override legacy page-specific nth-child width rules only for these columns. */
+  @media (min-width: 769px) {
+    .roster-block .roster-table.roster-table :is(th, td):is(.roster-col-joined, .roster-col-birth, .roster-col-nt_debut_date) {
+      width: 1% !important;
+      min-width: 0 !important;
+      max-width: none !important;
+      padding-inline: 5px !important;
+      white-space: nowrap !important;
+    }
+    .roster-block .roster-table.roster-table :is(th, td).roster-col-nat {
+      width: 120px !important;
+      min-width: 100px !important;
+      max-width: 140px !important;
+      padding-inline: 6px !important;
+      white-space: normal !important;
+      overflow-wrap: anywhere;
+    }
+    .roster-block .roster-table.roster-table :is(th, td):is(.roster-col-nt, .roster-col-editions) {
+      width: 156px !important;
+      min-width: 140px !important;
+      max-width: none !important;
+      padding-inline: 6px !important;
+      white-space: normal !important;
+    }
+    .roster-block .roster-table.roster-table td:is(.roster-col-nt, .roster-col-editions) :is(.rep2, .tournament-history-grouped) {
+      width: 100% !important;
+      min-width: 0 !important;
+      max-width: none !important;
+    }
+    .roster-block .roster-table.roster-table :is(th, td).roster-col-note {
+      width: 100px !important;
+      min-width: 100px !important;
+      max-width: none !important;
+      padding-inline: 5px !important;
+      white-space: normal !important;
+    }
+    .roster-block .roster-table.roster-table td.roster-col-note .note-cell {
+      max-width: none !important;
+      white-space: normal !important;
+      overflow-wrap: anywhere;
+      word-break: normal;
+    }
+  }
+
+  /* Keep wrapped names aligned with the text, not the icon. */
+  .roster-block .roster-table .roster-icon-name {
+    display: inline-flex;
+    align-items: baseline;
+    max-width: 100%;
+    text-align: left;
+  }
+  .roster-block .roster-table .roster-icon-name > :is(.wfa-country-flag, .wfa-club-color) {
+    flex-shrink: 0;
+    align-self: flex-start;
+    margin-top: 0.12em;
+  }
+  .roster-block .roster-table .roster-icon-name > .roster-icon-label {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+
   /* 検索UI */
   .roster-block .table-tools {
     display: flex;

@@ -1,4 +1,5 @@
 ---
+import LeagueFlag from "../components/LeagueFlag.astro";
 // src/pages/index.astro
 import BaseLayout from "../layouts/BaseLayout.astro";
 
@@ -78,7 +79,7 @@ const ntUpdates = updatesAll
 
 const clubUpdates = updatesAll
   .filter((u: any) => normalizeUpdateCategory(u.category) === "club")
-  .slice(0, 11);
+  .slice(0, 15);
 
 const groupedNtUpdates = groupUpdatesByDate(ntUpdates);
 const groupedClubUpdates = groupUpdatesByDate(clubUpdates);
@@ -713,9 +714,9 @@ const europeanCards = [
           <h3><a href={clubsListUrl()}>👕 各国リーグ・クラブ</a></h3>
           <p class="home-meta">{clubsLeagueCount}リーグ / {clubsClubCount}クラブ / {clubsPlayerCount}選手</p>
           <a class="home-main-link" href={clubsListUrl()}>海外クラブ一覧へ</a>
-          <div class="home-links">{leagueShortcutsVisible.map(x => <a href={leagueHref(x.league)}>{x.label}</a>)}</div>
+          <div class="home-links">{leagueShortcutsVisible.map(x => <a href={leagueHref(x.league)}><LeagueFlag league={x.league} />{x.label}</a>)}</div>
           <p class="home-meta">順位表更新：<span class="date-red">{updatedAtClub}</span></p>
-          <div class="home-links">{leagueShortcutsVisible.map(x => <a href={`/clubs/${x.league}/${DEFAULTS.currentClubSeason}/`}>{x.label}順位表</a>)}</div>
+          <div class="home-links">{leagueShortcutsVisible.map(x => <a href={`/clubs/${x.league}/${DEFAULTS.currentClubSeason}/`}><LeagueFlag league={x.league} />{x.label}順位表</a>)}</div>
           <div class="home-links"><a href="/clubs/history/">欧州強豪クラブのあゆみ（歴代メンバー）</a></div>
         </article>
         <article class="home-tile home-wc">

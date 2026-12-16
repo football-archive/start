@@ -1,4 +1,6 @@
 ---
+import ClubColor from "../../../../../components/ClubColor.astro";
+import LeagueFlag from "../../../../../components/LeagueFlag.astro";
 import BaseLayout from "../../../../../layouts/BaseLayout.astro";
 import { loadClubSquads } from "../../../../../lib/clubSquads";
 import { loadClubMaster } from "../../../../../lib/clubMaster";
@@ -201,7 +203,7 @@ const description = `${clubName}の歴代メンバー、シーズン別のリー
   ]}
 >
   <main style="padding:16px">
-    <h1>{clubName} 歴代メンバー・シーズン別成績｜監督・順位・欧州成績</h1>
+    <h1><ClubColor clubKey={clubKey} size={26} />{clubName} 歴代メンバー・シーズン別成績｜監督・順位・欧州成績</h1>
 
     <p class="lead">
       {
@@ -218,7 +220,7 @@ const description = `${clubName}の歴代メンバー、シーズン別のリー
       <div>
         <span>所属リーグ</span>
         <b>
-          <a class="infoLink" href={leagueTopPath}>{leagueName}</a>
+          <a class="infoLink" href={leagueTopPath}><LeagueFlag league={leagueKey} />{leagueName}</a>
         </b>
       </div>
       <div><span>掲載シーズン</span><b>{squadSeasonCount}シーズン</b></div>

@@ -1,4 +1,5 @@
 ---
+import ClubColor from "../../../components/ClubColor.astro";
 import BaseLayout from "../../../layouts/BaseLayout.astro";
 import fs from "node:fs";
 import path from "node:path";
@@ -95,7 +96,7 @@ const tier2 = items.filter((r) => toTier(r.display_tier) === 2);
           return (
             <a class="card" href={`/clubs/history/${c.club_key}/`}>
               <div class="top">
-                <div class="name">{c.club_name_ja}</div>
+                <div class="name"><ClubColor clubKey={c.club_key} />{c.club_name_ja}</div>
                 <div class="badges">
                   <span class="badge win">
                     リーグ優勝 {titles === null ? "-" : titles}
@@ -123,7 +124,7 @@ const tier2 = items.filter((r) => toTier(r.display_tier) === 2);
           return (
             <a class="card" href={`/clubs/history/${c.club_key}/`}>
               <div class="top">
-                <div class="name">{c.club_name_ja}</div>
+                <div class="name"><ClubColor clubKey={c.club_key} />{c.club_name_ja}</div>
                 <div class="badges">
                   <span class="badge win">
                     リーグ優勝 {titles === null ? "-" : titles}

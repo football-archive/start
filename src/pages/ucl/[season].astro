@@ -1,4 +1,6 @@
 ---
+import ClubColor from "../../components/ClubColor.astro";
+import LeagueFlag from "../../components/LeagueFlag.astro";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import EuropeanPortalNav from "../../components/EuropeanPortalNav.astro";
 import EuropeanSectionNav from "../../components/EuropeanSectionNav.astro";
@@ -360,7 +362,7 @@ const runnerUpHref = summary?.runner_up_club_key
             summary?.champion_club_key ? (
               championHref ? (
                 <a href={championHref}>
-                  {clubDisplay(summary.champion_club_key)}
+                  <ClubColor clubKey={summary.champion_club_key} />{clubDisplay(summary.champion_club_key)}
                 </a>
               ) : (
                 clubDisplay(summary.champion_club_key)
@@ -379,7 +381,7 @@ const runnerUpHref = summary?.runner_up_club_key
             summary?.runner_up_club_key ? (
               runnerUpHref ? (
                 <a href={runnerUpHref}>
-                  {clubDisplay(summary.runner_up_club_key)}
+                  <ClubColor clubKey={summary.runner_up_club_key} />{clubDisplay(summary.runner_up_club_key)}
                 </a>
               ) : (
                 clubDisplay(summary.runner_up_club_key)
@@ -449,7 +451,7 @@ const runnerUpHref = summary?.runner_up_club_key
           leagueNames.map((name) => (
             <button class="pill" type="button" data-league={name}>
               <span class="dot" />
-              {name}
+              <LeagueFlag league={name} />{name}
             </button>
           ))
         }
@@ -500,7 +502,7 @@ const runnerUpHref = summary?.runner_up_club_key
               data-pot={pot}
             >
               <div class="row1">
-                <div class="name">{name}</div>
+                <div class="name"><ClubColor clubKey={clubKey} />{name}</div>
               </div>
 
               <div class="meta">
@@ -508,7 +510,7 @@ const runnerUpHref = summary?.runner_up_club_key
                   {pot ? `ポット${pot}` : "ポット —"}
                 </span>
 
-                <span class="badge">{leagueInfo.label}</span>
+                <span class="badge"><LeagueFlag league={leagueInfo.leagueKey} />{leagueInfo.label}</span>
               </div>
 
               <div class="team-card-actions">
@@ -590,10 +592,10 @@ const runnerUpHref = summary?.runner_up_club_key
                   <td class="left">
                     {href ? (
                       <a class="club-link" href={href}>
-                        {r.club_name_raw ?? r.club_key}
+                        <ClubColor clubKey={clubKey} />{r.club_name_raw ?? r.club_key}
                       </a>
                     ) : (
-                      (r.club_name_raw ?? "—")
+                      <><ClubColor clubKey={clubKey} />{r.club_name_raw ?? "—"}</>
                     )}
                   </td>
                   <td>{fmt(r.played)}</td>
@@ -799,10 +801,10 @@ const runnerUpHref = summary?.runner_up_club_key
                   <td>
                     {r.clubHref ? (
                       <a class="club-link" href={r.clubHref}>
-                        {r.clubName}
+                        <ClubColor clubKey={r.team} />{r.clubName}
                       </a>
                     ) : (
-                      <span>{r.clubName}</span>
+                      <span><ClubColor clubKey={r.team} />{r.clubName}</span>
                     )}
                   </td>
 

@@ -1,4 +1,8 @@
 ---
+import ClubColor from "../../../components/ClubColor.astro";
+import { clubKeyForColor } from "../../../lib/clubColors";
+import NationalityFlags from "../../../components/NationalityFlags.astro";
+import CountryFlag from "../../../components/CountryFlag.astro";
 import BaseLayout from "../../../layouts/BaseLayout.astro";
 import {
   buildBallonDorYearPage,
@@ -203,7 +207,7 @@ const nextHref = page.nextYear
                           {nationalities.length > 0 && (
                             <>
                               <span class="mobile-meta-separator">｜</span>
-                              <span>{nationalities.join(" / ")}</span>
+                              <span><NationalityFlags value={candidate.nationality} /></span>
                             </>
                           )}
                         </div>
@@ -211,9 +215,9 @@ const nextHref = page.nextYear
                           <div class="mobile-detail-line mobile-clubs">
                             {candidate.clubs.map((club) =>
                               club.href ? (
-                                <a href={club.href}>{club.name}</a>
+                                <a href={club.href}><ClubColor clubKey={clubKeyForColor(club.name, club.href)} size={18} />{club.name}</a>
                               ) : (
-                                <span>{club.name}</span>
+                                <span><ClubColor clubKey={clubKeyForColor(club.name)} size={18} />{club.name}</span>
                               ),
                             )}
                           </div>
@@ -248,7 +252,7 @@ const nextHref = page.nextYear
 
                                 {competition.href && competition.country && (
                                   <a href={competition.href}>
-                                    {competition.country}代表
+                                    <CountryFlag country={competition.country} size={18} />{competition.country}代表
                                   </a>
                                 )}
                               </span>
@@ -265,9 +269,9 @@ const nextHref = page.nextYear
                         <span class="stacked-links club-links">
                           {candidate.clubs.map((club) =>
                             club.href ? (
-                              <a href={club.href}>{club.name}</a>
+                              <a href={club.href}><ClubColor clubKey={clubKeyForColor(club.name, club.href)} size={18} />{club.name}</a>
                             ) : (
-                              <span>{club.name}</span>
+                              <span><ClubColor clubKey={clubKeyForColor(club.name)} size={18} />{club.name}</span>
                             ),
                           )}
                         </span>
@@ -305,7 +309,7 @@ const nextHref = page.nextYear
                       {nationalities.length ? (
                         <span class="nationality-stack">
                           {nationalities.map((nationality) => (
-                            <span>{nationality}</span>
+                            <span><CountryFlag country={nationality} size={18} />{nationality}</span>
                           ))}
                         </span>
                       ) : (
@@ -327,7 +331,7 @@ const nextHref = page.nextYear
                                   class="competition-team"
                                   href={competition.href}
                                 >
-                                  {competition.country}代表
+                                  <CountryFlag country={competition.country} size={18} />{competition.country}代表
                                 </a>
                               )}
                             </span>

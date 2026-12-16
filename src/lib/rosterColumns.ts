@@ -1,3 +1,5 @@
+import { clubColorHtml, clubKeyForColor } from "./clubColors";
+import { countryFlagHtml, splitNationalities } from "./countryFlags";
 import type { Column } from "../components/RosterView.astro";
 import { toInt, toYM, calcAge, toYMD } from "./rosterFormat";
 
@@ -86,20 +88,20 @@ const name2Html = (ja?: string, en?: string) => {
   </div>`;
 };
 
+const iconNameHtml = (icon: string, label: string) =>
+  `<span class="roster-icon-name">${icon}<span class="roster-icon-label">${esc(label)}</span></span>`;
+
 const nationality2Html = (nationality?: string) => {
   const raw = String(nationality ?? "").trim();
   if (!raw) return "";
 
-  const parts = raw
-    .split(/[|/、,]/)
-    .map((s) => s.trim())
-    .filter(Boolean);
+  const parts = splitNationalities(raw);
 
   if (parts.length === 0) return "";
-  if (parts.length === 1) return esc(parts[0]);
+  if (parts.length === 1) return iconNameHtml(countryFlagHtml(parts[0]), parts[0]);
 
   return `<div class="nat2">
-    ${parts.map((p) => `<div class="nat2-line">${esc(p)}</div>`).join("")}
+    ${parts.map((p) => `<div class="nat2-line">${iconNameHtml(countryFlagHtml(p), p)}</div>`).join("")}
   </div>`;
 };
 
@@ -165,8 +167,8 @@ const rep2Html = (
       t
         ? `<div class="rep2-team">${
             teamHref
-              ? `<a href="${esc(teamHref)}">${esc(t)}代表</a>`
-              : `${esc(t)}代表`
+              ? `<a href="${esc(teamHref)}"><span${t === "イングランド" ? ' style="white-space:nowrap"' : ""}>${iconNameHtml(countryFlagHtml(t), `${t}代表`)}</span></a>`
+              : `<span${t === "イングランド" ? ' style="white-space:nowrap"' : ""}>${iconNameHtml(countryFlagHtml(t), `${t}代表`)}</span>`
           }</div>`
         : ``
     }
@@ -398,7 +400,7 @@ const clubNameMobileHtml = ({
     birth ? `${birth}生` : "",
     age ? `${age}歳` : "",
     height ? `${height}cm` : "",
-    natShort ? `国籍：${natShort}` : "",
+    natShort ? `国籍：${splitNationalities(natRaw).map(n => countryFlagHtml(n)).join("")}${esc(natShort)}` : "",
   ]);
 
   const statsLine = showStats ? mobileStatsLineHtml(row) : "";
@@ -597,12 +599,12 @@ const ntNameMobileHtml = ({
   // 2段目：所属クラブ
   const rawClub = String(row.current_club ?? "").trim();
 
+  const href = rawClub ? clubHref?.(rawClub) : "";
+  const icon = clubColorHtml(clubKeyForColor(rawClub, href) || clubKeyForColor(clubLabel?.(rawClub)));
   const clubText = rawClub
-    ? clubHref?.(rawClub)
-      ? `<a class="club-link" href="${esc(clubHref(rawClub))}">${esc(
-          clubLabel ? clubLabel(rawClub) : rawClub,
-        )}</a>`
-      : esc(clubLabel ? clubLabel(rawClub) : rawClub)
+    ? href
+      ? `<a class="club-link" href="${esc(href)}">${iconNameHtml(icon, clubLabel ? clubLabel(rawClub) : rawClub)}</a>`
+      : `${iconNameHtml(icon, clubLabel ? clubLabel(rawClub) : rawClub)}`
     : "";
 
   const line2 = mobileLinkMetaLineHtml([
@@ -704,8 +706,8 @@ export const buildNtColumns = ({
 
         // リンク作れるならリンク、無理なら文字だけ
         return href
-          ? `<span class="club-cell"><a href="${esc(href)}">${esc(label)}</a></span>`
-          : `<span class="club-cell">${esc(label)}</span>`;
+          ? `<span class="club-cell"><a href="${esc(href)}">${iconNameHtml(clubColorHtml(clubKeyForColor(raw, href)), label)}</a></span>`
+          : `<span class="club-cell">${iconNameHtml(clubColorHtml(clubKeyForColor(raw) || clubKeyForColor(label)), label)}</span>`;
       },
     },
     {

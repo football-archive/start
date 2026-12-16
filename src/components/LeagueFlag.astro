@@ -1,0 +1,6 @@
+---
+import { leagueFlagSrc } from "../lib/leagueFlags";
+const { league, size = 18 } = Astro.props;
+const src = leagueFlagSrc(league);
+---
+{src && <img class="wfa-country-flag" src={src} alt="" width={size} height={Math.round(size * 0.75)} />}

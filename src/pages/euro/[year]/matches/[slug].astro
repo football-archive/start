@@ -1,4 +1,5 @@
 ---
+import CountryFlag from "../../../../components/CountryFlag.astro";
 import BaseLayout from "../../../../layouts/BaseLayout.astro";
 import {
   loadCompetitionSchedule,
@@ -100,7 +101,7 @@ const isScorelessDraw = match.homeScore === "0" && match.awayScore === "0";
       </p>
 
       <div class="score-main">
-        <div class="team home">{match.home}</div>
+        <div class="team home"><CountryFlag country={match.home} size={24} />{match.home}</div>
         <div class="score">
           {match.homeScore}-{match.awayScore}
 
@@ -112,7 +113,7 @@ const isScorelessDraw = match.homeScore === "0" && match.awayScore === "0";
             ) : null
           }
         </div>
-        <div class="team away">{match.away}</div>
+        <div class="team away"><CountryFlag country={match.away} size={24} />{match.away}</div>
       </div>
 
       <p class="venue">

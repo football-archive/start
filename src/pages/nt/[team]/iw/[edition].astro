@@ -1,4 +1,5 @@
 ---
+import CountryFlag from "../../../../components/CountryFlag.astro";
 import BaseLayout from "../../../../layouts/BaseLayout.astro";
 import { publishedIwEditions } from "../../../../lib/iwPublishedEditions";
 import RosterView from "../../../../components/RosterView.astro";
@@ -525,7 +526,7 @@ const description =
   ]}
   heading={heading}
 >
-  <h1 class="iw-title">{heading}</h1>
+  <h1 class="iw-title"><CountryFlag country={teamSlug} size={32} />{heading}</h1>
 
   <div class="iw-lead">
     <p>
@@ -681,9 +682,9 @@ const description =
             <div class="iw-match-item">
               <span class="iw-match-date">⚽ {match.dateLabel}</span>　vs{" "}
               {match.opponentHref ? (
-                <a href={match.opponentHref}>{match.opponentName}代表</a>
+                <a href={match.opponentHref}><CountryFlag country={match.opponentKey} size={18} />{match.opponentName}代表</a>
               ) : (
-                <span>{match.opponentName}代表</span>
+                <span><CountryFlag country={match.opponentKey} size={18} />{match.opponentName}代表</span>
               )}
               {match.venueType === "H" && <span>（H）</span>}
               {match.venueType === "A" && <span>（A）</span>}
@@ -788,7 +789,7 @@ const description =
 
         <div class="iw-related-list">
           {sameContinentTeams.map((team) => (
-            <a href={`/nt/${team.key}/`}>{team.name}代表</a>
+            <a href={`/nt/${team.key}/`}><CountryFlag country={team.key} size={18} />{team.name}代表</a>
           ))}
         </div>
       </section>

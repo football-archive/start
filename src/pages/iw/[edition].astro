@@ -1,4 +1,5 @@
 ---
+import MatchPair from "../../components/MatchPair.astro";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import { getIwMonthly } from "../../lib/iwMonthly";
 import { publishedIwEditions } from "../../lib/iwPublishedEditions";
@@ -161,21 +162,7 @@ const editionLabel = (v: string) =>
                   data-away={m.awayName}
                 >
                   <div class="scoreline">
-                    <div class="team left">
-                      {m.homeUrl ? (
-                        <a href={m.homeUrl}>{m.homeName}</a>
-                      ) : (
-                        <span>{m.homeName}</span>
-                      )}
-                    </div>
-                    <strong>{m.score}</strong>
-                    <div class="team">
-                      {m.awayUrl ? (
-                        <a href={m.awayUrl}>{m.awayName}</a>
-                      ) : (
-                        <span>{m.awayName}</span>
-                      )}
-                    </div>
+                    <MatchPair home={m.homeName} away={m.awayName} homeCountry={m.homeName} awayCountry={m.awayName} homeHref={m.homeUrl} awayHref={m.awayUrl} score={m.score} />
                   </div>
                   {m.note && <div class="note">{m.note}</div>}
                 </article>
@@ -353,7 +340,7 @@ const editionLabel = (v: string) =>
   }
   .scoreline {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) 70px minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1fr);
     gap: 8px;
     align-items: center;
   }
@@ -367,13 +354,13 @@ const editionLabel = (v: string) =>
   .team.left {
     text-align: right;
   }
-  .team a {
+  .scoreline :global(a) {
     color: var(--theme-link);
     text-decoration: underline;
     text-underline-offset: 3px;
     font-weight: 600;
   }
-  .team a:hover {
+  .scoreline :global(a:hover) {
     text-decoration-thickness: 2px;
   }
   .note {
@@ -395,7 +382,7 @@ const editionLabel = (v: string) =>
   }
   @media (max-width: 540px) {
     .scoreline {
-      grid-template-columns: minmax(0, 1fr) 52px minmax(0, 1fr);
+      grid-template-columns: minmax(0, 1fr);
       font-size: 0.88rem;
     }
     .iw-monthly {

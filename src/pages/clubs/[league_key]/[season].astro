@@ -1,4 +1,6 @@
 ---
+import ClubColor from "../../../components/ClubColor.astro";
+import LeagueFlag from "../../../components/LeagueFlag.astro";
 import BaseLayout from "../../../layouts/BaseLayout.astro";
 
 import fs from "node:fs";
@@ -452,7 +454,7 @@ const heading = `${leagueName} ${seasonKey}`;
   heading=""
 >
   <h1 class="page-title">
-    {leagueName}
+    <LeagueFlag league={leagueKey} />{leagueName}
     {seasonKey} ポータルページ（順位表・シーズンデータ）
   </h1>
 
@@ -468,7 +470,7 @@ const heading = `${leagueName} ${seasonKey}`;
     <div class="pills season-nav-pills">
       <a class="pill" href={`/clubs/${leagueKey}`}>
         <span class="dot" aria-hidden="true"></span>
-        {leagueName} トップ
+        <LeagueFlag league={leagueKey} />{leagueName} トップ
       </a>
 
       {
@@ -516,7 +518,7 @@ const heading = `${leagueName} ${seasonKey}`;
     <section class="season-summary">
       <div class="season-head">
         <h2 class="sec-title">
-          ⚽ {leagueName}
+          <LeagueFlag league={leagueKey} />{leagueName}
           {seasonKey} シーズン概要
         </h2>
 
@@ -551,10 +553,10 @@ const heading = `${leagueName} ${seasonKey}`;
                     {summary?.champion_club_key ? (
                       hasClubSquad(summary.champion_club_key) ? (
                         <a href={clubHref(summary.champion_club_key)}>
-                          {championName}
+                          <ClubColor clubKey={summary.champion_club_key} />{championName}
                         </a>
                       ) : (
-                        championName
+                        <><ClubColor clubKey={summary.champion_club_key} />{championName}</>
                       )
                     ) : (
                       "—"
@@ -568,10 +570,10 @@ const heading = `${leagueName} ${seasonKey}`;
                     {summary?.runnerup_club_key ? (
                       hasClubSquad(summary.runnerup_club_key) ? (
                         <a href={clubHref(summary.runnerup_club_key)}>
-                          {runnerupName}
+                          <ClubColor clubKey={summary.runnerup_club_key} />{runnerupName}
                         </a>
                       ) : (
-                        runnerupName
+                        <><ClubColor clubKey={summary.runnerup_club_key} />{runnerupName}</>
                       )
                     ) : (
                       "—"
@@ -585,10 +587,10 @@ const heading = `${leagueName} ${seasonKey}`;
                     {summary?.third_club_key ? (
                       hasClubSquad(summary.third_club_key) ? (
                         <a href={clubHref(summary.third_club_key)}>
-                          {thirdName}
+                          <ClubColor clubKey={summary.third_club_key} />{thirdName}
                         </a>
                       ) : (
-                        thirdName
+                        <><ClubColor clubKey={summary.third_club_key} />{thirdName}</>
                       )
                     ) : (
                       "—"
@@ -609,10 +611,10 @@ const heading = `${leagueName} ${seasonKey}`;
                       {p.clubName &&
                         (p.href ? (
                           <a class="scorer-club" href={p.href}>
-                            {p.clubName}
+                            <ClubColor clubKey={p.clubKey} />{p.clubName}
                           </a>
                         ) : (
-                          <span class="scorer-club">{p.clubName}</span>
+                          <span class="scorer-club"><ClubColor clubKey={p.clubKey} />{p.clubName}</span>
                         ))}
                     </div>
                   ))}
@@ -660,10 +662,10 @@ const heading = `${leagueName} ${seasonKey}`;
                     <td class="club-col">
                       {hasClubSquad(String(r.club_key ?? "").trim()) ? (
                         <a href={clubHref(String(r.club_key ?? "").trim())}>
-                          {clubName(String(r.club_key ?? "").trim())}
+                          <ClubColor clubKey={r.club_key} />{clubName(String(r.club_key ?? "").trim())}
                         </a>
                       ) : (
-                        <span>{clubName(String(r.club_key ?? "").trim())}</span>
+                        <span><ClubColor clubKey={r.club_key} />{clubName(String(r.club_key ?? "").trim())}</span>
                       )}
                     </td>
                     <td class="num">{r.played || "—"}</td>
