@@ -542,6 +542,22 @@ out.push(
     "source",
     "notes",
     "league_key",
+    "apps",
+    "starts",
+    "goals",
+    "assists",
+    "ucl_apps",
+    "ucl_starts",
+    "ucl_goals",
+    "ucl_assists",
+    "uel_apps",
+    "uel_starts",
+    "uel_goals",
+    "uel_assists",
+    "ecl_apps",
+    "ecl_starts",
+    "ecl_goals",
+    "ecl_assists",
   ].join(","),
 );
 
@@ -608,6 +624,7 @@ for (let i = 0; i < rows.length; i++) {
       csvEscape(rec.source),
       csvEscape(rec.notes),
       csvEscape(rec.league_key),
+      ...Array(16).fill(""),
     ].join(","),
   );
 }

@@ -1,4 +1,5 @@
 ---
+import PlayerLink from "../../../components/PlayerLink.astro";
 import ClubColor from "../../../components/ClubColor.astro";
 import LeagueFlag from "../../../components/LeagueFlag.astro";
 import BaseLayout from "../../../layouts/BaseLayout.astro";
@@ -607,7 +608,7 @@ const heading = `${leagueName} ${seasonKey}`;
                 <div class="scorer-list">
                   {topScorers.map((p) => (
                     <div class="scorer-row">
-                      <span class="scorer-name">🔥 {p.name}</span>
+                      <span class="scorer-name">🔥 <PlayerLink name={p.name} /></span>
                       {p.clubName &&
                         (p.href ? (
                           <a class="scorer-club" href={p.href}>

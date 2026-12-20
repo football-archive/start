@@ -1,4 +1,5 @@
 ---
+import PlayerLink from "../../../../../components/PlayerLink.astro";
 import ClubColor from "../../../../../components/ClubColor.astro";
 import LeagueFlag from "../../../../../components/LeagueFlag.astro";
 import BaseLayout from "../../../../../layouts/BaseLayout.astro";
@@ -1125,7 +1126,7 @@ const topOtherLeaguePills = leaguePills.filter((p) => p.key !== league_key);
             {initialPack.starRowsSummer.map((r) => (
               <div class="star-card">
                 <div class="star-name">
-                  {r.name_ja || r.name_en || r.name}
+                  <PlayerLink name={r.name_ja || r.name_en || r.name} row={r} />
                   <span class="star-pos">
                     （{r.position_primary || r.position}）
                   </span>
@@ -1152,7 +1153,7 @@ const topOtherLeaguePills = leaguePills.filter((p) => p.key !== league_key);
             {initialPack.starRowsWinter.map((r) => (
               <div class="star-card">
                 <div class="star-name">
-                  {r.name_ja || r.name_en || r.name}
+                  <PlayerLink name={r.name_ja || r.name_en || r.name} row={r} />
                   <span class="star-pos">
                     （{r.position_primary || r.position}）
                   </span>

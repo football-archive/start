@@ -203,7 +203,7 @@ const latestRosterRows = clubSeasonRows.filter(
   (r) => toYMD(String(r.snapshot_date ?? "")) === latestSnapshot,
 );
 
-const roster = applyClubStatsMode(sortClubRoster(latestRosterRows), "uefa");
+const roster = applyClubStatsMode(sortClubRoster(latestRosterRows), "ecl");
 
 // --------------------
 // 代表情報
@@ -276,10 +276,10 @@ const repHistoryLinks = (row: { name_en?: string; birth_date?: string }) => [
 ];
 
 const hasEclStats = roster.some((r: any) => {
-  const apps = Number(r.uefa_apps ?? 0);
-  const starts = Number(r.uefa_starts ?? 0);
-  const goals = Number(r.uefa_goals ?? 0);
-  const assists = Number(r.uefa_assists ?? 0);
+  const apps = Number(r.ecl_apps ?? 0);
+  const starts = Number(r.ecl_starts ?? 0);
+  const goals = Number(r.ecl_goals ?? 0);
+  const assists = Number(r.ecl_assists ?? 0);
 
   return apps > 0 || starts > 0 || goals > 0 || assists > 0;
 });

@@ -1,4 +1,5 @@
 ---
+import PlayerLink from "../../../components/PlayerLink.astro";
 import CountryFlag from "../../../components/CountryFlag.astro";
 import BaseLayout from "../../../layouts/BaseLayout.astro";
 import { parseCsv } from "../../../lib/csvSimple";
@@ -444,7 +445,7 @@ const description = `${countryJa}代表のワールドカップ出場史を大�
                     {eventsAll.map((e) => (
                       <tr>
                         <td class="num">{e.edition}</td>
-                        <td>{e.player || "—"}</td>
+                        <td><PlayerLink name={e.player || "—"} /></td>
                         <td class="round">
                           {String(e.round ?? "").trim() || "—"}
                         </td>
@@ -535,7 +536,7 @@ const description = `${countryJa}代表のワールドカップ出場史を大�
                         {gaCareer.map((r, i) => (
                           <tr>
                             <td class="num">{i + 1}</td>
-                            <td>{r.player}</td>
+                            <td><PlayerLink name={r.player} /></td>
                             <td class="num">{r.goals}</td>
                             <td class="num">{r.assists}</td>
                             <td class="num">{r.ga}</td>

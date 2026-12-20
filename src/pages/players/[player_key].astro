@@ -1,0 +1,92 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ClubColor from '../../components/ClubColor.astro';
+import CountryFlag from '../../components/CountryFlag.astro';
+import LeagueFlag from '../../components/LeagueFlag.astro';
+import NationalityFlags from '../../components/NationalityFlags.astro';
+import { buildPlayerPages } from '../../lib/playerPages';
+import { loadCallups } from '../../lib/callups';
+import { applyTournamentGA, loadTournamentRankings } from '../../lib/tournamentPlayerStats';
+import { calcAge } from '../../lib/rosterFormat';
+export function getStaticPaths(){
+ const players=buildPlayerPages(import.meta.env.DEV);
+ if(!players.length)return [];
+ const groups=new Map<string,ReturnType<typeof loadCallups>>();
+ for(const r of loadCallups()){const k=JSON.stringify([r.competition,r.edition,r.country]);if(!groups.has(k))groups.set(k,[]);groups.get(k)!.push(r);}
+ const rankings=new Map<string,ReturnType<typeof loadTournamentRankings>>();
+ const resolved=new Map<string,ReturnType<typeof loadCallups>>();
+ for(const player of players)for(const r of player.national){const k=JSON.stringify([r.competition,r.edition,r.country]);const ed=JSON.stringify([r.competition,r.edition]);if(!resolved.has(k)){if(!rankings.has(ed))rankings.set(ed,loadTournamentRankings(r.competition,r.edition));resolved.set(k,applyTournamentGA(groups.get(k)||[],r.competition,r.edition,r.country,rankings.get(ed)));}const match=resolved.get(k)!.find(x=>x.name_en===r.name_en&&x.birth_date===r.birth_date);if(match){r.goals=match.goals||'';r.assists=match.assists||'';}}
+ return players.map(player=>({params:{player_key:player.master.player_key},props:{player}}));
+}
+const {player}=Astro.props;
+const {profile:p}=player;
+const modes=['domestic','UCL','UEL','ECL'];
+const labels:Record<string,string>={domestic:'国内リーグ',WC:'ワールドカップ',EURO:'EURO',AFC:'アジアカップ',UCL:'UEFA CL',UEL:'UEFA EL',ECL:'UEFA ECL'};
+const short=(s:string)=>s.replace(/^(\d{2})(\d{2}-\d{2})$/,'$2');
+const ga=(s:string)=>s==='0'?'':s||'';
+const appsStarts=(a:string,b:string)=>a?(b?`${a}（${b}）`:a):'-';
+const theme=(c:string)=>c==='バロンドール'?'awards':c.toLowerCase();
+const personJson=JSON.stringify({'@context':'https://schema.org','@type':'Person',name:player.ja,alternateName:player.master.name_en,birthDate:p.birth,url:new URL(Astro.url.pathname,Astro.site||Astro.url).href}).replace(/</g,'\\u003c');
+const countries=[...new Set(player.national.map(r=>r.country))];
+const extraLabels:Record<string,string>={note:'備考',instagram:'Instagram',retirement:'現役引退'};
+const safeUrl=(s:string)=>{try{const u=new URL(s);return ['http:','https:'].includes(u.protocol)?u.href:'';}catch{return '';}};
+---
+<BaseLayout bodyClass="page-player" title={`${player.ja}のプロフィール・経歴・背番号`} description={`${player.ja}（${player.master.name_en}）のプロフィール、収録済みの歴代所属クラブ、シーズン別の背番号・出場数・得点・アシスト、主要国際大会の代表歴と個人表彰を掲載。`} robots={/^true$/i.test(player.master.is_public)?'index,follow':'noindex,nofollow'}>
+<div class="player-page">
+  <script type="application/ld+json" set:html={personJson} />
+  <div class="player-name"><h1>{player.ja}</h1><span class="original">{player.master.name_en}</span></div><div class="name-meta">{p.updated&&<span class="updated">更新日：<span class="updated-value">{p.updated}</span></span>}</div>
+  <dl class="profile">
+    {p.nationality&&<><dt>国籍</dt><dd><NationalityFlags value={p.nationality}/></dd></>}
+    {p.country&&<><dt>代表</dt><dd><CountryFlag country={p.country}/>{p.countryHref?<a class="link-nt" href={p.countryHref}>{p.country}代表</a>:`${p.country}代表`}</dd></>}
+    <dt>生年月日</dt><dd>{p.birth}（<span data-birth={p.birth}>{calcAge(p.birth)}</span>歳）</dd>
+    {p.height&&<><dt>身長</dt><dd>{p.height} cm</dd></>}
+    {p.positions&&<><dt>ポジション</dt><dd>{p.positions}</dd></>}
+    {p.foot&&<><dt>利き足</dt><dd>{p.foot}</dd></>}
+    {p.club&&<><dt>最終収録クラブ</dt><dd><ClubColor clubKey={p.clubKey} size={15}/>{p.clubHref?<a class="link-club" href={p.clubHref}>{p.club}</a>:p.club}（{short(p.clubSeason)}）</dd></>}
+    {player.extras.filter(r=>r.value).map(r=><><dt>{extraLabels[r.field_key]||r.field_key}</dt><dd>{safeUrl(r.value)?<a href={safeUrl(r.value)} rel="noopener noreferrer">{r.value}</a>:r.value}</dd></>)}
+  </dl>
+  <h2>⚽ クラブキャリア</h2>
+  <div class="mode-buttons" aria-label="大会切替">{modes.map((mode,i)=><button type="button" data-mode={mode} aria-pressed={i===0?'true':'false'}>{labels[mode]||mode}</button>)}</div>
+  {modes.map((mode,i)=>{const rows=player.career.filter(r=>mode==='domestic'||r.competitions.includes(mode));const prefix=mode==='domestic'?'':mode.toLowerCase()+'_';return <div data-panel={mode} hidden={i!==0}>
+    {rows.length?<table class="career"><thead><tr><th>Season</th><th>所属クラブ</th><th>背番号</th><th>出場（先発）</th><th>⚽G</th><th>🎯A</th></tr></thead><tbody>{rows.map(r=><tr><td>{short(r.season)}</td><td><div><ClubColor clubKey={r.club_key} size={15}/>{r.clubHref?<a class="link-club" href={r.clubHref}>{r.club}</a>:r.club}</div><div class="sub club-sub"><LeagueFlag league={r.league_key} size={15}/>{mode==='domestic'?(r.leagueHref?<a class="link-club" href={r.leagueHref}><span class="league-label">{r.leagueLabel}{r.result?' ':''}</span>{r.result||<span class="mobile-league-fallback">{r.leagueLabel}</span>}</a>:<><span class="league-label">{r.leagueLabel}{r.result?' ':''}</span>{r.result||<span class="mobile-league-fallback">{r.leagueLabel}</span>}</>):(r.euroHrefs[mode]?<a class={`link-${theme(mode)}`} href={r.euroHrefs[mode]}>{[labels[mode],r.euroResults[mode]].filter(Boolean).join(' ')}</a>:<span class={`link-${theme(mode)}`}>{[labels[mode],r.euroResults[mode]].filter(Boolean).join(' ')}</span>)}</div></td><td>{r.club_shirt_no}</td><td>{appsStarts(r[prefix+'apps'],r[prefix+'starts'])}</td><td>{Number(r[prefix+'goals'])>0&&<span class="ga-icon" title="ゴール">⚽</span>}{ga(r[prefix+'goals'])}</td><td>{Number(r[prefix+'assists'])>0&&<span class="ga-icon" title="アシスト">🎯</span>}{ga(r[prefix+'assists'])}</td></tr>)}</tbody></table>:<p class="empty">収録データなし</p>}
+  </div>})}
+  <p class="coverage-note">クラブキャリアは欧州5大リーグを中心に、当サイトに収録済みのデータから抽出しています。</p>
+  <h2>🌎 代表キャリア（主要国際大会）</h2>
+  {countries.length?countries.map(country=><section><h3><CountryFlag country={country}/>{country}代表</h3><table class="career"><thead><tr><th>年</th><th>大会</th><th>背番号</th><th>出場（先発）</th><th>⚽G</th><th>🎯A</th></tr></thead><tbody>{player.national.filter(r=>r.country===country).map(r=><tr class={`tint-${theme(r.competition)}`}><td>{r.edition}</td><td><a class={`link-${theme(r.competition)}`} href={r.href}>{labels[r.competition]||r.competition}</a><div class="sub"><a class={`link-${theme(r.competition)}`} href={`/${r.competition.toLowerCase()}/${r.edition}/`}>{r.result}</a></div></td><td>{r.nt_shirt_no}</td><td>{appsStarts(r.apps,r.starts)}</td><td>{Number(r.goals)>0&&<span class="ga-icon" title="ゴール">⚽</span>}{ga(r.goals)}</td><td>{Number(r.assists)>0&&<span class="ga-icon" title="アシスト">🎯</span>}{ga(r.assists)}</td></tr>)}</tbody></table></section>):<p class="empty">収録データなし</p>}
+  <h2>🏆 個人表彰</h2>
+  {player.honors.length?<table class="honors"><thead><tr><th>年</th><th>大会 / カテゴリー</th><th>詳細</th></tr></thead><tbody>{player.honors.map(r=><tr class={`tint-${theme(r.label)}`}><td>{short(r.year)}</td><td>{r.href?<a class={`link-${theme(r.label)}`} href={r.href}>{labels[r.label]||r.label}</a>:labels[r.label]||r.label}</td><td>{r.result}</td></tr>)}</tbody></table>:<p class="empty">収録データなし</p>}
+</div>
+</BaseLayout>
+<script>
+ for(const button of document.querySelectorAll<HTMLButtonElement>('[data-mode]'))button.addEventListener('click',()=>{for(const b of document.querySelectorAll<HTMLButtonElement>('[data-mode]'))b.setAttribute('aria-pressed',String(b===button));for(const panel of document.querySelectorAll<HTMLElement>('[data-panel]'))panel.hidden=panel.dataset.panel!==button.dataset.mode;});
+ for(const el of document.querySelectorAll<HTMLElement>('[data-birth]')){const [y,m,d]=(el.dataset.birth||'').split('-').map(Number);const now=new Date();if(y&&m&&d)el.textContent=String(now.getFullYear()-y-(now.getMonth()+1<m||(now.getMonth()+1===m&&now.getDate()<d)?1:0));}
+</script>
+<style>
+.player-page{max-width:900px;margin:0 auto;padding:12px;min-width:0;color:#222}.player-page h1{font-size:1.65rem;margin:8px 0 0}.original,.updated,.empty,.sub{color:#666}.original{font-size:.9rem}.updated,.sub{font-size:.75rem}.preview{font-size:.8rem;color:#9a4b00}.profile{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:6px 16px;font-size:.9rem;margin:18px 0}.profile dt{color:#666}.profile dd{margin:0;overflow-wrap:anywhere}.player-page h2{font-size:1.15rem;border-bottom:2px solid #397653;padding-bottom:5px;margin:24px 0 10px}.player-page h3{font-size:1rem;margin:12px 0 6px}.mode-buttons{display:flex;gap:5px;margin-bottom:8px}.mode-buttons button{font:inherit;font-size:.8rem;border:1px solid #aaa;border-radius:4px;padding:6px 10px;background:#fff;color:#333;cursor:pointer}.mode-buttons button[aria-pressed=true]{background:#397653;color:#fff;border-color:#397653}.career,.honors{width:100%;border-collapse:collapse;font-size:.86rem;table-layout:fixed}.career th,.career td,.honors th,.honors td{padding:7px 4px;border-bottom:1px solid #ddd;text-align:center;overflow-wrap:anywhere}.career th,.honors th{background:#f2f4f2;font-weight:600}.career th:nth-child(1){width:14%}.career th:nth-child(2){width:42%;text-align:left}.career td:nth-child(2){text-align:left}.career th:nth-child(3){width:8%}.career th:nth-child(4){width:18%}.career th:nth-child(5),.career th:nth-child(6){width:9%}.career small{display:block;font-size:.72em;color:#666}.sub{line-height:1.4;margin-top:2px}.player-page a{color:#175b9c;text-decoration:underline;text-underline-offset:2px}.player-page a:hover{text-decoration:underline}.player-page :global(img){vertical-align:middle;margin-right:3px}.honors th:first-child{width:20%}.honors th:nth-child(2){width:40%}[hidden]{display:none!important}@media(max-width:600px){.player-page{padding:6px}.career{font-size:.75rem}.career th,.career td{padding:6px 2px}.league-label{display:none}.mode-buttons button{padding:6px 8px}.sub{font-size:.68rem}.profile{gap:5px 10px}.career th:nth-child(2){width:39%}.career th:nth-child(4){width:21%}}
+
+.player-page h2{border-color:var(--color-player)}
+.name-meta{display:flex;align-items:baseline;justify-content:space-between;gap:6px;flex-wrap:wrap}.name-meta .updated{color:#b42318;margin-left:auto;white-space:nowrap}
+.career th,.honors th{background:var(--color-player);color:white}.career th:nth-child(1){width:13%}.career th:nth-child(2){width:37%}.career th:nth-child(3){width:12%}.career th:nth-child(4){width:20%}.career th:nth-child(5),.career th:nth-child(6){width:9%}.career td:nth-child(4),.career td:nth-child(5),.career td:nth-child(6){white-space:nowrap;overflow-wrap:normal}.ga-icon{font-size:.82em;margin-right:2px}.club-sub{padding-left:1.15rem}.honors th:nth-child(2),.honors td:nth-child(2),.honors th:nth-child(3),.honors td:nth-child(3){text-align:left}.coverage-note{font-size:.9rem;color:#555;border-left:3px solid var(--color-player);padding:8px 10px;margin-top:20px}
+.mode-buttons button{--mode-color:var(--color-club);border-color:var(--mode-color);color:var(--mode-color)}.mode-buttons button[data-mode=UCL]{--mode-color:var(--color-ucl)}.mode-buttons button[data-mode=UEL]{--mode-color:var(--color-uel)}.mode-buttons button[data-mode=ECL]{--mode-color:var(--color-ecl)}.mode-buttons button[aria-pressed=true]{background:var(--mode-color);border-color:var(--mode-color);color:white}.mode-buttons button[data-mode=UEL][aria-pressed=true]{color:#222}
+.player-page .link-club{color:color-mix(in srgb,var(--color-club) 78%,#000)} .tint-club{background:color-mix(in srgb,var(--color-club) 8%,#fff)}
+.player-page .link-nt{color:color-mix(in srgb,var(--color-nt) 78%,#000)} .tint-nt{background:color-mix(in srgb,var(--color-nt) 8%,#fff)}
+.player-page .link-wc{color:color-mix(in srgb,var(--color-wc) 78%,#000)} .tint-wc{background:color-mix(in srgb,var(--color-wc) 8%,#fff)}
+.player-page .link-euro{color:color-mix(in srgb,var(--color-euro) 78%,#000)} .tint-euro{background:color-mix(in srgb,var(--color-euro) 8%,#fff)}
+.player-page .link-afc{color:color-mix(in srgb,var(--color-afc) 78%,#000)} .tint-afc{background:color-mix(in srgb,var(--color-afc) 8%,#fff)}
+.player-page .link-ucl{color:color-mix(in srgb,var(--color-ucl) 78%,#000)} .tint-ucl{background:color-mix(in srgb,var(--color-ucl) 8%,#fff)}
+.player-page .link-uel{color:color-mix(in srgb,var(--color-uel) 78%,#000)} .tint-uel{background:color-mix(in srgb,var(--color-uel) 8%,#fff)}
+.player-page .link-ecl{color:color-mix(in srgb,var(--color-ecl) 78%,#000)} .tint-ecl{background:color-mix(in srgb,var(--color-ecl) 8%,#fff)}
+.player-page .link-awards{color:color-mix(in srgb,var(--color-awards) 78%,#000)} .tint-awards{background:color-mix(in srgb,var(--color-awards) 8%,#fff)}
+@media(max-width:600px){.career th:nth-child(1){width:12%}.career th:nth-child(2){width:34%}.career th:nth-child(3){width:13%}.career th:nth-child(4){width:23%}.career th:nth-child(5),.career th:nth-child(6){width:9%}.career th{font-size:.68rem}.career td:nth-child(4){font-size:.7rem}.ga-icon{margin-right:0;font-size:.75em}.club-sub{padding-left:.6rem}.honors{font-size:.78rem}.honors th:first-child{width:17%}.honors th:nth-child(2){width:39%}}
+
+/* Final player-page typography */
+.name-meta .updated{color:#666}
+.name-meta .updated-value{color:#b42318}
+.player-page .profile dt{color:var(--color-player)}
+.player-page a{font-weight:700;font-size:1.06em;text-decoration:underline;text-underline-offset:2px}
+.player-page .sub a{font-size:1.04em}
+
+/* Player heading and update date */
+.player-name{display:flex;align-items:baseline;flex-wrap:wrap;gap:2px 12px;margin-top:8px;min-width:0}.player-page .player-name h1{margin:0;min-width:0;overflow-wrap:anywhere}.player-name .original{color:var(--color-player);min-width:0;overflow-wrap:anywhere}.mobile-league-fallback{display:none}@media(max-width:600px){.mobile-league-fallback{display:inline}}
+.name-meta .updated{font-size:.9rem}
+</style>

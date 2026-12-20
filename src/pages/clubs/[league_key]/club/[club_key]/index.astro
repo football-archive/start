@@ -1,4 +1,5 @@
 ---
+import PlayerLink from "../../../../../components/PlayerLink.astro";
 import ClubColor from "../../../../../components/ClubColor.astro";
 import LeagueFlag from "../../../../../components/LeagueFlag.astro";
 import BaseLayout from "../../../../../layouts/BaseLayout.astro";
@@ -252,7 +253,7 @@ const description = `${clubName}の歴代メンバー、シーズン別のリー
                 <div class="decadePlayerNames">
                   {row.players.map((player, index) => (
                     <>
-                      <span class="decadePlayerName">{player}</span>
+                      <span class="decadePlayerName"><PlayerLink name={player} /></span>
                     </>
                   ))}
                 </div>

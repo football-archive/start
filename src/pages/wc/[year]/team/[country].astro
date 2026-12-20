@@ -1,4 +1,5 @@
 ---
+import PlayerLink from "../../../../components/PlayerLink.astro";
 import "../../../../styles/wfa-match-mobile.css";
 import MatchPair from "../../../../components/MatchPair.astro";
 import CountryFlag from "../../../../components/CountryFlag.astro";
@@ -1248,7 +1249,7 @@ const heading = `${countryName}代表 ${compLabel}${year}メンバー一覧`;
                     <div class="star-card">
                       <div class="star-main">
                         <div class="star-name">
-                          {r.name_ja || r.name_en || r.name}
+                          <PlayerLink name={r.name_ja || r.name_en || r.name} row={r} />
                           <span class="star-pos">
                             （{r.position_primary || r.position}）
                           </span>

@@ -1,4 +1,5 @@
 ---
+import PlayerLink from "../../../components/PlayerLink.astro";
 import CountryFlag from "../../../components/CountryFlag.astro";
 import fs from "node:fs";
 import path from "node:path";
@@ -243,24 +244,16 @@ const awardRows = awardRowsRaw.map((award) => {
 
 // サマリーは既存データから生成（未確定・未収録はダッシュ）
 const topScorers = (() => {
-  if (!goalRanking.length) return "—";
+  if (!goalRanking.length) return null;
   const value = Number(goalRanking[0].goals);
   const leaders = goalRanking.filter((r) => Number(r.goals) === value);
-  const names = leaders
-    .slice(0, 2)
-    .map((r) => r.player)
-    .join(" / ");
-  return `${names}${leaders.length > 2 ? ` ほか${leaders.length - 2}名` : ""}（${value}）`;
+  return { names: leaders.slice(0, 2).map((r) => r.player), suffix: `${leaders.length > 2 ? ` ほか${leaders.length - 2}名` : ""}（${value}）` };
 })();
 const topAssists = (() => {
-  if (!assistRanking.length) return "—";
+  if (!assistRanking.length) return null;
   const value = Number(assistRanking[0].assists);
   const leaders = assistRanking.filter((r) => Number(r.assists) === value);
-  const names = leaders
-    .slice(0, 2)
-    .map((r) => r.player)
-    .join(" / ");
-  return `${names}${leaders.length > 2 ? ` ほか${leaders.length - 2}名` : ""}（${value}）`;
+  return { names: leaders.slice(0, 2).map((r) => r.player), suffix: `${leaders.length > 2 ? ` ほか${leaders.length - 2}名` : ""}（${value}）` };
 })();
 const v = (x: unknown) => String(x ?? "").trim() || "-";
 ---
@@ -347,8 +340,8 @@ const v = (x: unknown) => String(x ?? "").trim() || "-";
       <div class="euro-summary-grid">
         <div><span>出場国</span><strong>{teams.length}か国</strong></div>
 
-        <div><span>得点王（最多得点）</span><strong>{topScorers}</strong></div>
-        <div><span>最多アシスト</span><strong>{topAssists}</strong></div>
+        <div><span>得点王（最多得点）</span><strong>{topScorers ? <>{topScorers.names.map((name, i) => <>{i > 0 ? " / " : ""}<PlayerLink name={name} /></>)}{topScorers.suffix}</> : "—"}</strong></div>
+        <div><span>最多アシスト</span><strong>{topAssists ? <>{topAssists.names.map((name, i) => <>{i > 0 ? " / " : ""}<PlayerLink name={name} /></>)}{topAssists.suffix}</> : "—"}</strong></div>
       </div>
     </section>
 
@@ -677,7 +670,7 @@ const v = (x: unknown) => String(x ?? "").trim() || "-";
                         <td>
                           <b>{r.rank}</b>
                         </td>
-                        <td>{r.player}</td>
+                        <td><PlayerLink name={r.player} /></td>
                         <td>
                           {countryHref ? (
                             <a href={countryHref}><CountryFlag country={r.team} size={18} />{r.team}</a>
@@ -725,7 +718,7 @@ const v = (x: unknown) => String(x ?? "").trim() || "-";
                         <td>
                           <b>{r.rank}</b>
                         </td>
-                        <td>{r.player}</td>
+                        <td><PlayerLink name={r.player} /></td>
                         <td>
                           {countryHref ? (
                             <a href={countryHref}><CountryFlag country={r.team} size={18} />{r.team}</a>
@@ -791,7 +784,7 @@ const v = (x: unknown) => String(x ?? "").trim() || "-";
                       </td>
 
                       <td>
-                        <b>{r.player}</b>
+                        <b><PlayerLink name={r.player} /></b>
                         {callup?.position_primary ? (
                           <span class="award-pos">
                             （{callup.position_primary}）

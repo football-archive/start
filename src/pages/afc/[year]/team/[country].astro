@@ -1,4 +1,5 @@
 ---
+import PlayerLink from "../../../../components/PlayerLink.astro";
 import "../../../../styles/wfa-match-mobile.css";
 import MatchPair from "../../../../components/MatchPair.astro";
 import CountryFlag from "../../../../components/CountryFlag.astro";
@@ -489,7 +490,7 @@ const topHref = `/afc/${year}/`;
             <div class="afc-team-star-grid">
               {starRows.map((r) => (
                 <div class="afc-team-star">
-                  <strong>{r.name_ja || r.name_en}</strong>
+                  <strong><PlayerLink name={r.name_ja || r.name_en} row={r} /></strong>
                   <span>
                     {r.position_primary} ／{" "}
                     {clubHref(String(r.current_club ?? "")) ? (

@@ -1,4 +1,5 @@
 ---
+import PlayerLink from "../../../../components/PlayerLink.astro";
 import CountryFlag from "../../../../components/CountryFlag.astro";
 import BaseLayout from "../../../../layouts/BaseLayout.astro";
 import { publishedIwEditions } from "../../../../lib/iwPublishedEditions";
@@ -646,7 +647,7 @@ const description =
             {starRows.map((row: any) => (
               <div class="iw-star-card">
                 <div class="iw-star-name">
-                  {clean(row.name_ja) || clean(row.name_en)}
+                  <PlayerLink name={clean(row.name_ja) || clean(row.name_en)} row={row} />
                   {clean(row.position_primary) && (
                     <span class="iw-star-pos">
                       （{clean(row.position_primary)}）

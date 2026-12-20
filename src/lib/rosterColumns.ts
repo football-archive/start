@@ -1,3 +1,4 @@
+import { playerRowHref } from "./playerLinks";
 import { clubColorHtml, clubKeyForColor } from "./clubColors";
 import { countryFlagHtml, splitNationalities } from "./countryFlags";
 import type { Column } from "../components/RosterView.astro";
@@ -361,12 +362,14 @@ const clubNameMobileHtml = ({
           ? esc(ja)
           : `${esc(ja)}<span class="name-en-inline">（${esc(en)}）</span>`;
 
+  const playerLink = playerRowHref(row);
+  const linkedName = (html: string) => playerLink ? `<a class="player-profile-link" href="${esc(playerLink)}">${html}</a>` : html;
   const nameHtml = `
     <div class="name-desktop">
-      ${name2Html(row.name_ja, row.name_en)}
+      ${linkedName(name2Html(row.name_ja, row.name_en))}
     </div>
     <div class="name-mobile-inline">
-      ${mobileName}
+      ${linkedName(mobileName)}
     </div>
   `;
 
@@ -587,12 +590,14 @@ const ntNameMobileHtml = ({
           ? esc(ja)
           : `${esc(ja)}<span class="name-en-inline">（${esc(en)}）</span>`;
 
+  const playerLink = playerRowHref(row);
+  const linkedName = (html: string) => playerLink ? `<a class="player-profile-link" href="${esc(playerLink)}">${html}</a>` : html;
   const nameHtml = `
     <div class="name-desktop">
-      ${name2Html(row.name_ja, row.name_en)}
+      ${linkedName(name2Html(row.name_ja, row.name_en))}
     </div>
     <div class="name-mobile-inline">
-      ${mobileName}
+      ${linkedName(mobileName)}
     </div>
   `;
 

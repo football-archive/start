@@ -1,0 +1,6 @@
+---
+import { playerHref, playerRowHref } from '../lib/playerLinks';
+const { name, row } = Astro.props;
+const href = row ? playerRowHref(row) : playerHref(name);
+---
+{href ? <a class="player-profile-link" href={href}>{name}</a> : name}

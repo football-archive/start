@@ -1,4 +1,5 @@
 ---
+import PlayerLink from "../../../../components/PlayerLink.astro";
 import CountryFlag from "../../../../components/CountryFlag.astro";
 import BaseLayout from "../../../../layouts/BaseLayout.astro";
 import {
@@ -193,12 +194,12 @@ const isScorelessDraw = match.homeScore === "0" && match.awayScore === "0";
                     <li>
                       <span class="minute">{eventTime(e)}</span>
                       <span class="ball">⚽</span>
-                      <span class="player">{e.player}</span>
+                      <span class="player"><PlayerLink name={e.player} /></span>
                       {eventLabel(e) ? (
                         <span class="note">（{eventLabel(e)}）</span>
                       ) : null}
                       <div class="assist">
-                        🎯 アシスト：{e.assist ? e.assist : "—"}
+                        🎯 アシスト：<PlayerLink name={e.assist ? e.assist : "—"} />
                       </div>
                     </li>
                   ))}
@@ -216,12 +217,12 @@ const isScorelessDraw = match.homeScore === "0" && match.awayScore === "0";
                     <li>
                       <span class="minute">{eventTime(e)}</span>
                       <span class="ball">⚽</span>
-                      <span class="player">{e.player}</span>
+                      <span class="player"><PlayerLink name={e.player} /></span>
                       {eventLabel(e) ? (
                         <span class="note">（{eventLabel(e)}）</span>
                       ) : null}
                       <div class="assist">
-                        🎯 アシスト：{e.assist ? e.assist : "—"}
+                        🎯 アシスト：<PlayerLink name={e.assist ? e.assist : "—"} />
                       </div>
                     </li>
                   ))}

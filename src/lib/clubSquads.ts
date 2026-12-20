@@ -38,10 +38,18 @@ export type ClubSquadRow = {
   assists?: string;
 
   // UEFA competition stats
-  uefa_apps?: string;
-  uefa_starts?: string;
-  uefa_goals?: string;
-  uefa_assists?: string;
+  ucl_apps?: string;
+  ucl_starts?: string;
+  ucl_goals?: string;
+  ucl_assists?: string;
+  uel_apps?: string;
+  uel_starts?: string;
+  uel_goals?: string;
+  uel_assists?: string;
+  ecl_apps?: string;
+  ecl_starts?: string;
+  ecl_goals?: string;
+  ecl_assists?: string;
 };
 
 function parseCSVLine(line: string): string[] {
@@ -171,10 +179,18 @@ export function loadClubSquads(): ClubSquadRow[] {
       goals: r.goals ?? "",
       assists: r.assists ?? "",
 
-      uefa_apps: r.uefa_apps ?? "",
-      uefa_starts: r.uefa_starts ?? "",
-      uefa_goals: r.uefa_goals ?? "",
-      uefa_assists: r.uefa_assists ?? "",
+      ucl_apps: r.ucl_apps ?? "",
+      ucl_starts: r.ucl_starts ?? "",
+      ucl_goals: r.ucl_goals ?? "",
+      ucl_assists: r.ucl_assists ?? "",
+      uel_apps: r.uel_apps ?? "",
+      uel_starts: r.uel_starts ?? "",
+      uel_goals: r.uel_goals ?? "",
+      uel_assists: r.uel_assists ?? "",
+      ecl_apps: r.ecl_apps ?? "",
+      ecl_starts: r.ecl_starts ?? "",
+      ecl_goals: r.ecl_goals ?? "",
+      ecl_assists: r.ecl_assists ?? "",
     });
   }
 
@@ -224,7 +240,7 @@ export function sortClubRoster(rows?: ClubSquadRow[] | null): ClubSquadRow[] {
   });
 }
 
-export type ClubStatsMode = "domestic" | "uefa";
+export type ClubStatsMode = "domestic" | "ucl" | "uel" | "ecl";
 
 export function applyClubStatsMode(
   rows: ClubSquadRow[],
@@ -238,9 +254,9 @@ export function applyClubStatsMode(
   // UEFAモードでは、表示用の4項目だけUEFA成績へ差し替える
   return rows.map((r) => ({
     ...r,
-    apps: r.uefa_apps ?? "",
-    starts: r.uefa_starts ?? "",
-    goals: r.uefa_goals ?? "",
-    assists: r.uefa_assists ?? "",
+    apps: r[`${mode}_apps`] ?? "",
+    starts: r[`${mode}_starts`] ?? "",
+    goals: r[`${mode}_goals`] ?? "",
+    assists: r[`${mode}_assists`] ?? "",
   }));
 }

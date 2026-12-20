@@ -1,4 +1,5 @@
 ---
+import PlayerLink from "../../../components/PlayerLink.astro";
 import CountryFlag from "../../../components/CountryFlag.astro";
 // src/pages/wc/[year]/index.astro
 import BaseLayout from "../../../layouts/BaseLayout.astro";
@@ -406,24 +407,16 @@ const wcEditionPills = wcEditionCandidates
 
 const summaryEntrants = countryToGroup.size;
 const summaryGoals = (() => {
-  if (!goalRank.length) return "—";
+  if (!goalRank.length) return null;
   const value = Number(goalRank[0].goals);
   const leaders = goalRank.filter((r) => Number(r.goals) === value);
-  const names = leaders
-    .slice(0, 2)
-    .map((r) => r.player)
-    .join(" / ");
-  return `${names}${leaders.length > 2 ? ` ほか${leaders.length - 2}名` : ""}（${value}）`;
+  return { names: leaders.slice(0, 2).map((r) => r.player), suffix: `${leaders.length > 2 ? ` ほか${leaders.length - 2}名` : ""}（${value}）` };
 })();
 const summaryAssists = (() => {
-  if (!assistRank.length) return "—";
+  if (!assistRank.length) return null;
   const value = Number(assistRank[0].assists);
   const leaders = assistRank.filter((r) => Number(r.assists) === value);
-  const names = leaders
-    .slice(0, 2)
-    .map((r) => r.player)
-    .join(" / ");
-  return `${names}${leaders.length > 2 ? ` ほか${leaders.length - 2}名` : ""}（${value}）`;
+  return { names: leaders.slice(0, 2).map((r) => r.player), suffix: `${leaders.length > 2 ? ` ほか${leaders.length - 2}名` : ""}（${value}）` };
 })();
 
 const wcTitle = `FIFAワールドカップ${year}`;
@@ -1532,8 +1525,8 @@ const pageDesc = isCurrentEdition
         >
       </div>
 
-      <div><span>得点王（最多得点）</span><strong>{summaryGoals}</strong></div>
-      <div><span>最多アシスト</span><strong>{summaryAssists}</strong></div>
+      <div><span>得点王（最多得点）</span><strong>{summaryGoals ? <>{summaryGoals.names.map((name, i) => <>{i > 0 ? " / " : ""}<PlayerLink name={name} /></>)}{summaryGoals.suffix}</> : "—"}</strong></div>
+      <div><span>最多アシスト</span><strong>{summaryAssists ? <>{summaryAssists.names.map((name, i) => <>{i > 0 ? " / " : ""}<PlayerLink name={name} /></>)}{summaryAssists.suffix}</> : "—"}</strong></div>
     </div>
   </section>
 
@@ -2007,7 +2000,7 @@ const pageDesc = isCurrentEdition
                         <td class="rank">
                           <b>{r.rank}</b>
                         </td>
-                        <td>{r.player}</td>
+                        <td><PlayerLink name={r.player} /></td>
                         <td>
                           {hasTeamPage(r.team) ? (
                             <a href={teamHref(r.team)}><CountryFlag country={r.team} size={18} />{r.team}</a>
@@ -2045,7 +2038,7 @@ const pageDesc = isCurrentEdition
                         <td class="rank">
                           <b>{r.rank}</b>
                         </td>
-                        <td>{r.player}</td>
+                        <td><PlayerLink name={r.player} /></td>
                         <td>
                           {hasTeamPage(r.team) ? (
                             <a href={teamHref(r.team)}><CountryFlag country={r.team} size={18} />{r.team}</a>
@@ -2117,7 +2110,7 @@ const pageDesc = isCurrentEdition
                       </td>
 
                       <td>
-                        <b>{r.player}</b>
+                        <b><PlayerLink name={r.player} /></b>
 
                         {r.callup?.position_primary ? (
                           <span class="award-pos">

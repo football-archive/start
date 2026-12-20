@@ -1,4 +1,5 @@
 ---
+import PlayerLink from "../../../components/PlayerLink.astro";
 import ClubColor from "../../../components/ClubColor.astro";
 import { clubKeyForColor } from "../../../lib/clubColors";
 import NationalityFlags from "../../../components/NationalityFlags.astro";
@@ -197,7 +198,7 @@ const nextHref = page.nextYear
                     <td class="rank-cell">{candidate.rank || "－"}</td>
 
                     <td class="player-cell">
-                      <strong>{candidate.playerName}</strong>
+                      <strong><PlayerLink name={candidate.playerName} /></strong>
 
                       {candidate.notes && <small>{candidate.notes}</small>}
 

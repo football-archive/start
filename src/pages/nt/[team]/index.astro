@@ -1,4 +1,5 @@
 ---
+import PlayerLink from "../../../components/PlayerLink.astro";
 import CountryFlag from "../../../components/CountryFlag.astro";
 import BaseLayout from "../../../layouts/BaseLayout.astro";
 import { parseCsv } from "../../../lib/csvSimple";
@@ -672,7 +673,7 @@ const description =
 
               <div class="nt-decade-names">
                 {row.players.map((player) => (
-                  <span class="nt-decade-player">{player}</span>
+                  <span class="nt-decade-player"><PlayerLink name={player} /></span>
                 ))}
               </div>
             </div>

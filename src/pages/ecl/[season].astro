@@ -1,4 +1,5 @@
 ---
+import PlayerLink from "../../components/PlayerLink.astro";
 import ClubColor from "../../components/ClubColor.astro";
 import LeagueFlag from "../../components/LeagueFlag.astro";
 import BaseLayout from "../../layouts/BaseLayout.astro";
@@ -259,7 +260,7 @@ const awardRows = awards.map((award) => {
   const squad =
     [...candidates].sort((a: any, b: any) => {
       const score = (r: any) =>
-        ["uefa_apps", "uefa_starts", "uefa_goals", "uefa_assists"].filter(
+        ["ecl_apps", "ecl_starts", "ecl_goals", "ecl_assists"].filter(
           (key) => String(r[key] ?? "").trim() !== "",
         ).length;
 
@@ -278,7 +279,7 @@ const awardRows = awards.map((award) => {
 });
 
 const hasAwardStats = awardRows.some(
-  (r) => r.squad && String(r.squad.uefa_apps ?? "").trim() !== "",
+  (r) => r.squad && String(r.squad.ecl_apps ?? "").trim() !== "",
 );
 
 const awardStat = (value: unknown) => {
@@ -392,7 +393,7 @@ const runnerUpHref = summary?.runner_up_club_key
         <b>
           {
             topScorer
-              ? `${topScorer.player_name} (${topScorer.team_name_ja})`
+              ? (<><PlayerLink name={topScorer.player_name} />{` (${topScorer.team_name_ja})`}</>)
               : "—"
           }
         </b>
@@ -403,7 +404,7 @@ const runnerUpHref = summary?.runner_up_club_key
         <b>
           {
             topAssist
-              ? `${topAssist.player_name} (${topAssist.team_name_ja})`
+              ? (<><PlayerLink name={topAssist.player_name} />{` (${topAssist.team_name_ja})`}</>)
               : "—"
           }
         </b>
@@ -674,7 +675,7 @@ const runnerUpHref = summary?.runner_up_club_key
                 {goalRank.map((r: any) => (
                   <tr>
                     <td>{r.rank}</td>
-                    <td>{r.player_name}</td>
+                    <td><PlayerLink name={r.player_name} /></td>
                     <td>
                       {(() => {
                         const teamKey = String(r.team_key ?? "").trim();
@@ -720,7 +721,7 @@ const runnerUpHref = summary?.runner_up_club_key
                 {assistRank.map((r: any) => (
                   <tr>
                     <td>{r.rank}</td>
-                    <td>{r.player_name}</td>
+                    <td><PlayerLink name={r.player_name} /></td>
                     <td>
                       {(() => {
                         const teamKey = String(r.team_key ?? "").trim();
@@ -788,7 +789,7 @@ const runnerUpHref = summary?.runner_up_club_key
                     </td>
 
                     <td>
-                      <b>{r.player}</b>
+                      <b><PlayerLink name={r.player} /></b>
                     </td>
 
                     <td>
@@ -803,15 +804,15 @@ const runnerUpHref = summary?.runner_up_club_key
                       <>
                         <td class="num">
                           {squad
-                            ? `${awardStat(squad.uefa_apps)}${
-                                String(squad.uefa_starts ?? "").trim()
-                                  ? `（先発${squad.uefa_starts}）`
+                            ? `${awardStat(squad.ecl_apps)}${
+                                String(squad.ecl_starts ?? "").trim()
+                                  ? `（先発${squad.ecl_starts}）`
                                   : ""
                               }`
                             : "－"}
                         </td>
-                        <td class="num">{awardStat(squad?.uefa_goals)}</td>
-                        <td class="num">{awardStat(squad?.uefa_assists)}</td>
+                        <td class="num">{awardStat(squad?.ecl_goals)}</td>
+                        <td class="num">{awardStat(squad?.ecl_assists)}</td>
                       </>
                     )}
                   </tr>
