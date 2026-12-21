@@ -1,1 +1,5 @@
 player_key,season,league,league_key,club,club_key,club_shirt_no,join_date,window,apps,starts,goals,assists,ucl_apps,ucl_starts,ucl_goals,ucl_assists,uel_apps,uel_starts,uel_goals,uel_assists,ecl_apps,ecl_starts,ecl_goals,ecl_assists,snapshot_date,notes,source
+oleksandr-zinchenko,2014-15,Russian Premier League,russian-premier-league,ウファ,ufa,17,,winter,7,2,,,,,,,,,,,,,,,,,FBref / Transfermarkt
+oleksandr-zinchenko,2015-16,Russian Premier League,russian-premier-league,ウファ,ufa,17,,winter,24,19,2,4,,,,,,,,,,,,,,,FBref / Transfermarkt
+oleksandr-zinchenko,2016-17,Eerste Divisie,eerste-divisie,ヨングPSV,jong-psv,7,,winter,7,7,,4,,,,,,,,,,,,,,loan_in,FBref / Transfermarkt
+oleksandr-zinchenko,2026-27,Jupiler Pro,jupiler-pro,ロイヤル・アントワープFC,antwarp,,,winter,,,,,,,,,,,,,,,,,,,

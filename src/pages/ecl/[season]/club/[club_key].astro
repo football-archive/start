@@ -491,6 +491,15 @@ const clubRosterRowClass = (r: any) => {
     .trim()
     .toLowerCase();
 
+  const lastNote = (note.split("/").pop() ?? "")
+    .trim()
+    .replace(/\(冬\)$/, "")
+    .trim();
+
+  const outNotes = ["移籍", "ローン移籍", "返却", "退団"];
+
+  if (outNotes.includes(lastNote)) return "row-out";
+
   if (note.includes("new")) return "row-new";
   if (note.includes("out")) return "row-out";
 
