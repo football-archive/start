@@ -20,6 +20,11 @@ export function getStaticPaths(){
 }
 const {player}=Astro.props;
 const {profile:p}=player;
+const dateKey=(value:unknown)=>{
+ const m=String(value??'').trim().match(/^(\d{4})[-/](\d{1,2})[-/](\d{1,2})(?:$|[T ])/);
+ return m?`${m[1]}-${m[2].padStart(2,'0')}-${m[3].padStart(2,'0')}`:'';
+};
+const updated=[dateKey(p.updated),dateKey(player.master.updated_at)].sort().pop()||'';
 const modes=['domestic','UCL','UEL','ECL'];
 const labels:Record<string,string>={domestic:'国内リーグ',WC:'ワールドカップ',EURO:'EURO',AFC:'アジアカップ',UCL:'UEFA CL',UEL:'UEFA EL',ECL:'UEFA ECL'};
 const short=(s:string)=>s.replace(/^(\d{2})(\d{2}-\d{2})$/,'$2');
@@ -34,7 +39,7 @@ const safeUrl=(s:string)=>{try{const u=new URL(s);return ['http:','https:'].incl
 <BaseLayout bodyClass="page-player" title={`${player.ja}のプロフィール・経歴・背番号`} description={`${player.ja}（${player.master.name_en}）のプロフィール、収録済みの歴代所属クラブ、シーズン別の背番号・出場数・得点・アシスト、主要国際大会の代表歴と個人表彰を掲載。`} robots={/^true$/i.test(player.master.is_public)?'index,follow':'noindex,nofollow'}>
 <div class="player-page">
   <script type="application/ld+json" set:html={personJson} />
-  <div class="player-name"><h1>{player.ja}</h1><span class="original">{player.master.name_en}</span></div><div class="name-meta">{p.updated&&<span class="updated">更新日：<span class="updated-value">{p.updated}</span></span>}</div>
+  <div class="player-name"><h1>{player.ja}</h1><span class="original">{player.master.name_en}</span></div><div class="name-meta">{updated&&<span class="updated">更新日：<span class="updated-value">{updated}</span></span>}</div>
   <dl class="profile">
     {p.nationality&&<><dt>国籍</dt><dd><NationalityFlags value={p.nationality}/></dd></>}
     {p.country&&<><dt>代表</dt><dd><CountryFlag country={p.country}/>{p.countryHref?<a class="link-nt" href={p.countryHref}>{p.country}代表</a>:`${p.country}代表`}</dd></>}
@@ -45,12 +50,12 @@ const safeUrl=(s:string)=>{try{const u=new URL(s);return ['http:','https:'].incl
     {p.club&&<><dt>最終収録クラブ</dt><dd><ClubColor clubKey={p.clubKey} size={15}/>{p.clubHref?<a class="link-club" href={p.clubHref}>{p.club}</a>:p.club}（{short(p.clubSeason)}）</dd></>}
     {player.extras.filter(r=>r.value).map(r=><><dt>{extraLabels[r.field_key]||r.field_key}</dt><dd>{safeUrl(r.value)?<a href={safeUrl(r.value)} rel="noopener noreferrer">{r.value}</a>:r.value}</dd></>)}
   </dl>
-  <h2>⚽ クラブキャリア</h2>
+  <h2>⚽ クラブキャリア <span class="career-expanding">※キャリアデータ順次拡充中</span></h2>
   <div class="mode-buttons" aria-label="大会切替">{modes.map((mode,i)=><button type="button" data-mode={mode} aria-pressed={i===0?'true':'false'}>{labels[mode]||mode}</button>)}</div>
   {modes.map((mode,i)=>{const rows=player.career.filter(r=>mode==='domestic'||r.competitions.includes(mode));const prefix=mode==='domestic'?'':mode.toLowerCase()+'_';return <div data-panel={mode} hidden={i!==0}>
     {rows.length?<table class="career"><thead><tr><th>Season</th><th>所属クラブ</th><th>背番号</th><th>出場（先発）</th><th>⚽G</th><th>🎯A</th></tr></thead><tbody>{rows.map(r=><tr><td>{short(r.season)}</td><td><div><ClubColor clubKey={r.club_key} size={15}/>{r.clubHref?<a class="link-club" href={r.clubHref}>{r.club}</a>:r.club}</div><div class="sub club-sub"><LeagueFlag league={r.league_key} size={15}/>{mode==='domestic'?(r.leagueHref?<a class="link-club" href={r.leagueHref}><span class="league-label">{r.leagueLabel}{r.result?' ':''}</span>{r.result||<span class="mobile-league-fallback">{r.leagueLabel}</span>}</a>:<><span class="league-label">{r.leagueLabel}{r.result?' ':''}</span>{r.result||<span class="mobile-league-fallback">{r.leagueLabel}</span>}</>):(r.euroHrefs[mode]?<a class={`link-${theme(mode)}`} href={r.euroHrefs[mode]}>{[labels[mode],r.euroResults[mode]].filter(Boolean).join(' ')}</a>:<span class={`link-${theme(mode)}`}>{[labels[mode],r.euroResults[mode]].filter(Boolean).join(' ')}</span>)}</div></td><td>{r.club_shirt_no}</td><td>{appsStarts(r[prefix+'apps'],r[prefix+'starts'])}</td><td>{Number(r[prefix+'goals'])>0&&<span class="ga-icon" title="ゴール">⚽</span>}{ga(r[prefix+'goals'])}</td><td>{Number(r[prefix+'assists'])>0&&<span class="ga-icon" title="アシスト">🎯</span>}{ga(r[prefix+'assists'])}</td></tr>)}</tbody></table>:<p class="empty">収録データなし</p>}
   </div>})}
-  <p class="coverage-note">クラブキャリアは欧州主要リーグを中心に、当サイトに収録済みのデータから抽出しています。一部の所属歴・出場成績は未収録ですが、今後も順次データを拡充していきます。</p>
+  <p class="coverage-note">クラブキャリアは欧州主要リーグを中心に、当サイトに収録済みのデータから抽出しています。<br>所属歴・出場成績の未掲載部分は、今後順次データを拡充していきます。</p>
   <h2>🌎 代表キャリア（主要国際大会）</h2>
   {countries.length?countries.map(country=><section><h3><CountryFlag country={country}/>{country}代表</h3><table class="career"><thead><tr><th>年</th><th>大会</th><th>背番号</th><th>出場（先発）</th><th>⚽G</th><th>🎯A</th></tr></thead><tbody>{player.national.filter(r=>r.country===country).map(r=><tr class={`tint-${theme(r.competition)}`}><td>{r.edition}</td><td><a class={`link-${theme(r.competition)}`} href={r.href}>{labels[r.competition]||r.competition}</a><div class="sub club-sub"><a class={`link-${theme(r.competition)}`} href={`/${r.competition.toLowerCase()}/${r.edition}/`}>{r.result}</a></div></td><td>{r.nt_shirt_no}</td><td>{appsStarts(r.apps,r.starts)}</td><td>{Number(r.goals)>0&&<span class="ga-icon" title="ゴール">⚽</span>}{ga(r.goals)}</td><td>{Number(r.assists)>0&&<span class="ga-icon" title="アシスト">🎯</span>}{ga(r.assists)}</td></tr>)}</tbody></table></section>):<p class="empty">収録データなし</p>}
   <h2>🏆 個人表彰</h2>
@@ -66,7 +71,7 @@ const safeUrl=(s:string)=>{try{const u=new URL(s);return ['http:','https:'].incl
 
 .player-page h2{border-color:var(--color-player)}
 .name-meta{display:flex;align-items:baseline;justify-content:space-between;gap:6px;flex-wrap:wrap}.name-meta .updated{color:#b42318;margin-left:auto;white-space:nowrap}
-.career th,.honors th{background:var(--color-player);color:white}.career th:nth-child(1){width:13%}.career th:nth-child(2){width:37%}.career th:nth-child(3){width:12%}.career th:nth-child(4){width:20%}.career th:nth-child(5),.career th:nth-child(6){width:9%}.career td:nth-child(4),.career td:nth-child(5),.career td:nth-child(6){white-space:nowrap;overflow-wrap:normal}.ga-icon{font-size:.82em;margin-right:2px}.club-sub{padding-left:1.15rem}.honors th:nth-child(2),.honors td:nth-child(2),.honors th:nth-child(3),.honors td:nth-child(3){text-align:left}.coverage-note{font-size:.9rem;color:#555;border-left:3px solid var(--color-player);padding:8px 10px;margin-top:20px}
+.career th,.honors th{background:var(--color-player);color:white}.career th:nth-child(1){width:13%}.career th:nth-child(2){width:37%}.career th:nth-child(3){width:12%}.career th:nth-child(4){width:20%}.career th:nth-child(5),.career th:nth-child(6){width:9%}.career td:nth-child(4),.career td:nth-child(5),.career td:nth-child(6){white-space:nowrap;overflow-wrap:normal}.ga-icon{font-size:.82em;margin-right:2px}.club-sub{padding-left:1.15rem}.honors th:nth-child(2),.honors td:nth-child(2),.honors th:nth-child(3),.honors td:nth-child(3){text-align:left}.coverage-note{font-size:.9rem;color:#b42318;border-left:3px solid var(--color-player);padding:8px 10px;margin-top:20px}
 .mode-buttons button{--mode-color:var(--color-club);border-color:var(--mode-color);color:var(--mode-color)}.mode-buttons button[data-mode=UCL]{--mode-color:var(--color-ucl)}.mode-buttons button[data-mode=UEL]{--mode-color:var(--color-uel)}.mode-buttons button[data-mode=ECL]{--mode-color:var(--color-ecl)}.mode-buttons button[aria-pressed=true]{background:var(--mode-color);border-color:var(--mode-color);color:white}.mode-buttons button[data-mode=UEL][aria-pressed=true]{color:#222}
 .player-page .link-club{color:color-mix(in srgb,var(--color-club) 78%,#000)} .tint-club{background:color-mix(in srgb,var(--color-club) 8%,#fff)}
 .player-page .link-nt{color:color-mix(in srgb,var(--color-nt) 78%,#000)} .tint-nt{background:color-mix(in srgb,var(--color-nt) 8%,#fff)}
@@ -89,4 +94,6 @@ const safeUrl=(s:string)=>{try{const u=new URL(s);return ['http:','https:'].incl
 /* Player heading and update date */
 .player-name{display:flex;align-items:baseline;flex-wrap:wrap;gap:2px 12px;margin-top:8px;min-width:0}.player-page .player-name h1{margin:0;min-width:0;overflow-wrap:anywhere}.player-name .original{color:var(--color-player);min-width:0;overflow-wrap:anywhere}.mobile-league-fallback{display:none}@media(max-width:600px){.mobile-league-fallback{display:inline}}
 .name-meta .updated{font-size:.9rem}
+.career-expanding{display:inline-block;margin-left:.5em;color:#b42318;font-size:.90rem;font-weight:700;white-space:nowrap}
+@media(max-width:600px){.career-expanding{margin-left:.3em;font-size:.68rem}}
 </style>
