@@ -47,7 +47,7 @@ const safeUrl=(s:string)=>{try{const u=new URL(s);return ['http:','https:'].incl
     {p.height&&<><dt>身長</dt><dd>{p.height} cm</dd></>}
     {p.positions&&<><dt>ポジション</dt><dd>{p.positions}</dd></>}
     {p.foot&&<><dt>利き足</dt><dd>{p.foot}</dd></>}
-    {p.club&&<><dt>最終収録クラブ</dt><dd><ClubColor clubKey={p.clubKey} size={15}/>{p.clubHref?<a class="link-club" href={p.clubHref}>{p.club}</a>:p.club}（{short(p.clubSeason)}）</dd></>}
+    {p.club&&<><dt>最新（最終）クラブ</dt><dd><ClubColor clubKey={p.clubKey} size={15}/>{p.clubHref?<a class="link-club" href={p.clubHref}>{p.club}</a>:p.club}（{short(p.clubSeason)}）</dd></>}
     {player.extras.filter(r=>r.value).map(r=><><dt>{extraLabels[r.field_key]||r.field_key}</dt><dd>{safeUrl(r.value)?<a href={safeUrl(r.value)} rel="noopener noreferrer">{r.value}</a>:r.value}</dd></>)}
   </dl>
   <h2>⚽ クラブキャリア <span class="career-expanding">※キャリアデータ順次拡充中</span></h2>
