@@ -748,6 +748,7 @@ const topOtherLeaguePills = leaguePills.filter((p) => p.key !== league_key);
 ---
 
 <BaseLayout
+  pageTitleAsH1={!initialPack}
   title={title}
   description={description}
   bodyClass="page-club"
@@ -768,10 +769,10 @@ const topOtherLeaguePills = leaguePills.filter((p) => p.key !== league_key);
       class="club-hero"
       data-title-season={initialSeason}
     >
-      <h2 class="club-hero-title">
+      <h1 class="club-hero-title">
         <ClubColor clubKey={club_key} size={26} />{clubLabel} {seasonLong(initialSeason)}{" "}
         メンバー一覧｜背番号・ゴール・アシスト・代表歴
-      </h2>
+      </h1>
 
       <p class="hero-desc">
         {clubLabel}の{seasonLong(initialSeason)}

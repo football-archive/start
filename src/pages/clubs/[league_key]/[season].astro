@@ -434,9 +434,9 @@ function getStatusClass(note: string | undefined) {
 }
 
 const title = `${leagueName} ${seasonKey} 順位表｜得点王・各クラブメンバー一覧`;
-const description = isInProgressSeason
-  ? `${leagueName} ${seasonKey} の順位表です。各クラブの順位、勝点、得失点差とメンバー一覧ページへのリンクを掲載しています。`
-  : `${leagueName} ${seasonKey} の順位表です。上位クラブ・得点王と、各クラブのメンバー一覧ページへのリンクを掲載しています。`;
+const description = `${leagueName} ${seasonKey}シーズンの順位表を掲載。各クラブの順位、勝点、得失点差などのリーグ戦成績を一覧で確認できます。` +
+  (!isInProgressSeason && topScorers.length > 0 ? `シーズンの得点王も掲載。` : "") +
+  `収録済みのクラブ別選手名鑑へ移動できます。`;
 const heading = `${leagueName} ${seasonKey}`;
 ---
 

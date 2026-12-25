@@ -260,7 +260,9 @@ const v = (x: unknown) => String(x ?? "").trim() || "-";
 
 <BaseLayout
   title={`EURO${year} 出場国・代表メンバー一覧・日程・グループ`}
-  description={`EURO${year}の出場国、各国代表メンバー・背番号、グループ組み合わせ、試合日程・結果、順位表、決勝トーナメント表を掲載。`}
+  description={`EURO${year}の大会情報。出場国、収録済みの代表メンバー・背番号、グループ組み合わせ・順位表、試合日程・結果を掲載。` +
+    (goalRanking.length || assistRanking.length ? `得点・アシストの収録ランキングも確認できます。` : "") +
+    (awardRows.length ? `大会の個人表彰も掲載。` : "")}
   bodyClass="page-euro"
 >
   <main class="euro-portal">

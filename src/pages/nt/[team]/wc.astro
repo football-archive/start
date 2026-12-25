@@ -244,10 +244,12 @@ function buildOverseasSummary(edition: string) {
 
 const heading = `${countryJa}代表 ワールドカップの歩み`;
 const title = `${countryJa}代表 W杯のあゆみ（歴代代表メンバー）`;
-const description = `${countryJa}代表のワールドカップ出場史を大会別に一覧化。各大会の成績・監督・招集メンバー（スカッド）へすぐ移動できます。`;
+const description = `${countryJa}代表のワールドカップ（W杯）出場史を大会別に掲載。各大会の成績・監督と、収録済みの歴代代表メンバーを確認できます。` +
+  (showGA ? `大会別・選手別の得点やアシストの収録記録も掲載しています。` : `大会ごとの選手名鑑へ移動できます。`);
 ---
 
 <BaseLayout
+  pageTitleAsH1={true}
   title={title}
   description={description}
   bodyClass="page-wc page-nt-hub"

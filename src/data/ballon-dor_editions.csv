@@ -28,3 +28,6 @@ year,period,period_start,period_end,ceremony_date,status,update_date,notes
 2000,calemdar,2000-01-01,2000-12-31,2000-12-19,completed,2000-12-19,
 1999,calemdar,1999-01-01,1999-12-31,1999-12-21,completed,1999-12-21,
 1998,calemdar,1998-01-01,1998-12-31,1998-12-22,completed,1998-12-22,
+1997,calemdar,1997-01-01,1997-12-31,1997-12-23,completed,1997-12-23,
+1996,calemdar,1996-01-01,1996-12-31,1996-12-24,completed,1996-12-24,
+1995,calemdar,1995-01-01,1995-12-31,1995-12-26,completed,1995-12-26,※欧州クラブ所属の非欧州国籍選手にも受賞資格を拡大

@@ -8,6 +8,7 @@ type Props = {
 
   /** 新: ページ名（小さく表示。不要なら空でOK） */
   pageTitle?: string;
+  pageTitleAsH1?: boolean;
 
   /** サイト名クリック時のリンク（デフォルト / ） */
   homeHref?: string;
@@ -17,6 +18,7 @@ const {
   title,
   siteTitle,
   pageTitle = "",
+  pageTitleAsH1 = false,
   homeHref = "/",
 } = Astro.props as Props;
 
@@ -32,7 +34,9 @@ const resolvedSiteTitle = siteTitle ?? title ?? "";
       </a>
       <div class="titlebar__titles">
         <a class="titlebar__site" href={homeHref}>{resolvedSiteTitle}</a>
-        {pageTitle && <div class="titlebar__page">{pageTitle}</div>}
+        {pageTitle && (pageTitleAsH1
+          ? <h1 class="titlebar__page">{pageTitle}</h1>
+          : <div class="titlebar__page">{pageTitle}</div>)}
       </div>
     </div>
 
@@ -133,6 +137,8 @@ const resolvedSiteTitle = siteTitle ?? title ?? "";
   }
 
   .titlebar__page {
+    margin: 0;
+    font-weight: inherit;
     font-size: 14px;
     color: rgba(255, 255, 255, 0.86);
     line-height: 1.25;

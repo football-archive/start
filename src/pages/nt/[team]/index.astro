@@ -539,9 +539,15 @@ const latestPublishedDate =
 
 const heading = `${countryJa}代表 メンバー・招集履歴・歴代大会`;
 const title = `${countryJa}代表 最新メンバー・背番号・招集履歴`;
+const seoCompetitions = [...new Set(editions.map((item) => item.competition))]
+  .filter((code) => Object.prototype.hasOwnProperty.call(competitionMeta, code))
+  .sort((a, b) => getCompetitionInfo(a).order - getCompetitionInfo(b).order)
+  .map((code) => getCompetitionInfo(code).name);
 const description =
-  `${countryJa}代表の最新メンバー・背番号・フォーメーション、代表活動ごとの招集履歴、` +
-  `ワールドカップなど国際大会の歴代メンバー・監督・成績をまとめています。`;
+  `サッカー${countryJa}代表の収録済みの招集メンバー・背番号と代表活動の履歴を掲載。` +
+  (seoCompetitions.length
+    ? `${seoCompetitions.join("・")}の歴代大会情報を掲載し、収録済みの選手名鑑・監督・大会成績を時系列で確認できます。`
+    : `掲載されている代表活動や選手情報を時系列で確認できます。`);
 ---
 
 <BaseLayout

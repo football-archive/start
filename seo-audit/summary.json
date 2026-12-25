@@ -1,0 +1,102 @@
+{
+  "pages": 3584,
+  "flags": {
+    "canonical_missing": 15,
+    "noindex_review": 15,
+    "description_missing": 14,
+    "h1_missing": 14
+  },
+  "categories": {
+    "404.html": {
+      "pages": 1,
+      "flags": {
+        "canonical_missing": 1,
+        "noindex_review": 1
+      }
+    },
+    "about": {
+      "pages": 1,
+      "flags": {}
+    },
+    "afc": {
+      "pages": 16,
+      "flags": {}
+    },
+    "awards": {
+      "pages": 34,
+      "flags": {}
+    },
+    "clubs": {
+      "pages": 1653,
+      "flags": {}
+    },
+    "contact": {
+      "pages": 1,
+      "flags": {}
+    },
+    "ecl": {
+      "pages": 22,
+      "flags": {
+        "description_missing": 2,
+        "h1_missing": 2,
+        "canonical_missing": 2,
+        "noindex_review": 2
+      }
+    },
+    "euro": {
+      "pages": 467,
+      "flags": {}
+    },
+    "home": {
+      "pages": 1,
+      "flags": {}
+    },
+    "iw": {
+      "pages": 3,
+      "flags": {}
+    },
+    "nt": {
+      "pages": 340,
+      "flags": {}
+    },
+    "players": {
+      "pages": 3,
+      "flags": {}
+    },
+    "privacy": {
+      "pages": 1,
+      "flags": {}
+    },
+    "transfers": {
+      "pages": 31,
+      "flags": {}
+    },
+    "ucl": {
+      "pages": 89,
+      "flags": {
+        "description_missing": 2,
+        "h1_missing": 2,
+        "canonical_missing": 2,
+        "noindex_review": 2
+      }
+    },
+    "uel": {
+      "pages": 59,
+      "flags": {
+        "description_missing": 2,
+        "h1_missing": 2,
+        "canonical_missing": 2,
+        "noindex_review": 2
+      }
+    },
+    "wc": {
+      "pages": 862,
+      "flags": {
+        "description_missing": 8,
+        "h1_missing": 8,
+        "canonical_missing": 8,
+        "noindex_review": 8
+      }
+    }
+  }
+}

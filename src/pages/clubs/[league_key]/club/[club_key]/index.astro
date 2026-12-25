@@ -188,7 +188,10 @@ const getUefaClass = (v: string) => {
 };
 
 const title = `${clubName} 歴代メンバー・シーズン別成績｜監督・順位・欧州成績｜海外サッカーDB`;
-const description = `${clubName}の歴代メンバー、シーズン別のリーグ順位、監督、国内カップ・欧州カップ成績を一覧で確認できるクラブ別データベースページです。`;
+const description = `${clubName}の歴代メンバーとシーズン別のクラブ情報を掲載。` +
+  ([hasLeagueRank && "リーグ順位", hasCoach && "監督", hasCup && "国内カップ成績", hasUefa && "欧州カップ成績"].filter(Boolean).length
+    ? `収録済みの${[hasLeagueRank && "リーグ順位", hasCoach && "監督", hasCup && "国内カップ成績", hasUefa && "欧州カップ成績"].filter(Boolean).join("・")}を一覧で確認できます。` : "") +
+  `各シーズンの選手名鑑から当時の所属選手を振り返ることができます。`;
 ---
 
 <BaseLayout

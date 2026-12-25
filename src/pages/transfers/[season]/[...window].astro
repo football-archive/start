@@ -448,9 +448,10 @@ const parseNote = (value) => {
 ---
 
 <BaseLayout
-  title={`海外サッカー移籍情報 ${season} ${window === "winter" ? "冬" : window === "summer" ? "夏" : window} 移籍一覧｜主要リーグ移籍・監督交代まとめ`}
-  description={`${season}シーズン${window === "winter" ? "冬" : window === "summer" ? "夏" : window}の移籍・監督交代情報を一覧で掲載しています。
-主要リーグの移籍市場で発表された選手加入・退団、監督就任・退任を日付順に整理しており、各クラブページから最新スカッドや過去シーズン情報も確認できます。`}
+  title={activeLeague ? `${pageTitle}・監督交代` : `海外サッカー移籍情報 ${season} ${windowLabel(window)} 移籍一覧｜主要リーグ移籍・監督交代まとめ`}
+  description={activeLeague
+    ? `${season}シーズン${windowLabel(window)}の${leagueLabel(activeLeague)}の移籍情報を掲載。所属クラブに関わる選手の加入・退団、監督の就任・退任を日付順に確認できます。各クラブの選手名鑑へのリンクも掲載しています。`
+    : `${season}シーズン${windowLabel(window)}の移籍・監督交代情報を一覧で掲載しています。主要リーグの移籍市場で発表された選手加入・退団、監督就任・退任を日付順に整理しており、各クラブページから最新スカッドや過去シーズン情報も確認できます。`}
   bodyClass="page-club page-transfer"
   bodyStyle="margin:0; font-family: system-ui;"
   showPageHeader={true}

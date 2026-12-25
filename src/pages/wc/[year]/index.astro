@@ -427,9 +427,11 @@ const pageTitle = isCurrentEdition
   ? `${wcTitle} 出場国・代表メンバー一覧【48カ国確定】｜日程・グループ・得点ランキング｜海外サッカーDB`
   : `${wcTitle} 出場国・代表メンバー一覧｜日程・グループ・得点ランキング｜海外サッカーDB`;
 
-const pageDesc = isCurrentEdition
-  ? `${wcTitle}の出場48カ国一覧と各国代表メンバーを掲載。背番号・所属クラブ・グループ・試合日程・得点ランキングまでまとめて確認できます。最新のチーム情報を一覧でチェック。`
-  : `${wcTitle}の出場国一覧と各国代表メンバーを掲載。グループ、試合日程、得点ランキングも確認できます。`;
+const pageDesc = `${wcTitle}（W杯）の出場国、収録済みの代表メンバー・背番号・所属クラブ、グループ順位表、試合日程・結果を掲載。` +
+  (hasTournamentBracket ? `決勝トーナメント表、` : "") +
+  (goalRank.length || assistRank.length ? `得点・アシストの収録ランキング、` : "") +
+  (awardRows.length ? `個人表彰、` : "") +
+  `大会の記録をまとめて確認できます。`;
 ---
 
 <BaseLayout

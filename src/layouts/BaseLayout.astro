@@ -8,6 +8,8 @@ type Crumb = { label: string; href?: string };
 
 type Props = {
   title: string;
+  seoTitleOverride?: string;
+  omitCanonical?: boolean;
   description?: string;
   bodyStyle?: string;
   bodyClass?: string;
@@ -15,12 +17,15 @@ type Props = {
   crumbs?: Crumb[];
   heading?: string;
   showTitleBarPageTitle?: boolean;
+  pageTitleAsH1?: boolean;
 
   robots?: string; // ←追加
 };
 
 const {
   title,
+  seoTitleOverride,
+  omitCanonical = false,
   description,
   bodyStyle = "margin:0; font-family: system-ui;",
   bodyClass = "",
@@ -28,6 +33,7 @@ const {
   crumbs = [],
   heading,
   showTitleBarPageTitle = true,
+  pageTitleAsH1 = false,
 
   robots = "index,follow", // ←追加
 } = Astro.props as Props;
@@ -41,7 +47,12 @@ const barPageTitle = showTitleBarPageTitle ? title : "";
 const hasBar2 = !!barPageTitle;
 
 const siteNameSeo = "World Football Archive";
-const seoTitle = title ? `${title}｜${siteNameSeo}` : siteNameSeo;
+const seoTitleBase = seoTitleOverride?.trim() || title;
+const seoTitle = seoTitleBase
+  ? (/(?:[｜|]\s*)World Football Archive\s*$/.test(seoTitleBase) || seoTitleBase.trim() === siteNameSeo
+      ? seoTitleBase
+      : `${seoTitleBase}｜${siteNameSeo}`)
+  : siteNameSeo;
 
 const metaDescription =
   description && String(description).trim() ? description : seoTitle;
@@ -345,6 +356,7 @@ body {
         border-radius: 12px;
         background: #fff;
       }
+      .empty h1,
       .empty h2 {
         margin: 0 0 8px;
         font-size: 18px;
@@ -489,8 +501,8 @@ body {
     />
 
     {/* ✅ canonical / og:url */}
-    <link rel="canonical" href={canonicalUrl} />
-    <meta property="og:url" content={canonicalUrl} />
+    {!omitCanonical && <link rel="canonical" href={canonicalUrl} />}
+    {!omitCanonical && <meta property="og:url" content={canonicalUrl} />}
 
     {/* ✅ Open Graph */}
     <meta property="og:site_name" content={siteNameSeo} />
@@ -529,7 +541,7 @@ body {
     class={`${bodyClass} ${hasBar2 ? "has-titlebar-2" : "has-titlebar-1"}`}
     style={bodyStyle}
   >
-    <TitleBar siteTitle={siteNameBar} pageTitle={barPageTitle} homeHref="/" />
+    <TitleBar siteTitle={siteNameBar} pageTitle={barPageTitle} pageTitleAsH1={pageTitleAsH1} homeHref="/" />
     <SideNav />
     <main class="app-main">
       <div class="page-wrap">

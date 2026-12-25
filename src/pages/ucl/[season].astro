@@ -312,7 +312,9 @@ const runnerUpHref = summary?.runner_up_club_key
 
 <BaseLayout
   title={title}
-  description={title}
+  description={`UEFAチャンピオンズリーグ（CL）${season}シーズンの出場クラブ、リーグフェーズ順位表、試合日程・結果を掲載。各クラブの収録済みメンバー情報も確認できます。` +
+    (goalRank.length || assistRank.length ? `得点・アシストの収録ランキングも掲載。` : "") +
+    (awardRows.length ? `大会の個人表彰も確認できます。` : "")}
   bodyClass="page-ucl"
   bodyStyle="margin:0; font-family: system-ui; background-color: #d0dbee;"
   showPageHeader={true}
