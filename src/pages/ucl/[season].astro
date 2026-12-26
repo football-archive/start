@@ -5,27 +5,13 @@ import LeagueFlag from "../../components/LeagueFlag.astro";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import EuropeanPortalNav from "../../components/EuropeanPortalNav.astro";
 import EuropeanSectionNav from "../../components/EuropeanSectionNav.astro";
-import {
-  getEuropeanSeasons,
-  loadEuropeanLeaguePhaseBySeason,
-} from "../../lib/europeanLeaguePhase";
-import { loadClubMaster } from "../../lib/clubMaster";
-import { hasClubUclMode } from "../../lib/clubCompetitionMode";
+import { getEuropeanSeasons } from "../../lib/europeanSeasons";
 
-import {
-  loadCompetitionSchedule,
-  filterMatches,
-  mdNum,
-} from "../../lib/competitionSchedule";
-import { getCompetitionSummary } from "../../lib/competitionSummary";
-import { getCompetitionPlayerStats } from "../../lib/competitionPlayerStats";
 import MatchScheduleTable from "../../components/MatchScheduleTable.astro";
-import { getAwards } from "../../lib/competitionAwards";
 
-import { loadLeagueMaster } from "../../lib/leagueMaster";
-import { loadLeagueStandings } from "../../lib/leagueStandings";
 
-import { loadClubSquads } from "../../lib/clubSquads";
+
+import { getEuropeanPortalData } from "../../lib/europeanPortalData";
 
 // ✅ 静的生成
 export function getStaticPaths() {
@@ -35,269 +21,30 @@ export function getStaticPaths() {
 
 const season = String(Astro.params.season ?? "").trim();
 
-/* ===== 決勝トーナメント表 ===== */
-const bracketSeasons = new Set(["2024-25", "2025-26"]);
-
-const hasTournamentBracket = bracketSeasons.has(season);
-const tournamentBracketSrc = `/images/brackets/ucl-${season}.svg`;
-
-const rows = loadEuropeanLeaguePhaseBySeason("UCL", season);
-
-const clubMaster = loadClubMaster();
-const clubMap = new Map(clubMaster.map((c: any) => [c.club_key, c]));
-
-const leagueMaster = loadLeagueMaster();
-
-const clubSquadRows = loadClubSquads();
-
-const hasDomesticClubPage = (
-  leagueKey: string,
-  clubKey: string,
-  season: string,
-) =>
-  clubSquadRows.some(
-    (r: any) =>
-      String(r.league_key ?? "").trim() === leagueKey &&
-      String(r.club_key ?? "").trim() === clubKey &&
-      String(r.season ?? "").trim() === season,
-  );
-
-const leagueLabelMap = new Map(
-  leagueMaster
-    .filter((r) => r.league_key)
-    .map((r) => [
-      String(r.league_key).trim(),
-      String(r.league_display_ja || r.league_display_en || r.league_key).trim(),
-    ]),
-);
-
-const leagueLabel = (leagueKey: string) => {
-  const key = String(leagueKey ?? "").trim();
-  return leagueLabelMap.get(key) || key || "—";
-};
-
-const previousSeason = (season: string) => {
-  const m = String(season ?? "")
-    .trim()
-    .match(/^(\d{4})-(\d{2})$/);
-
-  if (!m) return "";
-
-  const startYear = Number(m[1]);
-
-  return `${startYear - 1}-${String(startYear).slice(-2)}`;
-};
-
-const previousLeagueSeason = previousSeason(season);
-
-const leagueStandings = loadLeagueStandings();
-
-const standingByClub = new Map(
-  leagueStandings
-    .filter((r) => r.season === previousLeagueSeason)
-    .map((r) => [`${r.league_key}|||${r.club_key}`, r]),
-);
-
-const getUclClubLeagueInfo = (r: any) => {
-  const clubKey = String(r.club_key ?? "").trim();
-  const c: any = clubMap.get(clubKey);
-
-  const leagueKey = String(c?.league_key ?? "").trim();
-
-  const overrideName = String(r.league_name_override ?? "").trim();
-
-  const overrideRank =
-    r.league_rank_override != null &&
-    Number.isFinite(Number(r.league_rank_override))
-      ? Number(r.league_rank_override)
-      : null;
-
-  const leagueName = overrideName || leagueLabel(leagueKey);
-
-  const standing = leagueKey
-    ? standingByClub.get(`${leagueKey}|||${clubKey}`)
-    : undefined;
-
-  const rank = overrideRank ?? (standing?.rank ? Number(standing.rank) : null);
-
-  return {
-    leagueKey,
-    leagueName,
-    rank,
-    label: leagueName && rank ? `${leagueName} ${rank}位` : leagueName || "—",
-  };
-};
-
-const summary = getCompetitionSummary("UCL", season);
-
-const allMatches = loadCompetitionSchedule();
-
-const uclMatches = filterMatches(allMatches, "UCL", season).sort(
-  (a: any, b: any) => mdNum(a.md) - mdNum(b.md),
-);
-
-const leaguePhaseMatches = uclMatches.filter(
-  (r: any) => String(r.stage ?? "").trim() === "League Phase",
-);
-
-const opponentMap = new Map<string, Set<string>>();
-
-for (const m of leaguePhaseMatches) {
-  const homeKey = String(m.homeKey ?? "").trim();
-  const awayKey = String(m.awayKey ?? "").trim();
-
-  if (!homeKey || !awayKey) continue;
-
-  if (!opponentMap.has(homeKey)) {
-    opponentMap.set(homeKey, new Set());
-  }
-
-  if (!opponentMap.has(awayKey)) {
-    opponentMap.set(awayKey, new Set());
-  }
-
-  opponentMap.get(homeKey)!.add(awayKey);
-  opponentMap.get(awayKey)!.add(homeKey);
-}
-
-const knockoutMatches = uclMatches.filter(
-  (r: any) => String(r.stage ?? "").trim() !== "League Phase",
-);
-
-const goalRank = getCompetitionPlayerStats("UCL", season, "goals");
-const assistRank = getCompetitionPlayerStats("UCL", season, "assists");
-const topScorer = goalRank[0] ?? null;
-const topAssist = assistRank[0] ?? null;
-
-const majorLeagueOrder = [
-  "プレミアリーグ",
-  "ラ・リーガ",
-  "セリエA",
-  "ブンデスリーガ",
-  "リーグ・アン",
-  "エールディヴィジ",
-  "プリメイラ・リーガ",
-];
-
-const allLeagueNames = Array.from(
-  new Set(
-    rows.map((r: any) => getUclClubLeagueInfo(r).leagueName).filter(Boolean),
-  ),
-);
-
-const majorLeagueNames = majorLeagueOrder.filter((name) =>
-  allLeagueNames.includes(name),
-);
-
-const hasOtherLeagues = allLeagueNames.some(
-  (name) => !majorLeagueOrder.includes(name),
-);
-
-const leagueNames = [
-  ...majorLeagueNames,
-  ...(hasOtherLeagues ? ["その他"] : []),
-];
-
-const clubHrefByKey = (clubKey: string) => {
-  const key = String(clubKey ?? "").trim();
-  const c: any = clubMap.get(key);
-
-  if (!c) return "";
-
-  const leagueKey = String(c.league_key ?? "").trim();
-  if (!leagueKey) return "";
-
-  if (
-    hasClubUclMode({
-      season,
-      leagueKey,
-      clubKey: key,
-    })
-  ) {
-    return (
-      `/ucl/${encodeURIComponent(season)}` + `/club/${encodeURIComponent(key)}/`
-    );
-  }
-
-  // CLモード未完成なら、国内ページが実在する場合のみそちらへ
-  if (hasDomesticClubPage(leagueKey, key, season)) {
-    return (
-      `/clubs/${encodeURIComponent(leagueKey)}` +
-      `/club/${encodeURIComponent(key)}` +
-      `/${encodeURIComponent(season)}/`
-    );
-  }
-
-  // CL版も国内版も未整備ならリンクしない
-  return "";
-};
-
-const clubDisplay = (clubKey: string, fallback = "") => {
-  const c: any = clubMap.get(String(clubKey));
-  return (
-    c?.club_display_ja ||
-    c?.name_ja ||
-    c?.club_name_en ||
-    fallback ||
-    clubKey ||
-    "—"
-  );
-};
-
-// ===== UCL公式表彰＋選手成績 =====
-const awardRowsRaw = getAwards("UCL", season);
-
-const normAwardName = (v: unknown) =>
-  String(v ?? "")
-    .trim()
-    .replace(/　/g, " ")
-    .replace(/\s+/g, " ");
-
-const awardRows = awardRowsRaw.map((award) => {
-  const candidates = clubSquadRows.filter(
-    (r: any) =>
-      String(r.season ?? "").trim() === season &&
-      String(r.club_key ?? "").trim() === award.team &&
-      normAwardName(r.name_ja) === normAwardName(award.player),
-  );
-
-  // 夏・冬の重複がある場合は、欧州大会成績が入った
-  // レコードを優先。同条件なら冬を優先。
-  const squad =
-    [...candidates].sort((a: any, b: any) => {
-      const score = (r: any) =>
-        ["ucl_apps", "ucl_starts", "ucl_goals", "ucl_assists"].filter(
-          (key) => String(r[key] ?? "").trim() !== "",
-        ).length;
-
-      return (
-        score(b) - score(a) ||
-        Number(b.window === "winter") - Number(a.window === "winter")
-      );
-    })[0] ?? null;
-
-  return {
-    ...award,
-    squad,
-    clubName: clubDisplay(award.team),
-    clubHref: clubHrefByKey(award.team),
-  };
-});
-
-const hasAwardStats = awardRows.some(
-  (r) => r.squad && String(r.squad.ucl_apps ?? "").trim() !== "",
-);
-
-const awardStat = (value: unknown) => {
-  const s = String(value ?? "").trim();
-  return s === "" ? "－" : s;
-};
-
-const fmt = (v: any) => ((v ?? v === 0) ? String(v) : "—");
-
-const updated = rows[0]?.updated_at
-  ? String(rows[0].updated_at).replaceAll("-", "/")
-  : "—";
+const {
+  hasTournamentBracket,
+  tournamentBracketSrc,
+  rows,
+  clubMap,
+  getClubLeagueInfo: getUclClubLeagueInfo,
+  summary,
+  leaguePhaseMatches,
+  opponentMap,
+  knockoutMatches,
+  goalRank,
+  assistRank,
+  topScorer,
+  topAssist,
+  majorLeagueOrder,
+  leagueNames,
+  clubHrefByKey,
+  clubDisplay,
+  awardRows,
+  hasAwardStats,
+  awardStat,
+  fmt,
+  updated
+} = getEuropeanPortalData("UCL", season);
 
 const title = `UEFAチャンピオンズリーグ ${season}｜組み合わせ・出場クラブ・順位表・日程結果｜海外サッカーDB`;
 
@@ -336,7 +83,7 @@ const runnerUpHref = summary?.runner_up_club_key
   </p>
 
   <EuropeanSectionNav
-    knockoutId="knockout-phase-schedule"
+
     hasTournamentBracket={hasTournamentBracket}
     hasAwards={awardRows.length > 0}
   />
@@ -542,7 +289,8 @@ const runnerUpHref = summary?.runner_up_club_key
     </div>
   </section>
 
-  <section id="league-phase-schedule">
+  <section id="lp_schedule">
+    <span id="league-phase-schedule" class="legacy-schedule-anchor" aria-hidden="true"></span>
     <h2>🏟 リーグフェーズ(LP) 日程・結果</h2>
 
     <div class="ucl-lp-filter-status" id="ucl-lp-filter-status" hidden>
@@ -560,6 +308,7 @@ const runnerUpHref = summary?.runner_up_club_key
     </div>
 
     <MatchScheduleTable
+      sectionId={null}
       matches={leaguePhaseMatches}
       heading={`UCL ${season} リーグフェーズ`}
       showMatchLinks={false}
@@ -624,9 +373,12 @@ const runnerUpHref = summary?.runner_up_club_key
     </p>
   </section>
 
-  <section id="knockout-phase-schedule">
+  <section id="kp_schedule">
+    <span id="knockout-phase-schedule" class="legacy-schedule-anchor" aria-hidden="true"></span>
+    <span id="schedule" class="legacy-schedule-anchor" aria-hidden="true"></span>
     <h2>🏟 ノックアウトフェーズ(KP) 日程・結果</h2>
     <MatchScheduleTable
+      sectionId={null}
       matches={knockoutMatches}
       heading={`UCL ${season} 決勝トーナメント`}
       showMatchLinks={false}
@@ -1206,7 +958,7 @@ const runnerUpHref = summary?.runner_up_club_key
     }
 
     .page-ucl #clubs,
-    .page-ucl #league-phase-schedule {
+    .page-ucl #lp_schedule {
       scroll-margin-top: 80px;
     }
 
@@ -1575,52 +1327,10 @@ const runnerUpHref = summary?.runner_up_club_key
       font-weight: 700;
     }
 
-    /* ===== UCLセクション移動ピル ===== */
-
-    .page-ucl .ucl-section-nav {
-      margin: 12px 0 16px;
-    }
-
-    .page-ucl .ucl-section-nav-label {
-      margin-bottom: 7px;
-      font-size: 12px;
-      color: #666;
-    }
-
-    .page-ucl .ucl-section-pills {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
-    .page-ucl .ucl-section-pills a {
-      display: inline-flex;
-      align-items: center;
-      padding: 7px 11px;
-      border: 1px solid #e5e7eb;
-      border-radius: 999px;
-      background: #fff;
-      color: #333;
-      font-size: 12px;
-      line-height: 1.2;
-      text-decoration: none;
-      transition:
-        background 0.15s,
-        border-color 0.15s;
-    }
-
-    .page-ucl .ucl-section-pills a::before {
-      content: "";
-      width: 7px;
-      height: 7px;
-      margin-right: 6px;
-      border-radius: 50%;
-      background: var(--theme-color);
-    }
-
-    .page-ucl .ucl-section-pills a:hover {
-      background: #f8f4f5;
-      border-color: var(--theme-color);
+    .page-ucl .legacy-schedule-anchor {
+      display: block;
+      height: 0;
+      scroll-margin-top: 80px;
     }
 
     .page-ucl section[id] {
@@ -1654,7 +1364,7 @@ const runnerUpHref = summary?.runner_up_club_key
       const opponentClear = document.getElementById("ucl-opponent-clear");
 
       const leaguePhaseMatchRows = $$(
-        "#league-phase-schedule [data-match-row]",
+        "#lp_schedule [data-match-row]",
       );
 
       const lpFilterStatus = document.getElementById("ucl-lp-filter-status");
@@ -1891,7 +1601,7 @@ const runnerUpHref = summary?.runner_up_club_key
       });
 
       jumpToSchedule?.addEventListener("click", () => {
-        document.getElementById("league-phase-schedule")?.scrollIntoView({
+        document.getElementById("lp_schedule")?.scrollIntoView({
           behavior: "smooth",
           block: "start",
         });

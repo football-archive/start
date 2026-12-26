@@ -1,6 +1,4 @@
-import fs from "node:fs";
-import path from "node:path";
-import { parseCsv } from "./csvSimple";
+import { readOptionalDataCsv } from "./dataCsv";
 
 export type ClubDecadePlayerRow = {
   club_key: string;
@@ -17,19 +15,7 @@ let cache: ClubDecadePlayerRow[] | null = null;
 export function loadClubDecadePlayers(): ClubDecadePlayerRow[] {
   if (cache !== null) return cache;
 
-  const filePath = path.join(
-    process.cwd(),
-    "src",
-    "data",
-    "club_decade_players.csv",
-  );
-
-  if (!fs.existsSync(filePath)) {
-    cache = [];
-    return cache;
-  }
-
-  cache = parseCsv(fs.readFileSync(filePath, "utf-8")) as ClubDecadePlayerRow[];
+  cache = readOptionalDataCsv("club_decade_players.csv") as ClubDecadePlayerRow[];
 
   return cache;
 }

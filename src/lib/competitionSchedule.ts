@@ -1,3 +1,4 @@
+import { trimText as norm } from "./textFormat";
 // src/lib/competitionSchedule.ts
 import csvText from "../data/competition_schedule_and_results.csv?raw";
 import { parseCsv } from "./csvSimple";
@@ -27,7 +28,7 @@ export type MatchRow = {
   updatedAt: string; // "2026/2/11" など
 };
 
-const norm = (v: any) => String(v ?? "").trim();
+
 
 let scheduleBuildCache: MatchRow[] | null = null;
 

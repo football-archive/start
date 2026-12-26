@@ -1,4 +1,5 @@
 ---
+import NationalGroupStandings from "../../../components/NationalGroupStandings.astro";
 import PlayerLink from "../../../components/PlayerLink.astro";
 import CountryFlag from "../../../components/CountryFlag.astro";
 // src/pages/wc/[year]/index.astro
@@ -7,15 +8,10 @@ import BaseLayout from "../../../layouts/BaseLayout.astro";
 import { loadCallups, countrySlug } from "../../../lib/callups";
 import { tournamentTopUrl } from "../../../lib/urls";
 import { loadGroups, getGroupsList } from "../../../lib/tournamentGroups";
-import { fmtJP } from "../../../lib/updates";
 import { toYMD } from "../../../lib/rosterFormat";
 
 import MatchScheduleTable from "../../../components/MatchScheduleTable.astro";
-import {
-  loadCompetitionSchedule,
-  filterMatches,
-  mdNum,
-} from "../../../lib/competitionSchedule";
+import { getNationalPortalMatches, getNationalStandingsByGroup, getLatestCallupSnapshot, isFinalCallup } from "../../../lib/nationalPortalData";
 
 import {
   getEventTeamCount,
@@ -75,10 +71,7 @@ const assistRank = showGARank
   ? addRank(tournamentRankings.assists, "assists")
   : [];
 
-const all = loadCompetitionSchedule();
-const matches = filterMatches(all, "WC", String(year)).sort(
-  (a, b) => mdNum(a.md) - mdNum(b.md),
-);
+const matches = getNationalPortalMatches("WC", year);
 
 // URLs
 const topHref = tournamentTopUrl({ tournament: "wc", year });
@@ -98,15 +91,7 @@ const teamHref = (country: string) =>
 const teamHrefIfExists = (country: string) =>
   hasTeamPage(country) ? teamHref(country) : "";
 
-const latestCallupSnapshotRaw = filtered.reduce((max, r) => {
-  const s = toYMD(String(r.snapshot_date ?? ""));
-  if (!s) return max;
-  return !max || s > max ? s : max;
-}, "");
-
-const latestCallupSnapshot = latestCallupSnapshotRaw
-  ? fmtJP(latestCallupSnapshotRaw)
-  : "";
+const latestCallupSnapshot = getLatestCallupSnapshot(filtered);
 
 // ===== 状態別セット =====
 const statusMap = {
@@ -165,13 +150,7 @@ for (const conf of confs) {
 // ===== 最終メンバー確定国 =====
 const finalizedCountrySet = new Set(
   filtered
-    .filter((r: any) => {
-      const text = [r.note, r.notes, r.memo, r.status, r.comment, r.remarks]
-        .map((v) => String(v ?? ""))
-        .join(" ");
-
-      return text.includes("最終メンバー");
-    })
+    .filter(isFinalCallup)
     .map((r: any) => String(r.country ?? "").trim())
     .filter(Boolean),
 );
@@ -303,24 +282,7 @@ for (const g of groups) {
 }
 
 // ===== 順位表（groups_master拡張版）=====
-const standingsByGroup = new Map<string, any[]>();
-for (const r of (groupRows as any[]) || []) {
-  const g = String(r.group ?? "").trim();
-  if (!g) continue;
-
-  if (!standingsByGroup.has(g)) standingsByGroup.set(g, []);
-  standingsByGroup.get(g)!.push(r);
-}
-
-// 並び順：rankがあればrank、なければslot
-for (const [g, list] of standingsByGroup.entries()) {
-  list.sort((a, b) => {
-    const ra = Number(a.rank ?? 0);
-    const rb = Number(b.rank ?? 0);
-    if (ra && rb) return ra - rb;
-    return Number(a.slot ?? 999) - Number(b.slot ?? 999);
-  });
-}
+const standingsByGroup = getNationalStandingsByGroup(groupRows);
 
 const awardRowsRaw = getAwards("WC", String(year));
 
@@ -1847,73 +1809,7 @@ const pageDesc = `${wcTitle}（W杯）の出場国、収録済みの代表メン
                 ))}
               </ul>
 
-              {(() => {
-                const s = standingsByGroup.get(g) || [];
-                if (s.length === 0) return null;
-
-                const v = (x: any) =>
-                  String(x ?? "").trim() ? String(x).trim() : "-";
-                const isPH = (r: any) =>
-                  String(r.is_placeholder ?? "0") === "1";
-
-                return (
-                  <div class="group-standings-wrap">
-                    <table
-                      class="mini-standings"
-                      aria-label={`Group ${g} standings`}
-                    >
-                      <thead>
-                        <tr>
-                          <th>国</th>
-                          <th>試</th>
-                          <th>勝</th>
-                          <th>分</th>
-                          <th>負</th>
-                          <th>得</th>
-                          <th>失</th>
-                          <th>差</th>
-                          <th>点</th>
-                        </tr>
-                      </thead>
-                      <tbody>
-                        {s.map((r: any) => (
-                          <tr>
-                            <td>
-                              {isPH(r) ? (
-                                <span class="placeholder">
-                                  {r.country_name_ja}
-                                </span>
-                              ) : hasTeamPage(
-                                  String(r.country_name_ja ?? "").trim(),
-                                ) ? (
-                                <a
-                                  href={teamHref(
-                                    String(r.country_name_ja ?? "").trim(),
-                                  )}
-                                >
-                                  <CountryFlag country={r.country_name_ja} size={18} />{r.country_name_ja}
-                                </a>
-                              ) : (
-                                <span><CountryFlag country={r.country_name_ja} size={18} />{r.country_name_ja}</span>
-                              )}
-                            </td>
-                            <td>{v(r.played)}</td>
-                            <td>{v(r.w)}</td>
-                            <td>{v(r.d)}</td>
-                            <td>{v(r.l)}</td>
-                            <td>{v(r.gf)}</td>
-                            <td>{v(r.ga)}</td>
-                            <td>{v(r.gd)}</td>
-                            <td>
-                              <b>{v(r.pts)}</b>
-                            </td>
-                          </tr>
-                        ))}
-                      </tbody>
-                    </table>
-                  </div>
-                );
-              })()}
+              <NationalGroupStandings group={g} rows={standingsByGroup.get(g) || []} getCountryHref={teamHrefIfExists} />
 
               <p class="quick-title" style="margin: 10px 0 0;">
                 <a href={`${topHref}?group=${encodeURIComponent(g)}#teams`}>

@@ -1,4 +1,5 @@
 ---
+import { europeanClubRosterUrl, domesticLeagueUrl } from "../../../../../lib/urls";
 import PlayerLink from "../../../../../components/PlayerLink.astro";
 import ClubColor from "../../../../../components/ClubColor.astro";
 import LeagueFlag from "../../../../../components/LeagueFlag.astro";
@@ -79,7 +80,7 @@ const leagueName =
   String(squads[0]?.league ?? "").trim() ||
   leagueKey;
 
-const leagueTopPath = `/clubs/${encodeURIComponent(leagueKey)}/`;
+const leagueTopPath = domesticLeagueUrl(leagueKey);
 
 const seasonStart = (s: string) => {
   const m = String(s ?? "")
@@ -334,7 +335,7 @@ const description = `${clubName}の歴代メンバーとシーズン別のクラ
 
               const seasonHubHref =
                 season && hasSeasonHub
-                  ? `/clubs/${encodeURIComponent(leagueKey)}/${encodeURIComponent(season)}/`
+                  ? domesticLeagueUrl(leagueKey, season)
                   : "";
 
               return (
@@ -357,7 +358,7 @@ const description = `${clubName}の歴代メンバーとシーズン別のクラ
                     {hasUclMode && (
                       <a
                         class="ucl-mobile-badge"
-                        href={`/ucl/${encodeURIComponent(season)}/club/${encodeURIComponent(clubKey)}/`}
+                        href={europeanClubRosterUrl("ucl", season, clubKey)}
                         aria-label={`${clubName} ${season} CLモードへ`}
                       >
                         CLページへ
@@ -366,7 +367,7 @@ const description = `${clubName}の歴代メンバーとシーズン別のクラ
                     {hasUelMode && (
                       <a
                         class="uel-mobile-badge"
-                        href={`/uel/${encodeURIComponent(season)}/club/${encodeURIComponent(clubKey)}/`}
+                        href={europeanClubRosterUrl("uel", season, clubKey)}
                         aria-label={`${clubName} ${season} ELモードへ`}
                       >
                         ELページへ
@@ -376,7 +377,7 @@ const description = `${clubName}の歴代メンバーとシーズン別のクラ
                     {hasEclMode && (
                       <a
                         class="ecl-mobile-badge"
-                        href={`/ecl/${encodeURIComponent(season)}/club/${encodeURIComponent(clubKey)}/`}
+                        href={europeanClubRosterUrl("ecl", season, clubKey)}
                         aria-label={`${clubName} ${season} ECLモードへ`}
                       >
                         ECLページへ
@@ -408,21 +409,21 @@ const description = `${clubName}の歴代メンバーとシーズン別のクラ
                         hasUclMode && uefa.startsWith("CL") ? (
                           <a
                             class={`uefa-mode-link ${getUefaClass(uefa)}`}
-                            href={`/ucl/${encodeURIComponent(season)}/club/${encodeURIComponent(clubKey)}/`}
+                            href={europeanClubRosterUrl("ucl", season, clubKey)}
                           >
                             {uefa}
                           </a>
                         ) : hasUelMode && uefa.startsWith("EL") ? (
                           <a
                             class={`uefa-mode-link ${getUefaClass(uefa)}`}
-                            href={`/uel/${encodeURIComponent(season)}/club/${encodeURIComponent(clubKey)}/`}
+                            href={europeanClubRosterUrl("uel", season, clubKey)}
                           >
                             {uefa}
                           </a>
                         ) : hasEclMode && uefa.startsWith("ECL") ? (
                           <a
                             class={`uefa-mode-link ${getUefaClass(uefa)}`}
-                            href={`/ecl/${encodeURIComponent(season)}/club/${encodeURIComponent(clubKey)}/`}
+                            href={europeanClubRosterUrl("ecl", season, clubKey)}
                           >
                             {uefa}
                           </a>

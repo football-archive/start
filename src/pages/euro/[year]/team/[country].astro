@@ -8,16 +8,16 @@ import RosterView from "../../../../components/RosterView.astro";
 import { loadCallups, sortForRoster } from "../../../../lib/callups";
 import { buildNtColumns } from "../../../../lib/rosterColumns";
 import { applyTournamentGA } from "../../../../lib/tournamentPlayerStats";
-import { loadGroups } from "../../../../lib/tournamentGroups";
-import { clubUrl, teamUrl } from "../../../../lib/urls";
+import { teamUrl } from "../../../../lib/urls";
 import {
-  getEuroCallupIndex,
-  getAfcClubIndex,
-  readAfcCsv as readCsv,
-} from "../../../../lib/afcPageData";
+  getTournamentCallupIndex,
+  readTournamentCsv as readCsv,
+} from "../../../../lib/tournamentPageData";
 import fs from "node:fs";
 import path from "node:path";
 import { calcAge, toYMD } from "../../../../lib/rosterFormat";
+
+import { getContinentalRosterClubLinks, getContinentalRosterMatches, getContinentalRosterGroup } from "../../../../lib/continentalRosterData";
 
 const norm = (value: unknown) =>
   String(value ?? "")
@@ -52,7 +52,7 @@ export function getStaticPaths() {
 
 const year = String(Astro.params.year ?? "").trim();
 const countryName = norm(Astro.params.country);
-const { byCountry, byEdition } = getEuroCallupIndex();
+const { byCountry, byEdition } = getTournamentCallupIndex("EURO");
 const allCallups = byCountry.get(countryName) ?? [];
 const rowsAll = allCallups.filter(
   (r) =>
@@ -162,25 +162,7 @@ const host = String(meta?.host_ja ?? "").trim();
 // EURO2020のみ2020-21、それ以外は大会直前のシーズン。
 const seasonStartYear = Number(year) - (year === "2020" ? 0 : 1);
 const season = `${seasonStartYear}-${String(seasonStartYear + 1).slice(-2)}`;
-const { aliases, squadKeySet } = getAfcClubIndex();
-const normalizeClub = (s: unknown) => norm(s).toLowerCase();
-const resolveClub = (name: string) => aliases.get(normalizeClub(name)) ?? null;
-const clubLabel = (name: string) => resolveClub(name)?.club_display_ja || name;
-const clubHref = (name: string) => {
-  const club = resolveClub(name);
-  if (!club) return "";
-  const hasSeason = ["summer", "winter"].some((win) =>
-    squadKeySet.has(
-      `${season}|||${win}|||${club.league_key}|||${club.club_key}`,
-    ),
-  );
-  if (!hasSeason) return "";
-  return clubUrl({
-    leagueKey: club.league_key,
-    clubKey: club.club_key,
-    season: season as any,
-  });
-};
+const { normalizeClub, clubLabel, clubHref } = getContinentalRosterClubLinks(season);
 
 const editionsByPlayer = new Map<
   string,
@@ -259,78 +241,7 @@ const otherEditions = [
   ),
 ].sort((a, b) => Number(b) - Number(a));
 // EURO match results: link played matches to their detail pages.
-type MatchRow = {
-  id: string;
-  slug: string;
-  stage: string;
-  group: string;
-  datetime: string;
-  home: string;
-  away: string;
-  homeScore: string;
-  awayScore: string;
-  homePk: string;
-  awayPk: string;
-};
-const matchRows: MatchRow[] = readCsv("competition_schedule_and_results.csv")
-  .filter((r: any) => String(r.competition ?? "").toUpperCase() === "EURO")
-  .filter((r: any) => String(r.edition ?? "").trim() === year)
-  .filter(
-    (r: any) => norm(r.home) === countryName || norm(r.away) === countryName,
-  )
-  .map((r: any) => ({
-    id: String(r["match-id"] ?? "").trim(),
-    slug: String(r.slug ?? "").trim(),
-    stage: String(r.stage ?? "").trim(),
-    group: String(r.group ?? "").trim(),
-    datetime: String(r["datetime-local"] ?? "").trim(),
-    home: norm(r.home),
-    away: norm(r.away),
-    homeScore: String(r.home_score ?? "").trim(),
-    awayScore: String(r.away_score ?? "").trim(),
-    homePk: String(r.home_score_pk ?? "").trim(),
-    awayPk: String(r.away_score_pk ?? "").trim(),
-  }))
-  .sort(
-    (a, b) => a.datetime.localeCompare(b.datetime) || a.id.localeCompare(b.id),
-  );
-
-const stageLabel = (m: MatchRow) => {
-  if (["Group", "Group-Phase"].includes(m.stage))
-    return m.group ? `GL ${m.group}` : "GL";
-  const labels: Record<string, string> = {
-    Round16: "R16",
-    "Round-16": "R16",
-    "Round-of-16": "R16",
-    "Quarter-Final": "QF",
-    "Quarter-Finals": "QF",
-    "Semi-Final": "SF",
-    "Semi-Finals": "SF",
-    Final: "決勝",
-    "Third-Place": "3位決定戦",
-  };
-  return labels[m.stage] ?? m.stage;
-};
-const hasScore = (s: string) => s !== "" && Number.isFinite(Number(s));
-const scoreLabel = (m: MatchRow) => {
-  if (!hasScore(m.homeScore) || !hasScore(m.awayScore)) return "試合前";
-  const score = `${Number(m.homeScore)}-${Number(m.awayScore)}`;
-  return hasScore(m.homePk) && hasScore(m.awayPk)
-    ? `${score}（PK ${Number(m.homePk)}-${Number(m.awayPk)}）`
-    : score;
-};
-const resultLabel = (m: MatchRow) => {
-  if (!hasScore(m.homeScore) || !hasScore(m.awayScore)) return "—";
-  const isHome = m.home === countryName;
-  const gf = Number(isHome ? m.homeScore : m.awayScore);
-  const ga = Number(isHome ? m.awayScore : m.homeScore);
-  if (hasScore(m.homePk) && hasScore(m.awayPk)) {
-    const pkf = Number(isHome ? m.homePk : m.awayPk);
-    const pka = Number(isHome ? m.awayPk : m.homePk);
-    return pkf > pka ? "○" : pkf < pka ? "●" : "△";
-  }
-  return gf > ga ? "○" : gf < ga ? "●" : "△";
-};
+const { matchRows, stageLabel, hasScore, scoreLabel, resultLabel } = getContinentalRosterMatches("EURO", year, countryName);
 const euroCallupCountrySet = new Set(
   (byEdition.get(year) ?? [])
     .filter(
@@ -346,26 +257,7 @@ const opponentHref = (name: string) =>
     : "";
 
 // WC版と同じ関連国導線。大会グループCSVを唯一の根拠にする。
-const groupRows = loadGroups("EURO", year, "group");
-const ownGroup =
-  groupRows.find(
-    (g) =>
-      norm(g.country_name_ja) === countryName ||
-      norm(g.route_param) === countryName,
-  )?.group ?? "";
-const groupLetters = [
-  ...new Set(
-    groupRows.map((g) => String(g.group ?? "").trim()).filter(Boolean),
-  ),
-].sort((a, b) => a.localeCompare(b, "en"));
-const sameGroup = groupRows
-  .filter((g) => String(g.group ?? "").trim() === ownGroup)
-  .map((g) => ({
-    name: norm(g.country_name_ja || g.route_param),
-    route: norm(g.route_param || g.country_name_ja),
-    placeholder: String(g.is_placeholder ?? "") === "1",
-  }))
-  .filter((g) => g.name && g.name !== countryName);
+const { ownGroup, groupLetters, sameGroup } = getContinentalRosterGroup("EURO", year, countryName);
 const relatedTeamHref = (name: string) =>
   euroCallupCountrySet.has(name)
     ? `/euro/${encodeURIComponent(year)}/team/${encodeURIComponent(name)}/`

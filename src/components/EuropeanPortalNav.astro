@@ -1,5 +1,5 @@
 ---
-import { getEuropeanSeasons } from "../lib/europeanLeaguePhase";
+import { getEuropeanSeasons, getEuropeanSeasonsDescending } from "../lib/europeanSeasons";
 
 interface Props {
   competition: "UCL" | "UEL" | "ECL";
@@ -16,10 +16,7 @@ const competitions = [
 
 const currentPath = competition.toLowerCase();
 
-const seasons = getEuropeanSeasons(competition)
-  .map((s) => String(s).trim())
-  .sort()
-  .reverse();
+const seasons = getEuropeanSeasonsDescending(competition);
 
 const availableCompetitions = competitions.filter(
   (c) =>

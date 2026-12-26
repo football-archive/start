@@ -12,7 +12,7 @@ import { loadLeagueMaster } from "../../../lib/leagueMaster";
 import { loadClubMaster } from "../../../lib/clubMaster";
 import { clubUrl } from "../../../lib/urls";
 import { loadClubSquads } from "../../../lib/clubSquads";
-import { loadEuropeanLeaguePhaseAll } from "../../../lib/europeanLeaguePhase";
+import { loadEuropeanParticipants } from "../../../lib/europeanParticipants";
 import {
   hasClubEuropeanMode,
   type EuropeanCompetition,
@@ -383,7 +383,7 @@ const followingSeason =
     : "";
 const europeanParticipants = new Set(
   !isInProgressSeason && followingSeason
-    ? loadEuropeanLeaguePhaseAll()
+    ? loadEuropeanParticipants()
         .filter((r) => r.season === followingSeason)
         .map((r) => `${r.competition}|||${r.club_key}`)
     : [],

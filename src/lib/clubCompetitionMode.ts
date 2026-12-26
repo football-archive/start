@@ -1,9 +1,10 @@
+import { trimText as clean } from "./textFormat";
 import { loadClubSquads } from "./clubSquads";
-import { hasEuropeanLeaguePhaseClub } from "./europeanLeaguePhase";
+import { hasEuropeanParticipant } from "./europeanParticipants";
 
 import fs from "node:fs";
 import path from "node:path";
-import { parseCsv } from "./csvSimple";
+import { dataCsvPath, readOptionalDataCsv } from "./dataCsv";
 
 export type EuropeanCompetition = "UCL" | "UEL" | "ECL";
 
@@ -19,65 +20,11 @@ type EuropeanModeArgs = ClubModeArgs & {
 
 const EUROPEAN_COMPETITIONS: EuropeanCompetition[] = ["UCL", "UEL", "ECL"];
 
-const LEAGUE_PHASE_FILES: Record<EuropeanCompetition, string> = {
-  UCL: "ucl_league_phase.csv",
-  UEL: "uel_league_phase.csv",
-  ECL: "ecl_league_phase.csv",
-};
-
-// ビルド中のCSV読込結果を保持
-let scheduleCache: any[] | null = null;
-
-const leaguePhaseCache = new Map<EuropeanCompetition, any[]>();
-
-function loadScheduleRows(): any[] {
-  if (scheduleCache !== null) return scheduleCache;
-
-  const filePath = path.join(
-    process.cwd(),
-    "src",
-    "data",
-    "competition_schedule_and_results.csv",
-  );
-
-  if (!fs.existsSync(filePath)) {
-    scheduleCache = [];
-    return scheduleCache;
-  }
-
-  scheduleCache = parseCsv(fs.readFileSync(filePath, "utf-8"));
-
-  return scheduleCache;
-}
-
-function loadLeaguePhaseRows(competition: EuropeanCompetition): any[] {
-  // UCLは既存の正式ローダーを判定に利用するため、
-  // ここではUEL/ECLのCSVを読み込む。
-  const cached = leaguePhaseCache.get(competition);
-  if (cached) return cached;
-
-  const filePath = path.join(
-    process.cwd(),
-    "src",
-    "data",
-    LEAGUE_PHASE_FILES[competition],
-  );
-
-  if (!fs.existsSync(filePath)) {
-    leaguePhaseCache.set(competition, []);
-    return [];
-  }
-
-  const rows = parseCsv(fs.readFileSync(filePath, "utf-8"));
-
-  leaguePhaseCache.set(competition, rows);
-  return rows;
-}
-
 const modeKey = (...parts: string[]) => JSON.stringify(parts);
-const clean = (v: unknown) => String(v ?? "").trim();
+
 let squadIndex: Set<string> | null = null;
 let scheduleIndex: Set<string> | null = null;
+let scheduleFileVersion: string | null = null;
 
 // 開発環境ではCSVの更新時のみインデックスを再構築する。
 let squadFileVersion: string | null = null;
@@ -98,30 +45,22 @@ function hasClubSquad(args: ClubModeArgs): boolean {
   return squadIndex.has(modeKey(args.season, args.leagueKey, args.clubKey));
 }
 
-function hasLeaguePhaseClub(
-  competition: EuropeanCompetition,
-  season: string,
-  clubKey: string,
-): boolean {
-  return hasEuropeanLeaguePhaseClub(competition, season, clubKey);
-}
-
 function hasCompetitionSchedule(
   competition: EuropeanCompetition,
   season: string,
   clubKey: string,
 ): boolean {
+  let version: string | null = null;
   if (!import.meta.env.PROD) {
-    return loadScheduleRows().some(
-      (r) =>
-        clean(r.competition).toUpperCase() === competition &&
-        clean(r.edition) === season &&
-        (clean(r.home_key) === clubKey || clean(r.away_key) === clubKey),
-    );
+    const stat = fs.statSync(dataCsvPath("competition_schedule_and_results.csv"), {
+      bigint: true,
+      throwIfNoEntry: false,
+    });
+    version = stat ? `${stat.mtimeNs}:${stat.ctimeNs}:${stat.size}:${stat.ino}` : "missing";
   }
-  if (!scheduleIndex) {
+  if (!scheduleIndex || (!import.meta.env.PROD && version !== scheduleFileVersion)) {
     scheduleIndex = new Set(
-      loadScheduleRows().flatMap((r) => {
+      readOptionalDataCsv("competition_schedule_and_results.csv").flatMap((r) => {
         const comp = clean(r.competition).toUpperCase();
         const ed = clean(r.edition);
         return [
@@ -130,6 +69,7 @@ function hasCompetitionSchedule(
         ];
       }),
     );
+    scheduleFileVersion = version;
   }
   return scheduleIndex.has(modeKey(competition, season, clubKey));
 }
@@ -164,8 +104,8 @@ export function hasClubEuropeanMode(
     return false;
   }
 
-  // ② 当該大会のリーグフェーズに参加
-  if (!hasLeaguePhaseClub(competition, season, clubKey)) {
+  // ② 当該大会の本戦に参加
+  if (!hasEuropeanParticipant(competition, season, clubKey)) {
     return false;
   }
 

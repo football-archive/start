@@ -1,6 +1,6 @@
-import fs from "node:fs";
-import path from "node:path";
-import { parseCsv } from "./csvSimple";
+import { trimText as clean } from "./textFormat";
+import { europeanClubRosterUrl } from "./urls";
+import { readDataCsv } from "./dataCsv";
 import { loadClubSquads, type ClubSquadRow } from "./clubSquads";
 import { loadCallups } from "./callups";
 import { loadClubMaster } from "./clubMaster";
@@ -9,7 +9,6 @@ import {
   hasClubEuropeanMode,
   type EuropeanCompetition,
 } from "./clubCompetitionMode";
-import { loadCtSeasonMeta } from "./ctSeasonMeta";
 
 export type BallonDorEdition = {
   year: string;
@@ -77,13 +76,9 @@ export type BallonDorWinnerRow = {
   isCancelled: boolean;
 };
 
-const dataPath = (fileName: string) =>
-  path.join(process.cwd(), "src", "data", fileName);
+const readRows = readDataCsv;
 
-const readRows = (fileName: string) =>
-  parseCsv(fs.readFileSync(dataPath(fileName), "utf-8"));
 
-const clean = (value: unknown) => String(value ?? "").trim();
 
 export function loadBallonDorEditions(): BallonDorEdition[] {
   return readRows("ballon-dor_editions.csv")
@@ -195,14 +190,12 @@ function createAwardContext() {
     );
   }
   let callups: ReturnType<typeof loadCallups> | undefined;
-  let meta: ReturnType<typeof loadCtSeasonMeta> | undefined;
   return {
     playerRows: (name: string) => byPlayer.get(name) ?? [],
     hasClub: (season: string, leagueKey: string, clubKey: string) =>
       clubSeasons.has(key(season, leagueKey, clubKey)),
     masters: loadClubMaster(),
     callups: () => (callups ??= loadCallups()),
-    meta: () => (meta ??= loadCtSeasonMeta()),
   };
 }
 type AwardContext = ReturnType<typeof createAwardContext>;
@@ -735,19 +728,7 @@ function cupCompetitionsFor(
         continue;
       }
 
-      if (
-        mode === "UCL" &&
-        !ctx
-          .meta()
-          .some(
-            (r) =>
-              r.season === season &&
-              r.league_key === leagueKey &&
-              r.club_key === clubKey,
-          )
-      )
-        continue;
-      href = `/${mode.toLowerCase()}/${encodeURIComponent(season)}/club/${encodeURIComponent(clubKey)}/`;
+      href = europeanClubRosterUrl(mode.toLowerCase(), season, clubKey);
       break;
     }
   }

@@ -1,3 +1,4 @@
+import { trimText as norm } from "./textFormat";
 // src/lib/matchEvents.ts
 import { readFileSync } from "node:fs";
 import { parseCsv } from "./csvSimple";
@@ -79,7 +80,7 @@ export function hasMatchGoalEvents(
   return getMatchGoalEvents(competition, edition, matchId).length > 0;
 }
 
-const norm = (v: unknown) => String(v ?? "").trim();
+
 const upper = (v: unknown) => norm(v).toUpperCase();
 
 function isShootout(e: MatchEvent) {

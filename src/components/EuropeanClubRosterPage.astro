@@ -1,0 +1,1112 @@
+---
+import { europeanClubRosterUrl, domesticClubRosterUrl } from "../lib/urls";
+import "../styles/wfa-match-mobile.css";
+import MatchPair from "../components/MatchPair.astro";
+import ClubColor from "../components/ClubColor.astro";
+import BaseLayout from "../layouts/BaseLayout.astro";
+
+import { loadClubMaster } from "../lib/clubMaster";
+import { loadLeagueMaster } from "../lib/leagueMaster";
+
+import {
+  loadCtSeasonMeta,
+  findCtSeasonMeta,
+} from "../lib/ctSeasonMeta";
+
+
+import { getEuropeanClubSeasons } from "../lib/europeanClubRoutes";
+
+import RosterView from "../components/RosterView.astro";
+import { buildClubColumns } from "../lib/rosterColumns";
+
+
+import { seasonShort } from "../lib/seasonFormat";
+
+import { hasClubEuropeanMode } from "../lib/clubCompetitionMode";
+
+import { getEuropeanClubLeaguePhase, getEuropeanClubRoster, getEuropeanClubRepData, getEuropeanClubMatches, clubRosterRowClass } from "../lib/europeanClubData";
+
+
+
+const { competition, season, club_key, league_key } = Astro.props as {
+  competition: "UCL" | "UEL" | "ECL";
+  season: string;
+  club_key: string;
+  league_key: string;
+};
+const mode = competition.toLowerCase() as "ucl" | "uel" | "ecl";
+const { label, name, background } = {
+  UCL: { label: "CL", name: "UEFAチャンピオンズリーグ", background: "#d0dbee" },
+  UEL: { label: "EL", name: "UEFAヨーロッパリーグ", background: "#f5cba7" },
+  ECL: { label: "ECL", name: "UEFAカンファレンスリーグ", background: "#c5e5d1" },
+}[competition];
+
+const clubMaster = loadClubMaster();
+const leagueMaster = loadLeagueMaster();
+
+const clubInfo = clubMaster.find(
+  (c) => String(c.club_key ?? "").trim() === club_key,
+);
+
+const leagueInfo = leagueMaster.find(
+  (l) => String(l.league_key ?? "").trim() === league_key,
+);
+
+const clubLabel = clubInfo?.club_display_ja ?? club_key;
+const leagueLabel = leagueInfo?.league_display_ja ?? league_key;
+
+// 念のため、このページ自身でも正本を再確認
+const ctMetaAll = loadCtSeasonMeta();
+
+const ctMeta = findCtSeasonMeta(ctMetaAll, {
+  season,
+  league_key,
+  club_key,
+});
+
+const competitionSeasons = getEuropeanClubSeasons(competition, club_key);
+
+const competitionClubUrl = (targetSeason: string) =>
+  europeanClubRosterUrl(mode, targetSeason, club_key);
+
+const competitionResult = String(ctMeta?.uefa_cup_rank ?? "").trim();
+
+// --------------------
+// CLリーグフェーズ情報
+// rank / pot は ucl_league_phase.csv から取得
+// --------------------
+const { leaguePhaseRank, pot } = getEuropeanClubLeaguePhase(competition, season, club_key);
+
+const hasValidMode = hasClubEuropeanMode({
+  competition,
+  season,
+  leagueKey: league_key,
+  clubKey: club_key,
+});
+
+// --------------------
+// CLモード用 roster
+// 当該seasonの最新snapshotを1枚だけ使用
+// window（summer / winter）は画面には持ち込まない
+// --------------------
+const { roster, hasStats } = getEuropeanClubRoster(mode, season, league_key, club_key);
+const { ntCountryHref, repLinks, repLabel, repHistoryLinks } = getEuropeanClubRepData(season);
+
+const columns = buildClubColumns({
+  isLatestView: true,
+  repLabel,
+  repHref: ntCountryHref,
+  repLinks,
+  repHistoryLinks,
+
+  // CL出場成績が1件でもある場合だけGA列を表示
+  showStats: hasStats,
+});
+
+// ====================
+// CL 試合結果一覧
+// 参照：src/data/competition_schedule_and_results.csv
+// ====================
+
+const { stageLabel, matchScoreCore, matchPkText, matchResultClass, matchResultLabel, teamMatchResults } = getEuropeanClubMatches(competition, season, club_key);
+
+const opponentClubHref = (targetClubKey: string) => {
+  const key = String(targetClubKey ?? "").trim();
+  if (!key || key === club_key) return "";
+
+  const opponent = clubMaster.find(
+    (c: any) => String(c.club_key ?? "").trim() === key,
+  );
+
+  if (!opponent) return "";
+
+  const opponentLeagueKey = String(opponent.league_key ?? "").trim();
+
+  if (!opponentLeagueKey) return "";
+
+  // ★ 実際にそのseasonのCLクラブページが生成される場合だけリンク
+  if (
+    !hasClubEuropeanMode({
+      competition,
+      season,
+      leagueKey: opponentLeagueKey,
+      clubKey: key,
+    })
+  ) {
+    return "";
+  }
+
+  return (
+    europeanClubRosterUrl(mode, season, key)
+  );
+};
+
+
+
+const hasTeamMatchResults = teamMatchResults.length > 0;
+
+const searchTextFn = (r: any) =>
+  `${r.name_ja ?? ""} ${r.name_en ?? ""} ${repLabel(r) ?? ""} ${r.nationality ?? ""}`.trim();
+
+
+
+// 国内ページへ戻るURL
+const domesticUrl =
+  domesticClubRosterUrl(league_key, club_key, season);
+
+const clubTopUrl =
+  domesticClubRosterUrl(league_key, club_key);
+
+const competitionSeasonTopUrl = `/${mode}/${encodeURIComponent(season)}/`;
+
+const domesticLeagueLinks = leagueMaster
+  .filter((l: any) => (l.is_public ?? true) === true)
+  .filter((l: any) => String(l.league_key ?? "").trim())
+  .map((l: any) => ({
+    key: String(l.league_key ?? "").trim(),
+    label:
+      String(l.league_display_ja ?? "").trim() ||
+      String(l.league_key ?? "").trim(),
+  }));
+
+// SEO：ひとまずCL専用ページとして独立
+const title =
+  `${clubLabel} ${label} ${season}メンバー・ゴール・アシスト・組み合わせ・日程・結果` +
+  `｜${name}`;
+
+const description =
+  `${clubLabel}の${season}シーズン${name}情報。` +
+  `メンバー、リーグフェーズの組み合わせ・対戦相手、試合日程・結果を掲載。シーズンごとに出場数・先発数・ゴール・アシストも確認できます。`;
+
+const heading = `${clubLabel} ${label} ${season} メンバー・選手成績・試合日程`;
+---
+
+<BaseLayout
+  title={title}
+  seoTitleOverride={`${clubLabel} ${label} ${season} メンバー・成績・日程・結果` }
+  description={description}
+  bodyClass={`page-${mode}`}
+  bodyStyle={`margin:0; font-family: system-ui; background-color: ${background};`}
+  showPageHeader={true}
+  crumbs={[
+    { label: "トップ", href: "/" },
+    { label, href: `/${mode}/` },
+    { label: season, href: `/${mode}/${encodeURIComponent(season)}/` },
+    { label: clubLabel },
+  ]}
+  heading={heading}
+>
+  <h1 class={`${mode}-club-title`}>
+    <ClubColor clubKey={club_key} size={26} />{heading}
+  </h1>
+
+  {
+    hasValidMode && (
+      <>
+        <p class={`${mode}-club-lead`}>
+          {clubLabel}の{season}シーズン {name}情報。
+          メンバー、リーグフェーズの組み合わせ・対戦相手、試合日程・結果を掲載しています。
+          {competition === "UCL" && "選手成績があるシーズンでは、出場・先発・ゴール・アシストも確認できます。"}
+        </p>
+
+        <nav class={`${mode}-navigation`} aria-label="関連ページ">
+          {competitionSeasons.length > 1 && (
+            <div class={`${mode}-nav-row`}>
+              <span class={`${mode}-nav-label`}>🔎 {label}出場シーズン</span>
+              <div class={`${mode}-season-pills`}>
+                {competitionSeasons.map((s) => (
+                  <a
+                    class={`${mode}-season-pill ${s === season ? "is-active" : ""}`}
+                    href={competitionClubUrl(s)}
+                  >
+                    {seasonShort(s)}
+                  </a>
+                ))}
+              </div>
+            </div>
+          )}
+          {domesticLeagueLinks.length > 0 && (
+            <div class={`${mode}-nav-row`}>
+              <span class={`${mode}-nav-label`}>🔎 国内リーグ</span>
+              <div class={`${mode}-league-pills`}>
+                {domesticLeagueLinks.map((item) => (
+                  <a
+                    class={`${mode}-league-pill`}
+                    href={`/clubs/${encodeURIComponent(item.key)}/`}
+                  >
+                    {item.label}
+                  </a>
+                ))}
+              </div>
+            </div>
+          )}
+          <div class={`${mode}-nav-portals`}>
+            <a href={clubTopUrl}>👉 {clubLabel} ポータルページへ</a>
+            <a href={competitionSeasonTopUrl}>👉 {label} {seasonShort(season)}トップへ</a>
+          </div>
+        </nav>
+
+        <div class="club-mode-switch">
+          <span class="club-mode-current">-- {label}モード表示中 --</span>
+
+          <a
+            class="club-mode-switch-link club-mode-switch-link-domestic"
+            href={domesticUrl}
+          >
+            国内モードへ切替
+          </a>
+        </div>
+
+        {(competitionResult || leaguePhaseRank || pot) && (
+          <div class={`${mode}-club-meta`}>
+            ℹ️ {competitionResult && <>🏆 {label}：{competitionResult}</>}
+            {competitionResult && leaguePhaseRank && " ｜ "}
+            {leaguePhaseRank && <>リーグフェーズ {leaguePhaseRank}位</>}
+            {(competitionResult || leaguePhaseRank) && pot && " ｜ "}
+            {pot && <>ポット{pot}</>}
+          </div>
+        )}
+
+        {hasTeamMatchResults && (
+          <section class="match-results-block" aria-label={`${label}試合結果一覧`}>
+            <h2 class="match-results-title">📅 今大会の試合結果</h2>
+
+            <div class="match-results-table-wrap">
+              <table class="match-results-table wfa-match-mobile">
+                <thead>
+                  <tr>
+                    <th>日時</th>
+                    <th>Stage</th>
+                    <th>試合</th>
+                    <th>スコア</th>
+                    <th>結果</th>
+                  </tr>
+                </thead>
+
+                <tbody>
+                  {teamMatchResults.map((m) => {
+                    const resultClass = matchResultClass(m);
+                    const stage = stageLabel(m.stage, m.sec);
+                    const pk = matchPkText(m);
+
+                    const homeHref = opponentClubHref(m.home_key);
+                    const awayHref = opponentClubHref(m.away_key);
+
+                    return (
+                      <tr class={`match-result-row ${resultClass}`}>
+                        <td class="match-result-date">{competition === "ECL" ? (m.datetime_local || (m.stage === "League Phase" ? `第${Number(m.md.replace(/\D/g, ""))}節` : "—")) : m.datetime_local}</td>
+
+                        <td class="match-result-stage">{stage}</td>
+
+                        <td class="match-result-game">
+                          <MatchPair home={m.home} away={m.away} homeKey={m.home_key} awayKey={m.away_key} homeCurrent={m.home_key === club_key} awayCurrent={m.away_key === club_key} homeHref={homeHref} awayHref={awayHref} />
+                        </td>
+
+                        <td class="match-result-score">
+                          <span>{matchScoreCore(m)}</span>
+
+                          {pk && <div class="match-result-pk">{pk}</div>}
+                        </td>
+
+                        <td class="match-result-status">
+                          <span class={`match-result-badge ${resultClass}`}>
+                            {matchResultLabel(m)}
+                          </span>
+                        </td>
+                      </tr>
+                    );
+                  })}
+                </tbody>
+              </table>
+            </div>
+          </section>
+        )}
+
+        {roster.length > 0 ? (
+          <RosterView
+            tableId={`${mode}-club-roster-${season}-${club_key}`}
+            rows={roster}
+            minWidthPx={920}
+            borderColor="var(--border, #e6e6e6)"
+            placeholder="検索：選手名 / 国名 / 国籍"
+            searchText={searchTextFn}
+            columns={columns}
+            rowClass={clubRosterRowClass}
+          />
+        ) : (
+          <p>選手データがありません。</p>
+        )}
+      </>
+    )
+  }
+</BaseLayout>
+
+<style>
+  :is(.ucl-club-lead,.uel-club-lead,.ecl-club-lead) {
+    margin: 0 0 8px;
+    color: #666;
+    line-height: 1.7;
+  }
+
+  .club-mode-switch {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 10px;
+    margin: 8px 0 18px;
+    flex-wrap: wrap;
+  }
+
+  .club-mode-current {
+    font-size: 20px;
+    font-weight: 800;
+    line-height: 1;
+    color: var(--theme-color);
+    white-space: nowrap;
+  }
+
+  .club-mode-switch-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 38px;
+    padding: 8px 15px;
+    border-radius: 999px;
+    font-size: 15px;
+    font-weight: 900;
+    line-height: 1;
+    text-decoration: none;
+    box-shadow: 0 2px 7px rgba(0, 0, 0, 0.16);
+  }
+
+  .club-mode-switch-link-domestic {
+    color: #fff;
+    background: var(--color-club-accent);
+    border: 2px solid var(--color-club-accent);
+  }
+
+  :global(.mob-stat-line) {
+    display: none;
+  }
+
+  :is(.ucl-season-pill,.uel-season-pill,.ecl-season-pill) {
+    padding: 6px 10px;
+    font-size: 12px;
+  }
+
+  :is(.ucl-club-title,.uel-club-title,.ecl-club-title) {
+    margin: 4px 0 8px;
+    font-size: 28px;
+    line-height: 1.35;
+    font-weight: 700;
+    color: #111;
+  }
+
+  :is(.ucl-club-meta,.uel-club-meta,.ecl-club-meta) {
+    margin: 4px 0 18px;
+    font-size: 16px;
+    line-height: 1.6;
+    font-weight: 700;
+  }
+
+  :is(.ucl-season-block,.uel-season-block,.ecl-season-block) {
+    margin: 8px 0 14px;
+  }
+
+  :is(.ucl-season-label,.uel-season-label,.ecl-season-label) {
+    margin: 0 0 6px;
+    font-size: 14px;
+    line-height: 1.4;
+    font-weight: 800;
+    color: var(--theme-color);
+  }
+
+  :is(.ucl-season-pills,.uel-season-pills,.ecl-season-pills) {
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 8px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    max-width: 100%;
+    padding-bottom: 4px;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: thin;
+  }
+
+  :is(.ucl-season-pill,.uel-season-pill,.ecl-season-pill) {
+    flex: 0 0 auto;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 6px 12px;
+    border: 1px solid #b8bec8;
+    border-radius: 999px;
+    background: #fff;
+    color: #222;
+    font-size: 14px;
+    line-height: 1;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+    white-space: nowrap;
+  }
+
+  :is(.ucl-season-pill,.uel-season-pill,.ecl-season-pill).is-active {
+    background: var(--theme-color);
+    border-color: var(--theme-color);
+    color: #fff;
+    font-weight: 800;
+    text-decoration: none;
+  }
+
+  :is(.ucl-season-pill,.uel-season-pill,.ecl-season-pill):hover {
+    border-color: var(--theme-color);
+  }
+
+  :is(.ucl-guide,.uel-guide,.ecl-guide) {
+    margin: 10px 0 18px;
+  }
+
+  :is(.ucl-guide-link,.uel-guide-link,.ecl-guide-link) {
+    margin: 5px 0;
+    font-weight: 700;
+  }
+
+  :is(.ucl-guide-link,.uel-guide-link,.ecl-guide-link) a {
+    color: var(--theme-color);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  :is(.ucl-domestic-leagues,.uel-domestic-leagues,.ecl-domestic-leagues) {
+    margin-top: 12px;
+  }
+
+  :is(.ucl-guide-label,.uel-guide-label,.ecl-guide-label) {
+    margin-bottom: 6px;
+    font-size: 14px;
+    font-weight: 800;
+    color: var(--theme-color);
+  }
+
+  :is(.ucl-league-pills,.uel-league-pills,.ecl-league-pills) {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+  }
+
+  :is(.ucl-league-pill,.uel-league-pill,.ecl-league-pill) {
+    display: inline-flex;
+    align-items: center;
+    padding: 6px 11px;
+    border: 1px solid color-mix(in srgb, var(--color-club-accent) 45%, #d1d5db);
+    border-radius: 999px;
+    background: #fff;
+    color: var(--color-club-accent);
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+  }
+
+  :is(.ucl-league-pill,.uel-league-pill,.ecl-league-pill):hover {
+    background: color-mix(in srgb, var(--color-club-accent) 7%, #fff);
+    border-color: var(--theme-color);
+    color: var(--theme-color);
+  }
+
+  @media (max-width: 640px) {
+    .club-mode-switch {
+      gap: 7px;
+    }
+
+    .club-mode-current {
+      font-size: 12px;
+    }
+
+    .club-mode-switch-link {
+      min-height: 34px;
+      padding: 7px 11px;
+      font-size: 13px;
+    }
+
+    :global(.mob-stat-line) {
+      display: block;
+      margin-top: 2px;
+      font-size: 11px;
+      line-height: 1.35;
+      font-weight: 700;
+      color: var(--meta-color, #2f4f46);
+    }
+
+    :is(.ucl-club-title,.uel-club-title,.ecl-club-title) {
+      font-size: 23px;
+    }
+
+    :is(.ucl-season-pills,.uel-season-pills,.ecl-season-pills) {
+      gap: 6px;
+    }
+  }
+
+  .match-results-block {
+    margin: 12px 0 20px;
+    padding: 10px 12px;
+    border-radius: 12px;
+    background: #fff;
+    border: 1px solid
+      color-mix(in srgb, var(--theme-color) 22%, var(--border, #e5e7eb));
+  }
+
+  .match-results-title {
+    margin: 0 0 8px;
+    font-size: 17px;
+    font-weight: 750;
+    color: var(--theme-color);
+  }
+
+  .match-results-table-wrap {
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .match-results-table {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+    font-size: 12px;
+    line-height: 1.35;
+  }
+
+  .match-results-table th,
+  .match-results-table td {
+    padding: 7px 8px;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+    vertical-align: middle;
+    white-space: nowrap;
+    text-align: center;
+  }
+
+  .match-results-table th {
+    font-size: 11px;
+    color: #666;
+    font-weight: 800;
+    background: #f9fafb;
+  }
+
+  .match-results-table tr:last-child td {
+    border-bottom: 0;
+  }
+
+  .match-results-table th:nth-child(1),
+  .match-results-table td:nth-child(1) {
+    width: 118px;
+  }
+
+  .match-results-table th:nth-child(2),
+  .match-results-table td:nth-child(2) {
+    width: 72px;
+  }
+
+  .match-results-table th:nth-child(4),
+  .match-results-table td:nth-child(4) {
+    width: 74px;
+  }
+
+  .match-results-table th:nth-child(5),
+  .match-results-table td:nth-child(5) {
+    width: 46px;
+  }
+
+  .match-result-date {
+    color: #555;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .match-result-stage {
+    color: #666;
+    font-weight: 800;
+  }
+
+  .match-result-game {
+    min-width: 0;
+    font-weight: 750;
+    color: #111;
+  }
+
+  .match-result-game-line {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 26px minmax(0, 1fr);
+    align-items: center;
+    width: 100%;
+    min-width: 0;
+  }
+
+  .match-team {
+    display: block;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-weight: 800;
+  }
+
+  .match-team-home {
+    text-align: right;
+  }
+
+  .match-team-away {
+    text-align: left;
+  }
+
+  .match-vs {
+    text-align: center;
+    font-size: 11px;
+    color: #666;
+    font-weight: 800;
+  }
+
+  .match-result-score {
+    font-variant-numeric: tabular-nums;
+    font-weight: 900;
+    color: #111;
+  }
+
+  .match-result-pk {
+    display: block;
+    margin-top: 1px;
+    font-size: 10px;
+    line-height: 1.1;
+    color: #666;
+    font-weight: 700;
+  }
+
+  .match-result-badge {
+    width: 22px;
+    height: 22px;
+    display: inline-grid;
+    place-items: center;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 900;
+  }
+
+  .match-result-badge.is-win {
+    background: #e8f5e9;
+    color: #1b5e20;
+  }
+
+  .match-result-badge.is-loss {
+    background: #ffebee;
+    color: #b71c1c;
+  }
+
+  .match-result-badge.is-draw {
+    background: #f3f4f6;
+    color: #555;
+  }
+
+  .match-result-badge.is-upcoming {
+    background: #f3f4f6;
+    color: #777;
+  }
+
+  .match-team a {
+    color: var(--theme-color);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+
+  .match-team-current {
+    display: inline-block;
+    padding: 2px 5px;
+    border-radius: 4px;
+    background: color-mix(in srgb, var(--theme-color) 12%, #fff);
+    color: var(--theme-color);
+    font-weight: 900;
+  }
+
+  /* ===== CL選手一覧：国内モードと列幅を統一 ===== */
+
+  @media (min-width: 641px) {
+    :global(:is(.page-ucl,.page-uel,.page-ecl) .roster-table th:nth-child(6)),
+    :global(:is(.page-ucl,.page-uel,.page-ecl) .roster-table td:nth-child(6)) {
+      min-width: 110px;
+      width: 110px;
+    }
+
+    :global(:is(.page-ucl,.page-uel,.page-ecl) .rep2) {
+      min-width: 100px;
+      max-width: 110px;
+      margin: 0 auto;
+
+      white-space: normal;
+      overflow-wrap: normal;
+      word-break: normal;
+    }
+
+    :global(:is(.page-ucl,.page-uel,.page-ecl) .rep2 a) {
+      white-space: normal;
+    }
+  }
+
+  /* 備考 */
+  :global(:is(.page-ucl,.page-uel,.page-ecl) .note-cell) {
+    display: inline-block;
+    max-width: 110px;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+    line-height: 1.35;
+  }
+
+  @media (max-width: 640px) {
+    :global(:is(.page-ucl,.page-uel,.page-ecl) .note-cell) {
+      max-width: 160px;
+    }
+  }
+
+  @media (min-width: 769px) {
+    :global(.page-ucl .roster-table th:nth-child(10)),
+    :global(.page-ucl .roster-table td:nth-child(10)) {
+      width: 90px !important;
+      min-width: 90px !important;
+      max-width: 90px !important;
+    }
+
+    :global(.page-ucl .roster-table .note-cell) {
+      max-width: 86px !important;
+    }
+  }
+
+  @media (min-width: 769px) {
+    :global(:is(.page-uel,.page-ecl) .roster-table th:nth-child(10)),
+    :global(:is(.page-uel,.page-ecl) .roster-table td:nth-child(10)) {
+      width: 60px !important;
+      min-width: 60px !important;
+      max-width: 60px !important;
+    }
+
+    :global(:is(.page-uel,.page-ecl) .roster-table .note-cell) {
+      max-width: 56px !important;
+    }
+  }
+
+  /* =========================================================
+   選手の加入・退団状態（国内モードと同一仕様）
+========================================================= */
+
+  /* NEW：新加入 */
+  :global(:is(.page-ucl,.page-uel,.page-ecl) .roster-table tbody tr.row-new td) {
+    background: #fff7cc !important;
+  }
+
+  /* sticky固定されている背番号・Pos列にも同じ色を適用 */
+  :global(:is(.page-ucl,.page-uel,.page-ecl) .roster-table tbody tr.row-new td:nth-child(1)),
+  :global(:is(.page-ucl,.page-uel,.page-ecl) .roster-table tbody tr.row-new td:nth-child(2)) {
+    background: #fff7cc !important;
+  }
+
+  /* NEW行の左端アクセント */
+  :global(:is(.page-ucl,.page-uel,.page-ecl) .roster-table tbody tr.row-new td:first-child) {
+    box-shadow:
+      inset 4px 0 0 #e6b800,
+      inset -1px 0 0 var(--roster-border);
+  }
+
+  /* OUT：退団 */
+  :global(:is(.page-ucl,.page-uel,.page-ecl) .roster-table tbody tr.row-out td) {
+    background: #eeeeee !important;
+    color: #707070;
+  }
+
+  /* sticky固定列にも同じ色を適用 */
+  :global(:is(.page-ucl,.page-uel,.page-ecl) .roster-table tbody tr.row-out td:nth-child(1)),
+  :global(:is(.page-ucl,.page-uel,.page-ecl) .roster-table tbody tr.row-out td:nth-child(2)) {
+    background: #eeeeee !important;
+  }
+
+  /* OUT行の左端アクセント */
+  :global(:is(.page-ucl,.page-uel,.page-ecl) .roster-table tbody tr.row-out td:first-child) {
+    box-shadow:
+      inset 4px 0 0 #9a9a9a,
+      inset -1px 0 0 var(--roster-border);
+  }
+
+  /* ホバー時 */
+  :global(:is(.page-ucl,.page-uel,.page-ecl) .roster-table tbody tr.row-new:hover td) {
+    background: #fff2aa !important;
+  }
+
+  :global(:is(.page-ucl,.page-uel,.page-ecl) .roster-table tbody tr.row-out:hover td) {
+    background: #e3e3e3 !important;
+  }
+
+  /* NEWの備考文字は青 */
+  :global(:is(.page-ucl,.page-uel,.page-ecl) .roster-table tbody tr.row-new td:nth-child(10) .note-red) {
+    color: #1565c0 !important;
+    font-weight: 700;
+  }
+
+  /* OUTの備考文字は赤 */
+  :global(:is(.page-ucl,.page-uel,.page-ecl) .roster-table tbody tr.row-out td:nth-child(10) .note-red) {
+    color: #c62828 !important;
+    font-weight: 700;
+  }
+
+  @media (max-width: 768px) {
+    :global(:is(.page-ucl,.page-uel,.page-ecl) .roster-table tbody tr.row-new .mob-note-line) {
+      color: #1565c0 !important;
+      font-weight: 700;
+    }
+
+    :global(:is(.page-ucl,.page-uel,.page-ecl) .roster-table tbody tr.row-out .mob-note-line) {
+      color: #c62828 !important;
+      font-weight: 700;
+    }
+  }
+
+  .club-mode-current {
+    display: inline-flex;
+    align-items: center;
+    font-size: 20px;
+    font-weight: 800;
+    line-height: 1;
+    color: var(--theme-color);
+    white-space: nowrap;
+
+    background: #fff3a6;
+    padding: 5px 10px;
+    border-radius: 4px;
+  }
+
+  /* CL試合結果：モバイル専用 */
+  @media (max-width: 640px) {
+    .match-results-table {
+      width: 500px;
+      min-width: 500px;
+      table-layout: fixed;
+    }
+
+    /* 日時 */
+    .match-results-table th:nth-child(1),
+    .match-results-table td:nth-child(1) {
+      width: 88px;
+      padding-left: 3px;
+      padding-right: 3px;
+    }
+
+    /* Stage */
+    .match-results-table th:nth-child(2),
+    .match-results-table td:nth-child(2) {
+      width: 58px;
+      padding-left: 3px;
+      padding-right: 3px;
+    }
+
+    /* 対戦カード */
+    .match-results-table th:nth-child(3),
+    .match-results-table td:nth-child(3) {
+      width: 234px;
+      padding-left: 3px;
+      padding-right: 3px;
+    }
+
+    .match-results-table-wrap {
+      max-width: 100%;
+      overflow-x: auto;
+    }
+  }
+
+  /* モバイル：成績は選手名セル内に集約 */
+
+  /* CL選手一覧：モバイル専用 */
+  @media (max-width: 768px) {
+    /* 4列目以降をすべて非表示 */
+    :global(:is(.page-ucl,.page-uel,.page-ecl) .roster-table th:nth-child(n + 4)),
+    :global(:is(.page-ucl,.page-uel,.page-ecl) .roster-table td:nth-child(n + 4)) {
+      display: none !important;
+    }
+
+    /* 選手名セル内のCL成績を表示 */
+    :global(:is(.page-ucl,.page-uel,.page-ecl) .roster-table .mob-stat-line) {
+      display: block !important;
+      margin-top: 5px;
+      padding-top: 4px;
+      border-top: 1px dashed #ddd;
+      font-size: 11px;
+      line-height: 1.4;
+      color: #333;
+      white-space: normal;
+    }
+  }
+
+  /* 大会概要・回遊導線：代表大会ページと共通の構成 */
+  :is(.ucl-club-meta,.uel-club-meta,.ecl-club-meta) {
+    padding: 10px 12px;
+    border: 1px solid color-mix(in srgb, var(--theme-color) 28%, #d1d5db);
+    border-radius: 10px;
+    background: color-mix(in srgb, var(--theme-color) 5%, #fff);
+    color: var(--theme-color);
+    margin: 4px 0 18px;
+    font-size: 14px;
+  }
+  :is(.ucl-navigation,.uel-navigation,.ecl-navigation) {
+    min-width: 0;
+    margin: 16px 0 14px;
+    padding: 10px 12px;
+    border: 1px solid color-mix(in srgb, var(--theme-color) 28%, #d1d5db);
+    border-radius: 10px;
+    background: #fff;
+    display: grid;
+    gap: 6px;
+  }
+  :is(.ucl-nav-row,.uel-nav-row,.ecl-nav-row) {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+  }
+  :is(.ucl-nav-label,.uel-nav-label,.ecl-nav-label) {
+    flex: 0 0 126px;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--theme-color);
+    white-space: nowrap;
+  }
+  :is(.ucl-navigation,.uel-navigation,.ecl-navigation) :is(.ucl-season-pills,.uel-season-pills,.ecl-season-pills),
+  :is(.ucl-navigation,.uel-navigation,.ecl-navigation) :is(.ucl-league-pills,.uel-league-pills,.ecl-league-pills) {
+    flex: 1 1 0;
+    min-width: 0;
+    gap: 5px;
+    padding-bottom: 0;
+  }
+  :is(.ucl-navigation,.uel-navigation,.ecl-navigation) :is(.ucl-season-pill,.uel-season-pill,.ecl-season-pill),
+  :is(.ucl-navigation,.uel-navigation,.ecl-navigation) :is(.ucl-league-pill,.uel-league-pill,.ecl-league-pill) {
+    padding: 5px 10px;
+    font-size: 12px;
+    line-height: 1.2;
+  }
+  :is(.ucl-nav-portals,.uel-nav-portals,.ecl-nav-portals) {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 14px;
+    border-top: 1px solid #e5e7eb;
+    padding-top: 7px;
+    font-size: 12px;
+  }
+  :is(.ucl-nav-portals,.uel-nav-portals,.ecl-nav-portals) a {
+    color: var(--theme-color);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+  @media (max-width: 640px) {
+    :is(.ucl-navigation,.uel-navigation,.ecl-navigation) {
+      padding: 9px;
+    }
+    :is(.ucl-nav-row,.uel-nav-row,.ecl-nav-row) {
+      flex-wrap: wrap;
+      gap: 4px 8px;
+    }
+    :is(.ucl-nav-label,.uel-nav-label,.ecl-nav-label) {
+      flex-basis: 100%;
+    }
+    :is(.ucl-navigation,.uel-navigation,.ecl-navigation) :is(.ucl-season-pills,.uel-season-pills,.ecl-season-pills),
+    :is(.ucl-navigation,.uel-navigation,.ecl-navigation) :is(.ucl-league-pills,.uel-league-pills,.ecl-league-pills) {
+      flex-basis: 100%;
+    }
+    :is(.ucl-club-meta,.uel-club-meta,.ecl-club-meta) {
+      font-size: 13px;
+    }
+  }
+
+  /* ===== 代表列：大会別招集歴 ===== */
+
+  :global(:is(.page-ucl,.page-uel) .rep2-team a),
+  :global(:is(.page-ucl,.page-uel) .rep2-team a:visited) {
+    color: var(--color-nt, #8b1a1a);
+  }
+
+  :global(.roster-table .rep2) {
+    max-width: 120px;
+  }
+
+  :global(.roster-table .rep2-links) {
+    max-width: 120px;
+    text-align: left;
+  }
+
+  :global(.roster-table .tournament-history-grouped) {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+  }
+
+  :global(.roster-table .tournament-history-line) {
+    display: flex;
+    align-items: baseline;
+    gap: 4px;
+    min-width: 0;
+    white-space: normal;
+  }
+
+  :global(.roster-table .tournament-history-label) {
+    display: inline-block;
+    flex-shrink: 0;
+    font-size: 11px;
+    font-weight: 700;
+  }
+
+  :global(.roster-table .tournament-history-label.is-wc) {
+    color: #8f1720;
+  }
+
+  :global(.roster-table .tournament-history-label.is-euro) {
+    color: #8054b3;
+  }
+
+  :global(.roster-table .tournament-history-label.is-afc) {
+    color: #50346b;
+  }
+
+  :global(.roster-table .tournament-history-years) {
+    flex: 1 1 0;
+    min-width: 0;
+    font-size: 12px;
+    line-height: 1.35;
+    white-space: normal !important;
+    overflow-wrap: anywhere;
+  }
+
+  :global(.roster-table .tournament-history-years a) {
+    display: inline-block;
+    white-space: nowrap;
+    margin: 0 1px;
+  }
+
+  :global(.roster-table .tournament-history-years a.tournament-link) {
+    color: #0645ad !important;
+  }
+
+  :global(.roster-table .tournament-history-years a.tournament-link:visited) {
+    color: #551a8b !important;
+  }
+
+  @media (min-width: 641px) {
+    :global(.roster-table th:nth-child(6)),
+    :global(.roster-table td:nth-child(6)) {
+      box-sizing: border-box;
+      width: 120px !important;
+      min-width: 120px !important;
+      max-width: 120px !important;
+      padding-left: 6px;
+      padding-right: 6px;
+      white-space: normal !important;
+    }
+
+    :global(.roster-table .rep2) {
+      min-width: 0 !important;
+      max-width: 120px !important;
+    }
+  }
+</style>

@@ -1,0 +1,69 @@
+---
+import CountryFlag from "./CountryFlag.astro";
+interface Props {
+  group: string;
+  rows: any[];
+  getCountryHref: (country: string) => string | null;
+}
+const { group: g, rows: s, getCountryHref } = Astro.props;
+const v = (x: unknown) => String(x ?? "").trim() || "-";
+---
+{s.length > 0 && (
+<div class="group-standings-wrap">
+  <table
+    class="mini-standings"
+    aria-label={`Group ${g} standings`}
+  >
+    <thead>
+      <tr>
+        <th>国</th>
+        <th>試</th>
+        <th>勝</th>
+        <th>分</th>
+        <th>負</th>
+        <th>得</th>
+        <th>失</th>
+        <th>差</th>
+        <th>点</th>
+      </tr>
+    </thead>
+    <tbody>
+      {s.map((r) => (
+        <tr>
+          <td>
+            {String(r.is_placeholder ?? "0") === "1" ? (
+              <span class="placeholder">
+                {r.country_name_ja}
+              </span>
+            ) : getCountryHref(
+                String(r.country_name_ja ?? "").trim(),
+              ) ? (
+              <a
+                href={
+                  getCountryHref(
+                    String(r.country_name_ja ?? "").trim(),
+                  )!
+                }
+              >
+                <CountryFlag country={r.country_name_ja} size={18} />{r.country_name_ja}
+              </a>
+            ) : (
+              <span><CountryFlag country={r.country_name_ja} size={18} />{r.country_name_ja}</span>
+            )}
+          </td>
+          <td>{v(r.played)}</td>
+          <td>{v(r.w)}</td>
+          <td>{v(r.d)}</td>
+          <td>{v(r.l)}</td>
+          <td>{v(r.gf)}</td>
+          <td>{v(r.ga)}</td>
+          <td>{v(r.gd)}</td>
+          <td>
+            <b>{v(r.pts)}</b>
+          </td>
+        </tr>
+      ))}
+    </tbody>
+  </table>
+</div>
+)}

@@ -1,19 +1,20 @@
-import fs from 'node:fs';
-import path from 'node:path';
-import { parseCsv } from './csvSimple';
+import { normalizePlayerName as norm, playerIdentity as identity, playerDate } from "./playerIdentity";
+export { playerDate } from "./playerIdentity";
+import { readDataCsv } from "./dataCsv";
+import { loadEuropeanParticipants } from './europeanParticipants';
+import { getEuropeanSeasons } from './europeanSeasons';
+import type { EuropeanCompetition } from './europeanLeaguePhase';
 type Row = Record<string,string>;
-const read = (name:string) => parseCsv(fs.readFileSync(path.join(process.cwd(),'src/data',name+'.csv'),'utf8'));
+const read = (name:string) => readDataCsv(name+'.csv');
 const key = (...v:string[]) => JSON.stringify(v);
-const norm = (s:string = '') => s.normalize('NFC').trim().replace(/\s+/g,' ').toLowerCase();
-export function playerDate(s:string = '') { const m=s.match(/^(\d{4})[-/](\d{1,2})[-/](\d{1,2})$/); if(!m)return ''; const d=new Date(Date.UTC(+m[1],+m[2]-1,+m[3])); return d.getUTCFullYear()===+m[1]&&d.getUTCMonth()===+m[2]-1&&d.getUTCDate()===+m[3]?d.toISOString().slice(0,10):''; }
-const identity=(n:string,b:string)=>playerDate(b)&&norm(n)?key(norm(n),playerDate(b)):'';
+
 const group=(rows:Row[], fn:(r:Row)=>string)=>{const m=new Map<string,Row[]>();for(const r of rows){const k=fn(r);if(!m.has(k))m.set(k,[]);m.get(k)!.push(r);}return m;};
 const windowRank=(r:Row)=>r.window==='winter'?2:r.window==='summer'?1:0;
 const recent=(a:Row,b:Row)=>playerDate(b.snapshot_date).localeCompare(playerDate(a.snapshot_date));
 const order=(a:Row,b:Row)=>b.season.localeCompare(a.season)||windowRank(b)-windowRank(a)||playerDate(b.join_date).localeCompare(playerDate(a.join_date))||(a.club_key||a.club).localeCompare(b.club_key||b.club);
 const clubKey=(r:Row)=>key(r.season,r.league_key||r.league,r.club_key||r.club);
 const statFields=['apps','starts','goals','assists'];
-const modes=['UCL','UEL','ECL'];
+const modes: EuropeanCompetition[]=['UCL','UEL','ECL'];
 
 // notes is a season-level movement history, not a free-text substring search.
 const movementKinds=new Set(['加入','移籍','ローン加入','ローン移籍','復帰','返却','退団']);
@@ -46,7 +47,7 @@ export function buildPlayerPages(preview=false){
  const league=new Map(read('league_master').map(r=>[r.league_key,r]));const standings=read('league_standings');const ranks=new Map(standings.map(r=>[clubKey(r),r.rank]));const leagueRoutes=new Set(standings.filter(r=>/^true$/i.test(league.get(r.league_key)?.is_public||'')).map(r=>key(r.league_key,r.season)));
  const champions=new Map(read('league_season_summary').filter(r=>r.champion_club_key).map(r=>[key(r.league_key,r.season),r.champion_club_key]));
  const meta=new Map(read('ct_season_meta').map(r=>[clubKey(r),r]));const clubRoutes=new Set(clubs.map(clubKey));
- const lp=read('european_league_phase');const participants=new Set(lp.map(r=>key(r.competition,r.season,r.club_key)));const euroSeasons=new Set(lp.map(r=>key(r.competition,r.season)));
+ const participants=new Set(loadEuropeanParticipants().map(r=>key(r.competition,r.season,r.club_key)));const euroSeasons=new Set(modes.flatMap(c=>getEuropeanSeasons(c).map(s=>key(c,s))));
  const countries=read('country_master');const ntRoutes=new Set(countries.map(r=>r.country_key));const ntMaster=new Map(countries.map(r=>[r.country_name_ja,r.country_key]));const mainGroups=new Set(read('tournament_groups_master').filter(r=>r.stage==='group'&&r.is_placeholder==='0').map(r=>key(r.tournament,r.edition,r.country_name_ja)));const finishedWc=new Set(read('nt_tournament_meta').filter(r=>r.competition==='WC'&&r.result_ja).map(r=>r.edition));const ntMeta=new Map(read('nt_tournament_meta').map(r=>[key(r.competition,r.edition,r.team_slug),r.result_ja]));
  const ntGroups=group(nts,r=>key(r.competition,r.edition,r.country));const latestGroups=new Map<string,Row[]>();for(const [k,rows] of ntGroups){const max=rows.map(r=>playerDate(r.snapshot_date)).sort().at(-1)||'';latestGroups.set(k,rows.filter(r=>!max||playerDate(r.snapshot_date)===max));}
  const awards=read('ballon-dor_rankings');const otherAwards=read('competition_awards');

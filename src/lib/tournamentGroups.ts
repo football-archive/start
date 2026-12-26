@@ -1,5 +1,6 @@
 import fs from "fs";
 import path from "path";
+import { parseCSVLine } from "./csvLine";
 
 export type GroupRow = {
   tournament: string; // "WC" など
@@ -18,38 +19,6 @@ export type GroupRow = {
 
 // ★ CSVファイル名はこのままでOK（既に運用中の想定）
 const CSV_PATH = path.resolve("src/data/tournament_groups_master.csv");
-
-// クォート対応のCSV 1行パーサ（最低限）
-function parseCSVLine(line: string): string[] {
-  const out: string[] = [];
-  let cur = "";
-  let inQuotes = false;
-
-  for (let i = 0; i < line.length; i++) {
-    const ch = line[i];
-
-    if (ch === '"') {
-      // "" はエスケープされたダブルクォート
-      if (inQuotes && line[i + 1] === '"') {
-        cur += '"';
-        i++;
-      } else {
-        inQuotes = !inQuotes;
-      }
-      continue;
-    }
-
-    if (ch === "," && !inQuotes) {
-      out.push(cur);
-      cur = "";
-      continue;
-    }
-
-    cur += ch;
-  }
-  out.push(cur);
-  return out;
-}
 
 function parseCSV(text: string): GroupRow[] {
   const rawLines = text

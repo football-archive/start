@@ -1,4 +1,5 @@
 ---
+import { europeanClubRosterUrl, domesticClubRosterUrl, domesticLeagueUrl } from "../../../../../lib/urls";
 import PlayerLink from "../../../../../components/PlayerLink.astro";
 import ClubColor from "../../../../../components/ClubColor.astro";
 import LeagueFlag from "../../../../../components/LeagueFlag.astro";
@@ -104,8 +105,8 @@ const leagueInMaster = !!leagueInfo;
 
 const clubLabel = clubInfo?.club_display_ja ?? club_key;
 const leagueLabel = leagueInfo?.league_display_ja ?? league_key;
-const leagueTopPath = `/clubs/${encodeURIComponent(league_key)}/`;
-const clubTopPath = `/clubs/${encodeURIComponent(league_key)}/club/${encodeURIComponent(club_key)}/`;
+const leagueTopPath = domesticLeagueUrl(league_key);
+const clubTopPath = domesticClubRosterUrl(league_key, club_key);
 const leagueSeasonPath = (seasonStr: string) =>
   `/clubs/${encodeURIComponent(league_key)}/${encodeURIComponent(
     String(seasonStr ?? "").trim(),
@@ -964,7 +965,7 @@ const topOtherLeaguePills = leaguePills.filter((p) => p.key !== league_key);
       {hasUclMode && (
         <a
           class="club-mode-switch-link club-mode-switch-link-ucl"
-          href={`/ucl/${encodeURIComponent(routeSeason)}/club/${encodeURIComponent(club_key)}/`}
+          href={europeanClubRosterUrl("ucl", routeSeason, club_key)}
         >
           CLモードへ切替
         </a>
@@ -973,7 +974,7 @@ const topOtherLeaguePills = leaguePills.filter((p) => p.key !== league_key);
       {hasUelMode && (
         <a
           class="club-mode-switch-link club-mode-switch-link-uel"
-          href={`/uel/${encodeURIComponent(routeSeason)}/club/${encodeURIComponent(club_key)}/`}
+          href={europeanClubRosterUrl("uel", routeSeason, club_key)}
         >
           ELモードへ切替
         </a>
@@ -982,7 +983,7 @@ const topOtherLeaguePills = leaguePills.filter((p) => p.key !== league_key);
       {hasEclMode && (
         <a
           class="club-mode-switch-link club-mode-switch-link-ecl"
-          href={`/ecl/${encodeURIComponent(routeSeason)}/club/${encodeURIComponent(club_key)}/`}
+          href={europeanClubRosterUrl("ecl", routeSeason, club_key)}
         >
           ECLモードへ切替
         </a>

@@ -1,6 +1,4 @@
-import fs from "node:fs";
-import path from "node:path";
-import { parseCsv } from "./csvSimple";
+import { readOptionalDataCsv } from "./dataCsv";
 
 export type NtDecadePlayerRow = {
   country: string;
@@ -19,19 +17,7 @@ let cache: NtDecadePlayerRow[] | null = null;
 export function loadNtDecadePlayers(): NtDecadePlayerRow[] {
   if (cache !== null) return cache;
 
-  const filePath = path.join(
-    process.cwd(),
-    "src",
-    "data",
-    "nt_decade_players.csv",
-  );
-
-  if (!fs.existsSync(filePath)) {
-    cache = [];
-    return cache;
-  }
-
-  cache = parseCsv(fs.readFileSync(filePath, "utf-8")) as NtDecadePlayerRow[];
+  cache = readOptionalDataCsv("nt_decade_players.csv") as NtDecadePlayerRow[];
 
   return cache;
 }

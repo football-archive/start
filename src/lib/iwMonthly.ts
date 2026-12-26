@@ -1,13 +1,9 @@
-import fs from "node:fs";
-import path from "node:path";
-import { parseCsv } from "./csvSimple";
+import { trimText as clean } from "./textFormat";
+import { readDataCsv } from "./dataCsv";
 
 type Row = Record<string, string>;
-const read = (name: string): Row[] =>
-  parseCsv(
-    fs.readFileSync(path.join(process.cwd(), "src", "data", name), "utf8"),
-  );
-const clean = (s: unknown) => String(s ?? "").trim();
+const read = readDataCsv;
+
 const norm = (s: unknown) =>
   clean(s).replace(/　/g, " ").replace(/\s+/g, " ").toLowerCase();
 export type IwMatch = {

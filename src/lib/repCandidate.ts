@@ -1,6 +1,5 @@
 // src/lib/repCandidate.ts
 import { loadCallups } from "./callups";
-import { keyNameBirth } from "./rosterFormat";
 
 const normDate = (s?: string) => {
   const t = (s ?? "").trim();

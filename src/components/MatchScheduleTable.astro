@@ -6,6 +6,7 @@ import { formatScore, isPlayed } from "../lib/competitionSchedule";
 
 type Props = {
   matches: MatchRow[];
+  sectionId?: string | null;
   heading?: string;
   scroll?: boolean;
   maxHeight?: number;
@@ -15,6 +16,7 @@ type Props = {
 
 const {
   matches,
+  sectionId = "schedule",
   heading = "日程・結果",
   scroll = true,
   maxHeight = 560,
@@ -41,7 +43,7 @@ for (const m of matches) {
 }
 ---
 
-<section id="schedule" class="match-schedule" style="margin: 18px 0;">
+<section id={sectionId ?? undefined} class="match-schedule" style="margin: 18px 0;">
   {
     /*
   <h2>{heading}</h2>

@@ -1,10 +1,7 @@
 import fs from 'node:fs';
-import path from 'node:path';
-import { parseCsv } from './csvSimple';
-import { playerDate } from './playerPages';
-const norm = (s: unknown) => String(s ?? '').normalize('NFC').trim().replace(/\s+/g,' ').toLowerCase();
-const identity = (n: unknown,b: unknown) => { const d=playerDate(String(b??'')); return d&&norm(n)?JSON.stringify([norm(n),d]):''; };
-const read=(n:string)=>parseCsv(fs.readFileSync(path.join(process.cwd(),'src/data',n+'.csv'),'utf8'));
+import { readDataCsv, dataCsvPath } from "./dataCsv";
+import { normalizePlayerName as norm, playerIdentity as identity } from "./playerIdentity";
+const read=(n:string)=>readDataCsv(n+'.csv');
 let stamp = "";
 let cache: ReturnType<typeof build> | undefined;
 function build(){
@@ -16,7 +13,7 @@ function build(){
  return {owners,names,visible,unique};
 }
 export function playerHref(name:unknown,birth?:unknown){
- if(import.meta.env.DEV){const next=["player_master","name_map","club_squads_site","callups_site"].map(n=>fs.statSync(path.join(process.cwd(),"src/data",n+".csv")).mtimeMs).join("|");if(next!==stamp){cache=undefined;stamp=next;}}
+ if(import.meta.env.DEV){const next=["player_master","name_map","club_squads_site","callups_site"].map(n=>fs.statSync(dataCsvPath(n+".csv")).mtimeMs).join("|");if(next!==stamp){cache=undefined;stamp=next;}}
  const c=(cache??=build());
  const id=identity(name,birth);if(birth&&!id)return "";const k=c.unique(id?c.owners.get(id):c.names.get(norm(name)));
  return k&&c.visible.has(k)?`/players/${k}/`:'';

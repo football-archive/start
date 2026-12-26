@@ -1,14 +1,7 @@
-import fs from "node:fs";
-import path from "node:path";
-import { parseCsv } from "./csvSimple";
+import { readBuildDataCsv } from "./dataCsv";
 
 export function loadCompetitionPlayerStats() {
-  const file = path.join(
-    process.cwd(),
-    "src/data/competition_player_stats.csv",
-  );
-  if (!fs.existsSync(file)) return [];
-  return parseCsv(fs.readFileSync(file, "utf-8"));
+  return readBuildDataCsv("competition_player_stats.csv", true);
 }
 
 export function getCompetitionPlayerStats(

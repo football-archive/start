@@ -49,7 +49,7 @@ function candidatePathsFromHref(href) {
   const p0 = path.join(dist, "index.html");
 
   if (norm === "" || norm === "/") return [p0];
-  return [p1, p2];
+  return [p1, p2, path.join(dist, norm)];
 }
 
 if (!fs.existsSync(dist)) {
@@ -91,7 +91,7 @@ for (const href of links.keys()) {
   if (hrefPath === "/favicon.png") continue;
   if (hrefPath.startsWith("/_astro/")) continue;
 
-  const ok = candidates.some((p) => fs.existsSync(p));
+  const ok = candidates.some((p) => fs.existsSync(p) && fs.statSync(p).isFile());
   if (!ok) broken.push(href);
 }
 

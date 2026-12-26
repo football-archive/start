@@ -1,3 +1,4 @@
+import { trimText as norm } from "./textFormat";
 // src/lib/competitionAwards.ts
 import { readFileSync } from "node:fs";
 import { parseCsv } from "./csvSimple";
@@ -13,7 +14,7 @@ export type CompetitionAwardRow = {
   note: string;
 };
 
-const norm = (v: unknown) => String(v ?? "").trim();
+
 
 export function loadCompetitionAwards(): CompetitionAwardRow[] {
   const csv = readFileSync("src/data/competition_awards.csv", "utf-8");

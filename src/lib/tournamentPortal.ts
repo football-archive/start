@@ -1,11 +1,11 @@
-import { readAfcCsv } from "./afcPageData";
+import { readTournamentCsv } from "./tournamentPageData";
 import { loadCallups } from "./callups";
 
 export const afcPortalYears = ["2027", "2023", "2019", "2015", "2011", "2007", "2004", "2000"];
 export type PortalCompetition = "WC" | "EURO" | "AFC";
 
 export function getTournamentPortalRows(competition: PortalCompetition) {
-  const groups = readAfcCsv("tournament_groups_master.csv").filter(r => r.tournament === competition && r.stage === "group");
+  const groups = readTournamentCsv("tournament_groups_master.csv").filter(r => r.tournament === competition && r.stage === "group");
   const callups = loadCallups().filter(r => String(r.competition ?? "").toUpperCase() === competition);
   const routeCountry = (value: unknown) => {
     const name = String(value ?? "").trim();
@@ -17,9 +17,9 @@ export function getTournamentPortalRows(competition: PortalCompetition) {
     : competition === "EURO"
       ? [...new Set(groups.filter(r => /^\d{4}$/.test(r.edition)).map(r => r.edition))]
       : afcPortalYears;
-  const meta = readAfcCsv("nt_tournament_meta.csv").filter(r => r.competition === competition);
-  const countries = new Map(readAfcCsv("country_master.csv").map(r => [r.country_key, r.country_name_ja]));
-  const finals = readAfcCsv("competition_schedule_and_results.csv").filter(r => r.competition === competition && r.stage === "Final");
+  const meta = readTournamentCsv("nt_tournament_meta.csv").filter(r => r.competition === competition);
+  const countries = new Map(readTournamentCsv("country_master.csv").map(r => [r.country_key, r.country_name_ja]));
+  const finals = readTournamentCsv("competition_schedule_and_results.csv").filter(r => r.competition === competition && r.stage === "Final");
   return [...years].sort((a,b) => Number(b)-Number(a)).map(year => {
     const records = meta.filter(r => r.edition === year);
     const hosts = [...new Set(records.map(r => r.host_ja.trim()).filter(Boolean))];

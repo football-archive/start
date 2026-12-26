@@ -1,13 +1,11 @@
 ---
 interface Props {
-  knockoutId: string;
   hasTournamentBracket?: boolean;
   hasRankings?: boolean;
   hasAwards?: boolean;
 }
 
 const {
-  knockoutId,
   hasTournamentBracket = false,
   hasRankings = true,
   hasAwards = false,
@@ -16,9 +14,9 @@ const {
 const items = [
   { id: "summary", label: "🏆 大会サマリー" },
   { id: "clubs", label: "⚽ 出場クラブ" },
-  { id: "league-phase-schedule", label: "🏟 LP日程・結果" },
+  { id: "lp_schedule", label: "🏟 LP日程・結果" },
   { id: "league-phase", label: "📊 LP順位表" },
-  { id: knockoutId, label: "🏟 KP日程・結果" },
+  { id: "kp_schedule", label: "🏟 KP日程・結果" },
   ...(hasTournamentBracket
     ? [{ id: "tournament-bracket", label: "🏆 トーナメント表" }]
     : []),

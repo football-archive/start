@@ -172,3 +172,16 @@ export const DEFAULTS = {
   currentWcYear: "2026" as Year,
   currentWcTournament: "wc" as TournamentKey,
 };
+
+// Encoded route segments: preserve the existing roster-link URL format.
+export function domesticClubRosterUrl(leagueKey: string, clubKey: string, season?: string): string {
+  return `/clubs/${enc(leagueKey)}/club/${enc(clubKey)}/${season === undefined ? "" : `${enc(season)}/`}`;
+}
+
+export function domesticLeagueUrl(leagueKey: string, season?: string): string {
+  return `/clubs/${enc(leagueKey)}/${season === undefined ? "" : `${enc(season)}/`}`;
+}
+
+export function europeanClubRosterUrl(route: string, season: string, clubKey: string): string {
+  return `/${route}/${enc(season)}/club/${enc(clubKey)}/`;
+}

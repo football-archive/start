@@ -13,10 +13,8 @@ import {
   DEFAULTS,
   competitionSeasonUrl,
 } from "../lib/urls";
-import {
-  getEuropeanSeasons,
-  loadEuropeanLeaguePhaseBySeason,
-} from "../lib/europeanLeaguePhase";
+import { getEuropeanLeaguePhaseViewRows } from "../lib/europeanStageData";
+import { getEuropeanSeasons } from "../lib/europeanSeasons";
 import { loadTransfers } from "../lib/transfers";
 import { toYMD } from "../lib/rosterFormat";
 import { loadLeagueStandings } from "../lib/leagueStandings";
@@ -305,18 +303,18 @@ const leagueHref = (leagueKey: string) => `/clubs/${leagueKey}/`;
 const uclSeasons = getEuropeanSeasons("UCL");
 const uclSeason = uclSeasons?.[0] ? String(uclSeasons[0]).trim() : "2026-27";
 const uclHref = competitionSeasonUrl("ucl", uclSeason);
-const uclRows = loadEuropeanLeaguePhaseBySeason("UCL", uclSeason);
+const uclRows = getEuropeanLeaguePhaseViewRows("UCL", uclSeason);
 const uclUpdatedAt = uclRows?.[0]?.updated_at
   ? String(uclRows[0].updated_at).replaceAll("-", "/")
   : "—";
 const uclClubCount = uclRows?.length ?? 0;
 
 const uelSeason = getEuropeanSeasons("UEL")[0] ?? "";
-const uelRows = uelSeason ? loadEuropeanLeaguePhaseBySeason("UEL", uelSeason) : [];
+const uelRows = uelSeason ? getEuropeanLeaguePhaseViewRows("UEL", uelSeason) : [];
 const uelUpdatedAt = uelRows[0]?.updated_at ? String(uelRows[0].updated_at).replaceAll("-", "/") : "—";
 
 const eclSeason = getEuropeanSeasons("ECL")[0] ?? "";
-const eclRows = eclSeason ? loadEuropeanLeaguePhaseBySeason("ECL", eclSeason) : [];
+const eclRows = eclSeason ? getEuropeanLeaguePhaseViewRows("ECL", eclSeason) : [];
 const eclUpdatedAt = eclRows[0]?.updated_at ? String(eclRows[0].updated_at).replaceAll("-", "/") : "—";
 
 
