@@ -7,7 +7,7 @@ import BaseLayout from "../../../../../layouts/BaseLayout.astro";
 import { loadClubSquads } from "../../../../../lib/clubSquads";
 import { loadClubMaster } from "../../../../../lib/clubMaster";
 import { loadLeagueMaster } from "../../../../../lib/leagueMaster";
-import { loadCtSeasonMeta } from "../../../../../lib/ctSeasonMeta";
+import { loadCtSeasonMeta, getEuropeanMetaResults } from "../../../../../lib/ctSeasonMeta";
 import { clubUrl } from "../../../../../lib/urls";
 import { toYMD } from "../../../../../lib/rosterFormat";
 import { loadLeagueStandings } from "../../../../../lib/leagueStandings";
@@ -125,7 +125,7 @@ const hasCup = metaRows.some(
 );
 const hasUefa = metaRows.some(
   (r) =>
-    String(r.uefa_cup ?? "").trim() || String(r.uefa_cup_rank ?? "").trim(),
+    getEuropeanMetaResults(r).length > 0,
 );
 const hasNote = metaRows.some((r) => String(r.note ?? "").trim());
 
@@ -294,10 +294,7 @@ const description = `${clubName}の歴代メンバーとシーズン別のクラ
 
               const cup1 = formatCup(meta?.cup1 ?? "", meta?.cup1_rank ?? "");
               const cup2 = formatCup(meta?.cup2 ?? "", meta?.cup2_rank ?? "");
-              const uefa = formatCup(
-                meta?.uefa_cup ?? "",
-                meta?.uefa_cup_rank ?? "",
-              );
+              const uefaResults = getEuropeanMetaResults(meta).map(r => formatCup(r.name, r.result)).filter(Boolean);
 
               const hasSquad = squadSeasons.includes(season);
 
@@ -405,7 +402,7 @@ const description = `${clubName}の歴代メンバーとシーズン別のクラ
 
                   {hasUefa && (
                     <td>
-                      {uefa ? (
+                      {uefaResults.length ? uefaResults.map(uefa => (
                         hasUclMode && uefa.startsWith("CL") ? (
                           <a
                             class={`uefa-mode-link ${getUefaClass(uefa)}`}
@@ -430,7 +427,7 @@ const description = `${clubName}の歴代メンバーとシーズン別のクラ
                         ) : (
                           <span class={getUefaClass(uefa)}>{uefa}</span>
                         )
-                      ) : (
+                      )).map((entry, i) => uefaResults.length === 1 ? entry : <div>{entry}</div>) : (
                         "—"
                       )}
                     </td>

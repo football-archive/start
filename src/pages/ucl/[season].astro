@@ -1,4 +1,5 @@
 ---
+import { summarizeRankingLeaders } from "../../lib/rankingLeaders";
 import PlayerLink from "../../components/PlayerLink.astro";
 import ClubColor from "../../components/ClubColor.astro";
 import LeagueFlag from "../../components/LeagueFlag.astro";
@@ -22,19 +23,17 @@ export function getStaticPaths() {
 const season = String(Astro.params.season ?? "").trim();
 
 const {
+  format, isGroupStage, groupTables, mainStageMatches,
   hasTournamentBracket,
   tournamentBracketSrc,
   rows,
   clubMap,
   getClubLeagueInfo: getUclClubLeagueInfo,
   summary,
-  leaguePhaseMatches,
   opponentMap,
   knockoutMatches,
   goalRank,
   assistRank,
-  topScorer,
-  topAssist,
   majorLeagueOrder,
   leagueNames,
   clubHrefByKey,
@@ -45,7 +44,11 @@ const {
   fmt,
   updated
 } = getEuropeanPortalData("UCL", season);
+const hasRankings = goalRank.length > 0 || assistRank.length > 0;
+const topScorers = summarizeRankingLeaders(goalRank, r => r.player_name, r => r.goals);
+const topAssists = summarizeRankingLeaders(assistRank, r => r.player_name, r => r.assists);
 
+const stageLabel = isGroupStage ? "グループステージ(GS)" : "リーグフェーズ(LP)";
 const title = `UEFAチャンピオンズリーグ ${season}｜組み合わせ・出場クラブ・順位表・日程結果｜海外サッカーDB`;
 
 const championHref = summary?.champion_club_key
@@ -59,7 +62,7 @@ const runnerUpHref = summary?.runner_up_club_key
 
 <BaseLayout
   title={title}
-  description={`UEFAチャンピオンズリーグ（CL）${season}シーズンの出場クラブ、リーグフェーズ順位表、試合日程・結果を掲載。各クラブの収録済みメンバー情報も確認できます。` +
+  description={`UEFAチャンピオンズリーグ（CL）${season}シーズンの出場クラブ、${isGroupStage ? "グループステージ" : "リーグフェーズ"}順位表、試合日程・結果を掲載。各クラブの収録済みメンバー情報も確認できます。` +
     (goalRank.length || assistRank.length ? `得点・アシストの収録ランキングも掲載。` : "") +
     (awardRows.length ? `大会の個人表彰も確認できます。` : "")}
   bodyClass="page-ucl"
@@ -79,12 +82,14 @@ const runnerUpHref = summary?.runner_up_club_key
   <p class="lead">
     UEFAチャンピオンズリーグ（CL）{
       season
-    }シーズンの抽選結果・組み合わせ、出場クラブ、リーグフェーズ順位表、日程・結果、決勝トーナメント、得点・アシストランキングをまとめた大会ポータルページです。
+    }シーズンの抽選結果・組み合わせ、出場クラブ、{isGroupStage ? "グループステージ" : "リーグフェーズ"}順位表、日程・結果、決勝トーナメント{goalRank.length && assistRank.length ? "、得点・アシストランキング" : goalRank.length ? "、得点ランキング" : assistRank.length ? "、アシストランキング" : ""}をまとめた大会ポータルページです。
   </p>
 
   <EuropeanSectionNav
 
+    isGroupStage={isGroupStage}
     hasTournamentBracket={hasTournamentBracket}
+    hasRankings={hasRankings}
     hasAwards={awardRows.length > 0}
   />
 
@@ -100,7 +105,7 @@ const runnerUpHref = summary?.runner_up_club_key
           >{
             summary?.format_type === "league_phase"
               ? "リーグフェーズ(LP) ⇒ ノックアウトフェーズ(KP)"
-              : summary?.format_type || "—"
+              : format === "two_group_stages" ? "1次GS ⇒ 2次GS ⇒ 決勝T" : isGroupStage ? "グループステージ(GS) ⇒ 決勝T" : summary?.format_type || "—"
           }</b
         >
       </div>
@@ -144,31 +149,19 @@ const runnerUpHref = summary?.runner_up_club_key
       </div>
 
       <div>
-        <span>得点王</span>
-        <b>
-          {
-            topScorer
-              ? (<><PlayerLink name={topScorer.player_name} />{` (${topScorer.team_name_ja})`}</>)
-              : "—"
-          }
-        </b>
+        <span>得点王（最多得点）</span>
+        <b>{topScorers ? <>{topScorers.names.map((name, i) => <>{i > 0 ? " / " : ""}<PlayerLink name={name} /></>)}{topScorers.suffix}</> : "—"}</b>
       </div>
 
       <div>
-        <span>アシスト王</span>
-        <b>
-          {
-            topAssist
-              ? (<><PlayerLink name={topAssist.player_name} />{` (${topAssist.team_name_ja})`}</>)
-              : "—"
-          }
-        </b>
+        <span>最多アシスト</span>
+        <b>{topAssists ? <>{topAssists.names.map((name, i) => <>{i > 0 ? " / " : ""}<PlayerLink name={name} /></>)}{topAssists.suffix}</> : "—"}</b>
       </div>
     </div>
   </section>
 
   <section id="clubs">
-    <h2>⚽ リーグフェーズ(LP) 出場クラブ一覧</h2>
+    <h2>⚽ {stageLabel} 出場クラブ一覧</h2>
     <div class="filter-line">
       <div class="filter-label">🔎 ポットで絞り込み</div>
 
@@ -289,9 +282,9 @@ const runnerUpHref = summary?.runner_up_club_key
     </div>
   </section>
 
-  <section id="lp_schedule">
+  <section id="lp_schedule" data-stage-label={isGroupStage ? "GS" : "LP"}>
     <span id="league-phase-schedule" class="legacy-schedule-anchor" aria-hidden="true"></span>
-    <h2>🏟 リーグフェーズ(LP) 日程・結果</h2>
+    <h2>🏟 {stageLabel} 日程・結果</h2>
 
     <div class="ucl-lp-filter-status" id="ucl-lp-filter-status" hidden>
       <span id="ucl-lp-filter-status-text" class="ucl-focus-action"></span>
@@ -309,19 +302,71 @@ const runnerUpHref = summary?.runner_up_club_key
 
     <MatchScheduleTable
       sectionId={null}
-      matches={leaguePhaseMatches}
-      heading={`UCL ${season} リーグフェーズ`}
+      matches={mainStageMatches}
+      heading={`UCL ${season} ${isGroupStage ? "グループステージ" : "リーグフェーズ"}`}
       showMatchLinks={false}
     />
   </section>
 
   <section id="league-phase">
-    <h2>📊 リーグフェーズ(LP)順位表</h2>
+    <h2>📊 {stageLabel}順位表</h2>
     <div class="ucl-meta">
       <span>クラブ数：{rows.length}</span>
       <span>更新：{updated}</span>
     </div>
 
+    {isGroupStage ? (
+      <div class="ucl-gs-grid">
+        {groupTables.map(groupTable => (
+          <div class="ucl-gs-card">
+            <h3>{format === "two_group_stages" ? `${groupTable.stage}次GS ` : ""}グループ {groupTable.group}</h3>
+    <div class="ucl-gs-wrap">
+      <table class="ucl-gs-table" aria-label={`グループ ${groupTable.group} 順位表`}>
+        <thead>
+          <tr>
+            <th style="text-align:center;">クラブ</th>
+            <th>試</th><th>勝</th><th>分</th><th>敗</th>
+            <th>得</th><th>失</th><th>差</th><th>点</th>
+            
+          </tr>
+        </thead>
+        <tbody>
+          {
+            groupTable.rows.map((r: any) => {
+              const clubKey = String(r.club_key ?? "").trim();
+              const href = clubKey ? clubHrefByKey(clubKey) : "";
+              return (
+                <tr data-qualified={String(r.qualified ?? "").trim()}>
+                  <td class="left">
+                    {href ? (
+                      <a class="club-link" href={href}>
+                        <ClubColor clubKey={clubKey} />{r.club_name_raw ?? r.club_key}
+                      </a>
+                    ) : (
+                      <><ClubColor clubKey={clubKey} />{r.club_name_raw ?? "—"}</>
+                    )}
+                  </td>
+                  <td>{fmt(r.played)}</td>
+                  <td>{fmt(r.won)}</td>
+                  <td>{fmt(r.draw)}</td>
+                  <td>{fmt(r.lost)}</td>
+                  <td>{fmt(r.gf)}</td>
+                  <td>{fmt(r.ga)}</td>
+                  <td>{fmt(r.gd)}</td>
+                  <td><strong>{fmt(r.pts)}</strong></td>
+                </tr>
+              );
+            })
+          }
+        </tbody>
+      </table>
+    </div>
+          </div>
+        ))}
+        <p class="ucl-gs-legend"><span class="gs-kp">■</span> 決勝T進出　<span class="gs-uel">■</span> EL移行</p>
+      </div>
+    ) : (
+      <>
     <div class="table-wrap">
       <table>
         <thead>
@@ -371,15 +416,18 @@ const runnerUpHref = summary?.runner_up_club_key
     <p class="note">
       ※ 上位8クラブはラウンド16へ。9～24位の16クラブはKOフェーズ進出をかけてPO
     </p>
+      </>
+    )}
   </section>
 
   <section id="kp_schedule">
     <span id="knockout-phase-schedule" class="legacy-schedule-anchor" aria-hidden="true"></span>
     <span id="schedule" class="legacy-schedule-anchor" aria-hidden="true"></span>
-    <h2>🏟 ノックアウトフェーズ(KP) 日程・結果</h2>
+    <h2>🏟 {isGroupStage ? "決勝トーナメント" : "ノックアウトフェーズ(KP)"} 日程・結果</h2>
     <MatchScheduleTable
       sectionId={null}
       matches={knockoutMatches}
+      showGroup={!isGroupStage}
       heading={`UCL ${season} 決勝トーナメント`}
       showMatchLinks={false}
     />
@@ -388,7 +436,7 @@ const runnerUpHref = summary?.runner_up_club_key
   {
     hasTournamentBracket && (
       <section id="tournament-bracket" class="ucl-bracket-section">
-        <h2>🏆 ノックアウトフェーズ(KP) 決勝トーナメント表</h2>
+        <h2>🏆 {isGroupStage ? "決勝トーナメント表" : "ノックアウトフェーズ(KP) 決勝トーナメント表"}</h2>
 
         <p class="note ucl-bracket-note">
           ラウンド16以降の組み合わせ、2戦合計スコア、決勝までの勝ち上がりを一覧で確認できます。
@@ -412,16 +460,14 @@ const runnerUpHref = summary?.runner_up_club_key
     )
   }
 
+  {hasRankings && (
   <section id="rankings">
-    <h2>🥇 得点・アシストランキング</h2>
+    <h2>🥇 {goalRank.length && assistRank.length ? "得点・アシストランキング" : goalRank.length ? "得点ランキング" : "アシストランキング"}</h2>
 
     <div class="rank-grid">
+      {goalRank.length > 0 && (
       <div class="rank-card">
         <h3>得点ランキング</h3>
-        {
-          goalRank.length === 0 ? (
-            <p class="note">データ準備中です。</p>
-          ) : (
             <table class="rank">
               <thead>
                 <tr>
@@ -458,16 +504,12 @@ const runnerUpHref = summary?.runner_up_club_key
                 ))}
               </tbody>
             </table>
-          )
-        }
       </div>
+      )}
 
+      {assistRank.length > 0 && (
       <div class="rank-card">
         <h3>アシストランキング</h3>
-        {
-          assistRank.length === 0 ? (
-            <p class="note">データ準備中です。</p>
-          ) : (
             <table class="rank">
               <thead>
                 <tr>
@@ -504,11 +546,11 @@ const runnerUpHref = summary?.runner_up_club_key
                 ))}
               </tbody>
             </table>
-          )
-        }
       </div>
+      )}
     </div>
   </section>
+  )}
 
   {
     awardRows.length > 0 && (
@@ -588,6 +630,22 @@ const runnerUpHref = summary?.runner_up_club_key
   }
 
   <style is:global>
+    /* GS専用：LPの最小幅・stickyヘッダーを継承しない */
+    .page-ucl .ucl-gs-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .page-ucl .ucl-gs-card { min-width: 0; border: 1px solid #e6e6e6; border-radius: 14px; padding: 8px; background: #fff; }
+    .page-ucl .ucl-gs-card h3 { margin: 0 0 8px; font-size: 16px; color: var(--theme-color); }
+    .page-ucl table.ucl-gs-table { min-width: 0; width: 100%; table-layout: fixed; border-collapse: collapse; margin: 0; }
+    .page-ucl .ucl-gs-table thead th, .page-ucl .ucl-gs-table tbody td { padding: 5px 1px; font-size: 11px; text-align: center; }
+    .page-ucl .ucl-gs-table thead th { position: static; }
+    .page-ucl .ucl-gs-table th:not(:first-child), .page-ucl .ucl-gs-table td:not(:first-child) { width: 20px; }
+    .page-ucl .ucl-gs-table th:first-child, .page-ucl .ucl-gs-table td:first-child { text-align: left; white-space: normal; overflow-wrap: anywhere; padding-left: 5px; }
+    .page-ucl .ucl-gs-table tr[data-qualified="KP"] td:first-child { box-shadow: inset 3px 0 #245c9b; }
+    .page-ucl .ucl-gs-table tr[data-qualified="UEL"] td:first-child { box-shadow: inset 3px 0 #c66b19; }
+    .page-ucl .ucl-gs-legend { grid-column: 1 / -1; margin: 0; font-size: 12px; }
+    .page-ucl .gs-kp { color: #245c9b; }
+    .page-ucl .gs-uel { color: #c66b19; }
+    @media (max-width: 760px) { .page-ucl .ucl-gs-grid { grid-template-columns: minmax(0, 1fr); } }
+
     /* ===== UCL theme（ニュートラル寄り） ===== */
     .page-ucl .ucl-top {
       margin: 6px 0 12px;
@@ -1503,7 +1561,7 @@ const runnerUpHref = summary?.runner_up_club_key
         applyLeaguePhaseMatchFilter(clubKey, clubName);
 
         if (opponentStatus && opponentStatusText) {
-          opponentStatusText.textContent = `※ ${clubName}のLP対戦カード（絞込表示中）`;
+          opponentStatusText.textContent = `※ ${clubName}の${document.getElementById("lp_schedule")?.dataset.stageLabel || "LP"}対戦カード（絞込表示中）`;
 
           opponentStatus.hidden = false;
         }
@@ -1550,7 +1608,7 @@ const runnerUpHref = summary?.runner_up_club_key
         });
 
         if (lpFilterStatus && lpFilterStatusText) {
-          lpFilterStatusText.textContent = `※ ${clubName}のLP対戦カード（絞込表示中）（${visibleCount}試合）`;
+          lpFilterStatusText.textContent = `※ ${clubName}の${document.getElementById("lp_schedule")?.dataset.stageLabel || "LP"}対戦カード（絞込表示中）（${visibleCount}試合）`;
 
           lpFilterStatus.hidden = false;
         }

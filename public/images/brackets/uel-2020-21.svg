@@ -1,0 +1,375 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="4480" height="1677" viewBox="0 0 4480 1677" role="img" aria-labelledby="title desc">
+<title id="title">2020-21 UEFAヨーロッパリーグ 決勝トーナメント</title>
+<desc id="desc">試合データから自動生成した決勝トーナメント表</desc>
+<rect width="100%" height="100%" fill="#ffffff"/>
+<style>
+    .title{font:700 58px 'Noto Sans JP','Yu Gothic',sans-serif;fill:#e87516}
+    .round{font:700 40px 'Noto Sans JP','Yu Gothic',sans-serif;fill:#fff}
+.team{font:700 29px 'Noto Sans JP','Yu Gothic',sans-serif;fill: #e87516;}
+.rank{font:400 25px 'Noto Sans JP','Yu Gothic',sans-serif;}
+.score{font:700 25px 'Noto Sans JP','Yu Gothic',sans-serif;}
+    .champ{font:700 48px 'Noto Sans JP','Yu Gothic',sans-serif;fill:#e87516}
+    .third-title{font:700 38px 'Noto Sans JP','Yu Gothic',sans-serif;fill:#fff}
+    .legend{font:400 22px 'Noto Sans JP','Yu Gothic',sans-serif;fill:#666;}
+  </style>
+<text class="title" x="2240" y="64" text-anchor="middle">2020-21 UEFAヨーロッパリーグ　決勝トーナメント</text>
+<text
+    class="legend"
+    x="2240"
+    y="102"
+    text-anchor="middle"
+  >R32～準決勝：1st leg + 2nd leg = 2戦合計 / AG：アウェーゴール</text>
+<rect
+      x="40"
+      y="118"
+      width="440"
+      height="54"
+      rx="4"
+      fill="#e87516"
+    />
+<text
+      class="round"
+      x="260"
+      y="145"
+      text-anchor="middle"
+      dominant-baseline="middle"
+    >ラウンド32</text>
+<rect
+      x="4000"
+      y="118"
+      width="440"
+      height="54"
+      rx="4"
+      fill="#e87516"
+    />
+<text
+      class="round"
+      x="4220"
+      y="145"
+      text-anchor="middle"
+      dominant-baseline="middle"
+    >ラウンド32</text>
+<rect
+      x="535"
+      y="118"
+      width="440"
+      height="54"
+      rx="4"
+      fill="#e87516"
+    />
+<text
+      class="round"
+      x="755"
+      y="145"
+      text-anchor="middle"
+      dominant-baseline="middle"
+    >ラウンド16</text>
+<rect
+      x="3505"
+      y="118"
+      width="440"
+      height="54"
+      rx="4"
+      fill="#e87516"
+    />
+<text
+      class="round"
+      x="3725"
+      y="145"
+      text-anchor="middle"
+      dominant-baseline="middle"
+    >ラウンド16</text>
+<rect
+      x="1030"
+      y="118"
+      width="440"
+      height="54"
+      rx="4"
+      fill="#e87516"
+    />
+<text
+      class="round"
+      x="1250"
+      y="145"
+      text-anchor="middle"
+      dominant-baseline="middle"
+    >準々決勝</text>
+<rect
+      x="3010"
+      y="118"
+      width="440"
+      height="54"
+      rx="4"
+      fill="#e87516"
+    />
+<text
+      class="round"
+      x="3230"
+      y="145"
+      text-anchor="middle"
+      dominant-baseline="middle"
+    >準々決勝</text>
+<rect
+      x="1525"
+      y="118"
+      width="440"
+      height="54"
+      rx="4"
+      fill="#e87516"
+    />
+<text
+      class="round"
+      x="1745"
+      y="145"
+      text-anchor="middle"
+      dominant-baseline="middle"
+    >準決勝</text>
+<rect
+      x="2515"
+      y="118"
+      width="440"
+      height="54"
+      rx="4"
+      fill="#e87516"
+    />
+<text
+      class="round"
+      x="2735"
+      y="145"
+      text-anchor="middle"
+      dominant-baseline="middle"
+    >準決勝</text>
+<rect
+      x="2020"
+      y="118"
+      width="440"
+      height="54"
+      rx="4"
+      fill="#e87516"
+    />
+<text
+      class="round"
+      x="2240"
+      y="145"
+      text-anchor="middle"
+      dominant-baseline="middle"
+    >決勝</text>
+<path d="M 1470 542 H 1497.5 V 906 H 1525" fill="none" stroke="#222222" stroke-width="3"/>
+<path d="M 975 360 H 1002.5 V 542 H 1030" fill="none" stroke="#222222" stroke-width="3"/>
+<path d="M 480 269 H 507.5 V 360 H 535" fill="none" stroke="#222222" stroke-width="3"/>
+<path d="M 480 451 H 507.5 V 360 H 535" fill="none" stroke="#222222" stroke-width="3"/>
+<path d="M 975 724 H 1002.5 V 542 H 1030" fill="none" stroke="#222222" stroke-width="3"/>
+<path d="M 480 633 H 507.5 V 724 H 535" fill="none" stroke="#222222" stroke-width="3"/>
+<path d="M 480 815 H 507.5 V 724 H 535" fill="none" stroke="#222222" stroke-width="3"/>
+<path d="M 1470 1270 H 1497.5 V 906 H 1525" fill="none" stroke="#222222" stroke-width="3"/>
+<path d="M 975 1088 H 1002.5 V 1270 H 1030" fill="none" stroke="#222222" stroke-width="3"/>
+<path d="M 480 997 H 507.5 V 1088 H 535" fill="none" stroke="#222222" stroke-width="3"/>
+<path d="M 480 1179 H 507.5 V 1088 H 535" fill="none" stroke="#222222" stroke-width="3"/>
+<path d="M 975 1452 H 1002.5 V 1270 H 1030" fill="none" stroke="#222222" stroke-width="3"/>
+<path d="M 480 1361 H 507.5 V 1452 H 535" fill="none" stroke="#222222" stroke-width="3"/>
+<path d="M 480 1543 H 507.5 V 1452 H 535" fill="none" stroke="#222222" stroke-width="3"/>
+<path d="M 3010 542 H 2982.5 V 906 H 2955" fill="none" stroke="#222222" stroke-width="3"/>
+<path d="M 3505 360 H 3477.5 V 542 H 3450" fill="none" stroke="#222222" stroke-width="3"/>
+<path d="M 4000 269 H 3972.5 V 360 H 3945" fill="none" stroke="#222222" stroke-width="3"/>
+<path d="M 4000 451 H 3972.5 V 360 H 3945" fill="none" stroke="#222222" stroke-width="3"/>
+<path d="M 3505 724 H 3477.5 V 542 H 3450" fill="none" stroke="#222222" stroke-width="3"/>
+<path d="M 4000 633 H 3972.5 V 724 H 3945" fill="none" stroke="#222222" stroke-width="3"/>
+<path d="M 4000 815 H 3972.5 V 724 H 3945" fill="none" stroke="#222222" stroke-width="3"/>
+<path d="M 3010 1270 H 2982.5 V 906 H 2955" fill="none" stroke="#222222" stroke-width="3"/>
+<path d="M 3505 1088 H 3477.5 V 1270 H 3450" fill="none" stroke="#222222" stroke-width="3"/>
+<path d="M 4000 997 H 3972.5 V 1088 H 3945" fill="none" stroke="#222222" stroke-width="3"/>
+<path d="M 4000 1179 H 3972.5 V 1088 H 3945" fill="none" stroke="#222222" stroke-width="3"/>
+<path d="M 3505 1452 H 3477.5 V 1270 H 3450" fill="none" stroke="#222222" stroke-width="3"/>
+<path d="M 4000 1361 H 3972.5 V 1452 H 3945" fill="none" stroke="#222222" stroke-width="3"/>
+<path d="M 4000 1543 H 3972.5 V 1452 H 3945" fill="none" stroke="#222222" stroke-width="3"/>
+<path d="M 1965 906 H 1992.5 V 906 H 2020" fill="none" stroke="#222222" stroke-width="3"/>
+<path d="M 2515 906 H 2487.5 V 906 H 2460" fill="none" stroke="#222222" stroke-width="3"/>
+<rect x="40" y="205" width="440" height="128" rx="5" fill="#fff" stroke="#222222" stroke-width="2"/>
+<line x1="40" y1="269" x2="480" y2="269" stroke="#e6e1e3" stroke-width="2"/>
+<text class="team" x="52" y="229">ヴォルフスベルガーAC</text>
+<text class="score" x="52" y="254">(1st) 1 ＋ (2nd) 0 ＝ 1</text>
+<text class="team" x="52" y="293">トッテナム・ホットスパー</text>
+<text class="score" x="52" y="318">(1st) 4 ＋ (2nd) 4 ＝ 8</text>
+<rect x="40" y="387" width="440" height="128" rx="5" fill="#fff" stroke="#222222" stroke-width="2"/>
+<line x1="40" y1="451" x2="480" y2="451" stroke="#e6e1e3" stroke-width="2"/>
+<text class="team" x="52" y="411">FCクラスノダール</text>
+<text class="score" x="52" y="436">(1st) 2 ＋ (2nd) 0 ＝ 2</text>
+<text class="team" x="52" y="475">GNKディナモ・ザグレブ</text>
+<text class="score" x="52" y="500">(1st) 3 ＋ (2nd) 1 ＝ 4</text>
+<rect x="535" y="296" width="440" height="128" rx="5" fill="#fff" stroke="#222222" stroke-width="2"/>
+<line x1="535" y1="360" x2="975" y2="360" stroke="#e6e1e3" stroke-width="2"/>
+<text class="team" x="547" y="320">トッテナム・ホットスパー</text>
+<text class="score" x="547" y="345">(1st) 2 ＋ (2nd) 0 ＝ 2</text>
+<text class="team" x="547" y="384">GNKディナモ・ザグレブ</text>
+<text class="score" x="547" y="409">(1st) 0 ＋ (2nd) 3 ＝ 3</text>
+<rect x="40" y="569" width="440" height="128" rx="5" fill="#fff" stroke="#222222" stroke-width="2"/>
+<line x1="40" y1="633" x2="480" y2="633" stroke="#e6e1e3" stroke-width="2"/>
+<text class="team" x="52" y="593">ディナモ・キーウ</text>
+<text class="score" x="52" y="618">(1st) 1 ＋ (2nd) 1 ＝ 2</text>
+<text class="team" x="52" y="657">クラブ・ブルッヘ</text>
+<text class="score" x="52" y="682">(1st) 1 ＋ (2nd) 0 ＝ 1</text>
+<rect x="40" y="751" width="440" height="128" rx="5" fill="#fff" stroke="#222222" stroke-width="2"/>
+<line x1="40" y1="815" x2="480" y2="815" stroke="#e6e1e3" stroke-width="2"/>
+<text class="team" x="52" y="775">レッドブル・ザルツブルク</text>
+<text class="score" x="52" y="800">(1st) 0 ＋ (2nd) 1 ＝ 1</text>
+<text class="team" x="52" y="839">ビジャレアルCF</text>
+<text class="score" x="52" y="864">(1st) 2 ＋ (2nd) 2 ＝ 4</text>
+<rect x="535" y="660" width="440" height="128" rx="5" fill="#fff" stroke="#222222" stroke-width="2"/>
+<line x1="535" y1="724" x2="975" y2="724" stroke="#e6e1e3" stroke-width="2"/>
+<text class="team" x="547" y="684">ディナモ・キーウ</text>
+<text class="score" x="547" y="709">(1st) 0 ＋ (2nd) 0 ＝ 0</text>
+<text class="team" x="547" y="748">ビジャレアルCF</text>
+<text class="score" x="547" y="773">(1st) 2 ＋ (2nd) 2 ＝ 4</text>
+<rect x="1030" y="478" width="440" height="128" rx="5" fill="#fff" stroke="#222222" stroke-width="2"/>
+<line x1="1030" y1="542" x2="1470" y2="542" stroke="#e6e1e3" stroke-width="2"/>
+<text class="team" x="1042" y="502">GNKディナモ・ザグレブ</text>
+<text class="score" x="1042" y="527">(1st) 0 ＋ (2nd) 1 ＝ 1</text>
+<text class="team" x="1042" y="566">ビジャレアルCF</text>
+<text class="score" x="1042" y="591">(1st) 1 ＋ (2nd) 2 ＝ 3</text>
+<rect x="40" y="933" width="440" height="128" rx="5" fill="#fff" stroke="#222222" stroke-width="2"/>
+<line x1="40" y1="997" x2="480" y2="997" stroke="#e6e1e3" stroke-width="2"/>
+<text class="team" x="52" y="957">オリンピアコスFC</text>
+<text class="score" x="52" y="982">(1st) 4 ＋ (2nd) 1 ＝ 5</text>
+<text class="team" x="52" y="1021">PSVアイントホーフェン</text>
+<text class="score" x="52" y="1046">(1st) 2 ＋ (2nd) 2 ＝ 4</text>
+<rect x="40" y="1115" width="440" height="128" rx="5" fill="#fff" stroke="#222222" stroke-width="2"/>
+<line x1="40" y1="1179" x2="480" y2="1179" stroke="#e6e1e3" stroke-width="2"/>
+<text class="team" x="52" y="1139">SLベンフィカ</text>
+<text class="score" x="52" y="1164">(1st) 1 ＋ (2nd) 2 ＝ 3</text>
+<text class="team" x="52" y="1203">アーセナル</text>
+<text class="score" x="52" y="1228">(1st) 1 ＋ (2nd) 3 ＝ 4</text>
+<rect x="535" y="1024" width="440" height="128" rx="5" fill="#fff" stroke="#222222" stroke-width="2"/>
+<line x1="535" y1="1088" x2="975" y2="1088" stroke="#e6e1e3" stroke-width="2"/>
+<text class="team" x="547" y="1048">オリンピアコスFC</text>
+<text class="score" x="547" y="1073">(1st) 1 ＋ (2nd) 1 ＝ 2</text>
+<text class="team" x="547" y="1112">アーセナル</text>
+<text class="score" x="547" y="1137">(1st) 3 ＋ (2nd) 0 ＝ 3</text>
+<rect x="40" y="1297" width="440" height="128" rx="5" fill="#fff" stroke="#222222" stroke-width="2"/>
+<line x1="40" y1="1361" x2="480" y2="1361" stroke="#e6e1e3" stroke-width="2"/>
+<text class="team" x="52" y="1321">SKスラヴィア・プラハ</text>
+<text class="score" x="52" y="1346">(1st) 0 ＋ (2nd) 2 ＝ 2</text>
+<text class="team" x="52" y="1385">レスター・シティ</text>
+<text class="score" x="52" y="1410">(1st) 0 ＋ (2nd) 0 ＝ 0</text>
+<rect x="40" y="1479" width="440" height="128" rx="5" fill="#fff" stroke="#222222" stroke-width="2"/>
+<line x1="40" y1="1543" x2="480" y2="1543" stroke="#e6e1e3" stroke-width="2"/>
+<text class="team" x="52" y="1503">ロイヤル・アントワープ</text>
+<text class="score" x="52" y="1528">(1st) 3 ＋ (2nd) 2 ＝ 5</text>
+<text class="team" x="52" y="1567">レンジャーズFC</text>
+<text class="score" x="52" y="1592">(1st) 4 ＋ (2nd) 5 ＝ 9</text>
+<rect x="535" y="1388" width="440" height="128" rx="5" fill="#fff" stroke="#222222" stroke-width="2"/>
+<line x1="535" y1="1452" x2="975" y2="1452" stroke="#e6e1e3" stroke-width="2"/>
+<text class="team" x="547" y="1412">SKスラヴィア・プラハ</text>
+<text class="score" x="547" y="1437">(1st) 1 ＋ (2nd) 2 ＝ 3</text>
+<text class="team" x="547" y="1476">レンジャーズFC</text>
+<text class="score" x="547" y="1501">(1st) 1 ＋ (2nd) 0 ＝ 1</text>
+<rect x="1030" y="1206" width="440" height="128" rx="5" fill="#fff" stroke="#222222" stroke-width="2"/>
+<line x1="1030" y1="1270" x2="1470" y2="1270" stroke="#e6e1e3" stroke-width="2"/>
+<text class="team" x="1042" y="1230">アーセナル</text>
+<text class="score" x="1042" y="1255">(1st) 1 ＋ (2nd) 4 ＝ 5</text>
+<text class="team" x="1042" y="1294">SKスラヴィア・プラハ</text>
+<text class="score" x="1042" y="1319">(1st) 1 ＋ (2nd) 0 ＝ 1</text>
+<rect x="1525" y="842" width="440" height="128" rx="5" fill="#fff" stroke="#222222" stroke-width="2"/>
+<line x1="1525" y1="906" x2="1965" y2="906" stroke="#e6e1e3" stroke-width="2"/>
+<text class="team" x="1537" y="866">ビジャレアルCF</text>
+<text class="score" x="1537" y="891">(1st) 2 ＋ (2nd) 0 ＝ 2</text>
+<text class="team" x="1537" y="930">アーセナル</text>
+<text class="score" x="1537" y="955">(1st) 1 ＋ (2nd) 0 ＝ 1</text>
+<rect x="4000" y="205" width="440" height="128" rx="5" fill="#fff" stroke="#222222" stroke-width="2"/>
+<line x1="4000" y1="269" x2="4440" y2="269" stroke="#e6e1e3" stroke-width="2"/>
+<text class="team" x="4012" y="229">グラナダ</text>
+<text class="score" x="4012" y="254">(1st) 2 ＋ (2nd) 1 ＝ 3</text>
+<text class="team" x="4012" y="293">SSCナポリ</text>
+<text class="score" x="4012" y="318">(1st) 0 ＋ (2nd) 2 ＝ 2</text>
+<rect x="4000" y="387" width="440" height="128" rx="5" fill="#fff" stroke="#222222" stroke-width="2"/>
+<line x1="4000" y1="451" x2="4440" y2="451" stroke="#e6e1e3" stroke-width="2"/>
+<text class="team" x="4012" y="411">モルデFK</text>
+<text class="score" x="4012" y="436">(1st) 3 ＋ (2nd) 2 ＝ 5</text>
+<text class="team" x="4012" y="475">TSG1899ホッフェンハイム</text>
+<text class="score" x="4012" y="500">(1st) 3 ＋ (2nd) 0 ＝ 3</text>
+<rect x="3505" y="296" width="440" height="128" rx="5" fill="#fff" stroke="#222222" stroke-width="2"/>
+<line x1="3505" y1="360" x2="3945" y2="360" stroke="#e6e1e3" stroke-width="2"/>
+<text class="team" x="3517" y="320">グラナダ</text>
+<text class="score" x="3517" y="345">(1st) 2 ＋ (2nd) 1 ＝ 3</text>
+<text class="team" x="3517" y="384">モルデFK</text>
+<text class="score" x="3517" y="409">(1st) 0 ＋ (2nd) 2 ＝ 2</text>
+<rect x="4000" y="569" width="440" height="128" rx="5" fill="#fff" stroke="#222222" stroke-width="2"/>
+<line x1="4000" y1="633" x2="4440" y2="633" stroke="#e6e1e3" stroke-width="2"/>
+<text class="team" x="4012" y="593">レアル・ソシエダ</text>
+<text class="score" x="4012" y="618">(1st) 0 ＋ (2nd) 0 ＝ 0</text>
+<text class="team" x="4012" y="657">マンチェスター・ユナイテッド</text>
+<text class="score" x="4012" y="682">(1st) 4 ＋ (2nd) 0 ＝ 4</text>
+<rect x="4000" y="751" width="440" height="128" rx="5" fill="#fff" stroke="#222222" stroke-width="2"/>
+<line x1="4000" y1="815" x2="4440" y2="815" stroke="#e6e1e3" stroke-width="2"/>
+<text class="team" x="4012" y="775">ツルヴェナ・ズヴェズダ</text>
+<text class="score" x="4012" y="800">(1st) 2 ＋ (2nd) 1 ＝ 3</text>
+<text class="team" x="4012" y="839">ACミラン</text>
+<text class="score" x="4012" y="864">(1st) 2 ＋ (2nd) 1 ＝ 3 AG</text>
+<rect x="3505" y="660" width="440" height="128" rx="5" fill="#fff" stroke="#222222" stroke-width="2"/>
+<line x1="3505" y1="724" x2="3945" y2="724" stroke="#e6e1e3" stroke-width="2"/>
+<text class="team" x="3517" y="684">マンチェスター・ユナイテッド</text>
+<text class="score" x="3517" y="709">(1st) 1 ＋ (2nd) 1 ＝ 2</text>
+<text class="team" x="3517" y="748">ACミラン</text>
+<text class="score" x="3517" y="773">(1st) 1 ＋ (2nd) 0 ＝ 1</text>
+<rect x="3010" y="478" width="440" height="128" rx="5" fill="#fff" stroke="#222222" stroke-width="2"/>
+<line x1="3010" y1="542" x2="3450" y2="542" stroke="#e6e1e3" stroke-width="2"/>
+<text class="team" x="3022" y="502">グラナダ</text>
+<text class="score" x="3022" y="527">(1st) 0 ＋ (2nd) 0 ＝ 0</text>
+<text class="team" x="3022" y="566">マンチェスター・ユナイテッド</text>
+<text class="score" x="3022" y="591">(1st) 2 ＋ (2nd) 2 ＝ 4</text>
+<rect x="4000" y="933" width="440" height="128" rx="5" fill="#fff" stroke="#222222" stroke-width="2"/>
+<line x1="4000" y1="997" x2="4440" y2="997" stroke="#e6e1e3" stroke-width="2"/>
+<text class="team" x="4012" y="957">LOSCリール</text>
+<text class="score" x="4012" y="982">(1st) 1 ＋ (2nd) 1 ＝ 2</text>
+<text class="team" x="4012" y="1021">アヤックス・アムステルダム</text>
+<text class="score" x="4012" y="1046">(1st) 2 ＋ (2nd) 2 ＝ 4</text>
+<rect x="4000" y="1115" width="440" height="128" rx="5" fill="#fff" stroke="#222222" stroke-width="2"/>
+<line x1="4000" y1="1179" x2="4440" y2="1179" stroke="#e6e1e3" stroke-width="2"/>
+<text class="team" x="4012" y="1139">BSCヤングボーイズ</text>
+<text class="score" x="4012" y="1164">(1st) 4 ＋ (2nd) 2 ＝ 6</text>
+<text class="team" x="4012" y="1203">バイエル・レバークーゼン</text>
+<text class="score" x="4012" y="1228">(1st) 3 ＋ (2nd) 0 ＝ 3</text>
+<rect x="3505" y="1024" width="440" height="128" rx="5" fill="#fff" stroke="#222222" stroke-width="2"/>
+<line x1="3505" y1="1088" x2="3945" y2="1088" stroke="#e6e1e3" stroke-width="2"/>
+<text class="team" x="3517" y="1048">アヤックス・アムステルダム</text>
+<text class="score" x="3517" y="1073">(1st) 3 ＋ (2nd) 2 ＝ 5</text>
+<text class="team" x="3517" y="1112">BSCヤングボーイズ</text>
+<text class="score" x="3517" y="1137">(1st) 0 ＋ (2nd) 0 ＝ 0</text>
+<rect x="4000" y="1297" width="440" height="128" rx="5" fill="#fff" stroke="#222222" stroke-width="2"/>
+<line x1="4000" y1="1361" x2="4440" y2="1361" stroke="#e6e1e3" stroke-width="2"/>
+<text class="team" x="4012" y="1321">SCブラガ</text>
+<text class="score" x="4012" y="1346">(1st) 0 ＋ (2nd) 1 ＝ 1</text>
+<text class="team" x="4012" y="1385">ASローマ</text>
+<text class="score" x="4012" y="1410">(1st) 2 ＋ (2nd) 3 ＝ 5</text>
+<rect x="4000" y="1479" width="440" height="128" rx="5" fill="#fff" stroke="#222222" stroke-width="2"/>
+<line x1="4000" y1="1543" x2="4440" y2="1543" stroke="#e6e1e3" stroke-width="2"/>
+<text class="team" x="4012" y="1503">マッカビ・テルアビブFC</text>
+<text class="score" x="4012" y="1528">(1st) 0 ＋ (2nd) 0 ＝ 0</text>
+<text class="team" x="4012" y="1567">FCシャフタール・ドネツク</text>
+<text class="score" x="4012" y="1592">(1st) 2 ＋ (2nd) 1 ＝ 3</text>
+<rect x="3505" y="1388" width="440" height="128" rx="5" fill="#fff" stroke="#222222" stroke-width="2"/>
+<line x1="3505" y1="1452" x2="3945" y2="1452" stroke="#e6e1e3" stroke-width="2"/>
+<text class="team" x="3517" y="1412">ASローマ</text>
+<text class="score" x="3517" y="1437">(1st) 3 ＋ (2nd) 2 ＝ 5</text>
+<text class="team" x="3517" y="1476">FCシャフタール・ドネツク</text>
+<text class="score" x="3517" y="1501">(1st) 0 ＋ (2nd) 1 ＝ 1</text>
+<rect x="3010" y="1206" width="440" height="128" rx="5" fill="#fff" stroke="#222222" stroke-width="2"/>
+<line x1="3010" y1="1270" x2="3450" y2="1270" stroke="#e6e1e3" stroke-width="2"/>
+<text class="team" x="3022" y="1230">アヤックス・アムステルダム</text>
+<text class="score" x="3022" y="1255">(1st) 1 ＋ (2nd) 1 ＝ 2</text>
+<text class="team" x="3022" y="1294">ASローマ</text>
+<text class="score" x="3022" y="1319">(1st) 2 ＋ (2nd) 1 ＝ 3</text>
+<rect x="2515" y="842" width="440" height="128" rx="5" fill="#fff" stroke="#222222" stroke-width="2"/>
+<line x1="2515" y1="906" x2="2955" y2="906" stroke="#e6e1e3" stroke-width="2"/>
+<text class="team" x="2527" y="866">マンチェスター・ユナイテッド</text>
+<text class="score" x="2527" y="891">(1st) 6 ＋ (2nd) 2 ＝ 8</text>
+<text class="team" x="2527" y="930">ASローマ</text>
+<text class="score" x="2527" y="955">(1st) 2 ＋ (2nd) 3 ＝ 5</text>
+<rect x="2020" y="842" width="440" height="128" rx="5" fill="#fff" stroke="#e87516" stroke-width="3"/>
+<line x1="2020" y1="906" x2="2460" y2="906" stroke="#e6e1e3" stroke-width="2"/>
+<text class="team" x="2032" y="866">ビジャレアルCF</text>
+<text class="score" x="2032" y="891">1 PK11</text>
+<text class="team" x="2032" y="930">マンチェスター・ユナイテッド</text>
+<text class="score" x="2032" y="955">1 PK10</text>
+<text class="champ" x="2240" y="817" text-anchor="middle">優勝</text>
+<text class="champ" x="2240" y="1015" text-anchor="middle">ビジャレアルCF</text>
+</svg>

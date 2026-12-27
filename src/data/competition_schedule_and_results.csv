@@ -2635,3 +2635,897 @@ EURO-1996-28,portugal-vs-czech-republic,EURO,1996,MD028,Quarter-Final,,準々決
 EURO-1996-29,france-vs-czech-republic,EURO,1996,MD029,Semi-Final,,準決勝,1996-06-26 16:00,フランス,フランス,チェコ,チェコ,オールド・トラッフォード,0,0,5,6,,,日時は開催地現地時間（UTC+1）。 延長戦後、PK戦で決着。,2026/12/10
 EURO-1996-30,england-vs-germany,EURO,1996,MD030,Semi-Final,,準決勝,1996-06-26 19:30,イングランド,イングランド,ドイツ,ドイツ,ウェンブリー・スタジアム,1,1,5,6,,,日時は開催地現地時間（UTC+1）。 延長戦後、PK戦で決着。,2026/12/10
 EURO-1996-31,czech-republic-vs-germany,EURO,1996,MD031,Final,,決勝,1996-06-30 19:00,チェコ,チェコ,ドイツ,ドイツ,ウェンブリー・スタジアム,1,2,,,,,日時は開催地現地時間（UTC+1）。 延長戦（ゴールデンゴール方式）で決着。,2026/12/10
+UCL-2023-24-GS-001,milan-vs-newcastle-united,UCL,2023-24,MD001,Group Stage,F,GS 第1節,2023-09-19,ミラン,milan,ニューカッスル・ユナイテッド,newcastle-united,,0,0,,,,,,2026/12/28
+UCL-2023-24-GS-002,young-boys-vs-rb-leipzig,UCL,2023-24,MD002,Group Stage,G,GS 第1節,2023-09-19,ヤングボーイズ,young-boys,RBライプツィヒ,rb-leipzig,,1,3,,,,,,2026/12/28
+UCL-2023-24-GS-003,lazio-vs-atletico-madrid,UCL,2023-24,MD003,Group Stage,E,GS 第1節,2023-09-19,ラツィオ,lazio,アトレティコ・マドリード,atletico-madrid,,1,1,,,,,,2026/12/28
+UCL-2023-24-GS-004,feyenoord-vs-celtic,UCL,2023-24,MD004,Group Stage,E,GS 第1節,2023-09-19,フェイエノールト,feyenoord,セルティック,celtic,,2,0,,,,,,2026/12/28
+UCL-2023-24-GS-005,paris-saint-germain-vs-borussia-dortmund,UCL,2023-24,MD005,Group Stage,F,GS 第1節,2023-09-19,パリ・サンジェルマン,paris-saint-germain,ボルシア・ドルトムント,borussia-dortmund,,2,0,,,,,,2026/12/28
+UCL-2023-24-GS-006,manchester-city-vs-crvena-zvezda,UCL,2023-24,MD006,Group Stage,G,GS 第1節,2023-09-19,マンチェスター・シティ,manchester-city,ツルヴェナ・ズヴェズダ,crvena-zvezda,,3,1,,,,,,2026/12/28
+UCL-2023-24-GS-007,barcelona-vs-antwerp,UCL,2023-24,MD007,Group Stage,H,GS 第1節,2023-09-19,バルセロナ,barcelona,ロイヤル・アントワープ,antwerp,,5,0,,,,,,2026/12/28
+UCL-2023-24-GS-008,shakhtar-donetsk-vs-porto,UCL,2023-24,MD008,Group Stage,H,GS 第1節,2023-09-19,FCシャフタール・ドネツク,shakhtar-donetsk,FCポルト,porto,,1,3,,,,,,2026/12/28
+UCL-2023-24-GS-009,real-madrid-vs-union-berlin,UCL,2023-24,MD009,Group Stage,C,GS 第1節,2023-09-20,レアル・マドリード,real-madrid,1. FCウニオン・ベルリン,union-berlin,,1,0,,,,,,2026/12/28
+UCL-2023-24-GS-010,galatasaray-vs-copenhagen,UCL,2023-24,MD010,Group Stage,A,GS 第1節,2023-09-20,ガラタサライSK,galatasaray,コペンハーゲン,copenhagen,,2,2,,,,,,2026/12/28
+UCL-2023-24-GS-011,sevilla-vs-rc-lens,UCL,2023-24,MD011,Group Stage,B,GS 第1節,2023-09-20,セビージャFC,sevilla,RCランス,rc-lens,,1,1,,,,,,2026/12/28
+UCL-2023-24-GS-012,braga-vs-napoli,UCL,2023-24,MD012,Group Stage,C,GS 第1節,2023-09-20,SCブラガ,braga,SSCナポリ,napoli,,1,2,,,,,,2026/12/28
+UCL-2023-24-GS-013,real-sociedad-vs-inter,UCL,2023-24,MD013,Group Stage,D,GS 第1節,2023-09-20,レアル・ソシエダ,real-sociedad,インテル・ミラノ,inter,,1,1,,,,,,2026/12/28
+UCL-2023-24-GS-014,benfica-vs-salzburg,UCL,2023-24,MD014,Group Stage,D,GS 第1節,2023-09-20,ベンフィカ,benfica,ザルツブルク,salzburg,,0,2,,,,,,2026/12/28
+UCL-2023-24-GS-015,bayern-munich-vs-manchester-united,UCL,2023-24,MD015,Group Stage,A,GS 第1節,2023-09-20,バイエルン・ミュンヘン,bayern-munich,マンチェスター・ユナイテッド,manchester-united,,4,3,,,,,,2026/12/28
+UCL-2023-24-GS-016,arsenal-vs-psv,UCL,2023-24,MD016,Group Stage,B,GS 第1節,2023-09-20,アーセナル,arsenal,PSVアイントホーフェン,psv,,4,0,,,,,,2026/12/28
+UCL-2023-24-GS-017,union-berlin-vs-braga,UCL,2023-24,MD017,Group Stage,C,GS 第2節,2023-10-03,1. FCウニオン・ベルリン,union-berlin,SCブラガ,braga,,2,3,,,,,,2026/12/28
+UCL-2023-24-GS-018,salzburg-vs-real-sociedad,UCL,2023-24,MD018,Group Stage,D,GS 第2節,2023-10-03,ザルツブルク,salzburg,レアル・ソシエダ,real-sociedad,,0,2,,,,,,2026/12/28
+UCL-2023-24-GS-019,manchester-united-vs-galatasaray,UCL,2023-24,MD019,Group Stage,A,GS 第2節,2023-10-03,マンチェスター・ユナイテッド,manchester-united,ガラタサライSK,galatasaray,,2,3,,,,,,2026/12/28
+UCL-2023-24-GS-020,copenhagen-vs-bayern-munich,UCL,2023-24,MD020,Group Stage,A,GS 第2節,2023-10-03,コペンハーゲン,copenhagen,バイエルン・ミュンヘン,bayern-munich,,1,2,,,,,,2026/12/28
+UCL-2023-24-GS-021,rc-lens-vs-arsenal,UCL,2023-24,MD021,Group Stage,B,GS 第2節,2023-10-03,RCランス,rc-lens,アーセナル,arsenal,,2,1,,,,,,2026/12/28
+UCL-2023-24-GS-022,psv-vs-sevilla,UCL,2023-24,MD022,Group Stage,B,GS 第2節,2023-10-03,PSVアイントホーフェン,psv,セビージャFC,sevilla,,2,2,,,,,,2026/12/28
+UCL-2023-24-GS-023,napoli-vs-real-madrid,UCL,2023-24,MD023,Group Stage,C,GS 第2節,2023-10-03,SSCナポリ,napoli,レアル・マドリード,real-madrid,,2,3,,,,,,2026/12/28
+UCL-2023-24-GS-024,inter-vs-benfica,UCL,2023-24,MD024,Group Stage,D,GS 第2節,2023-10-03,インテル・ミラノ,inter,ベンフィカ,benfica,,1,0,,,,,,2026/12/28
+UCL-2023-24-GS-025,atletico-madrid-vs-feyenoord,UCL,2023-24,MD025,Group Stage,E,GS 第2節,2023-10-04,アトレティコ・マドリード,atletico-madrid,フェイエノールト,feyenoord,,3,2,,,,,,2026/12/28
+UCL-2023-24-GS-026,antwerp-vs-shakhtar-donetsk,UCL,2023-24,MD026,Group Stage,H,GS 第2節,2023-10-04,ロイヤル・アントワープ,antwerp,FCシャフタール・ドネツク,shakhtar-donetsk,,2,3,,,,,,2026/12/28
+UCL-2023-24-GS-027,celtic-vs-lazio,UCL,2023-24,MD027,Group Stage,E,GS 第2節,2023-10-04,セルティック,celtic,ラツィオ,lazio,,1,2,,,,,,2026/12/28
+UCL-2023-24-GS-028,borussia-dortmund-vs-milan,UCL,2023-24,MD028,Group Stage,F,GS 第2節,2023-10-04,ボルシア・ドルトムント,borussia-dortmund,ミラン,milan,,0,0,,,,,,2026/12/28
+UCL-2023-24-GS-029,newcastle-united-vs-paris-saint-germain,UCL,2023-24,MD029,Group Stage,F,GS 第2節,2023-10-04,ニューカッスル・ユナイテッド,newcastle-united,パリ・サンジェルマン,paris-saint-germain,,4,1,,,,,,2026/12/28
+UCL-2023-24-GS-030,rb-leipzig-vs-manchester-city,UCL,2023-24,MD030,Group Stage,G,GS 第2節,2023-10-04,RBライプツィヒ,rb-leipzig,マンチェスター・シティ,manchester-city,,1,3,,,,,,2026/12/28
+UCL-2023-24-GS-031,crvena-zvezda-vs-young-boys,UCL,2023-24,MD031,Group Stage,G,GS 第2節,2023-10-04,ツルヴェナ・ズヴェズダ,crvena-zvezda,ヤングボーイズ,young-boys,,2,2,,,,,,2026/12/28
+UCL-2023-24-GS-032,porto-vs-barcelona,UCL,2023-24,MD032,Group Stage,H,GS 第2節,2023-10-04,FCポルト,porto,バルセロナ,barcelona,,0,1,,,,,,2026/12/28
+UCL-2023-24-GS-033,galatasaray-vs-bayern-munich,UCL,2023-24,MD033,Group Stage,A,GS 第3節,2023-10-24,ガラタサライSK,galatasaray,バイエルン・ミュンヘン,bayern-munich,,1,3,,,,,,2026/12/28
+UCL-2023-24-GS-034,inter-vs-salzburg,UCL,2023-24,MD034,Group Stage,D,GS 第3節,2023-10-24,インテル・ミラノ,inter,ザルツブルク,salzburg,,2,1,,,,,,2026/12/28
+UCL-2023-24-GS-035,manchester-united-vs-copenhagen,UCL,2023-24,MD035,Group Stage,A,GS 第3節,2023-10-24,マンチェスター・ユナイテッド,manchester-united,コペンハーゲン,copenhagen,,1,0,,,,,,2026/12/28
+UCL-2023-24-GS-036,sevilla-vs-arsenal,UCL,2023-24,MD036,Group Stage,B,GS 第3節,2023-10-24,セビージャFC,sevilla,アーセナル,arsenal,,1,2,,,,,,2026/12/28
+UCL-2023-24-GS-037,rc-lens-vs-psv,UCL,2023-24,MD037,Group Stage,B,GS 第3節,2023-10-24,RCランス,rc-lens,PSVアイントホーフェン,psv,,1,1,,,,,,2026/12/28
+UCL-2023-24-GS-038,braga-vs-real-madrid,UCL,2023-24,MD038,Group Stage,C,GS 第3節,2023-10-24,SCブラガ,braga,レアル・マドリード,real-madrid,,1,2,,,,,,2026/12/28
+UCL-2023-24-GS-039,union-berlin-vs-napoli,UCL,2023-24,MD039,Group Stage,C,GS 第3節,2023-10-24,1. FCウニオン・ベルリン,union-berlin,SSCナポリ,napoli,,0,1,,,,,,2026/12/28
+UCL-2023-24-GS-040,benfica-vs-real-sociedad,UCL,2023-24,MD040,Group Stage,D,GS 第3節,2023-10-24,ベンフィカ,benfica,レアル・ソシエダ,real-sociedad,,0,1,,,,,,2026/12/28
+UCL-2023-24-GS-041,feyenoord-vs-lazio,UCL,2023-24,MD041,Group Stage,E,GS 第3節,2023-10-25,フェイエノールト,feyenoord,ラツィオ,lazio,,3,1,,,,,,2026/12/28
+UCL-2023-24-GS-042,barcelona-vs-shakhtar-donetsk,UCL,2023-24,MD042,Group Stage,H,GS 第3節,2023-10-25,バルセロナ,barcelona,FCシャフタール・ドネツク,shakhtar-donetsk,,2,1,,,,,,2026/12/28
+UCL-2023-24-GS-043,celtic-vs-atletico-madrid,UCL,2023-24,MD043,Group Stage,E,GS 第3節,2023-10-25,セルティック,celtic,アトレティコ・マドリード,atletico-madrid,,2,2,,,,,,2026/12/28
+UCL-2023-24-GS-044,paris-saint-germain-vs-milan,UCL,2023-24,MD044,Group Stage,F,GS 第3節,2023-10-25,パリ・サンジェルマン,paris-saint-germain,ミラン,milan,,3,0,,,,,,2026/12/28
+UCL-2023-24-GS-045,newcastle-united-vs-borussia-dortmund,UCL,2023-24,MD045,Group Stage,F,GS 第3節,2023-10-25,ニューカッスル・ユナイテッド,newcastle-united,ボルシア・ドルトムント,borussia-dortmund,,0,1,,,,,,2026/12/28
+UCL-2023-24-GS-046,rb-leipzig-vs-crvena-zvezda,UCL,2023-24,MD046,Group Stage,G,GS 第3節,2023-10-25,RBライプツィヒ,rb-leipzig,ツルヴェナ・ズヴェズダ,crvena-zvezda,,3,1,,,,,,2026/12/28
+UCL-2023-24-GS-047,young-boys-vs-manchester-city,UCL,2023-24,MD047,Group Stage,G,GS 第3節,2023-10-25,ヤングボーイズ,young-boys,マンチェスター・シティ,manchester-city,,1,3,,,,,,2026/12/28
+UCL-2023-24-GS-048,antwerp-vs-porto,UCL,2023-24,MD048,Group Stage,H,GS 第3節,2023-10-25,ロイヤル・アントワープ,antwerp,FCポルト,porto,,1,4,,,,,,2026/12/28
+UCL-2023-24-GS-049,borussia-dortmund-vs-newcastle-united,UCL,2023-24,MD049,Group Stage,F,GS 第4節,2023-11-07,ボルシア・ドルトムント,borussia-dortmund,ニューカッスル・ユナイテッド,newcastle-united,,2,0,,,,,,2026/12/28
+UCL-2023-24-GS-050,shakhtar-donetsk-vs-barcelona,UCL,2023-24,MD050,Group Stage,H,GS 第4節,2023-11-07,FCシャフタール・ドネツク,shakhtar-donetsk,バルセロナ,barcelona,,1,0,,,,,,2026/12/28
+UCL-2023-24-GS-051,atletico-madrid-vs-celtic,UCL,2023-24,MD051,Group Stage,E,GS 第4節,2023-11-07,アトレティコ・マドリード,atletico-madrid,セルティック,celtic,,6,0,,,,,,2026/12/28
+UCL-2023-24-GS-052,lazio-vs-feyenoord,UCL,2023-24,MD052,Group Stage,E,GS 第4節,2023-11-07,ラツィオ,lazio,フェイエノールト,feyenoord,,1,0,,,,,,2026/12/28
+UCL-2023-24-GS-053,milan-vs-paris-saint-germain,UCL,2023-24,MD053,Group Stage,F,GS 第4節,2023-11-07,ミラン,milan,パリ・サンジェルマン,paris-saint-germain,,2,1,,,,,,2026/12/28
+UCL-2023-24-GS-054,manchester-city-vs-young-boys,UCL,2023-24,MD054,Group Stage,G,GS 第4節,2023-11-07,マンチェスター・シティ,manchester-city,ヤングボーイズ,young-boys,,3,0,,,,,,2026/12/28
+UCL-2023-24-GS-055,crvena-zvezda-vs-rb-leipzig,UCL,2023-24,MD055,Group Stage,G,GS 第4節,2023-11-07,ツルヴェナ・ズヴェズダ,crvena-zvezda,RBライプツィヒ,rb-leipzig,,1,2,,,,,,2026/12/28
+UCL-2023-24-GS-056,porto-vs-antwerp,UCL,2023-24,MD056,Group Stage,H,GS 第4節,2023-11-07,FCポルト,porto,ロイヤル・アントワープ,antwerp,,2,0,,,,,,2026/12/28
+UCL-2023-24-GS-057,napoli-vs-union-berlin,UCL,2023-24,MD057,Group Stage,C,GS 第4節,2023-11-08,SSCナポリ,napoli,1. FCウニオン・ベルリン,union-berlin,,1,1,,,,,,2026/12/28
+UCL-2023-24-GS-058,real-sociedad-vs-benfica,UCL,2023-24,MD058,Group Stage,D,GS 第4節,2023-11-08,レアル・ソシエダ,real-sociedad,ベンフィカ,benfica,,3,1,,,,,,2026/12/28
+UCL-2023-24-GS-059,bayern-munich-vs-galatasaray,UCL,2023-24,MD059,Group Stage,A,GS 第4節,2023-11-08,バイエルン・ミュンヘン,bayern-munich,ガラタサライSK,galatasaray,,2,1,,,,,,2026/12/28
+UCL-2023-24-GS-060,copenhagen-vs-manchester-united,UCL,2023-24,MD060,Group Stage,A,GS 第4節,2023-11-08,コペンハーゲン,copenhagen,マンチェスター・ユナイテッド,manchester-united,,4,3,,,,,,2026/12/28
+UCL-2023-24-GS-061,arsenal-vs-sevilla,UCL,2023-24,MD061,Group Stage,B,GS 第4節,2023-11-08,アーセナル,arsenal,セビージャFC,sevilla,,2,0,,,,,,2026/12/28
+UCL-2023-24-GS-062,psv-vs-rc-lens,UCL,2023-24,MD062,Group Stage,B,GS 第4節,2023-11-08,PSVアイントホーフェン,psv,RCランス,rc-lens,,1,0,,,,,,2026/12/28
+UCL-2023-24-GS-063,real-madrid-vs-braga,UCL,2023-24,MD063,Group Stage,C,GS 第4節,2023-11-08,レアル・マドリード,real-madrid,SCブラガ,braga,,3,0,,,,,,2026/12/28
+UCL-2023-24-GS-064,salzburg-vs-inter,UCL,2023-24,MD064,Group Stage,D,GS 第4節,2023-11-08,ザルツブルク,salzburg,インテル・ミラノ,inter,,0,1,,,,,,2026/12/28
+UCL-2023-24-GS-065,lazio-vs-celtic,UCL,2023-24,MD065,Group Stage,E,GS 第5節,2023-11-28,ラツィオ,lazio,セルティック,celtic,,2,0,,,,,,2026/12/28
+UCL-2023-24-GS-066,shakhtar-donetsk-vs-antwerp,UCL,2023-24,MD066,Group Stage,H,GS 第5節,2023-11-28,FCシャフタール・ドネツク,shakhtar-donetsk,ロイヤル・アントワープ,antwerp,,1,0,,,,,,2026/12/28
+UCL-2023-24-GS-067,feyenoord-vs-atletico-madrid,UCL,2023-24,MD067,Group Stage,E,GS 第5節,2023-11-28,フェイエノールト,feyenoord,アトレティコ・マドリード,atletico-madrid,,1,3,,,,,,2026/12/28
+UCL-2023-24-GS-068,paris-saint-germain-vs-newcastle-united,UCL,2023-24,MD068,Group Stage,F,GS 第5節,2023-11-28,パリ・サンジェルマン,paris-saint-germain,ニューカッスル・ユナイテッド,newcastle-united,,1,1,,,,,,2026/12/28
+UCL-2023-24-GS-069,milan-vs-borussia-dortmund,UCL,2023-24,MD069,Group Stage,F,GS 第5節,2023-11-28,ミラン,milan,ボルシア・ドルトムント,borussia-dortmund,,1,3,,,,,,2026/12/28
+UCL-2023-24-GS-070,manchester-city-vs-rb-leipzig,UCL,2023-24,MD070,Group Stage,G,GS 第5節,2023-11-28,マンチェスター・シティ,manchester-city,RBライプツィヒ,rb-leipzig,,3,2,,,,,,2026/12/28
+UCL-2023-24-GS-071,young-boys-vs-crvena-zvezda,UCL,2023-24,MD071,Group Stage,G,GS 第5節,2023-11-28,ヤングボーイズ,young-boys,ツルヴェナ・ズヴェズダ,crvena-zvezda,,2,0,,,,,,2026/12/28
+UCL-2023-24-GS-072,barcelona-vs-porto,UCL,2023-24,MD072,Group Stage,H,GS 第5節,2023-11-28,バルセロナ,barcelona,FCポルト,porto,,2,1,,,,,,2026/12/28
+UCL-2023-24-GS-073,galatasaray-vs-manchester-united,UCL,2023-24,MD073,Group Stage,A,GS 第5節,2023-11-29,ガラタサライSK,galatasaray,マンチェスター・ユナイテッド,manchester-united,,3,3,,,,,,2026/12/28
+UCL-2023-24-GS-074,sevilla-vs-psv,UCL,2023-24,MD074,Group Stage,B,GS 第5節,2023-11-29,セビージャFC,sevilla,PSVアイントホーフェン,psv,,2,3,,,,,,2026/12/28
+UCL-2023-24-GS-075,bayern-munich-vs-copenhagen,UCL,2023-24,MD075,Group Stage,A,GS 第5節,2023-11-29,バイエルン・ミュンヘン,bayern-munich,コペンハーゲン,copenhagen,,0,0,,,,,,2026/12/28
+UCL-2023-24-GS-076,arsenal-vs-rc-lens,UCL,2023-24,MD076,Group Stage,B,GS 第5節,2023-11-29,アーセナル,arsenal,RCランス,rc-lens,,6,0,,,,,,2026/12/28
+UCL-2023-24-GS-077,real-madrid-vs-napoli,UCL,2023-24,MD077,Group Stage,C,GS 第5節,2023-11-29,レアル・マドリード,real-madrid,SSCナポリ,napoli,,4,2,,,,,,2026/12/28
+UCL-2023-24-GS-078,braga-vs-union-berlin,UCL,2023-24,MD078,Group Stage,C,GS 第5節,2023-11-29,SCブラガ,braga,1. FCウニオン・ベルリン,union-berlin,,1,1,,,,,,2026/12/28
+UCL-2023-24-GS-079,benfica-vs-inter,UCL,2023-24,MD079,Group Stage,D,GS 第5節,2023-11-29,ベンフィカ,benfica,インテル・ミラノ,inter,,3,3,,,,,,2026/12/28
+UCL-2023-24-GS-080,real-sociedad-vs-salzburg,UCL,2023-24,MD080,Group Stage,D,GS 第5節,2023-11-29,レアル・ソシエダ,real-sociedad,ザルツブルク,salzburg,,0,0,,,,,,2026/12/28
+UCL-2023-24-GS-081,rc-lens-vs-sevilla,UCL,2023-24,MD081,Group Stage,B,GS 第6節,2023-12-12,RCランス,rc-lens,セビージャFC,sevilla,,2,1,,,,,,2026/12/28
+UCL-2023-24-GS-082,psv-vs-arsenal,UCL,2023-24,MD082,Group Stage,B,GS 第6節,2023-12-12,PSVアイントホーフェン,psv,アーセナル,arsenal,,1,1,,,,,,2026/12/28
+UCL-2023-24-GS-083,manchester-united-vs-bayern-munich,UCL,2023-24,MD083,Group Stage,A,GS 第6節,2023-12-12,マンチェスター・ユナイテッド,manchester-united,バイエルン・ミュンヘン,bayern-munich,,0,1,,,,,,2026/12/28
+UCL-2023-24-GS-084,copenhagen-vs-galatasaray,UCL,2023-24,MD084,Group Stage,A,GS 第6節,2023-12-12,コペンハーゲン,copenhagen,ガラタサライSK,galatasaray,,1,0,,,,,,2026/12/28
+UCL-2023-24-GS-085,napoli-vs-braga,UCL,2023-24,MD085,Group Stage,C,GS 第6節,2023-12-12,SSCナポリ,napoli,SCブラガ,braga,,2,0,,,,,,2026/12/28
+UCL-2023-24-GS-086,union-berlin-vs-real-madrid,UCL,2023-24,MD086,Group Stage,C,GS 第6節,2023-12-12,1. FCウニオン・ベルリン,union-berlin,レアル・マドリード,real-madrid,,2,3,,,,,,2026/12/28
+UCL-2023-24-GS-087,inter-vs-real-sociedad,UCL,2023-24,MD087,Group Stage,D,GS 第6節,2023-12-12,インテル・ミラノ,inter,レアル・ソシエダ,real-sociedad,,0,0,,,,,,2026/12/28
+UCL-2023-24-GS-088,salzburg-vs-benfica,UCL,2023-24,MD088,Group Stage,D,GS 第6節,2023-12-12,ザルツブルク,salzburg,ベンフィカ,benfica,,1,3,,,,,,2026/12/28
+UCL-2023-24-GS-089,rb-leipzig-vs-young-boys,UCL,2023-24,MD089,Group Stage,G,GS 第6節,2023-12-13,RBライプツィヒ,rb-leipzig,ヤングボーイズ,young-boys,,2,1,,,,,,2026/12/28
+UCL-2023-24-GS-090,crvena-zvezda-vs-manchester-city,UCL,2023-24,MD090,Group Stage,G,GS 第6節,2023-12-13,ツルヴェナ・ズヴェズダ,crvena-zvezda,マンチェスター・シティ,manchester-city,,2,3,,,,,,2026/12/28
+UCL-2023-24-GS-091,atletico-madrid-vs-lazio,UCL,2023-24,MD091,Group Stage,E,GS 第6節,2023-12-13,アトレティコ・マドリード,atletico-madrid,ラツィオ,lazio,,2,0,,,,,,2026/12/28
+UCL-2023-24-GS-092,celtic-vs-feyenoord,UCL,2023-24,MD092,Group Stage,E,GS 第6節,2023-12-13,セルティック,celtic,フェイエノールト,feyenoord,,2,1,,,,,,2026/12/28
+UCL-2023-24-GS-093,borussia-dortmund-vs-paris-saint-germain,UCL,2023-24,MD093,Group Stage,F,GS 第6節,2023-12-13,ボルシア・ドルトムント,borussia-dortmund,パリ・サンジェルマン,paris-saint-germain,,1,1,,,,,,2026/12/28
+UCL-2023-24-GS-094,newcastle-united-vs-milan,UCL,2023-24,MD094,Group Stage,F,GS 第6節,2023-12-13,ニューカッスル・ユナイテッド,newcastle-united,ミラン,milan,,1,2,,,,,,2026/12/28
+UCL-2023-24-GS-095,porto-vs-shakhtar-donetsk,UCL,2023-24,MD095,Group Stage,H,GS 第6節,2023-12-13,FCポルト,porto,FCシャフタール・ドネツク,shakhtar-donetsk,,5,3,,,,,,2026/12/28
+UCL-2023-24-GS-096,antwerp-vs-barcelona,UCL,2023-24,MD096,Group Stage,H,GS 第6節,2023-12-13,ロイヤル・アントワープ,antwerp,バルセロナ,barcelona,,3,2,,,,,,2026/12/28
+UCL-2023-24-R16-001,copenhagen-vs-manchester-city,UCL,2023-24,MD601,Round 16,,ラウンド16 1st leg,2024-02-13,コペンハーゲン,copenhagen,マンチェスター・シティ,manchester-city,,1,3,,,,,,2026/12/28
+UCL-2023-24-R16-002,rb-leipzig-vs-real-madrid,UCL,2023-24,MD602,Round 16,,ラウンド16 1st leg,2024-02-13,RBライプツィヒ,rb-leipzig,レアル・マドリード,real-madrid,,0,1,,,,,,2026/12/28
+UCL-2023-24-R16-003,paris-saint-germain-vs-real-sociedad,UCL,2023-24,MD603,Round 16,,ラウンド16 1st leg,2024-02-14,パリ・サンジェルマン,paris-saint-germain,レアル・ソシエダ,real-sociedad,,2,0,,,,,,2026/12/28
+UCL-2023-24-R16-004,lazio-vs-bayern-munich,UCL,2023-24,MD604,Round 16,,ラウンド16 1st leg,2024-02-14,ラツィオ,lazio,バイエルン・ミュンヘン,bayern-munich,,1,0,,,,,,2026/12/28
+UCL-2023-24-R16-005,inter-vs-atletico-madrid,UCL,2023-24,MD605,Round 16,,ラウンド16 1st leg,2024-02-20,インテル・ミラノ,inter,アトレティコ・マドリード,atletico-madrid,,1,0,,,,,,2026/12/28
+UCL-2023-24-R16-006,psv-vs-borussia-dortmund,UCL,2023-24,MD606,Round 16,,ラウンド16 1st leg,2024-02-20,PSVアイントホーフェン,psv,ボルシア・ドルトムント,borussia-dortmund,,1,1,,,,,,2026/12/28
+UCL-2023-24-R16-007,porto-vs-arsenal,UCL,2023-24,MD607,Round 16,,ラウンド16 1st leg,2024-02-21,FCポルト,porto,アーセナル,arsenal,,1,0,,,,,,2026/12/28
+UCL-2023-24-R16-008,napoli-vs-barcelona,UCL,2023-24,MD608,Round 16,,ラウンド16 1st leg,2024-02-21,SSCナポリ,napoli,バルセロナ,barcelona,,1,1,,,,,,2026/12/28
+UCL-2023-24-R16-009,real-sociedad-vs-paris-saint-germain,UCL,2023-24,MD609,Round 16,,ラウンド16 2nd leg,2024-03-05,レアル・ソシエダ,real-sociedad,パリ・サンジェルマン,paris-saint-germain,,1,2,,,,,,2026/12/28
+UCL-2023-24-R16-010,bayern-munich-vs-lazio,UCL,2023-24,MD610,Round 16,,ラウンド16 2nd leg,2024-03-05,バイエルン・ミュンヘン,bayern-munich,ラツィオ,lazio,,3,0,,,,,,2026/12/28
+UCL-2023-24-R16-011,manchester-city-vs-copenhagen,UCL,2023-24,MD611,Round 16,,ラウンド16 2nd leg,2024-03-06,マンチェスター・シティ,manchester-city,コペンハーゲン,copenhagen,,3,1,,,,,,2026/12/28
+UCL-2023-24-R16-012,real-madrid-vs-rb-leipzig,UCL,2023-24,MD612,Round 16,,ラウンド16 2nd leg,2024-03-06,レアル・マドリード,real-madrid,RBライプツィヒ,rb-leipzig,,1,1,,,,,,2026/12/28
+UCL-2023-24-R16-013,arsenal-vs-porto,UCL,2023-24,MD613,Round 16,,ラウンド16 2nd leg,2024-03-12,アーセナル,arsenal,FCポルト,porto,,1,0,4,2,,,延長戦・PK戦,2026/12/28
+UCL-2023-24-R16-014,barcelona-vs-napoli,UCL,2023-24,MD614,Round 16,,ラウンド16 2nd leg,2024-03-12,バルセロナ,barcelona,SSCナポリ,napoli,,3,1,,,,,,2026/12/28
+UCL-2023-24-R16-015,atletico-madrid-vs-inter,UCL,2023-24,MD615,Round 16,,ラウンド16 2nd leg,2024-03-13,アトレティコ・マドリード,atletico-madrid,インテル・ミラノ,inter,,2,1,3,2,,,延長戦・PK戦,2026/12/28
+UCL-2023-24-R16-016,borussia-dortmund-vs-psv,UCL,2023-24,MD616,Round 16,,ラウンド16 2nd leg,2024-03-13,ボルシア・ドルトムント,borussia-dortmund,PSVアイントホーフェン,psv,,2,0,,,,,,2026/12/28
+UCL-2023-24-R8-001,arsenal-vs-bayern-munich,UCL,2023-24,MD701,Quarter-Final,,準々決勝 1st leg,2024-04-09,アーセナル,arsenal,バイエルン・ミュンヘン,bayern-munich,,2,2,,,,,,2026/12/28
+UCL-2023-24-R8-002,real-madrid-vs-manchester-city,UCL,2023-24,MD702,Quarter-Final,,準々決勝 1st leg,2024-04-09,レアル・マドリード,real-madrid,マンチェスター・シティ,manchester-city,,3,3,,,,,,2026/12/28
+UCL-2023-24-R8-003,atletico-madrid-vs-borussia-dortmund,UCL,2023-24,MD703,Quarter-Final,,準々決勝 1st leg,2024-04-10,アトレティコ・マドリード,atletico-madrid,ボルシア・ドルトムント,borussia-dortmund,,2,1,,,,,,2026/12/28
+UCL-2023-24-R8-004,paris-saint-germain-vs-barcelona,UCL,2023-24,MD704,Quarter-Final,,準々決勝 1st leg,2024-04-10,パリ・サンジェルマン,paris-saint-germain,バルセロナ,barcelona,,2,3,,,,,,2026/12/28
+UCL-2023-24-R8-005,borussia-dortmund-vs-atletico-madrid,UCL,2023-24,MD705,Quarter-Final,,準々決勝 2nd leg,2024-04-16,ボルシア・ドルトムント,borussia-dortmund,アトレティコ・マドリード,atletico-madrid,,4,2,,,,,,2026/12/28
+UCL-2023-24-R8-006,barcelona-vs-paris-saint-germain,UCL,2023-24,MD706,Quarter-Final,,準々決勝 2nd leg,2024-04-16,バルセロナ,barcelona,パリ・サンジェルマン,paris-saint-germain,,1,4,,,,,,2026/12/28
+UCL-2023-24-R8-007,bayern-munich-vs-arsenal,UCL,2023-24,MD707,Quarter-Final,,準々決勝 2nd leg,2024-04-17,バイエルン・ミュンヘン,bayern-munich,アーセナル,arsenal,,1,0,,,,,,2026/12/28
+UCL-2023-24-R8-008,manchester-city-vs-real-madrid,UCL,2023-24,MD708,Quarter-Final,,準々決勝 2nd leg,2024-04-17,マンチェスター・シティ,manchester-city,レアル・マドリード,real-madrid,,1,1,3,4,,,延長戦・PK戦,2026/12/28
+UCL-2023-24-SF-001,bayern-munich-vs-real-madrid,UCL,2023-24,MD801,Semi-Final,,準決勝 1st leg,2024-04-30,バイエルン・ミュンヘン,bayern-munich,レアル・マドリード,real-madrid,,2,2,,,,,,2026/12/28
+UCL-2023-24-SF-002,borussia-dortmund-vs-paris-saint-germain,UCL,2023-24,MD802,Semi-Final,,準決勝 1st leg,2024-05-01,ボルシア・ドルトムント,borussia-dortmund,パリ・サンジェルマン,paris-saint-germain,,1,0,,,,,,2026/12/28
+UCL-2023-24-SF-003,paris-saint-germain-vs-borussia-dortmund,UCL,2023-24,MD803,Semi-Final,,準決勝 2nd leg,2024-05-07,パリ・サンジェルマン,paris-saint-germain,ボルシア・ドルトムント,borussia-dortmund,,0,1,,,,,,2026/12/28
+UCL-2023-24-SF-004,real-madrid-vs-bayern-munich,UCL,2023-24,MD804,Semi-Final,,準決勝 2nd leg,2024-05-08,レアル・マドリード,real-madrid,バイエルン・ミュンヘン,bayern-munich,,2,1,,,,,,2026/12/28
+UCL-2023-24-F-001,borussia-dortmund-vs-real-madrid,UCL,2023-24,MD900,Final,,決勝,2024-06-01,ボルシア・ドルトムント,borussia-dortmund,レアル・マドリード,real-madrid,ウェンブリー・スタジアム,0,2,,,,,,2026/12/28
+UEL-2023-24-GS-001,west-ham-united-vs-tsc,UEL,2023-24,MD001,Group Stage,A,GS 第1節,2023-09-21,ウェストハム・ユナイテッド,west-ham-united,FK TSC,tsc,,3,1,,,,,,2026/12/28
+UEL-2023-24-GS-002,olympiacos-vs-freiburg,UEL,2023-24,MD002,Group Stage,A,GS 第1節,2023-09-21,オリンピアコスFC,olympiacos,SCフライブルク,freiburg,,2,3,,,,,,2026/12/28
+UEL-2023-24-GS-003,ajax-vs-marseille,UEL,2023-24,MD003,Group Stage,B,GS 第1節,2023-09-21,アヤックス・アムステルダム,ajax,オリンピック・マルセイユ,marseille,,3,3,,,,,,2026/12/28
+UEL-2023-24-GS-004,brighton-vs-aek,UEL,2023-24,MD004,Group Stage,B,GS 第1節,2023-09-21,ブライトン・アンド・ホーヴ・アルビオン,brighton,AEKアテネ,aek,,2,3,,,,,,2026/12/28
+UEL-2023-24-GS-005,sparta-praha-vs-aris-limassol,UEL,2023-24,MD005,Group Stage,C,GS 第1節,2023-09-21,ACスパルタ・プラハ,sparta-praha,アリス・リマソール,aris-limassol,,3,2,,,,,,2026/12/28
+UEL-2023-24-GS-006,rangers-vs-real-betis,UEL,2023-24,MD006,Group Stage,C,GS 第1節,2023-09-21,レンジャーズFC,rangers,レアル・ベティス,real-betis,,1,0,,,,,,2026/12/28
+UEL-2023-24-GS-007,atalanta-vs-rakow,UEL,2023-24,MD007,Group Stage,D,GS 第1節,2023-09-21,アタランタ,atalanta,ラクフ・チェンストホヴァ,rakow,,2,0,,,,,,2026/12/28
+UEL-2023-24-GS-008,sturm-graz-vs-sporting,UEL,2023-24,MD008,Group Stage,D,GS 第1節,2023-09-21,SKシュトゥルム・グラーツ,sturm-graz,スポルティングCP,sporting,,1,2,,,,,,2026/12/28
+UEL-2023-24-GS-009,saint-gilloise-vs-toulouse,UEL,2023-24,MD009,Group Stage,E,GS 第1節,2023-09-21,ロイヤル・ユニオン・サン＝ジロワーズ,saint-gilloise,トゥールーズFC,toulouse,,1,1,,,,,,2026/12/28
+UEL-2023-24-GS-010,lask-vs-liverpool,UEL,2023-24,MD010,Group Stage,E,GS 第1節,2023-09-21,LASKリンツ,lask,リヴァプール,liverpool,,1,3,,,,,,2026/12/28
+UEL-2023-24-GS-011,rennes-vs-maccabi-haifa,UEL,2023-24,MD011,Group Stage,F,GS 第1節,2023-09-21,スタッド・レンヌFC,rennes,マッカビ・ハイファ,maccabi-haifa,,3,0,,,,,,2026/12/28
+UEL-2023-24-GS-012,panathinaikos-vs-villarreal,UEL,2023-24,MD012,Group Stage,F,GS 第1節,2023-09-21,パナシナイコスFC,panathinaikos,ビジャレアルCF,villarreal,,2,0,,,,,,2026/12/28
+UEL-2023-24-GS-013,servette-vs-slavia-praha,UEL,2023-24,MD013,Group Stage,G,GS 第1節,2023-09-21,セルヴェットFC,servette,SKスラヴィア・プラハ,slavia-praha,,0,2,,,,,,2026/12/28
+UEL-2023-24-GS-014,sheriff-tiraspol-vs-roma,UEL,2023-24,MD014,Group Stage,G,GS 第1節,2023-09-21,FCシェリフ・ティラスポリ,sheriff-tiraspol,ASローマ,roma,,1,2,,,,,,2026/12/28
+UEL-2023-24-GS-015,bayer-leverkusen-vs-hacken,UEL,2023-24,MD015,Group Stage,H,GS 第1節,2023-09-21,バイエル・レバークーゼン,bayer-leverkusen,BKヘッケン,hacken,,4,0,,,,,,2026/12/28
+UEL-2023-24-GS-016,karabakh-vs-molde,UEL,2023-24,MD016,Group Stage,H,GS 第1節,2023-09-21,カラバフFK,karabakh,モルデFK,molde,,1,0,,,,,,2026/12/28
+UEL-2023-24-GS-017,freiburg-vs-west-ham-united,UEL,2023-24,MD017,Group Stage,A,GS 第2節,2023-10-05,SCフライブルク,freiburg,ウェストハム・ユナイテッド,west-ham-united,,1,2,,,,,,2026/12/28
+UEL-2023-24-GS-018,tsc-vs-olympiacos,UEL,2023-24,MD018,Group Stage,A,GS 第2節,2023-10-05,FK TSC,tsc,オリンピアコスFC,olympiacos,,2,2,,,,,,2026/12/28
+UEL-2023-24-GS-019,marseille-vs-brighton,UEL,2023-24,MD019,Group Stage,B,GS 第2節,2023-10-05,オリンピック・マルセイユ,marseille,ブライトン・アンド・ホーヴ・アルビオン,brighton,,2,2,,,,,,2026/12/28
+UEL-2023-24-GS-020,aek-vs-ajax,UEL,2023-24,MD020,Group Stage,B,GS 第2節,2023-10-05,AEKアテネ,aek,アヤックス・アムステルダム,ajax,,1,1,,,,,,2026/12/28
+UEL-2023-24-GS-021,real-betis-vs-sparta-praha,UEL,2023-24,MD021,Group Stage,C,GS 第2節,2023-10-05,レアル・ベティス,real-betis,ACスパルタ・プラハ,sparta-praha,,2,1,,,,,,2026/12/28
+UEL-2023-24-GS-022,aris-limassol-vs-rangers,UEL,2023-24,MD022,Group Stage,C,GS 第2節,2023-10-05,アリス・リマソール,aris-limassol,レンジャーズFC,rangers,,2,1,,,,,,2026/12/28
+UEL-2023-24-GS-023,sporting-vs-atalanta,UEL,2023-24,MD023,Group Stage,D,GS 第2節,2023-10-05,スポルティングCP,sporting,アタランタ,atalanta,,1,2,,,,,,2026/12/28
+UEL-2023-24-GS-024,rakow-vs-sturm-graz,UEL,2023-24,MD024,Group Stage,D,GS 第2節,2023-10-05,ラクフ・チェンストホヴァ,rakow,SKシュトゥルム・グラーツ,sturm-graz,,0,1,,,,,,2026/12/28
+UEL-2023-24-GS-025,liverpool-vs-saint-gilloise,UEL,2023-24,MD025,Group Stage,E,GS 第2節,2023-10-05,リヴァプール,liverpool,ロイヤル・ユニオン・サン＝ジロワーズ,saint-gilloise,,2,0,,,,,,2026/12/28
+UEL-2023-24-GS-026,toulouse-vs-lask,UEL,2023-24,MD026,Group Stage,E,GS 第2節,2023-10-05,トゥールーズFC,toulouse,LASKリンツ,lask,,1,0,,,,,,2026/12/28
+UEL-2023-24-GS-027,villarreal-vs-rennes,UEL,2023-24,MD027,Group Stage,F,GS 第2節,2023-10-05,ビジャレアルCF,villarreal,スタッド・レンヌFC,rennes,,1,0,,,,,,2026/12/28
+UEL-2023-24-GS-028,maccabi-haifa-vs-panathinaikos,UEL,2023-24,MD028,Group Stage,F,GS 第2節,2023-10-05,マッカビ・ハイファ,maccabi-haifa,パナシナイコスFC,panathinaikos,,0,0,,,,,,2026/12/28
+UEL-2023-24-GS-029,roma-vs-servette,UEL,2023-24,MD029,Group Stage,G,GS 第2節,2023-10-05,ASローマ,roma,セルヴェットFC,servette,,4,0,,,,,,2026/12/28
+UEL-2023-24-GS-030,slavia-praha-vs-sheriff-tiraspol,UEL,2023-24,MD030,Group Stage,G,GS 第2節,2023-10-05,SKスラヴィア・プラハ,slavia-praha,FCシェリフ・ティラスポリ,sheriff-tiraspol,,6,0,,,,,,2026/12/28
+UEL-2023-24-GS-031,molde-vs-bayer-leverkusen,UEL,2023-24,MD031,Group Stage,H,GS 第2節,2023-10-05,モルデFK,molde,バイエル・レバークーゼン,bayer-leverkusen,,1,2,,,,,,2026/12/28
+UEL-2023-24-GS-032,hacken-vs-karabakh,UEL,2023-24,MD032,Group Stage,H,GS 第2節,2023-10-05,BKヘッケン,hacken,カラバフFK,karabakh,,0,1,,,,,,2026/12/28
+UEL-2023-24-GS-033,olympiacos-vs-west-ham-united,UEL,2023-24,MD033,Group Stage,A,GS 第3節,2023-10-26,オリンピアコスFC,olympiacos,ウェストハム・ユナイテッド,west-ham-united,,2,1,,,,,,2026/12/28
+UEL-2023-24-GS-034,tsc-vs-freiburg,UEL,2023-24,MD034,Group Stage,A,GS 第3節,2023-10-26,FK TSC,tsc,SCフライブルク,freiburg,,1,3,,,,,,2026/12/28
+UEL-2023-24-GS-035,marseille-vs-aek,UEL,2023-24,MD035,Group Stage,B,GS 第3節,2023-10-26,オリンピック・マルセイユ,marseille,AEKアテネ,aek,,3,1,,,,,,2026/12/28
+UEL-2023-24-GS-036,brighton-vs-ajax,UEL,2023-24,MD036,Group Stage,B,GS 第3節,2023-10-26,ブライトン・アンド・ホーヴ・アルビオン,brighton,アヤックス・アムステルダム,ajax,,2,0,,,,,,2026/12/28
+UEL-2023-24-GS-037,sparta-praha-vs-rangers,UEL,2023-24,MD037,Group Stage,C,GS 第3節,2023-10-26,ACスパルタ・プラハ,sparta-praha,レンジャーズFC,rangers,,0,0,,,,,,2026/12/28
+UEL-2023-24-GS-038,aris-limassol-vs-real-betis,UEL,2023-24,MD038,Group Stage,C,GS 第3節,2023-10-26,アリス・リマソール,aris-limassol,レアル・ベティス,real-betis,,0,1,,,,,,2026/12/28
+UEL-2023-24-GS-039,sturm-graz-vs-atalanta,UEL,2023-24,MD039,Group Stage,D,GS 第3節,2023-10-26,SKシュトゥルム・グラーツ,sturm-graz,アタランタ,atalanta,,2,2,,,,,,2026/12/28
+UEL-2023-24-GS-040,rakow-vs-sporting,UEL,2023-24,MD040,Group Stage,D,GS 第3節,2023-10-26,ラクフ・チェンストホヴァ,rakow,スポルティングCP,sporting,,1,1,,,,,,2026/12/28
+UEL-2023-24-GS-041,saint-gilloise-vs-lask,UEL,2023-24,MD041,Group Stage,E,GS 第3節,2023-10-26,ロイヤル・ユニオン・サン＝ジロワーズ,saint-gilloise,LASKリンツ,lask,,2,1,,,,,,2026/12/28
+UEL-2023-24-GS-042,liverpool-vs-toulouse,UEL,2023-24,MD042,Group Stage,E,GS 第3節,2023-10-26,リヴァプール,liverpool,トゥールーズFC,toulouse,,5,1,,,,,,2026/12/28
+UEL-2023-24-GS-043,panathinaikos-vs-rennes,UEL,2023-24,MD043,Group Stage,F,GS 第3節,2023-10-26,パナシナイコスFC,panathinaikos,スタッド・レンヌFC,rennes,,1,2,,,,,,2026/12/28
+UEL-2023-24-GS-044,villarreal-vs-maccabi-haifa,UEL,2023-24,MD044,Group Stage,F,GS 第3節,2023-12-06,ビジャレアルCF,villarreal,マッカビ・ハイファ,maccabi-haifa,,0,0,,,,,,2026/12/28
+UEL-2023-24-GS-045,roma-vs-slavia-praha,UEL,2023-24,MD045,Group Stage,G,GS 第3節,2023-10-26,ASローマ,roma,SKスラヴィア・プラハ,slavia-praha,,2,0,,,,,,2026/12/28
+UEL-2023-24-GS-046,sheriff-tiraspol-vs-servette,UEL,2023-24,MD046,Group Stage,G,GS 第3節,2023-10-26,FCシェリフ・ティラスポリ,sheriff-tiraspol,セルヴェットFC,servette,,1,1,,,,,,2026/12/28
+UEL-2023-24-GS-047,molde-vs-hacken,UEL,2023-24,MD047,Group Stage,H,GS 第3節,2023-10-26,モルデFK,molde,BKヘッケン,hacken,,5,1,,,,,,2026/12/28
+UEL-2023-24-GS-048,bayer-leverkusen-vs-karabakh,UEL,2023-24,MD048,Group Stage,H,GS 第3節,2023-10-26,バイエル・レバークーゼン,bayer-leverkusen,カラバフFK,karabakh,,5,1,,,,,,2026/12/28
+UEL-2023-24-GS-049,west-ham-united-vs-olympiacos,UEL,2023-24,MD049,Group Stage,A,GS 第4節,2023-11-09,ウェストハム・ユナイテッド,west-ham-united,オリンピアコスFC,olympiacos,,1,0,,,,,,2026/12/28
+UEL-2023-24-GS-050,freiburg-vs-tsc,UEL,2023-24,MD050,Group Stage,A,GS 第4節,2023-11-09,SCフライブルク,freiburg,FK TSC,tsc,,5,0,,,,,,2026/12/28
+UEL-2023-24-GS-051,ajax-vs-brighton,UEL,2023-24,MD051,Group Stage,B,GS 第4節,2023-11-09,アヤックス・アムステルダム,ajax,ブライトン・アンド・ホーヴ・アルビオン,brighton,,0,2,,,,,,2026/12/28
+UEL-2023-24-GS-052,aek-vs-marseille,UEL,2023-24,MD052,Group Stage,B,GS 第4節,2023-11-09,AEKアテネ,aek,オリンピック・マルセイユ,marseille,,0,2,,,,,,2026/12/28
+UEL-2023-24-GS-053,real-betis-vs-aris-limassol,UEL,2023-24,MD053,Group Stage,C,GS 第4節,2023-11-09,レアル・ベティス,real-betis,アリス・リマソール,aris-limassol,,4,1,,,,,,2026/12/28
+UEL-2023-24-GS-054,rangers-vs-sparta-praha,UEL,2023-24,MD054,Group Stage,C,GS 第4節,2023-11-09,レンジャーズFC,rangers,ACスパルタ・プラハ,sparta-praha,,2,1,,,,,,2026/12/28
+UEL-2023-24-GS-055,atalanta-vs-sturm-graz,UEL,2023-24,MD055,Group Stage,D,GS 第4節,2023-11-09,アタランタ,atalanta,SKシュトゥルム・グラーツ,sturm-graz,,1,0,,,,,,2026/12/28
+UEL-2023-24-GS-056,sporting-vs-rakow,UEL,2023-24,MD056,Group Stage,D,GS 第4節,2023-11-09,スポルティングCP,sporting,ラクフ・チェンストホヴァ,rakow,,2,1,,,,,,2026/12/28
+UEL-2023-24-GS-057,lask-vs-saint-gilloise,UEL,2023-24,MD057,Group Stage,E,GS 第4節,2023-11-09,LASKリンツ,lask,ロイヤル・ユニオン・サン＝ジロワーズ,saint-gilloise,,3,0,,,,,,2026/12/28
+UEL-2023-24-GS-058,toulouse-vs-liverpool,UEL,2023-24,MD058,Group Stage,E,GS 第4節,2023-11-09,トゥールーズFC,toulouse,リヴァプール,liverpool,,3,2,,,,,,2026/12/28
+UEL-2023-24-GS-059,rennes-vs-panathinaikos,UEL,2023-24,MD059,Group Stage,F,GS 第4節,2023-11-09,スタッド・レンヌFC,rennes,パナシナイコスFC,panathinaikos,,3,1,,,,,,2026/12/28
+UEL-2023-24-GS-060,maccabi-haifa-vs-villarreal,UEL,2023-24,MD060,Group Stage,F,GS 第4節,2023-11-09,マッカビ・ハイファ,maccabi-haifa,ビジャレアルCF,villarreal,,1,2,,,,,,2026/12/28
+UEL-2023-24-GS-061,servette-vs-sheriff-tiraspol,UEL,2023-24,MD061,Group Stage,G,GS 第4節,2023-11-09,セルヴェットFC,servette,FCシェリフ・ティラスポリ,sheriff-tiraspol,,2,1,,,,,,2026/12/28
+UEL-2023-24-GS-062,slavia-praha-vs-roma,UEL,2023-24,MD062,Group Stage,G,GS 第4節,2023-11-09,SKスラヴィア・プラハ,slavia-praha,ASローマ,roma,,2,0,,,,,,2026/12/28
+UEL-2023-24-GS-063,karabakh-vs-bayer-leverkusen,UEL,2023-24,MD063,Group Stage,H,GS 第4節,2023-11-09,カラバフFK,karabakh,バイエル・レバークーゼン,bayer-leverkusen,,0,1,,,,,,2026/12/28
+UEL-2023-24-GS-064,hacken-vs-molde,UEL,2023-24,MD064,Group Stage,H,GS 第4節,2023-11-09,BKヘッケン,hacken,モルデFK,molde,,1,3,,,,,,2026/12/28
+UEL-2023-24-GS-065,freiburg-vs-olympiacos,UEL,2023-24,MD065,Group Stage,A,GS 第5節,2023-11-30,SCフライブルク,freiburg,オリンピアコスFC,olympiacos,,5,0,,,,,,2026/12/28
+UEL-2023-24-GS-066,tsc-vs-west-ham-united,UEL,2023-24,MD066,Group Stage,A,GS 第5節,2023-11-30,FK TSC,tsc,ウェストハム・ユナイテッド,west-ham-united,,0,1,,,,,,2026/12/28
+UEL-2023-24-GS-067,aek-vs-brighton,UEL,2023-24,MD067,Group Stage,B,GS 第5節,2023-11-30,AEKアテネ,aek,ブライトン・アンド・ホーヴ・アルビオン,brighton,,0,1,,,,,,2026/12/28
+UEL-2023-24-GS-068,marseille-vs-ajax,UEL,2023-24,MD068,Group Stage,B,GS 第5節,2023-11-30,オリンピック・マルセイユ,marseille,アヤックス・アムステルダム,ajax,,4,3,,,,,,2026/12/28
+UEL-2023-24-GS-069,sparta-praha-vs-real-betis,UEL,2023-24,MD069,Group Stage,C,GS 第5節,2023-11-30,ACスパルタ・プラハ,sparta-praha,レアル・ベティス,real-betis,,1,0,,,,,,2026/12/28
+UEL-2023-24-GS-070,rangers-vs-aris-limassol,UEL,2023-24,MD070,Group Stage,C,GS 第5節,2023-11-30,レンジャーズFC,rangers,アリス・リマソール,aris-limassol,,1,1,,,,,,2026/12/28
+UEL-2023-24-GS-071,atalanta-vs-sporting,UEL,2023-24,MD071,Group Stage,D,GS 第5節,2023-11-30,アタランタ,atalanta,スポルティングCP,sporting,,1,1,,,,,,2026/12/28
+UEL-2023-24-GS-072,sturm-graz-vs-rakow,UEL,2023-24,MD072,Group Stage,D,GS 第5節,2023-11-30,SKシュトゥルム・グラーツ,sturm-graz,ラクフ・チェンストホヴァ,rakow,,0,1,,,,,,2026/12/28
+UEL-2023-24-GS-073,liverpool-vs-lask,UEL,2023-24,MD073,Group Stage,E,GS 第5節,2023-11-30,リヴァプール,liverpool,LASKリンツ,lask,,4,0,,,,,,2026/12/28
+UEL-2023-24-GS-074,toulouse-vs-saint-gilloise,UEL,2023-24,MD074,Group Stage,E,GS 第5節,2023-11-30,トゥールーズFC,toulouse,ロイヤル・ユニオン・サン＝ジロワーズ,saint-gilloise,,0,0,,,,,,2026/12/28
+UEL-2023-24-GS-075,maccabi-haifa-vs-rennes,UEL,2023-24,MD075,Group Stage,F,GS 第5節,2023-11-30,マッカビ・ハイファ,maccabi-haifa,スタッド・レンヌFC,rennes,,0,3,,,,,,2026/12/28
+UEL-2023-24-GS-076,villarreal-vs-panathinaikos,UEL,2023-24,MD076,Group Stage,F,GS 第5節,2023-11-30,ビジャレアルCF,villarreal,パナシナイコスFC,panathinaikos,,3,2,,,,,,2026/12/28
+UEL-2023-24-GS-077,servette-vs-roma,UEL,2023-24,MD077,Group Stage,G,GS 第5節,2023-11-30,セルヴェットFC,servette,ASローマ,roma,,1,1,,,,,,2026/12/28
+UEL-2023-24-GS-078,sheriff-tiraspol-vs-slavia-praha,UEL,2023-24,MD078,Group Stage,G,GS 第5節,2023-11-30,FCシェリフ・ティラスポリ,sheriff-tiraspol,SKスラヴィア・プラハ,slavia-praha,,2,3,,,,,,2026/12/28
+UEL-2023-24-GS-079,molde-vs-karabakh,UEL,2023-24,MD079,Group Stage,H,GS 第5節,2023-11-30,モルデFK,molde,カラバフFK,karabakh,,2,2,,,,,,2026/12/28
+UEL-2023-24-GS-080,hacken-vs-bayer-leverkusen,UEL,2023-24,MD080,Group Stage,H,GS 第5節,2023-11-30,BKヘッケン,hacken,バイエル・レバークーゼン,bayer-leverkusen,,0,2,,,,,,2026/12/28
+UEL-2023-24-GS-081,west-ham-united-vs-freiburg,UEL,2023-24,MD081,Group Stage,A,GS 第6節,2023-12-14,ウェストハム・ユナイテッド,west-ham-united,SCフライブルク,freiburg,,2,0,,,,,,2026/12/28
+UEL-2023-24-GS-082,olympiacos-vs-tsc,UEL,2023-24,MD082,Group Stage,A,GS 第6節,2023-12-14,オリンピアコスFC,olympiacos,FK TSC,tsc,,5,2,,,,,,2026/12/28
+UEL-2023-24-GS-083,ajax-vs-aek,UEL,2023-24,MD083,Group Stage,B,GS 第6節,2023-12-14,アヤックス・アムステルダム,ajax,AEKアテネ,aek,,3,1,,,,,,2026/12/28
+UEL-2023-24-GS-084,brighton-vs-marseille,UEL,2023-24,MD084,Group Stage,B,GS 第6節,2023-12-14,ブライトン・アンド・ホーヴ・アルビオン,brighton,オリンピック・マルセイユ,marseille,,1,0,,,,,,2026/12/28
+UEL-2023-24-GS-085,real-betis-vs-rangers,UEL,2023-24,MD085,Group Stage,C,GS 第6節,2023-12-14,レアル・ベティス,real-betis,レンジャーズFC,rangers,,2,3,,,,,,2026/12/28
+UEL-2023-24-GS-086,aris-limassol-vs-sparta-praha,UEL,2023-24,MD086,Group Stage,C,GS 第6節,2023-12-14,アリス・リマソール,aris-limassol,ACスパルタ・プラハ,sparta-praha,,1,3,,,,,,2026/12/28
+UEL-2023-24-GS-087,sporting-vs-sturm-graz,UEL,2023-24,MD087,Group Stage,D,GS 第6節,2023-12-14,スポルティングCP,sporting,SKシュトゥルム・グラーツ,sturm-graz,,3,0,,,,,,2026/12/28
+UEL-2023-24-GS-088,rakow-vs-atalanta,UEL,2023-24,MD088,Group Stage,D,GS 第6節,2023-12-14,ラクフ・チェンストホヴァ,rakow,アタランタ,atalanta,,0,4,,,,,,2026/12/28
+UEL-2023-24-GS-089,saint-gilloise-vs-liverpool,UEL,2023-24,MD089,Group Stage,E,GS 第6節,2023-12-14,ロイヤル・ユニオン・サン＝ジロワーズ,saint-gilloise,リヴァプール,liverpool,,2,1,,,,,,2026/12/28
+UEL-2023-24-GS-090,lask-vs-toulouse,UEL,2023-24,MD090,Group Stage,E,GS 第6節,2023-12-14,LASKリンツ,lask,トゥールーズFC,toulouse,,1,2,,,,,,2026/12/28
+UEL-2023-24-GS-091,rennes-vs-villarreal,UEL,2023-24,MD091,Group Stage,F,GS 第6節,2023-12-14,スタッド・レンヌFC,rennes,ビジャレアルCF,villarreal,,2,3,,,,,,2026/12/28
+UEL-2023-24-GS-092,panathinaikos-vs-maccabi-haifa,UEL,2023-24,MD092,Group Stage,F,GS 第6節,2023-12-14,パナシナイコスFC,panathinaikos,マッカビ・ハイファ,maccabi-haifa,,1,2,,,,,,2026/12/28
+UEL-2023-24-GS-093,roma-vs-sheriff-tiraspol,UEL,2023-24,MD093,Group Stage,G,GS 第6節,2023-12-14,ASローマ,roma,FCシェリフ・ティラスポリ,sheriff-tiraspol,,3,0,,,,,,2026/12/28
+UEL-2023-24-GS-094,slavia-praha-vs-servette,UEL,2023-24,MD094,Group Stage,G,GS 第6節,2023-12-14,SKスラヴィア・プラハ,slavia-praha,セルヴェットFC,servette,,4,0,,,,,,2026/12/28
+UEL-2023-24-GS-095,bayer-leverkusen-vs-molde,UEL,2023-24,MD095,Group Stage,H,GS 第6節,2023-12-14,バイエル・レバークーゼン,bayer-leverkusen,モルデFK,molde,,5,1,,,,,,2026/12/28
+UEL-2023-24-GS-096,karabakh-vs-hacken,UEL,2023-24,MD096,Group Stage,H,GS 第6節,2023-12-14,カラバフFK,karabakh,BKヘッケン,hacken,,2,1,,,,,,2026/12/28
+UEL-2023-24-PO-001,feyenoord-vs-roma,UEL,2023-24,MD501,KPプレーオフ,,KP-PO 1st leg,2024-02-15,フェイエノールト,feyenoord,ASローマ,roma,,1,1,,,,,,2026/12/28
+UEL-2023-24-PO-002,young-boys-vs-sporting,UEL,2023-24,MD502,KPプレーオフ,,KP-PO 1st leg,2024-02-15,ヤングボーイズ,young-boys,スポルティングCP,sporting,,1,3,,,,,,2026/12/28
+UEL-2023-24-PO-003,galatasaray-vs-sparta-praha,UEL,2023-24,MD503,KPプレーオフ,,KP-PO 1st leg,2024-02-15,ガラタサライSK,galatasaray,ACスパルタ・プラハ,sparta-praha,,3,2,,,,,,2026/12/28
+UEL-2023-24-PO-004,shakhtar-donetsk-vs-marseille,UEL,2023-24,MD504,KPプレーオフ,,KP-PO 1st leg,2024-02-15,FCシャフタール・ドネツク,shakhtar-donetsk,オリンピック・マルセイユ,marseille,,2,2,,,,,,2026/12/28
+UEL-2023-24-PO-005,milan-vs-rennes,UEL,2023-24,MD505,KPプレーオフ,,KP-PO 1st leg,2024-02-15,ミラン,milan,スタッド・レンヌFC,rennes,,3,0,,,,,,2026/12/28
+UEL-2023-24-PO-006,rc-lens-vs-freiburg,UEL,2023-24,MD506,KPプレーオフ,,KP-PO 1st leg,2024-02-15,RCランス,rc-lens,SCフライブルク,freiburg,,0,0,,,,,,2026/12/28
+UEL-2023-24-PO-007,benfica-vs-toulouse,UEL,2023-24,MD507,KPプレーオフ,,KP-PO 1st leg,2024-02-15,ベンフィカ,benfica,トゥールーズFC,toulouse,,2,1,,,,,,2026/12/28
+UEL-2023-24-PO-008,braga-vs-karabakh,UEL,2023-24,MD508,KPプレーオフ,,KP-PO 1st leg,2024-02-15,SCブラガ,braga,カラバフFK,karabakh,,2,4,,,,,,2026/12/28
+UEL-2023-24-PO-009,rennes-vs-milan,UEL,2023-24,MD509,KPプレーオフ,,KP-PO 2nd leg,2024-02-22,スタッド・レンヌFC,rennes,ミラン,milan,,3,2,,,,,,2026/12/28
+UEL-2023-24-PO-010,freiburg-vs-rc-lens,UEL,2023-24,MD510,KPプレーオフ,,KP-PO 2nd leg,2024-02-22,SCフライブルク,freiburg,RCランス,rc-lens,,3,2,,,,,,2026/12/28
+UEL-2023-24-PO-011,toulouse-vs-benfica,UEL,2023-24,MD511,KPプレーオフ,,KP-PO 2nd leg,2024-02-22,トゥールーズFC,toulouse,ベンフィカ,benfica,,0,0,,,,,,2026/12/28
+UEL-2023-24-PO-012,karabakh-vs-braga,UEL,2023-24,MD512,KPプレーオフ,,KP-PO 2nd leg,2024-02-22,カラバフFK,karabakh,SCブラガ,braga,,2,3,,,,,延長戦,2026/12/28
+UEL-2023-24-PO-013,roma-vs-feyenoord,UEL,2023-24,MD513,KPプレーオフ,,KP-PO 2nd leg,2024-02-22,ASローマ,roma,フェイエノールト,feyenoord,,1,1,4,2,,,延長戦・PK戦,2026/12/28
+UEL-2023-24-PO-014,sporting-vs-young-boys,UEL,2023-24,MD514,KPプレーオフ,,KP-PO 2nd leg,2024-02-22,スポルティングCP,sporting,ヤングボーイズ,young-boys,,1,1,,,,,,2026/12/28
+UEL-2023-24-PO-015,sparta-praha-vs-galatasaray,UEL,2023-24,MD515,KPプレーオフ,,KP-PO 2nd leg,2024-02-22,ACスパルタ・プラハ,sparta-praha,ガラタサライSK,galatasaray,,4,1,,,,,,2026/12/28
+UEL-2023-24-PO-016,marseille-vs-shakhtar-donetsk,UEL,2023-24,MD516,KPプレーオフ,,KP-PO 2nd leg,2024-02-22,オリンピック・マルセイユ,marseille,FCシャフタール・ドネツク,shakhtar-donetsk,,3,1,,,,,,2026/12/28
+UEL-2023-24-R16-001,sporting-vs-atalanta,UEL,2023-24,MD601,Round 16,,ラウンド16 1st leg,2024-03-06,スポルティングCP,sporting,アタランタ,atalanta,,1,1,,,,,,2026/12/28
+UEL-2023-24-R16-002,sparta-praha-vs-liverpool,UEL,2023-24,MD602,Round 16,,ラウンド16 1st leg,2024-03-07,ACスパルタ・プラハ,sparta-praha,リヴァプール,liverpool,,1,5,,,,,,2026/12/28
+UEL-2023-24-R16-003,roma-vs-brighton,UEL,2023-24,MD603,Round 16,,ラウンド16 1st leg,2024-03-07,ASローマ,roma,ブライトン・アンド・ホーヴ・アルビオン,brighton,,4,0,,,,,,2026/12/28
+UEL-2023-24-R16-004,karabakh-vs-bayer-leverkusen,UEL,2023-24,MD604,Round 16,,ラウンド16 1st leg,2024-03-07,カラバフFK,karabakh,バイエル・レバークーゼン,bayer-leverkusen,,2,2,,,,,,2026/12/28
+UEL-2023-24-R16-005,marseille-vs-villarreal,UEL,2023-24,MD605,Round 16,,ラウンド16 1st leg,2024-03-07,オリンピック・マルセイユ,marseille,ビジャレアルCF,villarreal,,4,0,,,,,,2026/12/28
+UEL-2023-24-R16-006,benfica-vs-rangers,UEL,2023-24,MD606,Round 16,,ラウンド16 1st leg,2024-03-07,ベンフィカ,benfica,レンジャーズFC,rangers,,2,2,,,,,,2026/12/28
+UEL-2023-24-R16-007,freiburg-vs-west-ham-united,UEL,2023-24,MD607,Round 16,,ラウンド16 1st leg,2024-03-07,SCフライブルク,freiburg,ウェストハム・ユナイテッド,west-ham-united,,1,0,,,,,,2026/12/28
+UEL-2023-24-R16-008,milan-vs-slavia-praha,UEL,2023-24,MD608,Round 16,,ラウンド16 1st leg,2024-03-07,ミラン,milan,SKスラヴィア・プラハ,slavia-praha,,4,2,,,,,,2026/12/28
+UEL-2023-24-R16-009,villarreal-vs-marseille,UEL,2023-24,MD609,Round 16,,ラウンド16 2nd leg,2024-03-14,ビジャレアルCF,villarreal,オリンピック・マルセイユ,marseille,,3,1,,,,,,2026/12/28
+UEL-2023-24-R16-010,rangers-vs-benfica,UEL,2023-24,MD610,Round 16,,ラウンド16 2nd leg,2024-03-14,レンジャーズFC,rangers,ベンフィカ,benfica,,0,1,,,,,,2026/12/28
+UEL-2023-24-R16-011,west-ham-united-vs-freiburg,UEL,2023-24,MD611,Round 16,,ラウンド16 2nd leg,2024-03-14,ウェストハム・ユナイテッド,west-ham-united,SCフライブルク,freiburg,,5,0,,,,,,2026/12/28
+UEL-2023-24-R16-012,slavia-praha-vs-milan,UEL,2023-24,MD612,Round 16,,ラウンド16 2nd leg,2024-03-14,SKスラヴィア・プラハ,slavia-praha,ミラン,milan,,1,3,,,,,,2026/12/28
+UEL-2023-24-R16-013,brighton-vs-roma,UEL,2023-24,MD613,Round 16,,ラウンド16 2nd leg,2024-03-14,ブライトン・アンド・ホーヴ・アルビオン,brighton,ASローマ,roma,,1,0,,,,,,2026/12/28
+UEL-2023-24-R16-014,bayer-leverkusen-vs-karabakh,UEL,2023-24,MD614,Round 16,,ラウンド16 2nd leg,2024-03-14,バイエル・レバークーゼン,bayer-leverkusen,カラバフFK,karabakh,,3,2,,,,,,2026/12/28
+UEL-2023-24-R16-015,atalanta-vs-sporting,UEL,2023-24,MD615,Round 16,,ラウンド16 2nd leg,2024-03-14,アタランタ,atalanta,スポルティングCP,sporting,,2,1,,,,,,2026/12/28
+UEL-2023-24-R16-016,liverpool-vs-sparta-praha,UEL,2023-24,MD616,Round 16,,ラウンド16 2nd leg,2024-03-14,リヴァプール,liverpool,ACスパルタ・プラハ,sparta-praha,,6,1,,,,,,2026/12/28
+UEL-2023-24-R8-001,milan-vs-roma,UEL,2023-24,MD701,Quarter-Final,,準々決勝 1st leg,2024-04-11,ミラン,milan,ASローマ,roma,,0,1,,,,,,2026/12/28
+UEL-2023-24-R8-002,liverpool-vs-atalanta,UEL,2023-24,MD702,Quarter-Final,,準々決勝 1st leg,2024-04-11,リヴァプール,liverpool,アタランタ,atalanta,,0,3,,,,,,2026/12/28
+UEL-2023-24-R8-003,bayer-leverkusen-vs-west-ham-united,UEL,2023-24,MD703,Quarter-Final,,準々決勝 1st leg,2024-04-11,バイエル・レバークーゼン,bayer-leverkusen,ウェストハム・ユナイテッド,west-ham-united,,2,0,,,,,,2026/12/28
+UEL-2023-24-R8-004,benfica-vs-marseille,UEL,2023-24,MD704,Quarter-Final,,準々決勝 1st leg,2024-04-11,ベンフィカ,benfica,オリンピック・マルセイユ,marseille,,2,1,,,,,,2026/12/28
+UEL-2023-24-R8-005,roma-vs-milan,UEL,2023-24,MD705,Quarter-Final,,準々決勝 2nd leg,2024-04-18,ASローマ,roma,ミラン,milan,,2,1,,,,,,2026/12/28
+UEL-2023-24-R8-006,atalanta-vs-liverpool,UEL,2023-24,MD706,Quarter-Final,,準々決勝 2nd leg,2024-04-18,アタランタ,atalanta,リヴァプール,liverpool,,0,1,,,,,,2026/12/28
+UEL-2023-24-R8-007,west-ham-united-vs-bayer-leverkusen,UEL,2023-24,MD707,Quarter-Final,,準々決勝 2nd leg,2024-04-18,ウェストハム・ユナイテッド,west-ham-united,バイエル・レバークーゼン,bayer-leverkusen,,1,1,,,,,,2026/12/28
+UEL-2023-24-R8-008,marseille-vs-benfica,UEL,2023-24,MD708,Quarter-Final,,準々決勝 2nd leg,2024-04-18,オリンピック・マルセイユ,marseille,ベンフィカ,benfica,,1,0,4,2,,,延長戦・PK戦,2026/12/28
+UEL-2023-24-SF-001,marseille-vs-atalanta,UEL,2023-24,MD801,Semi-Final,,準決勝 1st leg,2024-05-02,オリンピック・マルセイユ,marseille,アタランタ,atalanta,,1,1,,,,,,2026/12/28
+UEL-2023-24-SF-002,roma-vs-bayer-leverkusen,UEL,2023-24,MD802,Semi-Final,,準決勝 1st leg,2024-05-02,ASローマ,roma,バイエル・レバークーゼン,bayer-leverkusen,,0,2,,,,,,2026/12/28
+UEL-2023-24-SF-003,atalanta-vs-marseille,UEL,2023-24,MD803,Semi-Final,,準決勝 2nd leg,2024-05-09,アタランタ,atalanta,オリンピック・マルセイユ,marseille,,3,0,,,,,,2026/12/28
+UEL-2023-24-SF-004,bayer-leverkusen-vs-roma,UEL,2023-24,MD804,Semi-Final,,準決勝 2nd leg,2024-05-09,バイエル・レバークーゼン,bayer-leverkusen,ASローマ,roma,,2,2,,,,,,2026/12/28
+UEL-2023-24-F-001,atalanta-vs-bayer-leverkusen,UEL,2023-24,MD900,Final,,決勝,2024-05-22,アタランタ,atalanta,バイエル・レバークーゼン,bayer-leverkusen,ダブリン・アリーナ,3,0,,,,,,2026/12/28
+ECL-2023-24-GS-001,lille-vs-olimpija-ljubljana,ECL,2023-24,MD001,Group Stage,A,GS 第1節,2023-09-20,LOSCリール,lille,NKオリンピア・リュブリャナ,olimpija-ljubljana,,2,0,,,,,,2026/12/28
+ECL-2023-24-GS-002,legia-warsaw-vs-aston-villa,ECL,2023-24,MD002,Group Stage,E,GS 第1節,2023-09-21,レギア・ワルシャワ,legia-warsaw,アストン・ヴィラ,aston-villa,,3,2,,,,,,2026/12/28
+ECL-2023-24-GS-003,zrinjski-mostar-vs-az,ECL,2023-24,MD003,Group Stage,E,GS 第1節,2023-09-21,HŠKズリニスキ・モスタル,zrinjski-mostar,AZアルクマール,az,,4,3,,,,,,2026/12/28
+ECL-2023-24-GS-004,genk-vs-fiorentina,ECL,2023-24,MD004,Group Stage,F,GS 第1節,2023-09-21,KRCヘンク,genk,フィオレンティーナ,fiorentina,,2,2,,,,,,2026/12/28
+ECL-2023-24-GS-005,ferencvaros-vs-cukaricki,ECL,2023-24,MD005,Group Stage,F,GS 第1節,2023-09-21,フェレンツヴァーロシュTC,ferencvaros,FKチュカリチュキ,cukaricki,,3,1,,,,,,2026/12/28
+ECL-2023-24-GS-006,eintracht-frankfurt-vs-aberdeen,ECL,2023-24,MD006,Group Stage,G,GS 第1節,2023-09-21,アイントラハト・フランクフルト,eintracht-frankfurt,アバディーンFC,aberdeen,,2,1,,,,,,2026/12/28
+ECL-2023-24-GS-007,hjk-vs-paok,ECL,2023-24,MD007,Group Stage,G,GS 第1節,2023-09-21,HJKヘルシンキ,hjk,PAOKテッサロニキ,paok,,2,3,,,,,,2026/12/28
+ECL-2023-24-GS-008,ludogorets-vs-spartak-trnava,ECL,2023-24,MD008,Group Stage,H,GS 第1節,2023-09-21,PFCルドゴレツ・ラズグラド,ludogorets,FCスパルタク・トルナヴァ,spartak-trnava,,4,0,,,,,,2026/12/28
+ECL-2023-24-GS-009,fenerbahce-vs-nordsjaelland,ECL,2023-24,MD009,Group Stage,H,GS 第1節,2023-09-21,フェネルバフチェ,fenerbahce,FCノアシェラン,nordsjaelland,,3,1,,,,,,2026/12/28
+ECL-2023-24-GS-010,slovan-bratislava-vs-ki-klaksvik,ECL,2023-24,MD010,Group Stage,A,GS 第1節,2023-09-21,スロヴァン・ブラチスラヴァ,slovan-bratislava,KÍクラクスヴィーク,ki-klaksvik,,2,1,,,,,,2026/12/28
+ECL-2023-24-GS-011,maccabi-tel-aviv-vs-breidablik,ECL,2023-24,MD011,Group Stage,B,GS 第1節,2023-09-21,マッカビ・テルアビブFC,maccabi-tel-aviv,ブレイザブリク,breidablik,,3,2,,,,,,2026/12/28
+ECL-2023-24-GS-012,zorya-luhansk-vs-gent,ECL,2023-24,MD012,Group Stage,B,GS 第1節,2023-09-21,FCゾリャ・ルハーンシク,zorya-luhansk,KAAヘント,gent,,1,1,,,,,,2026/12/28
+ECL-2023-24-GS-013,viktoria-plzen-vs-ballkani,ECL,2023-24,MD013,Group Stage,C,GS 第1節,2023-09-21,FCヴィクトリア・プルゼニ,viktoria-plzen,FCバルカニ,ballkani,,1,0,,,,,,2026/12/28
+ECL-2023-24-GS-014,dinamo-zagreb-vs-astana,ECL,2023-24,MD014,Group Stage,C,GS 第1節,2023-09-21,GNKディナモ・ザグレブ,dinamo-zagreb,FCアスタナ,astana,,5,1,,,,,,2026/12/28
+ECL-2023-24-GS-015,club-brugge-vs-besiktas,ECL,2023-24,MD015,Group Stage,D,GS 第1節,2023-09-21,クラブ・ブルッヘ,club-brugge,ベシクタシュJK,besiktas,,1,1,,,,,,2026/12/28
+ECL-2023-24-GS-016,lugano-vs-bodo-glimt,ECL,2023-24,MD016,Group Stage,D,GS 第1節,2023-09-21,FCルガーノ,lugano,FKボデ/グリムト,bodo-glimt,,0,0,,,,,,2026/12/28
+ECL-2023-24-GS-017,astana-vs-viktoria-plzen,ECL,2023-24,MD017,Group Stage,C,GS 第2節,2023-10-05,FCアスタナ,astana,FCヴィクトリア・プルゼニ,viktoria-plzen,,1,2,,,,,,2026/12/28
+ECL-2023-24-GS-018,olimpija-ljubljana-vs-slovan-bratislava,ECL,2023-24,MD018,Group Stage,A,GS 第2節,2023-10-05,NKオリンピア・リュブリャナ,olimpija-ljubljana,スロヴァン・ブラチスラヴァ,slovan-bratislava,,0,1,,,,,,2026/12/28
+ECL-2023-24-GS-019,ki-klaksvik-vs-lille,ECL,2023-24,MD019,Group Stage,A,GS 第2節,2023-10-05,KÍクラクスヴィーク,ki-klaksvik,LOSCリール,lille,,0,0,,,,,,2026/12/28
+ECL-2023-24-GS-020,breidablik-vs-zorya-luhansk,ECL,2023-24,MD020,Group Stage,B,GS 第2節,2023-10-05,ブレイザブリク,breidablik,FCゾリャ・ルハーンシク,zorya-luhansk,,0,1,,,,,,2026/12/28
+ECL-2023-24-GS-021,gent-vs-maccabi-tel-aviv,ECL,2023-24,MD021,Group Stage,B,GS 第2節,2023-10-05,KAAヘント,gent,マッカビ・テルアビブFC,maccabi-tel-aviv,,2,0,,,,,,2026/12/28
+ECL-2023-24-GS-022,ballkani-vs-dinamo-zagreb,ECL,2023-24,MD022,Group Stage,C,GS 第2節,2023-10-05,FCバルカニ,ballkani,GNKディナモ・ザグレブ,dinamo-zagreb,,2,0,,,,,,2026/12/28
+ECL-2023-24-GS-023,bodo-glimt-vs-club-brugge,ECL,2023-24,MD023,Group Stage,D,GS 第2節,2023-10-05,FKボデ/グリムト,bodo-glimt,クラブ・ブルッヘ,club-brugge,,0,1,,,,,,2026/12/28
+ECL-2023-24-GS-024,besiktas-vs-lugano,ECL,2023-24,MD024,Group Stage,D,GS 第2節,2023-10-05,ベシクタシュJK,besiktas,FCルガーノ,lugano,,2,3,,,,,,2026/12/28
+ECL-2023-24-GS-025,az-vs-legia-warsaw,ECL,2023-24,MD025,Group Stage,E,GS 第2節,2023-10-05,AZアルクマール,az,レギア・ワルシャワ,legia-warsaw,,1,0,,,,,,2026/12/28
+ECL-2023-24-GS-026,aston-villa-vs-zrinjski-mostar,ECL,2023-24,MD026,Group Stage,E,GS 第2節,2023-10-05,アストン・ヴィラ,aston-villa,HŠKズリニスキ・モスタル,zrinjski-mostar,,1,0,,,,,,2026/12/28
+ECL-2023-24-GS-027,fiorentina-vs-ferencvaros,ECL,2023-24,MD027,Group Stage,F,GS 第2節,2023-10-05,フィオレンティーナ,fiorentina,フェレンツヴァーロシュTC,ferencvaros,,2,2,,,,,,2026/12/28
+ECL-2023-24-GS-028,cukaricki-vs-genk,ECL,2023-24,MD028,Group Stage,F,GS 第2節,2023-10-05,FKチュカリチュキ,cukaricki,KRCヘンク,genk,,0,2,,,,,,2026/12/28
+ECL-2023-24-GS-029,paok-vs-eintracht-frankfurt,ECL,2023-24,MD029,Group Stage,G,GS 第2節,2023-10-05,PAOKテッサロニキ,paok,アイントラハト・フランクフルト,eintracht-frankfurt,,2,1,,,,,,2026/12/28
+ECL-2023-24-GS-030,aberdeen-vs-hjk,ECL,2023-24,MD030,Group Stage,G,GS 第2節,2023-10-05,アバディーンFC,aberdeen,HJKヘルシンキ,hjk,,1,1,,,,,,2026/12/28
+ECL-2023-24-GS-031,nordsjaelland-vs-ludogorets,ECL,2023-24,MD031,Group Stage,H,GS 第2節,2023-10-05,FCノアシェラン,nordsjaelland,PFCルドゴレツ・ラズグラド,ludogorets,,7,1,,,,,,2026/12/28
+ECL-2023-24-GS-032,spartak-trnava-vs-fenerbahce,ECL,2023-24,MD032,Group Stage,H,GS 第2節,2023-10-05,FCスパルタク・トルナヴァ,spartak-trnava,フェネルバフチェ,fenerbahce,,1,2,,,,,,2026/12/28
+ECL-2023-24-GS-033,lille-vs-slovan-bratislava,ECL,2023-24,MD033,Group Stage,A,GS 第3節,2023-10-26,LOSCリール,lille,スロヴァン・ブラチスラヴァ,slovan-bratislava,,2,1,,,,,,2026/12/28
+ECL-2023-24-GS-034,ki-klaksvik-vs-olimpija-ljubljana,ECL,2023-24,MD034,Group Stage,A,GS 第3節,2023-10-26,KÍクラクスヴィーク,ki-klaksvik,NKオリンピア・リュブリャナ,olimpija-ljubljana,,3,0,,,,,,2026/12/28
+ECL-2023-24-GS-035,gent-vs-breidablik,ECL,2023-24,MD035,Group Stage,B,GS 第3節,2023-10-26,KAAヘント,gent,ブレイザブリク,breidablik,,5,0,,,,,,2026/12/28
+ECL-2023-24-GS-036,ballkani-vs-astana,ECL,2023-24,MD036,Group Stage,C,GS 第3節,2023-10-26,FCバルカニ,ballkani,FCアスタナ,astana,,1,2,,,,,,2026/12/28
+ECL-2023-24-GS-037,lugano-vs-club-brugge,ECL,2023-24,MD037,Group Stage,D,GS 第3節,2023-10-26,FCルガーノ,lugano,クラブ・ブルッヘ,club-brugge,,1,3,,,,,,2026/12/28
+ECL-2023-24-GS-038,az-vs-aston-villa,ECL,2023-24,MD038,Group Stage,E,GS 第3節,2023-10-26,AZアルクマール,az,アストン・ヴィラ,aston-villa,,1,4,,,,,,2026/12/28
+ECL-2023-24-GS-039,fenerbahce-vs-ludogorets,ECL,2023-24,MD039,Group Stage,H,GS 第3節,2023-10-26,フェネルバフチェ,fenerbahce,PFCルドゴレツ・ラズグラド,ludogorets,,3,1,,,,,,2026/12/28
+ECL-2023-24-GS-040,dinamo-zagreb-vs-viktoria-plzen,ECL,2023-24,MD040,Group Stage,C,GS 第3節,2023-10-26,GNKディナモ・ザグレブ,dinamo-zagreb,FCヴィクトリア・プルゼニ,viktoria-plzen,,0,1,,,,,,2026/12/28
+ECL-2023-24-GS-041,bodo-glimt-vs-besiktas,ECL,2023-24,MD041,Group Stage,D,GS 第3節,2023-10-26,FKボデ/グリムト,bodo-glimt,ベシクタシュJK,besiktas,,3,1,,,,,,2026/12/28
+ECL-2023-24-GS-042,zrinjski-mostar-vs-legia-warsaw,ECL,2023-24,MD042,Group Stage,E,GS 第3節,2023-10-26,HŠKズリニスキ・モスタル,zrinjski-mostar,レギア・ワルシャワ,legia-warsaw,,1,2,,,,,,2026/12/28
+ECL-2023-24-GS-043,genk-vs-ferencvaros,ECL,2023-24,MD043,Group Stage,F,GS 第3節,2023-10-26,KRCヘンク,genk,フェレンツヴァーロシュTC,ferencvaros,,0,0,,,,,,2026/12/28
+ECL-2023-24-GS-044,fiorentina-vs-cukaricki,ECL,2023-24,MD044,Group Stage,F,GS 第3節,2023-10-26,フィオレンティーナ,fiorentina,FKチュカリチュキ,cukaricki,,6,0,,,,,,2026/12/28
+ECL-2023-24-GS-045,eintracht-frankfurt-vs-hjk,ECL,2023-24,MD045,Group Stage,G,GS 第3節,2023-10-26,アイントラハト・フランクフルト,eintracht-frankfurt,HJKヘルシンキ,hjk,,6,0,,,,,,2026/12/28
+ECL-2023-24-GS-046,aberdeen-vs-paok,ECL,2023-24,MD046,Group Stage,G,GS 第3節,2023-10-26,アバディーンFC,aberdeen,PAOKテッサロニキ,paok,,2,3,,,,,,2026/12/28
+ECL-2023-24-GS-047,spartak-trnava-vs-nordsjaelland,ECL,2023-24,MD047,Group Stage,H,GS 第3節,2023-10-26,FCスパルタク・トルナヴァ,spartak-trnava,FCノアシェラン,nordsjaelland,,0,2,,,,,,2026/12/28
+ECL-2023-24-GS-048,maccabi-tel-aviv-vs-zorya-luhansk,ECL,2023-24,MD048,Group Stage,B,GS 第3節,2023-11-25,マッカビ・テルアビブFC,maccabi-tel-aviv,FCゾリャ・ルハーンシク,zorya-luhansk,,3,2,,,,,,2026/12/28
+ECL-2023-24-GS-049,astana-vs-ballkani,ECL,2023-24,MD049,Group Stage,C,GS 第4節,2023-11-09,FCアスタナ,astana,FCバルカニ,ballkani,,0,0,,,,,,2026/12/28
+ECL-2023-24-GS-050,legia-warsaw-vs-zrinjski-mostar,ECL,2023-24,MD050,Group Stage,E,GS 第4節,2023-11-09,レギア・ワルシャワ,legia-warsaw,HŠKズリニスキ・モスタル,zrinjski-mostar,,2,0,,,,,,2026/12/28
+ECL-2023-24-GS-051,ferencvaros-vs-genk,ECL,2023-24,MD051,Group Stage,F,GS 第4節,2023-11-09,フェレンツヴァーロシュTC,ferencvaros,KRCヘンク,genk,,1,1,,,,,,2026/12/28
+ECL-2023-24-GS-052,cukaricki-vs-fiorentina,ECL,2023-24,MD052,Group Stage,F,GS 第4節,2023-11-09,FKチュカリチュキ,cukaricki,フィオレンティーナ,fiorentina,,0,1,,,,,,2026/12/28
+ECL-2023-24-GS-053,paok-vs-aberdeen,ECL,2023-24,MD053,Group Stage,G,GS 第4節,2023-11-09,PAOKテッサロニキ,paok,アバディーンFC,aberdeen,,2,2,,,,,,2026/12/28
+ECL-2023-24-GS-054,hjk-vs-eintracht-frankfurt,ECL,2023-24,MD054,Group Stage,G,GS 第4節,2023-11-09,HJKヘルシンキ,hjk,アイントラハト・フランクフルト,eintracht-frankfurt,,0,1,,,,,,2026/12/28
+ECL-2023-24-GS-055,nordsjaelland-vs-spartak-trnava,ECL,2023-24,MD055,Group Stage,H,GS 第4節,2023-11-09,FCノアシェラン,nordsjaelland,FCスパルタク・トルナヴァ,spartak-trnava,,1,1,,,,,,2026/12/28
+ECL-2023-24-GS-056,viktoria-plzen-vs-dinamo-zagreb,ECL,2023-24,MD056,Group Stage,C,GS 第4節,2023-11-09,FCヴィクトリア・プルゼニ,viktoria-plzen,GNKディナモ・ザグレブ,dinamo-zagreb,,1,0,,,,,,2026/12/28
+ECL-2023-24-GS-057,besiktas-vs-bodo-glimt,ECL,2023-24,MD057,Group Stage,D,GS 第4節,2023-11-09,ベシクタシュJK,besiktas,FKボデ/グリムト,bodo-glimt,,1,2,,,,,,2026/12/28
+ECL-2023-24-GS-058,aston-villa-vs-az,ECL,2023-24,MD058,Group Stage,E,GS 第4節,2023-11-09,アストン・ヴィラ,aston-villa,AZアルクマール,az,,2,1,,,,,,2026/12/28
+ECL-2023-24-GS-059,ludogorets-vs-fenerbahce,ECL,2023-24,MD059,Group Stage,H,GS 第4節,2023-11-09,PFCルドゴレツ・ラズグラド,ludogorets,フェネルバフチェ,fenerbahce,,2,0,,,,,,2026/12/28
+ECL-2023-24-GS-060,slovan-bratislava-vs-lille,ECL,2023-24,MD060,Group Stage,A,GS 第4節,2023-11-09,スロヴァン・ブラチスラヴァ,slovan-bratislava,LOSCリール,lille,,1,1,,,,,,2026/12/28
+ECL-2023-24-GS-061,olimpija-ljubljana-vs-ki-klaksvik,ECL,2023-24,MD061,Group Stage,A,GS 第4節,2023-11-09,NKオリンピア・リュブリャナ,olimpija-ljubljana,KÍクラクスヴィーク,ki-klaksvik,,2,0,,,,,,2026/12/28
+ECL-2023-24-GS-062,breidablik-vs-gent,ECL,2023-24,MD062,Group Stage,B,GS 第4節,2023-11-09,ブレイザブリク,breidablik,KAAヘント,gent,,2,3,,,,,,2026/12/28
+ECL-2023-24-GS-063,zorya-luhansk-vs-maccabi-tel-aviv,ECL,2023-24,MD063,Group Stage,B,GS 第4節,2023-11-09,FCゾリャ・ルハーンシク,zorya-luhansk,マッカビ・テルアビブFC,maccabi-tel-aviv,,1,3,,,,,,2026/12/28
+ECL-2023-24-GS-064,club-brugge-vs-lugano,ECL,2023-24,MD064,Group Stage,D,GS 第4節,2023-11-09,クラブ・ブルッヘ,club-brugge,FCルガーノ,lugano,,2,0,,,,,,2026/12/28
+ECL-2023-24-GS-065,breidablik-vs-maccabi-tel-aviv,ECL,2023-24,MD065,Group Stage,B,GS 第5節,2023-11-30,ブレイザブリク,breidablik,マッカビ・テルアビブFC,maccabi-tel-aviv,,1,2,,,,,,2026/12/28
+ECL-2023-24-GS-066,astana-vs-dinamo-zagreb,ECL,2023-24,MD066,Group Stage,C,GS 第5節,2023-11-30,FCアスタナ,astana,GNKディナモ・ザグレブ,dinamo-zagreb,,0,2,,,,,,2026/12/28
+ECL-2023-24-GS-067,olimpija-ljubljana-vs-lille,ECL,2023-24,MD067,Group Stage,A,GS 第5節,2023-11-30,NKオリンピア・リュブリャナ,olimpija-ljubljana,LOSCリール,lille,,0,2,,,,,,2026/12/28
+ECL-2023-24-GS-068,ki-klaksvik-vs-slovan-bratislava,ECL,2023-24,MD068,Group Stage,A,GS 第5節,2023-11-30,KÍクラクスヴィーク,ki-klaksvik,スロヴァン・ブラチスラヴァ,slovan-bratislava,,1,2,,,,,,2026/12/28
+ECL-2023-24-GS-069,gent-vs-zorya-luhansk,ECL,2023-24,MD069,Group Stage,B,GS 第5節,2023-11-30,KAAヘント,gent,FCゾリャ・ルハーンシク,zorya-luhansk,,4,1,,,,,,2026/12/28
+ECL-2023-24-GS-070,ballkani-vs-viktoria-plzen,ECL,2023-24,MD070,Group Stage,C,GS 第5節,2023-11-30,FCバルカニ,ballkani,FCヴィクトリア・プルゼニ,viktoria-plzen,,0,1,,,,,,2026/12/28
+ECL-2023-24-GS-071,bodo-glimt-vs-lugano,ECL,2023-24,MD071,Group Stage,D,GS 第5節,2023-11-30,FKボデ/グリムト,bodo-glimt,FCルガーノ,lugano,,5,2,,,,,,2026/12/28
+ECL-2023-24-GS-072,besiktas-vs-club-brugge,ECL,2023-24,MD072,Group Stage,D,GS 第5節,2023-11-30,ベシクタシュJK,besiktas,クラブ・ブルッヘ,club-brugge,,0,5,,,,,,2026/12/28
+ECL-2023-24-GS-073,az-vs-zrinjski-mostar,ECL,2023-24,MD073,Group Stage,E,GS 第5節,2023-11-30,AZアルクマール,az,HŠKズリニスキ・モスタル,zrinjski-mostar,,1,0,,,,,,2026/12/28
+ECL-2023-24-GS-074,hjk-vs-aberdeen,ECL,2023-24,MD074,Group Stage,G,GS 第5節,2023-11-30,HJKヘルシンキ,hjk,アバディーンFC,aberdeen,,2,2,,,,,,2026/12/28
+ECL-2023-24-GS-075,aston-villa-vs-legia-warsaw,ECL,2023-24,MD075,Group Stage,E,GS 第5節,2023-11-30,アストン・ヴィラ,aston-villa,レギア・ワルシャワ,legia-warsaw,,2,1,,,,,,2026/12/28
+ECL-2023-24-GS-076,fiorentina-vs-genk,ECL,2023-24,MD076,Group Stage,F,GS 第5節,2023-11-30,フィオレンティーナ,fiorentina,KRCヘンク,genk,,2,1,,,,,,2026/12/28
+ECL-2023-24-GS-077,cukaricki-vs-ferencvaros,ECL,2023-24,MD077,Group Stage,F,GS 第5節,2023-11-30,FKチュカリチュキ,cukaricki,フェレンツヴァーロシュTC,ferencvaros,,1,2,,,,,,2026/12/28
+ECL-2023-24-GS-078,eintracht-frankfurt-vs-paok,ECL,2023-24,MD078,Group Stage,G,GS 第5節,2023-11-30,アイントラハト・フランクフルト,eintracht-frankfurt,PAOKテッサロニキ,paok,,1,2,,,,,,2026/12/28
+ECL-2023-24-GS-079,nordsjaelland-vs-fenerbahce,ECL,2023-24,MD079,Group Stage,H,GS 第5節,2023-11-30,FCノアシェラン,nordsjaelland,フェネルバフチェ,fenerbahce,,6,1,,,,,,2026/12/28
+ECL-2023-24-GS-080,spartak-trnava-vs-ludogorets,ECL,2023-24,MD080,Group Stage,H,GS 第5節,2023-11-30,FCスパルタク・トルナヴァ,spartak-trnava,PFCルドゴレツ・ラズグラド,ludogorets,,1,2,,,,,,2026/12/28
+ECL-2023-24-GS-081,legia-warsaw-vs-az,ECL,2023-24,MD081,Group Stage,E,GS 第6節,2023-12-14,レギア・ワルシャワ,legia-warsaw,AZアルクマール,az,,2,0,,,,,,2026/12/28
+ECL-2023-24-GS-082,zrinjski-mostar-vs-aston-villa,ECL,2023-24,MD082,Group Stage,E,GS 第6節,2023-12-14,HŠKズリニスキ・モスタル,zrinjski-mostar,アストン・ヴィラ,aston-villa,,1,1,,,,,,2026/12/28
+ECL-2023-24-GS-083,genk-vs-cukaricki,ECL,2023-24,MD083,Group Stage,F,GS 第6節,2023-12-14,KRCヘンク,genk,FKチュカリチュキ,cukaricki,,2,0,,,,,,2026/12/28
+ECL-2023-24-GS-084,ferencvaros-vs-fiorentina,ECL,2023-24,MD084,Group Stage,F,GS 第6節,2023-12-14,フェレンツヴァーロシュTC,ferencvaros,フィオレンティーナ,fiorentina,,1,1,,,,,,2026/12/28
+ECL-2023-24-GS-085,paok-vs-hjk,ECL,2023-24,MD085,Group Stage,G,GS 第6節,2023-12-14,PAOKテッサロニキ,paok,HJKヘルシンキ,hjk,,4,2,,,,,,2026/12/28
+ECL-2023-24-GS-086,aberdeen-vs-eintracht-frankfurt,ECL,2023-24,MD086,Group Stage,G,GS 第6節,2023-12-14,アバディーンFC,aberdeen,アイントラハト・フランクフルト,eintracht-frankfurt,,2,0,,,,,,2026/12/28
+ECL-2023-24-GS-087,ludogorets-vs-nordsjaelland,ECL,2023-24,MD087,Group Stage,H,GS 第6節,2023-12-14,PFCルドゴレツ・ラズグラド,ludogorets,FCノアシェラン,nordsjaelland,,1,0,,,,,,2026/12/28
+ECL-2023-24-GS-088,fenerbahce-vs-spartak-trnava,ECL,2023-24,MD088,Group Stage,H,GS 第6節,2023-12-14,フェネルバフチェ,fenerbahce,FCスパルタク・トルナヴァ,spartak-trnava,,4,0,,,,,,2026/12/28
+ECL-2023-24-GS-089,slovan-bratislava-vs-olimpija-ljubljana,ECL,2023-24,MD089,Group Stage,A,GS 第6節,2023-12-14,スロヴァン・ブラチスラヴァ,slovan-bratislava,NKオリンピア・リュブリャナ,olimpija-ljubljana,,1,2,,,,,,2026/12/28
+ECL-2023-24-GS-090,lille-vs-ki-klaksvik,ECL,2023-24,MD090,Group Stage,A,GS 第6節,2023-12-14,LOSCリール,lille,KÍクラクスヴィーク,ki-klaksvik,,3,0,,,,,,2026/12/28
+ECL-2023-24-GS-091,maccabi-tel-aviv-vs-gent,ECL,2023-24,MD091,Group Stage,B,GS 第6節,2023-12-14,マッカビ・テルアビブFC,maccabi-tel-aviv,KAAヘント,gent,,3,1,,,,,,2026/12/28
+ECL-2023-24-GS-092,zorya-luhansk-vs-breidablik,ECL,2023-24,MD092,Group Stage,B,GS 第6節,2023-12-14,FCゾリャ・ルハーンシク,zorya-luhansk,ブレイザブリク,breidablik,,4,0,,,,,,2026/12/28
+ECL-2023-24-GS-093,viktoria-plzen-vs-astana,ECL,2023-24,MD093,Group Stage,C,GS 第6節,2023-12-14,FCヴィクトリア・プルゼニ,viktoria-plzen,FCアスタナ,astana,,3,0,,,,,,2026/12/28
+ECL-2023-24-GS-094,dinamo-zagreb-vs-ballkani,ECL,2023-24,MD094,Group Stage,C,GS 第6節,2023-12-14,GNKディナモ・ザグレブ,dinamo-zagreb,FCバルカニ,ballkani,,3,0,,,,,,2026/12/28
+ECL-2023-24-GS-095,club-brugge-vs-bodo-glimt,ECL,2023-24,MD095,Group Stage,D,GS 第6節,2023-12-14,クラブ・ブルッヘ,club-brugge,FKボデ/グリムト,bodo-glimt,,3,1,,,,,,2026/12/28
+ECL-2023-24-GS-096,lugano-vs-besiktas,ECL,2023-24,MD096,Group Stage,D,GS 第6節,2023-12-14,FCルガーノ,lugano,ベシクタシュJK,besiktas,,0,2,,,,,,2026/12/28
+ECL-2023-24-PO-001,sturm-graz-vs-slovan-bratislava,ECL,2023-24,MD501,KPプレーオフ,,KP-PO 1st leg,2024-02-15,SKシュトゥルム・グラーツ,sturm-graz,スロヴァン・ブラチスラヴァ,slovan-bratislava,,4,1,,,,,,2026/12/28
+ECL-2023-24-PO-002,saint-gilloise-vs-eintracht-frankfurt,ECL,2023-24,MD502,KPプレーオフ,,KP-PO 1st leg,2024-02-15,ロイヤル・ユニオン・サン＝ジロワーズ,saint-gilloise,アイントラハト・フランクフルト,eintracht-frankfurt,,2,2,,,,,,2026/12/28
+ECL-2023-24-PO-003,olympiacos-vs-ferencvaros,ECL,2023-24,MD503,KPプレーオフ,,KP-PO 1st leg,2024-02-15,オリンピアコスFC,olympiacos,フェレンツヴァーロシュTC,ferencvaros,,1,0,,,,,,2026/12/28
+ECL-2023-24-PO-004,molde-vs-legia-warsaw,ECL,2023-24,MD504,KPプレーオフ,,KP-PO 1st leg,2024-02-15,モルデFK,molde,レギア・ワルシャワ,legia-warsaw,,3,2,,,,,,2026/12/28
+ECL-2023-24-PO-005,servette-vs-ludogorets,ECL,2023-24,MD505,KPプレーオフ,,KP-PO 1st leg,2024-02-15,セルヴェットFC,servette,PFCルドゴレツ・ラズグラド,ludogorets,,0,0,,,,,,2026/12/28
+ECL-2023-24-PO-006,real-betis-vs-dinamo-zagreb,ECL,2023-24,MD506,KPプレーオフ,,KP-PO 1st leg,2024-02-15,レアル・ベティス,real-betis,GNKディナモ・ザグレブ,dinamo-zagreb,,0,1,,,,,,2026/12/28
+ECL-2023-24-PO-007,ajax-vs-bodo-glimt,ECL,2023-24,MD507,KPプレーオフ,,KP-PO 1st leg,2024-02-15,アヤックス・アムステルダム,ajax,FKボデ/グリムト,bodo-glimt,,2,2,,,,,,2026/12/28
+ECL-2023-24-PO-008,maccabi-haifa-vs-gent,ECL,2023-24,MD508,KPプレーオフ,,KP-PO 1st leg,2024-02-15,マッカビ・ハイファ,maccabi-haifa,KAAヘント,gent,,1,0,,,,,,2026/12/28
+ECL-2023-24-PO-009,gent-vs-maccabi-haifa,ECL,2023-24,MD509,KPプレーオフ,,KP-PO 2nd leg,2024-02-21,KAAヘント,gent,マッカビ・ハイファ,maccabi-haifa,,1,1,,,,,,2026/12/28
+ECL-2023-24-PO-010,ludogorets-vs-servette,ECL,2023-24,MD510,KPプレーオフ,,KP-PO 2nd leg,2024-02-22,PFCルドゴレツ・ラズグラド,ludogorets,セルヴェットFC,servette,,0,1,,,,,,2026/12/28
+ECL-2023-24-PO-011,dinamo-zagreb-vs-real-betis,ECL,2023-24,MD511,KPプレーオフ,,KP-PO 2nd leg,2024-02-22,GNKディナモ・ザグレブ,dinamo-zagreb,レアル・ベティス,real-betis,,1,1,,,,,,2026/12/28
+ECL-2023-24-PO-012,bodo-glimt-vs-ajax,ECL,2023-24,MD512,KPプレーオフ,,KP-PO 2nd leg,2024-02-22,FKボデ/グリムト,bodo-glimt,アヤックス・アムステルダム,ajax,,1,2,,,,,延長戦,2026/12/28
+ECL-2023-24-PO-013,slovan-bratislava-vs-sturm-graz,ECL,2023-24,MD513,KPプレーオフ,,KP-PO 2nd leg,2024-02-22,スロヴァン・ブラチスラヴァ,slovan-bratislava,SKシュトゥルム・グラーツ,sturm-graz,,0,1,,,,,,2026/12/28
+ECL-2023-24-PO-014,eintracht-frankfurt-vs-saint-gilloise,ECL,2023-24,MD514,KPプレーオフ,,KP-PO 2nd leg,2024-02-22,アイントラハト・フランクフルト,eintracht-frankfurt,ロイヤル・ユニオン・サン＝ジロワーズ,saint-gilloise,,1,2,,,,,,2026/12/28
+ECL-2023-24-PO-015,ferencvaros-vs-olympiacos,ECL,2023-24,MD515,KPプレーオフ,,KP-PO 2nd leg,2024-02-22,フェレンツヴァーロシュTC,ferencvaros,オリンピアコスFC,olympiacos,,0,1,,,,,,2026/12/28
+ECL-2023-24-PO-016,legia-warsaw-vs-molde,ECL,2023-24,MD516,KPプレーオフ,,KP-PO 2nd leg,2024-02-22,レギア・ワルシャワ,legia-warsaw,モルデFK,molde,,0,3,,,,,,2026/12/28
+ECL-2023-24-R16-001,ajax-vs-aston-villa,ECL,2023-24,MD601,Round 16,,ラウンド16 1st leg,2024-03-07,アヤックス・アムステルダム,ajax,アストン・ヴィラ,aston-villa,,0,0,,,,,,2026/12/28
+ECL-2023-24-R16-002,molde-vs-club-brugge,ECL,2023-24,MD602,Round 16,,ラウンド16 1st leg,2024-03-07,モルデFK,molde,クラブ・ブルッヘ,club-brugge,,2,1,,,,,,2026/12/28
+ECL-2023-24-R16-003,sturm-graz-vs-lille,ECL,2023-24,MD603,Round 16,,ラウンド16 1st leg,2024-03-07,SKシュトゥルム・グラーツ,sturm-graz,LOSCリール,lille,,0,3,,,,,,2026/12/28
+ECL-2023-24-R16-004,olympiacos-vs-maccabi-tel-aviv,ECL,2023-24,MD604,Round 16,,ラウンド16 1st leg,2024-03-07,オリンピアコスFC,olympiacos,マッカビ・テルアビブFC,maccabi-tel-aviv,,1,4,,,,,,2026/12/28
+ECL-2023-24-R16-005,servette-vs-viktoria-plzen,ECL,2023-24,MD605,Round 16,,ラウンド16 1st leg,2024-03-07,セルヴェットFC,servette,FCヴィクトリア・プルゼニ,viktoria-plzen,,0,0,,,,,,2026/12/28
+ECL-2023-24-R16-006,saint-gilloise-vs-fenerbahce,ECL,2023-24,MD606,Round 16,,ラウンド16 1st leg,2024-03-07,ロイヤル・ユニオン・サン＝ジロワーズ,saint-gilloise,フェネルバフチェ,fenerbahce,,0,3,,,,,,2026/12/28
+ECL-2023-24-R16-007,dinamo-zagreb-vs-paok,ECL,2023-24,MD607,Round 16,,ラウンド16 1st leg,2024-03-07,GNKディナモ・ザグレブ,dinamo-zagreb,PAOKテッサロニキ,paok,,2,0,,,,,,2026/12/28
+ECL-2023-24-R16-008,maccabi-haifa-vs-fiorentina,ECL,2023-24,MD608,Round 16,,ラウンド16 1st leg,2024-03-07,マッカビ・ハイファ,maccabi-haifa,フィオレンティーナ,fiorentina,,3,4,,,,,,2026/12/28
+ECL-2023-24-R16-009,viktoria-plzen-vs-servette,ECL,2023-24,MD609,Round 16,,ラウンド16 2nd leg,2024-03-14,FCヴィクトリア・プルゼニ,viktoria-plzen,セルヴェットFC,servette,,0,0,3,1,,,延長戦・PK戦,2026/12/28
+ECL-2023-24-R16-010,fenerbahce-vs-saint-gilloise,ECL,2023-24,MD610,Round 16,,ラウンド16 2nd leg,2024-03-14,フェネルバフチェ,fenerbahce,ロイヤル・ユニオン・サン＝ジロワーズ,saint-gilloise,,0,1,,,,,,2026/12/28
+ECL-2023-24-R16-011,paok-vs-dinamo-zagreb,ECL,2023-24,MD611,Round 16,,ラウンド16 2nd leg,2024-03-14,PAOKテッサロニキ,paok,GNKディナモ・ザグレブ,dinamo-zagreb,,5,1,,,,,,2026/12/28
+ECL-2023-24-R16-012,fiorentina-vs-maccabi-haifa,ECL,2023-24,MD612,Round 16,,ラウンド16 2nd leg,2024-03-14,フィオレンティーナ,fiorentina,マッカビ・ハイファ,maccabi-haifa,,1,1,,,,,,2026/12/28
+ECL-2023-24-R16-013,aston-villa-vs-ajax,ECL,2023-24,MD613,Round 16,,ラウンド16 2nd leg,2024-03-14,アストン・ヴィラ,aston-villa,アヤックス・アムステルダム,ajax,,4,0,,,,,,2026/12/28
+ECL-2023-24-R16-014,club-brugge-vs-molde,ECL,2023-24,MD614,Round 16,,ラウンド16 2nd leg,2024-03-14,クラブ・ブルッヘ,club-brugge,モルデFK,molde,,3,0,,,,,,2026/12/28
+ECL-2023-24-R16-015,lille-vs-sturm-graz,ECL,2023-24,MD615,Round 16,,ラウンド16 2nd leg,2024-03-14,LOSCリール,lille,SKシュトゥルム・グラーツ,sturm-graz,,1,1,,,,,,2026/12/28
+ECL-2023-24-R16-016,maccabi-tel-aviv-vs-olympiacos,ECL,2023-24,MD616,Round 16,,ラウンド16 2nd leg,2024-03-14,マッカビ・テルアビブFC,maccabi-tel-aviv,オリンピアコスFC,olympiacos,,1,6,,,,,延長戦,2026/12/28
+ECL-2023-24-R8-001,viktoria-plzen-vs-fiorentina,ECL,2023-24,MD701,Quarter-Final,,準々決勝 1st leg,2024-04-11,FCヴィクトリア・プルゼニ,viktoria-plzen,フィオレンティーナ,fiorentina,,0,0,,,,,,2026/12/28
+ECL-2023-24-R8-002,olympiacos-vs-fenerbahce,ECL,2023-24,MD702,Quarter-Final,,準々決勝 1st leg,2024-04-11,オリンピアコスFC,olympiacos,フェネルバフチェ,fenerbahce,,3,2,,,,,,2026/12/28
+ECL-2023-24-R8-003,aston-villa-vs-lille,ECL,2023-24,MD703,Quarter-Final,,準々決勝 1st leg,2024-04-11,アストン・ヴィラ,aston-villa,LOSCリール,lille,,2,1,,,,,,2026/12/28
+ECL-2023-24-R8-004,club-brugge-vs-paok,ECL,2023-24,MD704,Quarter-Final,,準々決勝 1st leg,2024-04-11,クラブ・ブルッヘ,club-brugge,PAOKテッサロニキ,paok,,1,0,,,,,,2026/12/28
+ECL-2023-24-R8-005,lille-vs-aston-villa,ECL,2023-24,MD705,Quarter-Final,,準々決勝 2nd leg,2024-04-18,LOSCリール,lille,アストン・ヴィラ,aston-villa,,2,1,3,4,,,延長戦・PK戦,2026/12/28
+ECL-2023-24-R8-006,fiorentina-vs-viktoria-plzen,ECL,2023-24,MD706,Quarter-Final,,準々決勝 2nd leg,2024-04-18,フィオレンティーナ,fiorentina,FCヴィクトリア・プルゼニ,viktoria-plzen,,2,0,,,,,延長戦,2026/12/28
+ECL-2023-24-R8-007,paok-vs-club-brugge,ECL,2023-24,MD707,Quarter-Final,,準々決勝 2nd leg,2024-04-18,PAOKテッサロニキ,paok,クラブ・ブルッヘ,club-brugge,,0,2,,,,,,2026/12/28
+ECL-2023-24-R8-008,fenerbahce-vs-olympiacos,ECL,2023-24,MD708,Quarter-Final,,準々決勝 2nd leg,2024-04-18,フェネルバフチェ,fenerbahce,オリンピアコスFC,olympiacos,,1,0,2,3,,,延長戦・PK戦,2026/12/28
+ECL-2023-24-SF-001,aston-villa-vs-olympiacos,ECL,2023-24,MD801,Semi-Final,,準決勝 1st leg,2024-05-02,アストン・ヴィラ,aston-villa,オリンピアコスFC,olympiacos,,2,4,,,,,,2026/12/28
+ECL-2023-24-SF-002,fiorentina-vs-club-brugge,ECL,2023-24,MD802,Semi-Final,,準決勝 1st leg,2024-05-02,フィオレンティーナ,fiorentina,クラブ・ブルッヘ,club-brugge,,3,2,,,,,,2026/12/28
+ECL-2023-24-SF-003,club-brugge-vs-fiorentina,ECL,2023-24,MD803,Semi-Final,,準決勝 2nd leg,2024-05-08,クラブ・ブルッヘ,club-brugge,フィオレンティーナ,fiorentina,,1,1,,,,,,2026/12/28
+ECL-2023-24-SF-004,olympiacos-vs-aston-villa,ECL,2023-24,MD804,Semi-Final,,準決勝 2nd leg,2024-05-09,オリンピアコスFC,olympiacos,アストン・ヴィラ,aston-villa,,2,0,,,,,,2026/12/28
+ECL-2023-24-F-001,olympiacos-vs-fiorentina,ECL,2023-24,MD900,Final,,決勝,2024-05-29,オリンピアコスFC,olympiacos,フィオレンティーナ,fiorentina,AEKアリーナ,1,0,,,,,延長戦,2026/12/28
+UEL-2022-23-GS-001,zurich-vs-arsenal,UEL,2022-23,MD001,Group Stage,A,GS 第1節,2022-09-08,FCチューリッヒ,zurich,アーセナル,arsenal,,1,2,,,,,,2026/12/28
+UEL-2022-23-GS-002,psv-vs-bodo-glimt,UEL,2022-23,MD002,Group Stage,A,GS 第1節,2022-09-08,PSVアイントホーフェン,psv,FKボデ/グリムト,bodo-glimt,,1,1,,,,,,2026/12/28
+UEL-2022-23-GS-003,aek-larnaca-vs-rennes,UEL,2022-23,MD003,Group Stage,B,GS 第1節,2022-09-08,AEKラルナカ,aek-larnaca,スタッド・レンヌFC,rennes,,1,2,,,,,,2026/12/28
+UEL-2022-23-GS-004,fenerbahce-vs-dynamo-kyiv,UEL,2022-23,MD004,Group Stage,B,GS 第1節,2022-09-08,フェネルバフチェ,fenerbahce,ディナモ・キーウ,dynamo-kyiv,,2,1,,,,,,2026/12/28
+UEL-2022-23-GS-005,ludogorets-vs-roma,UEL,2022-23,MD005,Group Stage,C,GS 第1節,2022-09-08,PFCルドゴレツ・ラズグラド,ludogorets,ASローマ,roma,,2,1,,,,,,2026/12/28
+UEL-2022-23-GS-006,hjk-vs-real-betis,UEL,2022-23,MD006,Group Stage,C,GS 第1節,2022-09-08,HJKヘルシンキ,hjk,レアル・ベティス,real-betis,,0,2,,,,,,2026/12/28
+UEL-2022-23-GS-007,malmo-vs-braga,UEL,2022-23,MD007,Group Stage,D,GS 第1節,2022-09-08,マルメFF,malmo,SCブラガ,braga,,0,2,,,,,,2026/12/28
+UEL-2022-23-GS-008,union-berlin-vs-saint-gilloise,UEL,2022-23,MD008,Group Stage,D,GS 第1節,2022-09-08,1. FCウニオン・ベルリン,union-berlin,ロイヤル・ユニオン・サン＝ジロワーズ,saint-gilloise,,0,1,,,,,,2026/12/28
+UEL-2022-23-GS-009,manchester-united-vs-real-sociedad,UEL,2022-23,MD009,Group Stage,E,GS 第1節,2022-09-08,マンチェスター・ユナイテッド,manchester-united,レアル・ソシエダ,real-sociedad,,0,1,,,,,,2026/12/28
+UEL-2022-23-GS-010,omonia-vs-sheriff-tiraspol,UEL,2022-23,MD010,Group Stage,E,GS 第1節,2022-09-08,オモニア・ニコシア,omonia,FCシェリフ・ティラスポリ,sheriff-tiraspol,,0,3,,,,,,2026/12/28
+UEL-2022-23-GS-011,lazio-vs-feyenoord,UEL,2022-23,MD011,Group Stage,F,GS 第1節,2022-09-08,ラツィオ,lazio,フェイエノールト,feyenoord,,4,2,,,,,,2026/12/28
+UEL-2022-23-GS-012,sturm-graz-vs-midtylland,UEL,2022-23,MD012,Group Stage,F,GS 第1節,2022-09-08,SKシュトゥルム・グラーツ,sturm-graz,FCミッティラン,midtylland,,1,0,,,,,,2026/12/28
+UEL-2022-23-GS-013,freiburg-vs-karabakh,UEL,2022-23,MD013,Group Stage,G,GS 第1節,2022-09-08,SCフライブルク,freiburg,カラバフFK,karabakh,,2,1,,,,,,2026/12/28
+UEL-2022-23-GS-014,nantes-vs-olympiacos,UEL,2022-23,MD014,Group Stage,G,GS 第1節,2022-09-08,FCナント,nantes,オリンピアコスFC,olympiacos,,2,1,,,,,,2026/12/28
+UEL-2022-23-GS-015,crvena-zvezda-vs-monaco,UEL,2022-23,MD015,Group Stage,H,GS 第1節,2022-09-08,ツルヴェナ・ズヴェズダ,crvena-zvezda,ASモナコ,monaco,,0,1,,,,,,2026/12/28
+UEL-2022-23-GS-016,ferencvaros-vs-trabzonspor,UEL,2022-23,MD016,Group Stage,H,GS 第1節,2022-09-08,フェレンツヴァーロシュTC,ferencvaros,トラブゾンスポル,trabzonspor,,3,2,,,,,,2026/12/28
+UEL-2022-23-GS-017,bodo-glimt-vs-zurich,UEL,2022-23,MD017,Group Stage,A,GS 第2節,2022-09-15,FKボデ/グリムト,bodo-glimt,FCチューリッヒ,zurich,,2,1,,,,,,2026/12/28
+UEL-2022-23-GS-018,arsenal-vs-psv,UEL,2022-23,MD018,Group Stage,A,GS 第2節,2022-10-20,アーセナル,arsenal,PSVアイントホーフェン,psv,,1,0,,,,,,2026/12/28
+UEL-2022-23-GS-019,dynamo-kyiv-vs-aek-larnaca,UEL,2022-23,MD019,Group Stage,B,GS 第2節,2022-09-15,ディナモ・キーウ,dynamo-kyiv,AEKラルナカ,aek-larnaca,,0,1,,,,,,2026/12/28
+UEL-2022-23-GS-020,rennes-vs-fenerbahce,UEL,2022-23,MD020,Group Stage,B,GS 第2節,2022-09-15,スタッド・レンヌFC,rennes,フェネルバフチェ,fenerbahce,,2,2,,,,,,2026/12/28
+UEL-2022-23-GS-021,real-betis-vs-ludogorets,UEL,2022-23,MD021,Group Stage,C,GS 第2節,2022-09-15,レアル・ベティス,real-betis,PFCルドゴレツ・ラズグラド,ludogorets,,3,2,,,,,,2026/12/28
+UEL-2022-23-GS-022,roma-vs-hjk,UEL,2022-23,MD022,Group Stage,C,GS 第2節,2022-09-15,ASローマ,roma,HJKヘルシンキ,hjk,,3,0,,,,,,2026/12/28
+UEL-2022-23-GS-023,saint-gilloise-vs-malmo,UEL,2022-23,MD023,Group Stage,D,GS 第2節,2022-09-15,ロイヤル・ユニオン・サン＝ジロワーズ,saint-gilloise,マルメFF,malmo,,3,2,,,,,,2026/12/28
+UEL-2022-23-GS-024,braga-vs-union-berlin,UEL,2022-23,MD024,Group Stage,D,GS 第2節,2022-09-15,SCブラガ,braga,1. FCウニオン・ベルリン,union-berlin,,1,0,,,,,,2026/12/28
+UEL-2022-23-GS-025,real-sociedad-vs-omonia,UEL,2022-23,MD025,Group Stage,E,GS 第2節,2022-09-15,レアル・ソシエダ,real-sociedad,オモニア・ニコシア,omonia,,2,1,,,,,,2026/12/28
+UEL-2022-23-GS-026,sheriff-tiraspol-vs-manchester-united,UEL,2022-23,MD026,Group Stage,E,GS 第2節,2022-09-15,FCシェリフ・ティラスポリ,sheriff-tiraspol,マンチェスター・ユナイテッド,manchester-united,,0,2,,,,,,2026/12/28
+UEL-2022-23-GS-027,midtylland-vs-lazio,UEL,2022-23,MD027,Group Stage,F,GS 第2節,2022-09-15,FCミッティラン,midtylland,ラツィオ,lazio,,5,1,,,,,,2026/12/28
+UEL-2022-23-GS-028,feyenoord-vs-sturm-graz,UEL,2022-23,MD028,Group Stage,F,GS 第2節,2022-09-15,フェイエノールト,feyenoord,SKシュトゥルム・グラーツ,sturm-graz,,6,0,,,,,,2026/12/28
+UEL-2022-23-GS-029,olympiacos-vs-freiburg,UEL,2022-23,MD029,Group Stage,G,GS 第2節,2022-09-15,オリンピアコスFC,olympiacos,SCフライブルク,freiburg,,0,3,,,,,,2026/12/28
+UEL-2022-23-GS-030,karabakh-vs-nantes,UEL,2022-23,MD030,Group Stage,G,GS 第2節,2022-09-15,カラバフFK,karabakh,FCナント,nantes,,3,0,,,,,,2026/12/28
+UEL-2022-23-GS-031,trabzonspor-vs-crvena-zvezda,UEL,2022-23,MD031,Group Stage,H,GS 第2節,2022-09-15,トラブゾンスポル,trabzonspor,ツルヴェナ・ズヴェズダ,crvena-zvezda,,2,1,,,,,,2026/12/28
+UEL-2022-23-GS-032,monaco-vs-ferencvaros,UEL,2022-23,MD032,Group Stage,H,GS 第2節,2022-09-15,ASモナコ,monaco,フェレンツヴァーロシュTC,ferencvaros,,0,1,,,,,,2026/12/28
+UEL-2022-23-GS-033,zurich-vs-psv,UEL,2022-23,MD033,Group Stage,A,GS 第3節,2022-10-06,FCチューリッヒ,zurich,PSVアイントホーフェン,psv,,1,5,,,,,,2026/12/28
+UEL-2022-23-GS-034,arsenal-vs-bodo-glimt,UEL,2022-23,MD034,Group Stage,A,GS 第3節,2022-10-06,アーセナル,arsenal,FKボデ/グリムト,bodo-glimt,,3,0,,,,,,2026/12/28
+UEL-2022-23-GS-035,rennes-vs-dynamo-kyiv,UEL,2022-23,MD035,Group Stage,B,GS 第3節,2022-10-06,スタッド・レンヌFC,rennes,ディナモ・キーウ,dynamo-kyiv,,2,1,,,,,,2026/12/28
+UEL-2022-23-GS-036,fenerbahce-vs-aek-larnaca,UEL,2022-23,MD036,Group Stage,B,GS 第3節,2022-10-06,フェネルバフチェ,fenerbahce,AEKラルナカ,aek-larnaca,,2,0,,,,,,2026/12/28
+UEL-2022-23-GS-037,hjk-vs-ludogorets,UEL,2022-23,MD037,Group Stage,C,GS 第3節,2022-10-06,HJKヘルシンキ,hjk,PFCルドゴレツ・ラズグラド,ludogorets,,1,1,,,,,,2026/12/28
+UEL-2022-23-GS-038,roma-vs-real-betis,UEL,2022-23,MD038,Group Stage,C,GS 第3節,2022-10-06,ASローマ,roma,レアル・ベティス,real-betis,,1,2,,,,,,2026/12/28
+UEL-2022-23-GS-039,malmo-vs-union-berlin,UEL,2022-23,MD039,Group Stage,D,GS 第3節,2022-10-06,マルメFF,malmo,1. FCウニオン・ベルリン,union-berlin,,0,1,,,,,,2026/12/28
+UEL-2022-23-GS-040,braga-vs-saint-gilloise,UEL,2022-23,MD040,Group Stage,D,GS 第3節,2022-10-06,SCブラガ,braga,ロイヤル・ユニオン・サン＝ジロワーズ,saint-gilloise,,1,2,,,,,,2026/12/28
+UEL-2022-23-GS-041,sheriff-tiraspol-vs-real-sociedad,UEL,2022-23,MD041,Group Stage,E,GS 第3節,2022-10-06,FCシェリフ・ティラスポリ,sheriff-tiraspol,レアル・ソシエダ,real-sociedad,,0,2,,,,,,2026/12/28
+UEL-2022-23-GS-042,omonia-vs-manchester-united,UEL,2022-23,MD042,Group Stage,E,GS 第3節,2022-10-06,オモニア・ニコシア,omonia,マンチェスター・ユナイテッド,manchester-united,,2,3,,,,,,2026/12/28
+UEL-2022-23-GS-043,sturm-graz-vs-lazio,UEL,2022-23,MD043,Group Stage,F,GS 第3節,2022-10-06,SKシュトゥルム・グラーツ,sturm-graz,ラツィオ,lazio,,0,0,,,,,,2026/12/28
+UEL-2022-23-GS-044,midtylland-vs-feyenoord,UEL,2022-23,MD044,Group Stage,F,GS 第3節,2022-10-06,FCミッティラン,midtylland,フェイエノールト,feyenoord,,2,2,,,,,,2026/12/28
+UEL-2022-23-GS-045,freiburg-vs-nantes,UEL,2022-23,MD045,Group Stage,G,GS 第3節,2022-10-06,SCフライブルク,freiburg,FCナント,nantes,,2,0,,,,,,2026/12/28
+UEL-2022-23-GS-046,olympiacos-vs-karabakh,UEL,2022-23,MD046,Group Stage,G,GS 第3節,2022-10-06,オリンピアコスFC,olympiacos,カラバフFK,karabakh,,0,3,,,,,,2026/12/28
+UEL-2022-23-GS-047,crvena-zvezda-vs-ferencvaros,UEL,2022-23,MD047,Group Stage,H,GS 第3節,2022-10-06,ツルヴェナ・ズヴェズダ,crvena-zvezda,フェレンツヴァーロシュTC,ferencvaros,,4,1,,,,,,2026/12/28
+UEL-2022-23-GS-048,monaco-vs-trabzonspor,UEL,2022-23,MD048,Group Stage,H,GS 第3節,2022-10-06,ASモナコ,monaco,トラブゾンスポル,trabzonspor,,3,1,,,,,,2026/12/28
+UEL-2022-23-GS-049,psv-vs-zurich,UEL,2022-23,MD049,Group Stage,A,GS 第4節,2022-10-13,PSVアイントホーフェン,psv,FCチューリッヒ,zurich,,5,0,,,,,,2026/12/28
+UEL-2022-23-GS-050,bodo-glimt-vs-arsenal,UEL,2022-23,MD050,Group Stage,A,GS 第4節,2022-10-13,FKボデ/グリムト,bodo-glimt,アーセナル,arsenal,,0,1,,,,,,2026/12/28
+UEL-2022-23-GS-051,aek-larnaca-vs-fenerbahce,UEL,2022-23,MD051,Group Stage,B,GS 第4節,2022-10-13,AEKラルナカ,aek-larnaca,フェネルバフチェ,fenerbahce,,1,2,,,,,,2026/12/28
+UEL-2022-23-GS-052,dynamo-kyiv-vs-rennes,UEL,2022-23,MD052,Group Stage,B,GS 第4節,2022-10-13,ディナモ・キーウ,dynamo-kyiv,スタッド・レンヌFC,rennes,,0,1,,,,,,2026/12/28
+UEL-2022-23-GS-053,real-betis-vs-roma,UEL,2022-23,MD053,Group Stage,C,GS 第4節,2022-10-13,レアル・ベティス,real-betis,ASローマ,roma,,1,1,,,,,,2026/12/28
+UEL-2022-23-GS-054,ludogorets-vs-hjk,UEL,2022-23,MD054,Group Stage,C,GS 第4節,2022-10-13,PFCルドゴレツ・ラズグラド,ludogorets,HJKヘルシンキ,hjk,,2,0,,,,,,2026/12/28
+UEL-2022-23-GS-055,saint-gilloise-vs-braga,UEL,2022-23,MD055,Group Stage,D,GS 第4節,2022-10-13,ロイヤル・ユニオン・サン＝ジロワーズ,saint-gilloise,SCブラガ,braga,,3,3,,,,,,2026/12/28
+UEL-2022-23-GS-056,union-berlin-vs-malmo,UEL,2022-23,MD056,Group Stage,D,GS 第4節,2022-10-13,1. FCウニオン・ベルリン,union-berlin,マルメFF,malmo,,1,0,,,,,,2026/12/28
+UEL-2022-23-GS-057,manchester-united-vs-omonia,UEL,2022-23,MD057,Group Stage,E,GS 第4節,2022-10-13,マンチェスター・ユナイテッド,manchester-united,オモニア・ニコシア,omonia,,1,0,,,,,,2026/12/28
+UEL-2022-23-GS-058,real-sociedad-vs-sheriff-tiraspol,UEL,2022-23,MD058,Group Stage,E,GS 第4節,2022-10-13,レアル・ソシエダ,real-sociedad,FCシェリフ・ティラスポリ,sheriff-tiraspol,,3,0,,,,,,2026/12/28
+UEL-2022-23-GS-059,feyenoord-vs-midtylland,UEL,2022-23,MD059,Group Stage,F,GS 第4節,2022-10-13,フェイエノールト,feyenoord,FCミッティラン,midtylland,,2,2,,,,,,2026/12/28
+UEL-2022-23-GS-060,lazio-vs-sturm-graz,UEL,2022-23,MD060,Group Stage,F,GS 第4節,2022-10-13,ラツィオ,lazio,SKシュトゥルム・グラーツ,sturm-graz,,2,2,,,,,,2026/12/28
+UEL-2022-23-GS-061,nantes-vs-freiburg,UEL,2022-23,MD061,Group Stage,G,GS 第4節,2022-10-13,FCナント,nantes,SCフライブルク,freiburg,,0,4,,,,,,2026/12/28
+UEL-2022-23-GS-062,karabakh-vs-olympiacos,UEL,2022-23,MD062,Group Stage,G,GS 第4節,2022-10-13,カラバフFK,karabakh,オリンピアコスFC,olympiacos,,0,0,,,,,,2026/12/28
+UEL-2022-23-GS-063,trabzonspor-vs-monaco,UEL,2022-23,MD063,Group Stage,H,GS 第4節,2022-10-13,トラブゾンスポル,trabzonspor,ASモナコ,monaco,,4,0,,,,,,2026/12/28
+UEL-2022-23-GS-064,ferencvaros-vs-crvena-zvezda,UEL,2022-23,MD064,Group Stage,H,GS 第4節,2022-10-13,フェレンツヴァーロシュTC,ferencvaros,ツルヴェナ・ズヴェズダ,crvena-zvezda,,2,1,,,,,,2026/12/28
+UEL-2022-23-GS-065,zurich-vs-bodo-glimt,UEL,2022-23,MD065,Group Stage,A,GS 第5節,2022-10-27,FCチューリッヒ,zurich,FKボデ/グリムト,bodo-glimt,,2,1,,,,,,2026/12/28
+UEL-2022-23-GS-066,psv-vs-arsenal,UEL,2022-23,MD066,Group Stage,A,GS 第5節,2022-10-27,PSVアイントホーフェン,psv,アーセナル,arsenal,,2,0,,,,,,2026/12/28
+UEL-2022-23-GS-067,aek-larnaca-vs-dynamo-kyiv,UEL,2022-23,MD067,Group Stage,B,GS 第5節,2022-10-27,AEKラルナカ,aek-larnaca,ディナモ・キーウ,dynamo-kyiv,,3,3,,,,,,2026/12/28
+UEL-2022-23-GS-068,fenerbahce-vs-rennes,UEL,2022-23,MD068,Group Stage,B,GS 第5節,2022-10-27,フェネルバフチェ,fenerbahce,スタッド・レンヌFC,rennes,,3,3,,,,,,2026/12/28
+UEL-2022-23-GS-069,ludogorets-vs-real-betis,UEL,2022-23,MD069,Group Stage,C,GS 第5節,2022-10-27,PFCルドゴレツ・ラズグラド,ludogorets,レアル・ベティス,real-betis,,0,1,,,,,,2026/12/28
+UEL-2022-23-GS-070,hjk-vs-roma,UEL,2022-23,MD070,Group Stage,C,GS 第5節,2022-10-27,HJKヘルシンキ,hjk,ASローマ,roma,,1,2,,,,,,2026/12/28
+UEL-2022-23-GS-071,malmo-vs-saint-gilloise,UEL,2022-23,MD071,Group Stage,D,GS 第5節,2022-10-27,マルメFF,malmo,ロイヤル・ユニオン・サン＝ジロワーズ,saint-gilloise,,0,2,,,,,,2026/12/28
+UEL-2022-23-GS-072,union-berlin-vs-braga,UEL,2022-23,MD072,Group Stage,D,GS 第5節,2022-10-27,1. FCウニオン・ベルリン,union-berlin,SCブラガ,braga,,1,0,,,,,,2026/12/28
+UEL-2022-23-GS-073,manchester-united-vs-sheriff-tiraspol,UEL,2022-23,MD073,Group Stage,E,GS 第5節,2022-10-27,マンチェスター・ユナイテッド,manchester-united,FCシェリフ・ティラスポリ,sheriff-tiraspol,,3,0,,,,,,2026/12/28
+UEL-2022-23-GS-074,omonia-vs-real-sociedad,UEL,2022-23,MD074,Group Stage,E,GS 第5節,2022-10-27,オモニア・ニコシア,omonia,レアル・ソシエダ,real-sociedad,,0,2,,,,,,2026/12/28
+UEL-2022-23-GS-075,lazio-vs-midtylland,UEL,2022-23,MD075,Group Stage,F,GS 第5節,2022-10-27,ラツィオ,lazio,FCミッティラン,midtylland,,2,1,,,,,,2026/12/28
+UEL-2022-23-GS-076,sturm-graz-vs-feyenoord,UEL,2022-23,MD076,Group Stage,F,GS 第5節,2022-10-27,SKシュトゥルム・グラーツ,sturm-graz,フェイエノールト,feyenoord,,1,0,,,,,,2026/12/28
+UEL-2022-23-GS-077,freiburg-vs-olympiacos,UEL,2022-23,MD077,Group Stage,G,GS 第5節,2022-10-27,SCフライブルク,freiburg,オリンピアコスFC,olympiacos,,1,1,,,,,,2026/12/28
+UEL-2022-23-GS-078,nantes-vs-karabakh,UEL,2022-23,MD078,Group Stage,G,GS 第5節,2022-10-27,FCナント,nantes,カラバフFK,karabakh,,2,1,,,,,,2026/12/28
+UEL-2022-23-GS-079,crvena-zvezda-vs-trabzonspor,UEL,2022-23,MD079,Group Stage,H,GS 第5節,2022-10-27,ツルヴェナ・ズヴェズダ,crvena-zvezda,トラブゾンスポル,trabzonspor,,2,1,,,,,,2026/12/28
+UEL-2022-23-GS-080,ferencvaros-vs-monaco,UEL,2022-23,MD080,Group Stage,H,GS 第5節,2022-10-27,フェレンツヴァーロシュTC,ferencvaros,ASモナコ,monaco,,1,1,,,,,,2026/12/28
+UEL-2022-23-GS-081,arsenal-vs-zurich,UEL,2022-23,MD081,Group Stage,A,GS 第6節,2022-11-03,アーセナル,arsenal,FCチューリッヒ,zurich,,1,0,,,,,,2026/12/28
+UEL-2022-23-GS-082,bodo-glimt-vs-psv,UEL,2022-23,MD082,Group Stage,A,GS 第6節,2022-11-03,FKボデ/グリムト,bodo-glimt,PSVアイントホーフェン,psv,,1,2,,,,,,2026/12/28
+UEL-2022-23-GS-083,dynamo-kyiv-vs-fenerbahce,UEL,2022-23,MD083,Group Stage,B,GS 第6節,2022-11-03,ディナモ・キーウ,dynamo-kyiv,フェネルバフチェ,fenerbahce,,0,2,,,,,,2026/12/28
+UEL-2022-23-GS-084,rennes-vs-aek-larnaca,UEL,2022-23,MD084,Group Stage,B,GS 第6節,2022-11-03,スタッド・レンヌFC,rennes,AEKラルナカ,aek-larnaca,,1,1,,,,,,2026/12/28
+UEL-2022-23-GS-085,real-betis-vs-hjk,UEL,2022-23,MD085,Group Stage,C,GS 第6節,2022-11-03,レアル・ベティス,real-betis,HJKヘルシンキ,hjk,,3,0,,,,,,2026/12/28
+UEL-2022-23-GS-086,roma-vs-ludogorets,UEL,2022-23,MD086,Group Stage,C,GS 第6節,2022-11-03,ASローマ,roma,PFCルドゴレツ・ラズグラド,ludogorets,,3,1,,,,,,2026/12/28
+UEL-2022-23-GS-087,saint-gilloise-vs-union-berlin,UEL,2022-23,MD087,Group Stage,D,GS 第6節,2022-11-03,ロイヤル・ユニオン・サン＝ジロワーズ,saint-gilloise,1. FCウニオン・ベルリン,union-berlin,,0,1,,,,,,2026/12/28
+UEL-2022-23-GS-088,braga-vs-malmo,UEL,2022-23,MD088,Group Stage,D,GS 第6節,2022-11-03,SCブラガ,braga,マルメFF,malmo,,2,1,,,,,,2026/12/28
+UEL-2022-23-GS-089,real-sociedad-vs-manchester-united,UEL,2022-23,MD089,Group Stage,E,GS 第6節,2022-11-03,レアル・ソシエダ,real-sociedad,マンチェスター・ユナイテッド,manchester-united,,0,1,,,,,,2026/12/28
+UEL-2022-23-GS-090,sheriff-tiraspol-vs-omonia,UEL,2022-23,MD090,Group Stage,E,GS 第6節,2022-11-03,FCシェリフ・ティラスポリ,sheriff-tiraspol,オモニア・ニコシア,omonia,,1,0,,,,,,2026/12/28
+UEL-2022-23-GS-091,midtylland-vs-sturm-graz,UEL,2022-23,MD091,Group Stage,F,GS 第6節,2022-11-03,FCミッティラン,midtylland,SKシュトゥルム・グラーツ,sturm-graz,,2,0,,,,,,2026/12/28
+UEL-2022-23-GS-092,feyenoord-vs-lazio,UEL,2022-23,MD092,Group Stage,F,GS 第6節,2022-11-03,フェイエノールト,feyenoord,ラツィオ,lazio,,1,0,,,,,,2026/12/28
+UEL-2022-23-GS-093,olympiacos-vs-nantes,UEL,2022-23,MD093,Group Stage,G,GS 第6節,2022-11-03,オリンピアコスFC,olympiacos,FCナント,nantes,,0,2,,,,,,2026/12/28
+UEL-2022-23-GS-094,karabakh-vs-freiburg,UEL,2022-23,MD094,Group Stage,G,GS 第6節,2022-11-03,カラバフFK,karabakh,SCフライブルク,freiburg,,1,1,,,,,,2026/12/28
+UEL-2022-23-GS-095,trabzonspor-vs-ferencvaros,UEL,2022-23,MD095,Group Stage,H,GS 第6節,2022-11-03,トラブゾンスポル,trabzonspor,フェレンツヴァーロシュTC,ferencvaros,,1,0,,,,,,2026/12/28
+UEL-2022-23-GS-096,monaco-vs-crvena-zvezda,UEL,2022-23,MD096,Group Stage,H,GS 第6節,2022-11-03,ASモナコ,monaco,ツルヴェナ・ズヴェズダ,crvena-zvezda,,4,1,,,,,,2026/12/28
+UEL-2022-23-PO-001,barcelona-vs-manchester-united,UEL,2022-23,MD501,KPプレーオフ,,KP-PO 1st leg,2023-02-16,バルセロナ,barcelona,マンチェスター・ユナイテッド,manchester-united,,2,2,,,,,,2026/12/28
+UEL-2022-23-PO-002,shakhtar-donetsk-vs-rennes,UEL,2022-23,MD502,KPプレーオフ,,KP-PO 1st leg,2023-02-16,FCシャフタール・ドネツク,shakhtar-donetsk,スタッド・レンヌFC,rennes,,2,1,,,,,,2026/12/28
+UEL-2022-23-PO-003,ajax-vs-union-berlin,UEL,2022-23,MD503,KPプレーオフ,,KP-PO 1st leg,2023-02-16,アヤックス・アムステルダム,ajax,1. FCウニオン・ベルリン,union-berlin,,0,0,,,,,,2026/12/28
+UEL-2022-23-PO-004,salzburg-vs-roma,UEL,2022-23,MD504,KPプレーオフ,,KP-PO 1st leg,2023-02-16,レッドブル・ザルツブルク,salzburg,ASローマ,roma,,1,0,,,,,,2026/12/28
+UEL-2022-23-PO-005,juventus-vs-nantes,UEL,2022-23,MD505,KPプレーオフ,,KP-PO 1st leg,2023-02-16,ユヴェントス,juventus,FCナント,nantes,,1,1,,,,,,2026/12/28
+UEL-2022-23-PO-006,sporting-vs-midtylland,UEL,2022-23,MD506,KPプレーオフ,,KP-PO 1st leg,2023-02-16,スポルティングCP,sporting,FCミッティラン,midtylland,,1,1,,,,,,2026/12/28
+UEL-2022-23-PO-007,bayer-leverkusen-vs-monaco,UEL,2022-23,MD507,KPプレーオフ,,KP-PO 1st leg,2023-02-16,バイエル・レバークーゼン,bayer-leverkusen,ASモナコ,monaco,,2,3,,,,,,2026/12/28
+UEL-2022-23-PO-008,sevilla-vs-psv,UEL,2022-23,MD508,KPプレーオフ,,KP-PO 1st leg,2023-02-16,セビージャFC,sevilla,PSVアイントホーフェン,psv,,3,0,,,,,,2026/12/28
+UEL-2022-23-PO-009,nantes-vs-juventus,UEL,2022-23,MD509,KPプレーオフ,,KP-PO 2nd leg,2023-02-23,FCナント,nantes,ユヴェントス,juventus,,0,3,,,,,,2026/12/28
+UEL-2022-23-PO-010,midtylland-vs-sporting,UEL,2022-23,MD510,KPプレーオフ,,KP-PO 2nd leg,2023-02-23,FCミッティラン,midtylland,スポルティングCP,sporting,,0,4,,,,,,2026/12/28
+UEL-2022-23-PO-011,monaco-vs-bayer-leverkusen,UEL,2022-23,MD511,KPプレーオフ,,KP-PO 2nd leg,2023-02-23,ASモナコ,monaco,バイエル・レバークーゼン,bayer-leverkusen,,2,3,3,5,,,延長戦・PK戦,2026/12/28
+UEL-2022-23-PO-012,psv-vs-sevilla,UEL,2022-23,MD512,KPプレーオフ,,KP-PO 2nd leg,2023-02-23,PSVアイントホーフェン,psv,セビージャFC,sevilla,,2,0,,,,,,2026/12/28
+UEL-2022-23-PO-013,manchester-united-vs-barcelona,UEL,2022-23,MD513,KPプレーオフ,,KP-PO 2nd leg,2023-02-23,マンチェスター・ユナイテッド,manchester-united,バルセロナ,barcelona,,2,1,,,,,,2026/12/28
+UEL-2022-23-PO-014,rennes-vs-shakhtar-donetsk,UEL,2022-23,MD514,KPプレーオフ,,KP-PO 2nd leg,2023-02-23,スタッド・レンヌFC,rennes,FCシャフタール・ドネツク,shakhtar-donetsk,,2,1,4,5,,,延長戦・PK戦,2026/12/28
+UEL-2022-23-PO-015,union-berlin-vs-ajax,UEL,2022-23,MD515,KPプレーオフ,,KP-PO 2nd leg,2023-02-23,1. FCウニオン・ベルリン,union-berlin,アヤックス・アムステルダム,ajax,,3,1,,,,,,2026/12/28
+UEL-2022-23-PO-016,roma-vs-salzburg,UEL,2022-23,MD516,KPプレーオフ,,KP-PO 2nd leg,2023-02-23,ASローマ,roma,レッドブル・ザルツブルク,salzburg,,2,0,,,,,,2026/12/28
+UEL-2022-23-R16-001,union-berlin-vs-saint-gilloise,UEL,2022-23,MD601,Round 16,,ラウンド16 1st leg,2023-03-09,1. FCウニオン・ベルリン,union-berlin,ロイヤル・ユニオン・サン＝ジロワーズ,saint-gilloise,,3,3,,,,,,2026/12/28
+UEL-2022-23-R16-002,bayer-leverkusen-vs-ferencvaros,UEL,2022-23,MD602,Round 16,,ラウンド16 1st leg,2023-03-09,バイエル・レバークーゼン,bayer-leverkusen,フェレンツヴァーロシュTC,ferencvaros,,2,0,,,,,,2026/12/28
+UEL-2022-23-R16-003,sporting-vs-arsenal,UEL,2022-23,MD603,Round 16,,ラウンド16 1st leg,2023-03-09,スポルティングCP,sporting,アーセナル,arsenal,,2,2,,,,,,2026/12/28
+UEL-2022-23-R16-004,roma-vs-real-sociedad,UEL,2022-23,MD604,Round 16,,ラウンド16 1st leg,2023-03-09,ASローマ,roma,レアル・ソシエダ,real-sociedad,,2,0,,,,,,2026/12/28
+UEL-2022-23-R16-005,sevilla-vs-fenerbahce,UEL,2022-23,MD605,Round 16,,ラウンド16 1st leg,2023-03-09,セビージャFC,sevilla,フェネルバフチェ,fenerbahce,,2,0,,,,,,2026/12/28
+UEL-2022-23-R16-006,juventus-vs-freiburg,UEL,2022-23,MD606,Round 16,,ラウンド16 1st leg,2023-03-09,ユヴェントス,juventus,SCフライブルク,freiburg,,1,0,,,,,,2026/12/28
+UEL-2022-23-R16-007,manchester-united-vs-real-betis,UEL,2022-23,MD607,Round 16,,ラウンド16 1st leg,2023-03-09,マンチェスター・ユナイテッド,manchester-united,レアル・ベティス,real-betis,,4,1,,,,,,2026/12/28
+UEL-2022-23-R16-008,shakhtar-donetsk-vs-feyenoord,UEL,2022-23,MD608,Round 16,,ラウンド16 1st leg,2023-03-09,FCシャフタール・ドネツク,shakhtar-donetsk,フェイエノールト,feyenoord,,1,1,,,,,,2026/12/28
+UEL-2022-23-R16-009,fenerbahce-vs-sevilla,UEL,2022-23,MD609,Round 16,,ラウンド16 2nd leg,2023-03-16,フェネルバフチェ,fenerbahce,セビージャFC,sevilla,,1,0,,,,,,2026/12/28
+UEL-2022-23-R16-010,freiburg-vs-juventus,UEL,2022-23,MD610,Round 16,,ラウンド16 2nd leg,2023-03-16,SCフライブルク,freiburg,ユヴェントス,juventus,,0,2,,,,,,2026/12/28
+UEL-2022-23-R16-011,real-betis-vs-manchester-united,UEL,2022-23,MD611,Round 16,,ラウンド16 2nd leg,2023-03-16,レアル・ベティス,real-betis,マンチェスター・ユナイテッド,manchester-united,,0,1,,,,,,2026/12/28
+UEL-2022-23-R16-012,feyenoord-vs-shakhtar-donetsk,UEL,2022-23,MD612,Round 16,,ラウンド16 2nd leg,2023-03-16,フェイエノールト,feyenoord,FCシャフタール・ドネツク,shakhtar-donetsk,,7,1,,,,,,2026/12/28
+UEL-2022-23-R16-013,saint-gilloise-vs-union-berlin,UEL,2022-23,MD613,Round 16,,ラウンド16 2nd leg,2023-03-16,ロイヤル・ユニオン・サン＝ジロワーズ,saint-gilloise,1. FCウニオン・ベルリン,union-berlin,,3,0,,,,,,2026/12/28
+UEL-2022-23-R16-014,ferencvaros-vs-bayer-leverkusen,UEL,2022-23,MD614,Round 16,,ラウンド16 2nd leg,2023-03-16,フェレンツヴァーロシュTC,ferencvaros,バイエル・レバークーゼン,bayer-leverkusen,,0,2,,,,,,2026/12/28
+UEL-2022-23-R16-015,arsenal-vs-sporting,UEL,2022-23,MD615,Round 16,,ラウンド16 2nd leg,2023-03-16,アーセナル,arsenal,スポルティングCP,sporting,,1,1,3,5,,,延長戦・PK戦,2026/12/28
+UEL-2022-23-R16-016,real-sociedad-vs-roma,UEL,2022-23,MD616,Round 16,,ラウンド16 2nd leg,2023-03-16,レアル・ソシエダ,real-sociedad,ASローマ,roma,,0,0,,,,,,2026/12/28
+UEL-2022-23-R8-001,feyenoord-vs-roma,UEL,2022-23,MD701,Quarter-Final,,準々決勝 1st leg,2023-04-13,フェイエノールト,feyenoord,ASローマ,roma,,1,0,,,,,,2026/12/28
+UEL-2022-23-R8-002,manchester-united-vs-sevilla,UEL,2022-23,MD702,Quarter-Final,,準々決勝 1st leg,2023-04-13,マンチェスター・ユナイテッド,manchester-united,セビージャFC,sevilla,,2,2,,,,,,2026/12/28
+UEL-2022-23-R8-003,juventus-vs-sporting,UEL,2022-23,MD703,Quarter-Final,,準々決勝 1st leg,2023-04-13,ユヴェントス,juventus,スポルティングCP,sporting,,1,0,,,,,,2026/12/28
+UEL-2022-23-R8-004,bayer-leverkusen-vs-saint-gilloise,UEL,2022-23,MD704,Quarter-Final,,準々決勝 1st leg,2023-04-13,バイエル・レバークーゼン,bayer-leverkusen,ロイヤル・ユニオン・サン＝ジロワーズ,saint-gilloise,,1,1,,,,,,2026/12/28
+UEL-2022-23-R8-005,sevilla-vs-manchester-united,UEL,2022-23,MD705,Quarter-Final,,準々決勝 2nd leg,2023-04-20,セビージャFC,sevilla,マンチェスター・ユナイテッド,manchester-united,,3,0,,,,,,2026/12/28
+UEL-2022-23-R8-006,sporting-vs-juventus,UEL,2022-23,MD706,Quarter-Final,,準々決勝 2nd leg,2023-04-20,スポルティングCP,sporting,ユヴェントス,juventus,,1,1,,,,,,2026/12/28
+UEL-2022-23-R8-007,saint-gilloise-vs-bayer-leverkusen,UEL,2022-23,MD707,Quarter-Final,,準々決勝 2nd leg,2023-04-20,ロイヤル・ユニオン・サン＝ジロワーズ,saint-gilloise,バイエル・レバークーゼン,bayer-leverkusen,,1,4,,,,,,2026/12/28
+UEL-2022-23-R8-008,roma-vs-feyenoord,UEL,2022-23,MD708,Quarter-Final,,準々決勝 2nd leg,2023-04-20,ASローマ,roma,フェイエノールト,feyenoord,,4,1,,,,,延長戦,2026/12/28
+UEL-2022-23-SF-001,juventus-vs-sevilla,UEL,2022-23,MD801,Semi-Final,,準決勝 1st leg,2023-05-11,ユヴェントス,juventus,セビージャFC,sevilla,,1,1,,,,,,2026/12/28
+UEL-2022-23-SF-002,roma-vs-bayer-leverkusen,UEL,2022-23,MD802,Semi-Final,,準決勝 1st leg,2023-05-11,ASローマ,roma,バイエル・レバークーゼン,bayer-leverkusen,,1,0,,,,,,2026/12/28
+UEL-2022-23-SF-003,sevilla-vs-juventus,UEL,2022-23,MD803,Semi-Final,,準決勝 2nd leg,2023-05-18,セビージャFC,sevilla,ユヴェントス,juventus,,2,1,,,,,延長戦,2026/12/28
+UEL-2022-23-SF-004,bayer-leverkusen-vs-roma,UEL,2022-23,MD804,Semi-Final,,準決勝 2nd leg,2023-05-18,バイエル・レバークーゼン,bayer-leverkusen,ASローマ,roma,,0,0,,,,,,2026/12/28
+UEL-2022-23-F-001,sevilla-vs-roma,UEL,2022-23,MD900,Final,,決勝,2023-05-31,セビージャFC,sevilla,ASローマ,roma,プスカシュ・アレーナ,1,1,4,1,,,延長戦・PK戦,2026/12/28
+UEL-2021-22-GS-001,rangers-vs-lyon,UEL,2021-22,MD001,Group Stage,A,GS 第1節,2021-09-16,レンジャーズFC,rangers,オリンピック・リヨン,lyon,,0,2,,,,,,2026/12/28
+UEL-2021-22-GS-002,brondby-vs-sparta-praha,UEL,2021-22,MD002,Group Stage,A,GS 第1節,2021-09-16,ブレンビーIF,brondby,ACスパルタ・プラハ,sparta-praha,,0,0,,,,,,2026/12/28
+UEL-2021-22-GS-003,psv-vs-real-sociedad,UEL,2021-22,MD003,Group Stage,B,GS 第1節,2021-09-16,PSVアイントホーフェン,psv,レアル・ソシエダ,real-sociedad,,2,2,,,,,,2026/12/28
+UEL-2021-22-GS-004,monaco-vs-sturm-graz,UEL,2021-22,MD004,Group Stage,B,GS 第1節,2021-09-16,ASモナコ,monaco,SKシュトゥルム・グラーツ,sturm-graz,,1,0,,,,,,2026/12/28
+UEL-2021-22-GS-005,spartak-moscow-vs-legia-warsaw,UEL,2021-22,MD005,Group Stage,C,GS 第1節,2021-09-15,スパルタク・モスクワ,spartak-moscow,レギア・ワルシャワ,legia-warsaw,,0,1,,,,,,2026/12/28
+UEL-2021-22-GS-006,leicester-city-vs-napoli,UEL,2021-22,MD006,Group Stage,C,GS 第1節,2021-09-16,レスター・シティ,leicester-city,SSCナポリ,napoli,,2,2,,,,,,2026/12/28
+UEL-2021-22-GS-007,olympiacos-vs-antwerp,UEL,2021-22,MD007,Group Stage,D,GS 第1節,2021-09-16,オリンピアコスFC,olympiacos,ロイヤル・アントワープ,antwerp,,2,1,,,,,,2026/12/28
+UEL-2021-22-GS-008,eintracht-frankfurt-vs-fenerbahce,UEL,2021-22,MD008,Group Stage,D,GS 第1節,2021-09-16,アイントラハト・フランクフルト,eintracht-frankfurt,フェネルバフチェ,fenerbahce,,1,1,,,,,,2026/12/28
+UEL-2021-22-GS-009,galatasaray-vs-lazio,UEL,2021-22,MD009,Group Stage,E,GS 第1節,2021-09-16,ガラタサライSK,galatasaray,ラツィオ,lazio,,1,0,,,,,,2026/12/28
+UEL-2021-22-GS-010,lokomotiv-moscow-vs-marseille,UEL,2021-22,MD010,Group Stage,E,GS 第1節,2021-09-16,ロコモティフ・モスクワ,lokomotiv-moscow,オリンピック・マルセイユ,marseille,,1,1,,,,,,2026/12/28
+UEL-2021-22-GS-011,midtylland-vs-ludogorets,UEL,2021-22,MD011,Group Stage,F,GS 第1節,2021-09-16,FCミッティラン,midtylland,PFCルドゴレツ・ラズグラド,ludogorets,,1,1,,,,,,2026/12/28
+UEL-2021-22-GS-012,crvena-zvezda-vs-braga,UEL,2021-22,MD012,Group Stage,F,GS 第1節,2021-09-16,ツルヴェナ・ズヴェズダ,crvena-zvezda,SCブラガ,braga,,2,1,,,,,,2026/12/28
+UEL-2021-22-GS-013,bayer-leverkusen-vs-ferencvaros,UEL,2021-22,MD013,Group Stage,G,GS 第1節,2021-09-16,バイエル・レバークーゼン,bayer-leverkusen,フェレンツヴァーロシュTC,ferencvaros,,2,1,,,,,,2026/12/28
+UEL-2021-22-GS-014,real-betis-vs-celtic,UEL,2021-22,MD014,Group Stage,G,GS 第1節,2021-09-16,レアル・ベティス,real-betis,セルティック,celtic,,4,3,,,,,,2026/12/28
+UEL-2021-22-GS-015,dinamo-zagreb-vs-west-ham-united,UEL,2021-22,MD015,Group Stage,H,GS 第1節,2021-09-16,GNKディナモ・ザグレブ,dinamo-zagreb,ウェストハム・ユナイテッド,west-ham-united,,0,2,,,,,,2026/12/28
+UEL-2021-22-GS-016,rapid-wien-vs-genk,UEL,2021-22,MD016,Group Stage,H,GS 第1節,2021-09-16,SKラピード・ウィーン,rapid-wien,KRCヘンク,genk,,0,1,,,,,,2026/12/28
+UEL-2021-22-GS-017,sparta-praha-vs-rangers,UEL,2021-22,MD017,Group Stage,A,GS 第2節,2021-09-30,ACスパルタ・プラハ,sparta-praha,レンジャーズFC,rangers,,1,0,,,,,,2026/12/28
+UEL-2021-22-GS-018,lyon-vs-brondby,UEL,2021-22,MD018,Group Stage,A,GS 第2節,2021-09-30,オリンピック・リヨン,lyon,ブレンビーIF,brondby,,3,0,,,,,,2026/12/28
+UEL-2021-22-GS-019,real-sociedad-vs-monaco,UEL,2021-22,MD019,Group Stage,B,GS 第2節,2021-09-30,レアル・ソシエダ,real-sociedad,ASモナコ,monaco,,1,1,,,,,,2026/12/28
+UEL-2021-22-GS-020,sturm-graz-vs-psv,UEL,2021-22,MD020,Group Stage,B,GS 第2節,2021-09-30,SKシュトゥルム・グラーツ,sturm-graz,PSVアイントホーフェン,psv,,1,4,,,,,,2026/12/28
+UEL-2021-22-GS-021,legia-warsaw-vs-leicester-city,UEL,2021-22,MD021,Group Stage,C,GS 第2節,2021-09-30,レギア・ワルシャワ,legia-warsaw,レスター・シティ,leicester-city,,1,0,,,,,,2026/12/28
+UEL-2021-22-GS-022,napoli-vs-spartak-moscow,UEL,2021-22,MD022,Group Stage,C,GS 第2節,2021-09-30,SSCナポリ,napoli,スパルタク・モスクワ,spartak-moscow,,2,3,,,,,,2026/12/28
+UEL-2021-22-GS-023,antwerp-vs-eintracht-frankfurt,UEL,2021-22,MD023,Group Stage,D,GS 第2節,2021-09-30,ロイヤル・アントワープ,antwerp,アイントラハト・フランクフルト,eintracht-frankfurt,,0,1,,,,,,2026/12/28
+UEL-2021-22-GS-024,fenerbahce-vs-olympiacos,UEL,2021-22,MD024,Group Stage,D,GS 第2節,2021-09-30,フェネルバフチェ,fenerbahce,オリンピアコスFC,olympiacos,,0,3,,,,,,2026/12/28
+UEL-2021-22-GS-025,lazio-vs-lokomotiv-moscow,UEL,2021-22,MD025,Group Stage,E,GS 第2節,2021-09-30,ラツィオ,lazio,ロコモティフ・モスクワ,lokomotiv-moscow,,2,0,,,,,,2026/12/28
+UEL-2021-22-GS-026,marseille-vs-galatasaray,UEL,2021-22,MD026,Group Stage,E,GS 第2節,2021-09-30,オリンピック・マルセイユ,marseille,ガラタサライSK,galatasaray,,0,0,,,,,,2026/12/28
+UEL-2021-22-GS-027,ludogorets-vs-crvena-zvezda,UEL,2021-22,MD027,Group Stage,F,GS 第2節,2021-09-30,PFCルドゴレツ・ラズグラド,ludogorets,ツルヴェナ・ズヴェズダ,crvena-zvezda,,0,1,,,,,,2026/12/28
+UEL-2021-22-GS-028,braga-vs-midtylland,UEL,2021-22,MD028,Group Stage,F,GS 第2節,2021-09-30,SCブラガ,braga,FCミッティラン,midtylland,,3,1,,,,,,2026/12/28
+UEL-2021-22-GS-029,celtic-vs-bayer-leverkusen,UEL,2021-22,MD029,Group Stage,G,GS 第2節,2021-09-30,セルティック,celtic,バイエル・レバークーゼン,bayer-leverkusen,,0,4,,,,,,2026/12/28
+UEL-2021-22-GS-030,ferencvaros-vs-real-betis,UEL,2021-22,MD030,Group Stage,G,GS 第2節,2021-09-30,フェレンツヴァーロシュTC,ferencvaros,レアル・ベティス,real-betis,,1,3,,,,,,2026/12/28
+UEL-2021-22-GS-031,genk-vs-dinamo-zagreb,UEL,2021-22,MD031,Group Stage,H,GS 第2節,2021-09-30,KRCヘンク,genk,GNKディナモ・ザグレブ,dinamo-zagreb,,0,3,,,,,,2026/12/28
+UEL-2021-22-GS-032,west-ham-united-vs-rapid-wien,UEL,2021-22,MD032,Group Stage,H,GS 第2節,2021-09-30,ウェストハム・ユナイテッド,west-ham-united,SKラピード・ウィーン,rapid-wien,,2,0,,,,,,2026/12/28
+UEL-2021-22-GS-033,sparta-praha-vs-lyon,UEL,2021-22,MD033,Group Stage,A,GS 第3節,2021-10-21,ACスパルタ・プラハ,sparta-praha,オリンピック・リヨン,lyon,,3,4,,,,,,2026/12/28
+UEL-2021-22-GS-034,rangers-vs-brondby,UEL,2021-22,MD034,Group Stage,A,GS 第3節,2021-10-21,レンジャーズFC,rangers,ブレンビーIF,brondby,,2,0,,,,,,2026/12/28
+UEL-2021-22-GS-035,psv-vs-monaco,UEL,2021-22,MD035,Group Stage,B,GS 第3節,2021-10-21,PSVアイントホーフェン,psv,ASモナコ,monaco,,1,2,,,,,,2026/12/28
+UEL-2021-22-GS-036,sturm-graz-vs-real-sociedad,UEL,2021-22,MD036,Group Stage,B,GS 第3節,2021-10-21,SKシュトゥルム・グラーツ,sturm-graz,レアル・ソシエダ,real-sociedad,,0,1,,,,,,2026/12/28
+UEL-2021-22-GS-037,spartak-moscow-vs-leicester-city,UEL,2021-22,MD037,Group Stage,C,GS 第3節,2021-10-20,スパルタク・モスクワ,spartak-moscow,レスター・シティ,leicester-city,,3,4,,,,,,2026/12/28
+UEL-2021-22-GS-038,napoli-vs-legia-warsaw,UEL,2021-22,MD038,Group Stage,C,GS 第3節,2021-10-21,SSCナポリ,napoli,レギア・ワルシャワ,legia-warsaw,,3,0,,,,,,2026/12/28
+UEL-2021-22-GS-039,fenerbahce-vs-antwerp,UEL,2021-22,MD039,Group Stage,D,GS 第3節,2021-10-21,フェネルバフチェ,fenerbahce,ロイヤル・アントワープ,antwerp,,2,2,,,,,,2026/12/28
+UEL-2021-22-GS-040,eintracht-frankfurt-vs-olympiacos,UEL,2021-22,MD040,Group Stage,D,GS 第3節,2021-10-21,アイントラハト・フランクフルト,eintracht-frankfurt,オリンピアコスFC,olympiacos,,3,1,,,,,,2026/12/28
+UEL-2021-22-GS-041,lazio-vs-marseille,UEL,2021-22,MD041,Group Stage,E,GS 第3節,2021-10-21,ラツィオ,lazio,オリンピック・マルセイユ,marseille,,0,0,,,,,,2026/12/28
+UEL-2021-22-GS-042,lokomotiv-moscow-vs-galatasaray,UEL,2021-22,MD042,Group Stage,E,GS 第3節,2021-10-21,ロコモティフ・モスクワ,lokomotiv-moscow,ガラタサライSK,galatasaray,,0,1,,,,,,2026/12/28
+UEL-2021-22-GS-043,ludogorets-vs-braga,UEL,2021-22,MD043,Group Stage,F,GS 第3節,2021-10-21,PFCルドゴレツ・ラズグラド,ludogorets,SCブラガ,braga,,0,1,,,,,,2026/12/28
+UEL-2021-22-GS-044,midtylland-vs-crvena-zvezda,UEL,2021-22,MD044,Group Stage,F,GS 第3節,2021-10-21,FCミッティラン,midtylland,ツルヴェナ・ズヴェズダ,crvena-zvezda,,1,1,,,,,,2026/12/28
+UEL-2021-22-GS-045,celtic-vs-ferencvaros,UEL,2021-22,MD045,Group Stage,G,GS 第3節,2021-10-19,セルティック,celtic,フェレンツヴァーロシュTC,ferencvaros,,2,0,,,,,,2026/12/28
+UEL-2021-22-GS-046,real-betis-vs-bayer-leverkusen,UEL,2021-22,MD046,Group Stage,G,GS 第3節,2021-10-21,レアル・ベティス,real-betis,バイエル・レバークーゼン,bayer-leverkusen,,1,1,,,,,,2026/12/28
+UEL-2021-22-GS-047,rapid-wien-vs-dinamo-zagreb,UEL,2021-22,MD047,Group Stage,H,GS 第3節,2021-10-21,SKラピード・ウィーン,rapid-wien,GNKディナモ・ザグレブ,dinamo-zagreb,,2,1,,,,,,2026/12/28
+UEL-2021-22-GS-048,west-ham-united-vs-genk,UEL,2021-22,MD048,Group Stage,H,GS 第3節,2021-10-21,ウェストハム・ユナイテッド,west-ham-united,KRCヘンク,genk,,3,0,,,,,,2026/12/28
+UEL-2021-22-GS-049,lyon-vs-sparta-praha,UEL,2021-22,MD049,Group Stage,A,GS 第4節,2021-11-04,オリンピック・リヨン,lyon,ACスパルタ・プラハ,sparta-praha,,3,0,,,,,,2026/12/28
+UEL-2021-22-GS-050,brondby-vs-rangers,UEL,2021-22,MD050,Group Stage,A,GS 第4節,2021-11-04,ブレンビーIF,brondby,レンジャーズFC,rangers,,1,1,,,,,,2026/12/28
+UEL-2021-22-GS-051,real-sociedad-vs-sturm-graz,UEL,2021-22,MD051,Group Stage,B,GS 第4節,2021-11-04,レアル・ソシエダ,real-sociedad,SKシュトゥルム・グラーツ,sturm-graz,,1,1,,,,,,2026/12/28
+UEL-2021-22-GS-052,monaco-vs-psv,UEL,2021-22,MD052,Group Stage,B,GS 第4節,2021-11-04,ASモナコ,monaco,PSVアイントホーフェン,psv,,0,0,,,,,,2026/12/28
+UEL-2021-22-GS-053,legia-warsaw-vs-napoli,UEL,2021-22,MD053,Group Stage,C,GS 第4節,2021-11-04,レギア・ワルシャワ,legia-warsaw,SSCナポリ,napoli,,1,4,,,,,,2026/12/28
+UEL-2021-22-GS-054,leicester-city-vs-spartak-moscow,UEL,2021-22,MD054,Group Stage,C,GS 第4節,2021-11-04,レスター・シティ,leicester-city,スパルタク・モスクワ,spartak-moscow,,1,1,,,,,,2026/12/28
+UEL-2021-22-GS-055,olympiacos-vs-eintracht-frankfurt,UEL,2021-22,MD055,Group Stage,D,GS 第4節,2021-11-04,オリンピアコスFC,olympiacos,アイントラハト・フランクフルト,eintracht-frankfurt,,1,2,,,,,,2026/12/28
+UEL-2021-22-GS-056,antwerp-vs-fenerbahce,UEL,2021-22,MD056,Group Stage,D,GS 第4節,2021-11-04,ロイヤル・アントワープ,antwerp,フェネルバフチェ,fenerbahce,,0,3,,,,,,2026/12/28
+UEL-2021-22-GS-057,galatasaray-vs-lokomotiv-moscow,UEL,2021-22,MD057,Group Stage,E,GS 第4節,2021-11-04,ガラタサライSK,galatasaray,ロコモティフ・モスクワ,lokomotiv-moscow,,1,1,,,,,,2026/12/28
+UEL-2021-22-GS-058,marseille-vs-lazio,UEL,2021-22,MD058,Group Stage,E,GS 第4節,2021-11-04,オリンピック・マルセイユ,marseille,ラツィオ,lazio,,2,2,,,,,,2026/12/28
+UEL-2021-22-GS-059,braga-vs-ludogorets,UEL,2021-22,MD059,Group Stage,F,GS 第4節,2021-11-04,SCブラガ,braga,PFCルドゴレツ・ラズグラド,ludogorets,,4,2,,,,,,2026/12/28
+UEL-2021-22-GS-060,crvena-zvezda-vs-midtylland,UEL,2021-22,MD060,Group Stage,F,GS 第4節,2021-11-04,ツルヴェナ・ズヴェズダ,crvena-zvezda,FCミッティラン,midtylland,,0,1,,,,,,2026/12/28
+UEL-2021-22-GS-061,bayer-leverkusen-vs-real-betis,UEL,2021-22,MD061,Group Stage,G,GS 第4節,2021-11-04,バイエル・レバークーゼン,bayer-leverkusen,レアル・ベティス,real-betis,,4,0,,,,,,2026/12/28
+UEL-2021-22-GS-062,ferencvaros-vs-celtic,UEL,2021-22,MD062,Group Stage,G,GS 第4節,2021-11-04,フェレンツヴァーロシュTC,ferencvaros,セルティック,celtic,,2,3,,,,,,2026/12/28
+UEL-2021-22-GS-063,genk-vs-west-ham-united,UEL,2021-22,MD063,Group Stage,H,GS 第4節,2021-11-04,KRCヘンク,genk,ウェストハム・ユナイテッド,west-ham-united,,2,2,,,,,,2026/12/28
+UEL-2021-22-GS-064,dinamo-zagreb-vs-rapid-wien,UEL,2021-22,MD064,Group Stage,H,GS 第4節,2021-11-04,GNKディナモ・ザグレブ,dinamo-zagreb,SKラピード・ウィーン,rapid-wien,,3,1,,,,,,2026/12/28
+UEL-2021-22-GS-065,rangers-vs-sparta-praha,UEL,2021-22,MD065,Group Stage,A,GS 第5節,2021-11-25,レンジャーズFC,rangers,ACスパルタ・プラハ,sparta-praha,,2,0,,,,,,2026/12/28
+UEL-2021-22-GS-066,brondby-vs-lyon,UEL,2021-22,MD066,Group Stage,A,GS 第5節,2021-11-25,ブレンビーIF,brondby,オリンピック・リヨン,lyon,,1,3,,,,,,2026/12/28
+UEL-2021-22-GS-067,psv-vs-sturm-graz,UEL,2021-22,MD067,Group Stage,B,GS 第5節,2021-11-25,PSVアイントホーフェン,psv,SKシュトゥルム・グラーツ,sturm-graz,,2,0,,,,,,2026/12/28
+UEL-2021-22-GS-068,monaco-vs-real-sociedad,UEL,2021-22,MD068,Group Stage,B,GS 第5節,2021-11-25,ASモナコ,monaco,レアル・ソシエダ,real-sociedad,,2,1,,,,,,2026/12/28
+UEL-2021-22-GS-069,spartak-moscow-vs-napoli,UEL,2021-22,MD069,Group Stage,C,GS 第5節,2021-11-24,スパルタク・モスクワ,spartak-moscow,SSCナポリ,napoli,,2,1,,,,,,2026/12/28
+UEL-2021-22-GS-070,leicester-city-vs-legia-warsaw,UEL,2021-22,MD070,Group Stage,C,GS 第5節,2021-11-25,レスター・シティ,leicester-city,レギア・ワルシャワ,legia-warsaw,,3,1,,,,,,2026/12/28
+UEL-2021-22-GS-071,olympiacos-vs-fenerbahce,UEL,2021-22,MD071,Group Stage,D,GS 第5節,2021-11-25,オリンピアコスFC,olympiacos,フェネルバフチェ,fenerbahce,,1,0,,,,,,2026/12/28
+UEL-2021-22-GS-072,eintracht-frankfurt-vs-antwerp,UEL,2021-22,MD072,Group Stage,D,GS 第5節,2021-11-25,アイントラハト・フランクフルト,eintracht-frankfurt,ロイヤル・アントワープ,antwerp,,2,2,,,,,,2026/12/28
+UEL-2021-22-GS-073,galatasaray-vs-marseille,UEL,2021-22,MD073,Group Stage,E,GS 第5節,2021-11-25,ガラタサライSK,galatasaray,オリンピック・マルセイユ,marseille,,4,2,,,,,,2026/12/28
+UEL-2021-22-GS-074,lokomotiv-moscow-vs-lazio,UEL,2021-22,MD074,Group Stage,E,GS 第5節,2021-11-25,ロコモティフ・モスクワ,lokomotiv-moscow,ラツィオ,lazio,,0,3,,,,,,2026/12/28
+UEL-2021-22-GS-075,midtylland-vs-braga,UEL,2021-22,MD075,Group Stage,F,GS 第5節,2021-11-25,FCミッティラン,midtylland,SCブラガ,braga,,3,2,,,,,,2026/12/28
+UEL-2021-22-GS-076,crvena-zvezda-vs-ludogorets,UEL,2021-22,MD076,Group Stage,F,GS 第5節,2021-11-25,ツルヴェナ・ズヴェズダ,crvena-zvezda,PFCルドゴレツ・ラズグラド,ludogorets,,1,0,,,,,,2026/12/28
+UEL-2021-22-GS-077,bayer-leverkusen-vs-celtic,UEL,2021-22,MD077,Group Stage,G,GS 第5節,2021-11-25,バイエル・レバークーゼン,bayer-leverkusen,セルティック,celtic,,3,2,,,,,,2026/12/28
+UEL-2021-22-GS-078,real-betis-vs-ferencvaros,UEL,2021-22,MD078,Group Stage,G,GS 第5節,2021-11-25,レアル・ベティス,real-betis,フェレンツヴァーロシュTC,ferencvaros,,2,0,,,,,,2026/12/28
+UEL-2021-22-GS-079,dinamo-zagreb-vs-genk,UEL,2021-22,MD079,Group Stage,H,GS 第5節,2021-11-25,GNKディナモ・ザグレブ,dinamo-zagreb,KRCヘンク,genk,,1,1,,,,,,2026/12/28
+UEL-2021-22-GS-080,rapid-wien-vs-west-ham-united,UEL,2021-22,MD080,Group Stage,H,GS 第5節,2021-11-25,SKラピード・ウィーン,rapid-wien,ウェストハム・ユナイテッド,west-ham-united,,0,2,,,,,,2026/12/28
+UEL-2021-22-GS-081,sparta-praha-vs-brondby,UEL,2021-22,MD081,Group Stage,A,GS 第6節,2021-12-09,ACスパルタ・プラハ,sparta-praha,ブレンビーIF,brondby,,2,0,,,,,,2026/12/28
+UEL-2021-22-GS-082,lyon-vs-rangers,UEL,2021-22,MD082,Group Stage,A,GS 第6節,2021-12-09,オリンピック・リヨン,lyon,レンジャーズFC,rangers,,1,1,,,,,,2026/12/28
+UEL-2021-22-GS-083,real-sociedad-vs-psv,UEL,2021-22,MD083,Group Stage,B,GS 第6節,2021-12-09,レアル・ソシエダ,real-sociedad,PSVアイントホーフェン,psv,,3,0,,,,,,2026/12/28
+UEL-2021-22-GS-084,sturm-graz-vs-monaco,UEL,2021-22,MD084,Group Stage,B,GS 第6節,2021-12-09,SKシュトゥルム・グラーツ,sturm-graz,ASモナコ,monaco,,1,1,,,,,,2026/12/28
+UEL-2021-22-GS-085,legia-warsaw-vs-spartak-moscow,UEL,2021-22,MD085,Group Stage,C,GS 第6節,2021-12-09,レギア・ワルシャワ,legia-warsaw,スパルタク・モスクワ,spartak-moscow,,0,1,,,,,,2026/12/28
+UEL-2021-22-GS-086,napoli-vs-leicester-city,UEL,2021-22,MD086,Group Stage,C,GS 第6節,2021-12-09,SSCナポリ,napoli,レスター・シティ,leicester-city,,3,2,,,,,,2026/12/28
+UEL-2021-22-GS-087,antwerp-vs-olympiacos,UEL,2021-22,MD087,Group Stage,D,GS 第6節,2021-12-09,ロイヤル・アントワープ,antwerp,オリンピアコスFC,olympiacos,,1,0,,,,,,2026/12/28
+UEL-2021-22-GS-088,fenerbahce-vs-eintracht-frankfurt,UEL,2021-22,MD088,Group Stage,D,GS 第6節,2021-12-09,フェネルバフチェ,fenerbahce,アイントラハト・フランクフルト,eintracht-frankfurt,,1,1,,,,,,2026/12/28
+UEL-2021-22-GS-089,lazio-vs-galatasaray,UEL,2021-22,MD089,Group Stage,E,GS 第6節,2021-12-09,ラツィオ,lazio,ガラタサライSK,galatasaray,,0,0,,,,,,2026/12/28
+UEL-2021-22-GS-090,marseille-vs-lokomotiv-moscow,UEL,2021-22,MD090,Group Stage,E,GS 第6節,2021-12-09,オリンピック・マルセイユ,marseille,ロコモティフ・モスクワ,lokomotiv-moscow,,1,0,,,,,,2026/12/28
+UEL-2021-22-GS-091,ludogorets-vs-midtylland,UEL,2021-22,MD091,Group Stage,F,GS 第6節,2021-12-09,PFCルドゴレツ・ラズグラド,ludogorets,FCミッティラン,midtylland,,0,0,,,,,,2026/12/28
+UEL-2021-22-GS-092,braga-vs-crvena-zvezda,UEL,2021-22,MD092,Group Stage,F,GS 第6節,2021-12-09,SCブラガ,braga,ツルヴェナ・ズヴェズダ,crvena-zvezda,,1,1,,,,,,2026/12/28
+UEL-2021-22-GS-093,celtic-vs-real-betis,UEL,2021-22,MD093,Group Stage,G,GS 第6節,2021-12-09,セルティック,celtic,レアル・ベティス,real-betis,,3,2,,,,,,2026/12/28
+UEL-2021-22-GS-094,ferencvaros-vs-bayer-leverkusen,UEL,2021-22,MD094,Group Stage,G,GS 第6節,2021-12-09,フェレンツヴァーロシュTC,ferencvaros,バイエル・レバークーゼン,bayer-leverkusen,,1,0,,,,,,2026/12/28
+UEL-2021-22-GS-095,genk-vs-rapid-wien,UEL,2021-22,MD095,Group Stage,H,GS 第6節,2021-12-09,KRCヘンク,genk,SKラピード・ウィーン,rapid-wien,,0,1,,,,,,2026/12/28
+UEL-2021-22-GS-096,west-ham-united-vs-dinamo-zagreb,UEL,2021-22,MD096,Group Stage,H,GS 第6節,2021-12-09,ウェストハム・ユナイテッド,west-ham-united,GNKディナモ・ザグレブ,dinamo-zagreb,,0,1,,,,,,2026/12/28
+UEL-2021-22-PO-001,barcelona-vs-napoli,UEL,2021-22,MD501,KPプレーオフ,,KP-PO 1st leg,2022-02-17,バルセロナ,barcelona,SSCナポリ,napoli,,1,1,,,,,,2026/12/28
+UEL-2021-22-PO-002,zenit-vs-real-betis,UEL,2021-22,MD502,KPプレーオフ,,KP-PO 1st leg,2022-02-17,ゼニト,zenit,レアル・ベティス,real-betis,,2,3,,,,,,2026/12/28
+UEL-2021-22-PO-003,borussia-dortmund-vs-rangers,UEL,2021-22,MD503,KPプレーオフ,,KP-PO 1st leg,2022-02-17,ボルシア・ドルトムント,borussia-dortmund,レンジャーズFC,rangers,,2,4,,,,,,2026/12/28
+UEL-2021-22-PO-004,sheriff-tiraspol-vs-braga,UEL,2021-22,MD504,KPプレーオフ,,KP-PO 1st leg,2022-02-17,FCシェリフ・ティラスポリ,sheriff-tiraspol,SCブラガ,braga,,2,0,,,,,,2026/12/28
+UEL-2021-22-PO-005,sevilla-vs-dinamo-zagreb,UEL,2021-22,MD505,KPプレーオフ,,KP-PO 1st leg,2022-02-17,セビージャFC,sevilla,GNKディナモ・ザグレブ,dinamo-zagreb,,3,1,,,,,,2026/12/28
+UEL-2021-22-PO-006,atalanta-vs-olympiacos,UEL,2021-22,MD506,KPプレーオフ,,KP-PO 1st leg,2022-02-17,アタランタ,atalanta,オリンピアコスFC,olympiacos,,2,1,,,,,,2026/12/28
+UEL-2021-22-PO-007,rb-leipzig-vs-real-sociedad,UEL,2021-22,MD507,KPプレーオフ,,KP-PO 1st leg,2022-02-17,RBライプツィヒ,rb-leipzig,レアル・ソシエダ,real-sociedad,,2,2,,,,,,2026/12/28
+UEL-2021-22-PO-008,porto-vs-lazio,UEL,2021-22,MD508,KPプレーオフ,,KP-PO 1st leg,2022-02-17,FCポルト,porto,ラツィオ,lazio,,2,1,,,,,,2026/12/28
+UEL-2021-22-PO-009,dinamo-zagreb-vs-sevilla,UEL,2021-22,MD509,KPプレーオフ,,KP-PO 2nd leg,2022-02-24,GNKディナモ・ザグレブ,dinamo-zagreb,セビージャFC,sevilla,,1,0,,,,,,2026/12/28
+UEL-2021-22-PO-010,olympiacos-vs-atalanta,UEL,2021-22,MD510,KPプレーオフ,,KP-PO 2nd leg,2022-02-24,オリンピアコスFC,olympiacos,アタランタ,atalanta,,0,3,,,,,,2026/12/28
+UEL-2021-22-PO-011,real-sociedad-vs-rb-leipzig,UEL,2021-22,MD511,KPプレーオフ,,KP-PO 2nd leg,2022-02-24,レアル・ソシエダ,real-sociedad,RBライプツィヒ,rb-leipzig,,1,3,,,,,,2026/12/28
+UEL-2021-22-PO-012,lazio-vs-porto,UEL,2021-22,MD512,KPプレーオフ,,KP-PO 2nd leg,2022-02-24,ラツィオ,lazio,FCポルト,porto,,2,2,,,,,,2026/12/28
+UEL-2021-22-PO-013,napoli-vs-barcelona,UEL,2021-22,MD513,KPプレーオフ,,KP-PO 2nd leg,2022-02-24,SSCナポリ,napoli,バルセロナ,barcelona,,2,4,,,,,,2026/12/28
+UEL-2021-22-PO-014,real-betis-vs-zenit,UEL,2021-22,MD514,KPプレーオフ,,KP-PO 2nd leg,2022-02-24,レアル・ベティス,real-betis,ゼニト,zenit,,0,0,,,,,,2026/12/28
+UEL-2021-22-PO-015,rangers-vs-borussia-dortmund,UEL,2021-22,MD515,KPプレーオフ,,KP-PO 2nd leg,2022-02-24,レンジャーズFC,rangers,ボルシア・ドルトムント,borussia-dortmund,,2,2,,,,,,2026/12/28
+UEL-2021-22-PO-016,braga-vs-sheriff-tiraspol,UEL,2021-22,MD516,KPプレーオフ,,KP-PO 2nd leg,2022-02-24,SCブラガ,braga,FCシェリフ・ティラスポリ,sheriff-tiraspol,,2,0,3,2,,,延長戦・PK戦,2026/12/28
+UEL-2021-22-R16-001,porto-vs-lyon,UEL,2021-22,MD601,Round 16,,ラウンド16 1st leg,2022-03-09,FCポルト,porto,オリンピック・リヨン,lyon,,0,1,,,,,,2026/12/28
+UEL-2021-22-R16-002,real-betis-vs-eintracht-frankfurt,UEL,2021-22,MD602,Round 16,,ラウンド16 1st leg,2022-03-09,レアル・ベティス,real-betis,アイントラハト・フランクフルト,eintracht-frankfurt,,1,2,,,,,,2026/12/28
+UEL-2021-22-R16-003,sevilla-vs-west-ham-united,UEL,2021-22,MD603,Round 16,,ラウンド16 1st leg,2022-03-10,セビージャFC,sevilla,ウェストハム・ユナイテッド,west-ham-united,,1,0,,,,,,2026/12/28
+UEL-2021-22-R16-004,rb-leipzig-vs-spartak-moscow,UEL,2021-22,MD604,Round 16,,ラウンド16 1st leg,2022-03-10,RBライプツィヒ,rb-leipzig,スパルタク・モスクワ,spartak-moscow,,,,,,,,試合中止・不戦進出:rb-leipzig,2026/12/28
+UEL-2021-22-R16-005,rangers-vs-crvena-zvezda,UEL,2021-22,MD605,Round 16,,ラウンド16 1st leg,2022-03-10,レンジャーズFC,rangers,ツルヴェナ・ズヴェズダ,crvena-zvezda,,3,0,,,,,,2026/12/28
+UEL-2021-22-R16-006,braga-vs-monaco,UEL,2021-22,MD606,Round 16,,ラウンド16 1st leg,2022-03-10,SCブラガ,braga,ASモナコ,monaco,,2,0,,,,,,2026/12/28
+UEL-2021-22-R16-007,atalanta-vs-bayer-leverkusen,UEL,2021-22,MD607,Round 16,,ラウンド16 1st leg,2022-03-10,アタランタ,atalanta,バイエル・レバークーゼン,bayer-leverkusen,,3,2,,,,,,2026/12/28
+UEL-2021-22-R16-008,barcelona-vs-galatasaray,UEL,2021-22,MD608,Round 16,,ラウンド16 1st leg,2022-03-10,バルセロナ,barcelona,ガラタサライSK,galatasaray,,0,0,,,,,,2026/12/28
+UEL-2021-22-R16-009,crvena-zvezda-vs-rangers,UEL,2021-22,MD609,Round 16,,ラウンド16 2nd leg,2022-03-17,ツルヴェナ・ズヴェズダ,crvena-zvezda,レンジャーズFC,rangers,,2,1,,,,,,2026/12/28
+UEL-2021-22-R16-010,monaco-vs-braga,UEL,2021-22,MD610,Round 16,,ラウンド16 2nd leg,2022-03-17,ASモナコ,monaco,SCブラガ,braga,,1,1,,,,,,2026/12/28
+UEL-2021-22-R16-011,bayer-leverkusen-vs-atalanta,UEL,2021-22,MD611,Round 16,,ラウンド16 2nd leg,2022-03-17,バイエル・レバークーゼン,bayer-leverkusen,アタランタ,atalanta,,0,1,,,,,,2026/12/28
+UEL-2021-22-R16-012,galatasaray-vs-barcelona,UEL,2021-22,MD612,Round 16,,ラウンド16 2nd leg,2022-03-17,ガラタサライSK,galatasaray,バルセロナ,barcelona,,1,2,,,,,,2026/12/28
+UEL-2021-22-R16-013,lyon-vs-porto,UEL,2021-22,MD613,Round 16,,ラウンド16 2nd leg,2022-03-17,オリンピック・リヨン,lyon,FCポルト,porto,,1,1,,,,,,2026/12/28
+UEL-2021-22-R16-014,west-ham-united-vs-sevilla,UEL,2021-22,MD614,Round 16,,ラウンド16 2nd leg,2022-03-17,ウェストハム・ユナイテッド,west-ham-united,セビージャFC,sevilla,,2,0,,,,,延長戦,2026/12/28
+UEL-2021-22-R16-015,eintracht-frankfurt-vs-real-betis,UEL,2021-22,MD615,Round 16,,ラウンド16 2nd leg,2022-03-17,アイントラハト・フランクフルト,eintracht-frankfurt,レアル・ベティス,real-betis,,1,1,,,,,延長戦,2026/12/28
+UEL-2021-22-R16-016,spartak-moscow-vs-rb-leipzig,UEL,2021-22,MD616,Round 16,,ラウンド16 2nd leg,2022-03-17,スパルタク・モスクワ,spartak-moscow,RBライプツィヒ,rb-leipzig,,,,,,,,試合中止・不戦進出:rb-leipzig,2026/12/28
+UEL-2021-22-R8-001,rb-leipzig-vs-atalanta,UEL,2021-22,MD701,Quarter-Final,,準々決勝 1st leg,2022-04-07,RBライプツィヒ,rb-leipzig,アタランタ,atalanta,,1,1,,,,,,2026/12/28
+UEL-2021-22-R8-002,eintracht-frankfurt-vs-barcelona,UEL,2021-22,MD702,Quarter-Final,,準々決勝 1st leg,2022-04-07,アイントラハト・フランクフルト,eintracht-frankfurt,バルセロナ,barcelona,,1,1,,,,,,2026/12/28
+UEL-2021-22-R8-003,west-ham-united-vs-lyon,UEL,2021-22,MD703,Quarter-Final,,準々決勝 1st leg,2022-04-07,ウェストハム・ユナイテッド,west-ham-united,オリンピック・リヨン,lyon,,1,1,,,,,,2026/12/28
+UEL-2021-22-R8-004,braga-vs-rangers,UEL,2021-22,MD704,Quarter-Final,,準々決勝 1st leg,2022-04-07,SCブラガ,braga,レンジャーズFC,rangers,,1,0,,,,,,2026/12/28
+UEL-2021-22-R8-005,atalanta-vs-rb-leipzig,UEL,2021-22,MD705,Quarter-Final,,準々決勝 2nd leg,2022-04-14,アタランタ,atalanta,RBライプツィヒ,rb-leipzig,,0,2,,,,,,2026/12/28
+UEL-2021-22-R8-006,barcelona-vs-eintracht-frankfurt,UEL,2021-22,MD706,Quarter-Final,,準々決勝 2nd leg,2022-04-14,バルセロナ,barcelona,アイントラハト・フランクフルト,eintracht-frankfurt,,2,3,,,,,,2026/12/28
+UEL-2021-22-R8-007,lyon-vs-west-ham-united,UEL,2021-22,MD707,Quarter-Final,,準々決勝 2nd leg,2022-04-14,オリンピック・リヨン,lyon,ウェストハム・ユナイテッド,west-ham-united,,0,3,,,,,,2026/12/28
+UEL-2021-22-R8-008,rangers-vs-braga,UEL,2021-22,MD708,Quarter-Final,,準々決勝 2nd leg,2022-04-14,レンジャーズFC,rangers,SCブラガ,braga,,3,1,,,,,延長戦,2026/12/28
+UEL-2021-22-SF-001,rb-leipzig-vs-rangers,UEL,2021-22,MD801,Semi-Final,,準決勝 1st leg,2022-04-28,RBライプツィヒ,rb-leipzig,レンジャーズFC,rangers,,1,0,,,,,,2026/12/28
+UEL-2021-22-SF-002,west-ham-united-vs-eintracht-frankfurt,UEL,2021-22,MD802,Semi-Final,,準決勝 1st leg,2022-04-28,ウェストハム・ユナイテッド,west-ham-united,アイントラハト・フランクフルト,eintracht-frankfurt,,1,2,,,,,,2026/12/28
+UEL-2021-22-SF-003,rangers-vs-rb-leipzig,UEL,2021-22,MD803,Semi-Final,,準決勝 2nd leg,2022-05-05,レンジャーズFC,rangers,RBライプツィヒ,rb-leipzig,,3,1,,,,,,2026/12/28
+UEL-2021-22-SF-004,eintracht-frankfurt-vs-west-ham-united,UEL,2021-22,MD804,Semi-Final,,準決勝 2nd leg,2022-05-05,アイントラハト・フランクフルト,eintracht-frankfurt,ウェストハム・ユナイテッド,west-ham-united,,1,0,,,,,,2026/12/28
+UEL-2021-22-F-001,eintracht-frankfurt-vs-rangers,UEL,2021-22,MD900,Final,,決勝,2022-05-18,アイントラハト・フランクフルト,eintracht-frankfurt,レンジャーズFC,rangers,ラモン・サンチェス・ピスフアン,1,1,5,4,,,延長戦・PK戦,2026/12/28
+UEL-2020-21-GS-001,young-boys-vs-roma,UEL,2020-21,MD001,Group Stage,A,GS 第1節,2020-10-22,BSCヤングボーイズ,young-boys,ASローマ,roma,,1,2,,,,,,2026/12/28
+UEL-2020-21-GS-002,cska-sofia-vs-cfr-cluj,UEL,2020-21,MD002,Group Stage,A,GS 第1節,2020-10-22,PFC CSKAソフィア,cska-sofia,CFRクルージュ,cfr-cluj,,0,2,,,,,,2026/12/28
+UEL-2020-21-GS-003,dundalk-vs-molde,UEL,2020-21,MD003,Group Stage,B,GS 第1節,2020-10-22,ダンドークFC,dundalk,モルデFK,molde,,1,2,,,,,,2026/12/28
+UEL-2020-21-GS-004,rapid-wien-vs-arsenal,UEL,2020-21,MD004,Group Stage,B,GS 第1節,2020-10-22,SKラピード・ウィーン,rapid-wien,アーセナル,arsenal,,1,2,,,,,,2026/12/28
+UEL-2020-21-GS-005,bayer-leverkusen-vs-nice,UEL,2020-21,MD005,Group Stage,C,GS 第1節,2020-10-22,バイエル・レバークーゼン,bayer-leverkusen,OGCニース,nice,,6,2,,,,,,2026/12/28
+UEL-2020-21-GS-006,hapoel-beer-sheva-vs-slavia-praha,UEL,2020-21,MD006,Group Stage,C,GS 第1節,2020-10-22,ハポエル・ベエルシェバ,hapoel-beer-sheva,SKスラヴィア・プラハ,slavia-praha,,3,1,,,,,,2026/12/28
+UEL-2020-21-GS-007,standard-liege-vs-rangers,UEL,2020-21,MD007,Group Stage,D,GS 第1節,2020-10-22,スタンダール・リエージュ,standard-liege,レンジャーズFC,rangers,,0,2,,,,,,2026/12/28
+UEL-2020-21-GS-008,lech-poznan-vs-benfica,UEL,2020-21,MD008,Group Stage,D,GS 第1節,2020-10-22,レフ・ポズナン,lech-poznan,SLベンフィカ,benfica,,2,4,,,,,,2026/12/28
+UEL-2020-21-GS-009,psv-vs-granada,UEL,2020-21,MD009,Group Stage,E,GS 第1節,2020-10-22,PSVアイントホーフェン,psv,グラナダ,granada,,1,2,,,,,,2026/12/28
+UEL-2020-21-GS-010,paok-vs-omonia,UEL,2020-21,MD010,Group Stage,E,GS 第1節,2020-10-22,PAOKテッサロニキ,paok,オモニア・ニコシア,omonia,,1,1,,,,,,2026/12/28
+UEL-2020-21-GS-011,napoli-vs-az,UEL,2020-21,MD011,Group Stage,F,GS 第1節,2020-10-22,SSCナポリ,napoli,AZアルクマール,az,,0,1,,,,,,2026/12/28
+UEL-2020-21-GS-012,rijeka-vs-real-sociedad,UEL,2020-21,MD012,Group Stage,F,GS 第1節,2020-10-22,HNKリエカ,rijeka,レアル・ソシエダ,real-sociedad,,0,1,,,,,,2026/12/28
+UEL-2020-21-GS-013,braga-vs-aek,UEL,2020-21,MD013,Group Stage,G,GS 第1節,2020-10-22,SCブラガ,braga,AEKアテネ,aek,,3,0,,,,,,2026/12/28
+UEL-2020-21-GS-014,leicester-city-vs-zorya-luhansk,UEL,2020-21,MD014,Group Stage,G,GS 第1節,2020-10-22,レスター・シティ,leicester-city,ゾリャ・ルハンシク,zorya-luhansk,,3,0,,,,,,2026/12/28
+UEL-2020-21-GS-015,celtic-vs-milan,UEL,2020-21,MD015,Group Stage,H,GS 第1節,2020-10-22,セルティック,celtic,ACミラン,milan,,1,3,,,,,,2026/12/28
+UEL-2020-21-GS-016,sparta-praha-vs-lille,UEL,2020-21,MD016,Group Stage,H,GS 第1節,2020-10-22,ACスパルタ・プラハ,sparta-praha,LOSCリール,lille,,1,4,,,,,,2026/12/28
+UEL-2020-21-GS-017,villarreal-vs-sivasspor,UEL,2020-21,MD017,Group Stage,I,GS 第1節,2020-10-22,ビジャレアルCF,villarreal,シヴァススポル,sivasspor,,5,3,,,,,,2026/12/28
+UEL-2020-21-GS-018,maccabi-tel-aviv-vs-karabakh,UEL,2020-21,MD018,Group Stage,I,GS 第1節,2020-10-22,マッカビ・テルアビブFC,maccabi-tel-aviv,カラバフFK,karabakh,,1,0,,,,,,2026/12/28
+UEL-2020-21-GS-019,tottenham-hotspur-vs-lask,UEL,2020-21,MD019,Group Stage,J,GS 第1節,2020-10-22,トッテナム・ホットスパー,tottenham-hotspur,LASKリンツ,lask,,3,0,,,,,,2026/12/28
+UEL-2020-21-GS-020,ludogorets-vs-antwerp,UEL,2020-21,MD020,Group Stage,J,GS 第1節,2020-10-22,PFCルドゴレツ・ラズグラド,ludogorets,ロイヤル・アントワープ,antwerp,,1,2,,,,,,2026/12/28
+UEL-2020-21-GS-021,dinamo-zagreb-vs-feyenoord,UEL,2020-21,MD021,Group Stage,K,GS 第1節,2020-10-22,GNKディナモ・ザグレブ,dinamo-zagreb,フェイエノールト,feyenoord,,0,0,,,,,,2026/12/28
+UEL-2020-21-GS-022,wolfsberger-vs-cska-moscow,UEL,2020-21,MD022,Group Stage,K,GS 第1節,2020-10-22,ヴォルフスベルガーAC,wolfsberger,CSKAモスクワ,cska-moscow,,1,1,,,,,,2026/12/28
+UEL-2020-21-GS-023,hoffenheim-vs-crvena-zvezda,UEL,2020-21,MD023,Group Stage,L,GS 第1節,2020-10-22,TSG1899ホッフェンハイム,hoffenheim,ツルヴェナ・ズヴェズダ,crvena-zvezda,,2,0,,,,,,2026/12/28
+UEL-2020-21-GS-024,slovan-liberec-vs-gent,UEL,2020-21,MD024,Group Stage,L,GS 第1節,2020-10-22,スロヴァン・リベレツ,slovan-liberec,KAAヘント,gent,,1,0,,,,,,2026/12/28
+UEL-2020-21-GS-025,roma-vs-cska-sofia,UEL,2020-21,MD025,Group Stage,A,GS 第2節,2020-10-29,ASローマ,roma,PFC CSKAソフィア,cska-sofia,,0,0,,,,,,2026/12/28
+UEL-2020-21-GS-026,cfr-cluj-vs-young-boys,UEL,2020-21,MD026,Group Stage,A,GS 第2節,2020-10-29,CFRクルージュ,cfr-cluj,BSCヤングボーイズ,young-boys,,1,1,,,,,,2026/12/28
+UEL-2020-21-GS-027,arsenal-vs-dundalk,UEL,2020-21,MD027,Group Stage,B,GS 第2節,2020-10-29,アーセナル,arsenal,ダンドークFC,dundalk,,3,0,,,,,,2026/12/28
+UEL-2020-21-GS-028,molde-vs-rapid-wien,UEL,2020-21,MD028,Group Stage,B,GS 第2節,2020-10-29,モルデFK,molde,SKラピード・ウィーン,rapid-wien,,1,0,,,,,,2026/12/28
+UEL-2020-21-GS-029,slavia-praha-vs-bayer-leverkusen,UEL,2020-21,MD029,Group Stage,C,GS 第2節,2020-10-29,SKスラヴィア・プラハ,slavia-praha,バイエル・レバークーゼン,bayer-leverkusen,,1,0,,,,,,2026/12/28
+UEL-2020-21-GS-030,nice-vs-hapoel-beer-sheva,UEL,2020-21,MD030,Group Stage,C,GS 第2節,2020-10-29,OGCニース,nice,ハポエル・ベエルシェバ,hapoel-beer-sheva,,1,0,,,,,,2026/12/28
+UEL-2020-21-GS-031,benfica-vs-standard-liege,UEL,2020-21,MD031,Group Stage,D,GS 第2節,2020-10-29,SLベンフィカ,benfica,スタンダール・リエージュ,standard-liege,,3,0,,,,,,2026/12/28
+UEL-2020-21-GS-032,rangers-vs-lech-poznan,UEL,2020-21,MD032,Group Stage,D,GS 第2節,2020-10-29,レンジャーズFC,rangers,レフ・ポズナン,lech-poznan,,1,0,,,,,,2026/12/28
+UEL-2020-21-GS-033,omonia-vs-psv,UEL,2020-21,MD033,Group Stage,E,GS 第2節,2020-10-29,オモニア・ニコシア,omonia,PSVアイントホーフェン,psv,,1,2,,,,,,2026/12/28
+UEL-2020-21-GS-034,granada-vs-paok,UEL,2020-21,MD034,Group Stage,E,GS 第2節,2020-10-29,グラナダ,granada,PAOKテッサロニキ,paok,,0,0,,,,,,2026/12/28
+UEL-2020-21-GS-035,real-sociedad-vs-napoli,UEL,2020-21,MD035,Group Stage,F,GS 第2節,2020-10-29,レアル・ソシエダ,real-sociedad,SSCナポリ,napoli,,0,1,,,,,,2026/12/28
+UEL-2020-21-GS-036,az-vs-rijeka,UEL,2020-21,MD036,Group Stage,F,GS 第2節,2020-10-29,AZアルクマール,az,HNKリエカ,rijeka,,4,1,,,,,,2026/12/28
+UEL-2020-21-GS-037,aek-vs-leicester-city,UEL,2020-21,MD037,Group Stage,G,GS 第2節,2020-10-29,AEKアテネ,aek,レスター・シティ,leicester-city,,1,2,,,,,,2026/12/28
+UEL-2020-21-GS-038,zorya-luhansk-vs-braga,UEL,2020-21,MD038,Group Stage,G,GS 第2節,2020-10-29,ゾリャ・ルハンシク,zorya-luhansk,SCブラガ,braga,,1,2,,,,,,2026/12/28
+UEL-2020-21-GS-039,milan-vs-sparta-praha,UEL,2020-21,MD039,Group Stage,H,GS 第2節,2020-10-29,ACミラン,milan,ACスパルタ・プラハ,sparta-praha,,3,0,,,,,,2026/12/28
+UEL-2020-21-GS-040,lille-vs-celtic,UEL,2020-21,MD040,Group Stage,H,GS 第2節,2020-10-29,LOSCリール,lille,セルティック,celtic,,2,2,,,,,,2026/12/28
+UEL-2020-21-GS-041,karabakh-vs-villarreal,UEL,2020-21,MD041,Group Stage,I,GS 第2節,2020-10-29,カラバフFK,karabakh,ビジャレアルCF,villarreal,,1,3,,,,,,2026/12/28
+UEL-2020-21-GS-042,sivasspor-vs-maccabi-tel-aviv,UEL,2020-21,MD042,Group Stage,I,GS 第2節,2020-10-29,シヴァススポル,sivasspor,マッカビ・テルアビブFC,maccabi-tel-aviv,,1,2,,,,,,2026/12/28
+UEL-2020-21-GS-043,lask-vs-ludogorets,UEL,2020-21,MD043,Group Stage,J,GS 第2節,2020-10-29,LASKリンツ,lask,PFCルドゴレツ・ラズグラド,ludogorets,,4,3,,,,,,2026/12/28
+UEL-2020-21-GS-044,antwerp-vs-tottenham-hotspur,UEL,2020-21,MD044,Group Stage,J,GS 第2節,2020-10-29,ロイヤル・アントワープ,antwerp,トッテナム・ホットスパー,tottenham-hotspur,,1,0,,,,,,2026/12/28
+UEL-2020-21-GS-045,cska-moscow-vs-dinamo-zagreb,UEL,2020-21,MD045,Group Stage,K,GS 第2節,2020-10-29,CSKAモスクワ,cska-moscow,GNKディナモ・ザグレブ,dinamo-zagreb,,0,0,,,,,,2026/12/28
+UEL-2020-21-GS-046,feyenoord-vs-wolfsberger,UEL,2020-21,MD046,Group Stage,K,GS 第2節,2020-10-29,フェイエノールト,feyenoord,ヴォルフスベルガーAC,wolfsberger,,1,4,,,,,,2026/12/28
+UEL-2020-21-GS-047,gent-vs-hoffenheim,UEL,2020-21,MD047,Group Stage,L,GS 第2節,2020-10-29,KAAヘント,gent,TSG1899ホッフェンハイム,hoffenheim,,1,4,,,,,,2026/12/28
+UEL-2020-21-GS-048,crvena-zvezda-vs-slovan-liberec,UEL,2020-21,MD048,Group Stage,L,GS 第2節,2020-10-29,ツルヴェナ・ズヴェズダ,crvena-zvezda,スロヴァン・リベレツ,slovan-liberec,,5,1,,,,,,2026/12/28
+UEL-2020-21-GS-049,roma-vs-cfr-cluj,UEL,2020-21,MD049,Group Stage,A,GS 第3節,2020-11-05,ASローマ,roma,CFRクルージュ,cfr-cluj,,5,0,,,,,,2026/12/28
+UEL-2020-21-GS-050,young-boys-vs-cska-sofia,UEL,2020-21,MD050,Group Stage,A,GS 第3節,2020-11-05,BSCヤングボーイズ,young-boys,PFC CSKAソフィア,cska-sofia,,3,0,,,,,,2026/12/28
+UEL-2020-21-GS-051,rapid-wien-vs-dundalk,UEL,2020-21,MD051,Group Stage,B,GS 第3節,2020-11-05,SKラピード・ウィーン,rapid-wien,ダンドークFC,dundalk,,4,3,,,,,,2026/12/28
+UEL-2020-21-GS-052,arsenal-vs-molde,UEL,2020-21,MD052,Group Stage,B,GS 第3節,2020-11-05,アーセナル,arsenal,モルデFK,molde,,4,1,,,,,,2026/12/28
+UEL-2020-21-GS-053,slavia-praha-vs-nice,UEL,2020-21,MD053,Group Stage,C,GS 第3節,2020-11-05,SKスラヴィア・プラハ,slavia-praha,OGCニース,nice,,3,2,,,,,,2026/12/28
+UEL-2020-21-GS-054,hapoel-beer-sheva-vs-bayer-leverkusen,UEL,2020-21,MD054,Group Stage,C,GS 第3節,2020-11-05,ハポエル・ベエルシェバ,hapoel-beer-sheva,バイエル・レバークーゼン,bayer-leverkusen,,2,4,,,,,,2026/12/28
+UEL-2020-21-GS-055,benfica-vs-rangers,UEL,2020-21,MD055,Group Stage,D,GS 第3節,2020-11-05,SLベンフィカ,benfica,レンジャーズFC,rangers,,3,3,,,,,,2026/12/28
+UEL-2020-21-GS-056,lech-poznan-vs-standard-liege,UEL,2020-21,MD056,Group Stage,D,GS 第3節,2020-11-05,レフ・ポズナン,lech-poznan,スタンダール・リエージュ,standard-liege,,3,1,,,,,,2026/12/28
+UEL-2020-21-GS-057,paok-vs-psv,UEL,2020-21,MD057,Group Stage,E,GS 第3節,2020-11-05,PAOKテッサロニキ,paok,PSVアイントホーフェン,psv,,4,1,,,,,,2026/12/28
+UEL-2020-21-GS-058,omonia-vs-granada,UEL,2020-21,MD058,Group Stage,E,GS 第3節,2020-11-05,オモニア・ニコシア,omonia,グラナダ,granada,,0,2,,,,,,2026/12/28
+UEL-2020-21-GS-059,real-sociedad-vs-az,UEL,2020-21,MD059,Group Stage,F,GS 第3節,2020-11-05,レアル・ソシエダ,real-sociedad,AZアルクマール,az,,1,0,,,,,,2026/12/28
+UEL-2020-21-GS-060,rijeka-vs-napoli,UEL,2020-21,MD060,Group Stage,F,GS 第3節,2020-11-05,HNKリエカ,rijeka,SSCナポリ,napoli,,1,2,,,,,,2026/12/28
+UEL-2020-21-GS-061,leicester-city-vs-braga,UEL,2020-21,MD061,Group Stage,G,GS 第3節,2020-11-05,レスター・シティ,leicester-city,SCブラガ,braga,,4,0,,,,,,2026/12/28
+UEL-2020-21-GS-062,zorya-luhansk-vs-aek,UEL,2020-21,MD062,Group Stage,G,GS 第3節,2020-11-05,ゾリャ・ルハンシク,zorya-luhansk,AEKアテネ,aek,,1,4,,,,,,2026/12/28
+UEL-2020-21-GS-063,celtic-vs-sparta-praha,UEL,2020-21,MD063,Group Stage,H,GS 第3節,2020-11-05,セルティック,celtic,ACスパルタ・プラハ,sparta-praha,,1,4,,,,,,2026/12/28
+UEL-2020-21-GS-064,milan-vs-lille,UEL,2020-21,MD064,Group Stage,H,GS 第3節,2020-11-05,ACミラン,milan,LOSCリール,lille,,0,3,,,,,,2026/12/28
+UEL-2020-21-GS-065,sivasspor-vs-karabakh,UEL,2020-21,MD065,Group Stage,I,GS 第3節,2020-11-05,シヴァススポル,sivasspor,カラバフFK,karabakh,,2,0,,,,,,2026/12/28
+UEL-2020-21-GS-066,villarreal-vs-maccabi-tel-aviv,UEL,2020-21,MD066,Group Stage,I,GS 第3節,2020-11-05,ビジャレアルCF,villarreal,マッカビ・テルアビブFC,maccabi-tel-aviv,,4,0,,,,,,2026/12/28
+UEL-2020-21-GS-067,ludogorets-vs-tottenham-hotspur,UEL,2020-21,MD067,Group Stage,J,GS 第3節,2020-11-05,PFCルドゴレツ・ラズグラド,ludogorets,トッテナム・ホットスパー,tottenham-hotspur,,1,3,,,,,,2026/12/28
+UEL-2020-21-GS-068,antwerp-vs-lask,UEL,2020-21,MD068,Group Stage,J,GS 第3節,2020-11-05,ロイヤル・アントワープ,antwerp,LASKリンツ,lask,,0,1,,,,,,2026/12/28
+UEL-2020-21-GS-069,dinamo-zagreb-vs-wolfsberger,UEL,2020-21,MD069,Group Stage,K,GS 第3節,2020-11-05,GNKディナモ・ザグレブ,dinamo-zagreb,ヴォルフスベルガーAC,wolfsberger,,1,0,,,,,,2026/12/28
+UEL-2020-21-GS-070,feyenoord-vs-cska-moscow,UEL,2020-21,MD070,Group Stage,K,GS 第3節,2020-11-05,フェイエノールト,feyenoord,CSKAモスクワ,cska-moscow,,3,1,,,,,,2026/12/28
+UEL-2020-21-GS-071,crvena-zvezda-vs-gent,UEL,2020-21,MD071,Group Stage,L,GS 第3節,2020-11-05,ツルヴェナ・ズヴェズダ,crvena-zvezda,KAAヘント,gent,,2,1,,,,,,2026/12/28
+UEL-2020-21-GS-072,hoffenheim-vs-slovan-liberec,UEL,2020-21,MD072,Group Stage,L,GS 第3節,2020-11-05,TSG1899ホッフェンハイム,hoffenheim,スロヴァン・リベレツ,slovan-liberec,,5,0,,,,,,2026/12/28
+UEL-2020-21-GS-073,cska-sofia-vs-young-boys,UEL,2020-21,MD073,Group Stage,A,GS 第4節,2020-11-26,PFC CSKAソフィア,cska-sofia,BSCヤングボーイズ,young-boys,,0,1,,,,,,2026/12/28
+UEL-2020-21-GS-074,cfr-cluj-vs-roma,UEL,2020-21,MD074,Group Stage,A,GS 第4節,2020-11-26,CFRクルージュ,cfr-cluj,ASローマ,roma,,0,2,,,,,,2026/12/28
+UEL-2020-21-GS-075,molde-vs-arsenal,UEL,2020-21,MD075,Group Stage,B,GS 第4節,2020-11-26,モルデFK,molde,アーセナル,arsenal,,0,3,,,,,,2026/12/28
+UEL-2020-21-GS-076,dundalk-vs-rapid-wien,UEL,2020-21,MD076,Group Stage,B,GS 第4節,2020-11-26,ダンドークFC,dundalk,SKラピード・ウィーン,rapid-wien,,1,3,,,,,,2026/12/28
+UEL-2020-21-GS-077,bayer-leverkusen-vs-hapoel-beer-sheva,UEL,2020-21,MD077,Group Stage,C,GS 第4節,2020-11-26,バイエル・レバークーゼン,bayer-leverkusen,ハポエル・ベエルシェバ,hapoel-beer-sheva,,4,1,,,,,,2026/12/28
+UEL-2020-21-GS-078,nice-vs-slavia-praha,UEL,2020-21,MD078,Group Stage,C,GS 第4節,2020-11-26,OGCニース,nice,SKスラヴィア・プラハ,slavia-praha,,1,3,,,,,,2026/12/28
+UEL-2020-21-GS-079,standard-liege-vs-lech-poznan,UEL,2020-21,MD079,Group Stage,D,GS 第4節,2020-11-26,スタンダール・リエージュ,standard-liege,レフ・ポズナン,lech-poznan,,2,1,,,,,,2026/12/28
+UEL-2020-21-GS-080,rangers-vs-benfica,UEL,2020-21,MD080,Group Stage,D,GS 第4節,2020-11-26,レンジャーズFC,rangers,SLベンフィカ,benfica,,2,2,,,,,,2026/12/28
+UEL-2020-21-GS-081,psv-vs-paok,UEL,2020-21,MD081,Group Stage,E,GS 第4節,2020-11-26,PSVアイントホーフェン,psv,PAOKテッサロニキ,paok,,3,2,,,,,,2026/12/28
+UEL-2020-21-GS-082,granada-vs-omonia,UEL,2020-21,MD082,Group Stage,E,GS 第4節,2020-11-26,グラナダ,granada,オモニア・ニコシア,omonia,,2,1,,,,,,2026/12/28
+UEL-2020-21-GS-083,napoli-vs-rijeka,UEL,2020-21,MD083,Group Stage,F,GS 第4節,2020-11-26,SSCナポリ,napoli,HNKリエカ,rijeka,,2,0,,,,,,2026/12/28
+UEL-2020-21-GS-084,az-vs-real-sociedad,UEL,2020-21,MD084,Group Stage,F,GS 第4節,2020-11-26,AZアルクマール,az,レアル・ソシエダ,real-sociedad,,0,0,,,,,,2026/12/28
+UEL-2020-21-GS-085,braga-vs-leicester-city,UEL,2020-21,MD085,Group Stage,G,GS 第4節,2020-11-26,SCブラガ,braga,レスター・シティ,leicester-city,,3,3,,,,,,2026/12/28
+UEL-2020-21-GS-086,aek-vs-zorya-luhansk,UEL,2020-21,MD086,Group Stage,G,GS 第4節,2020-11-26,AEKアテネ,aek,ゾリャ・ルハンシク,zorya-luhansk,,0,3,,,,,,2026/12/28
+UEL-2020-21-GS-087,sparta-praha-vs-celtic,UEL,2020-21,MD087,Group Stage,H,GS 第4節,2020-11-26,ACスパルタ・プラハ,sparta-praha,セルティック,celtic,,4,1,,,,,,2026/12/28
+UEL-2020-21-GS-088,lille-vs-milan,UEL,2020-21,MD088,Group Stage,H,GS 第4節,2020-11-26,LOSCリール,lille,ACミラン,milan,,1,1,,,,,,2026/12/28
+UEL-2020-21-GS-089,maccabi-tel-aviv-vs-villarreal,UEL,2020-21,MD089,Group Stage,I,GS 第4節,2020-11-26,マッカビ・テルアビブFC,maccabi-tel-aviv,ビジャレアルCF,villarreal,,1,1,,,,,,2026/12/28
+UEL-2020-21-GS-090,karabakh-vs-sivasspor,UEL,2020-21,MD090,Group Stage,I,GS 第4節,2020-11-26,カラバフFK,karabakh,シヴァススポル,sivasspor,,2,3,,,,,,2026/12/28
+UEL-2020-21-GS-091,lask-vs-antwerp,UEL,2020-21,MD091,Group Stage,J,GS 第4節,2020-11-26,LASKリンツ,lask,ロイヤル・アントワープ,antwerp,,0,2,,,,,,2026/12/28
+UEL-2020-21-GS-092,tottenham-hotspur-vs-ludogorets,UEL,2020-21,MD092,Group Stage,J,GS 第4節,2020-11-26,トッテナム・ホットスパー,tottenham-hotspur,PFCルドゴレツ・ラズグラド,ludogorets,,4,0,,,,,,2026/12/28
+UEL-2020-21-GS-093,cska-moscow-vs-feyenoord,UEL,2020-21,MD093,Group Stage,K,GS 第4節,2020-11-26,CSKAモスクワ,cska-moscow,フェイエノールト,feyenoord,,0,0,,,,,,2026/12/28
+UEL-2020-21-GS-094,wolfsberger-vs-dinamo-zagreb,UEL,2020-21,MD094,Group Stage,K,GS 第4節,2020-11-26,ヴォルフスベルガーAC,wolfsberger,GNKディナモ・ザグレブ,dinamo-zagreb,,0,3,,,,,,2026/12/28
+UEL-2020-21-GS-095,gent-vs-crvena-zvezda,UEL,2020-21,MD095,Group Stage,L,GS 第4節,2020-11-26,KAAヘント,gent,ツルヴェナ・ズヴェズダ,crvena-zvezda,,0,2,,,,,,2026/12/28
+UEL-2020-21-GS-096,slovan-liberec-vs-hoffenheim,UEL,2020-21,MD096,Group Stage,L,GS 第4節,2020-11-26,スロヴァン・リベレツ,slovan-liberec,TSG1899ホッフェンハイム,hoffenheim,,0,2,,,,,,2026/12/28
+UEL-2020-21-GS-097,roma-vs-young-boys,UEL,2020-21,MD097,Group Stage,A,GS 第5節,2020-12-03,ASローマ,roma,BSCヤングボーイズ,young-boys,,3,1,,,,,,2026/12/28
+UEL-2020-21-GS-098,cfr-cluj-vs-cska-sofia,UEL,2020-21,MD098,Group Stage,A,GS 第5節,2020-12-03,CFRクルージュ,cfr-cluj,PFC CSKAソフィア,cska-sofia,,0,0,,,,,,2026/12/28
+UEL-2020-21-GS-099,arsenal-vs-rapid-wien,UEL,2020-21,MD099,Group Stage,B,GS 第5節,2020-12-03,アーセナル,arsenal,SKラピード・ウィーン,rapid-wien,,4,1,,,,,,2026/12/28
+UEL-2020-21-GS-100,molde-vs-dundalk,UEL,2020-21,MD100,Group Stage,B,GS 第5節,2020-12-03,モルデFK,molde,ダンドークFC,dundalk,,3,1,,,,,,2026/12/28
+UEL-2020-21-GS-101,slavia-praha-vs-hapoel-beer-sheva,UEL,2020-21,MD101,Group Stage,C,GS 第5節,2020-12-03,SKスラヴィア・プラハ,slavia-praha,ハポエル・ベエルシェバ,hapoel-beer-sheva,,3,0,,,,,,2026/12/28
+UEL-2020-21-GS-102,nice-vs-bayer-leverkusen,UEL,2020-21,MD102,Group Stage,C,GS 第5節,2020-12-03,OGCニース,nice,バイエル・レバークーゼン,bayer-leverkusen,,2,3,,,,,,2026/12/28
+UEL-2020-21-GS-103,benfica-vs-lech-poznan,UEL,2020-21,MD103,Group Stage,D,GS 第5節,2020-12-03,SLベンフィカ,benfica,レフ・ポズナン,lech-poznan,,4,0,,,,,,2026/12/28
+UEL-2020-21-GS-104,rangers-vs-standard-liege,UEL,2020-21,MD104,Group Stage,D,GS 第5節,2020-12-03,レンジャーズFC,rangers,スタンダール・リエージュ,standard-liege,,3,2,,,,,,2026/12/28
+UEL-2020-21-GS-105,granada-vs-psv,UEL,2020-21,MD105,Group Stage,E,GS 第5節,2020-12-03,グラナダ,granada,PSVアイントホーフェン,psv,,0,1,,,,,,2026/12/28
+UEL-2020-21-GS-106,omonia-vs-paok,UEL,2020-21,MD106,Group Stage,E,GS 第5節,2020-12-03,オモニア・ニコシア,omonia,PAOKテッサロニキ,paok,,2,1,,,,,,2026/12/28
+UEL-2020-21-GS-107,az-vs-napoli,UEL,2020-21,MD107,Group Stage,F,GS 第5節,2020-12-03,AZアルクマール,az,SSCナポリ,napoli,,1,1,,,,,,2026/12/28
+UEL-2020-21-GS-108,real-sociedad-vs-rijeka,UEL,2020-21,MD108,Group Stage,F,GS 第5節,2020-12-03,レアル・ソシエダ,real-sociedad,HNKリエカ,rijeka,,2,2,,,,,,2026/12/28
+UEL-2020-21-GS-109,aek-vs-braga,UEL,2020-21,MD109,Group Stage,G,GS 第5節,2020-12-03,AEKアテネ,aek,SCブラガ,braga,,2,4,,,,,,2026/12/28
+UEL-2020-21-GS-110,zorya-luhansk-vs-leicester-city,UEL,2020-21,MD110,Group Stage,G,GS 第5節,2020-12-03,ゾリャ・ルハンシク,zorya-luhansk,レスター・シティ,leicester-city,,1,0,,,,,,2026/12/28
+UEL-2020-21-GS-111,milan-vs-celtic,UEL,2020-21,MD111,Group Stage,H,GS 第5節,2020-12-03,ACミラン,milan,セルティック,celtic,,4,2,,,,,,2026/12/28
+UEL-2020-21-GS-112,lille-vs-sparta-praha,UEL,2020-21,MD112,Group Stage,H,GS 第5節,2020-12-03,LOSCリール,lille,ACスパルタ・プラハ,sparta-praha,,2,1,,,,,,2026/12/28
+UEL-2020-21-GS-113,karabakh-vs-maccabi-tel-aviv,UEL,2020-21,MD113,Group Stage,I,GS 第5節,2020-12-03,カラバフFK,karabakh,マッカビ・テルアビブFC,maccabi-tel-aviv,,1,1,,,,,,2026/12/28
+UEL-2020-21-GS-114,sivasspor-vs-villarreal,UEL,2020-21,MD114,Group Stage,I,GS 第5節,2020-12-03,シヴァススポル,sivasspor,ビジャレアルCF,villarreal,,0,1,,,,,,2026/12/28
+UEL-2020-21-GS-115,lask-vs-tottenham-hotspur,UEL,2020-21,MD115,Group Stage,J,GS 第5節,2020-12-03,LASKリンツ,lask,トッテナム・ホットスパー,tottenham-hotspur,,3,3,,,,,,2026/12/28
+UEL-2020-21-GS-116,antwerp-vs-ludogorets,UEL,2020-21,MD116,Group Stage,J,GS 第5節,2020-12-03,ロイヤル・アントワープ,antwerp,PFCルドゴレツ・ラズグラド,ludogorets,,3,1,,,,,,2026/12/28
+UEL-2020-21-GS-117,cska-moscow-vs-wolfsberger,UEL,2020-21,MD117,Group Stage,K,GS 第5節,2020-12-03,CSKAモスクワ,cska-moscow,ヴォルフスベルガーAC,wolfsberger,,0,1,,,,,,2026/12/28
+UEL-2020-21-GS-118,feyenoord-vs-dinamo-zagreb,UEL,2020-21,MD118,Group Stage,K,GS 第5節,2020-12-03,フェイエノールト,feyenoord,GNKディナモ・ザグレブ,dinamo-zagreb,,0,2,,,,,,2026/12/28
+UEL-2020-21-GS-119,gent-vs-slovan-liberec,UEL,2020-21,MD119,Group Stage,L,GS 第5節,2020-12-03,KAAヘント,gent,スロヴァン・リベレツ,slovan-liberec,,1,2,,,,,,2026/12/28
+UEL-2020-21-GS-120,crvena-zvezda-vs-hoffenheim,UEL,2020-21,MD120,Group Stage,L,GS 第5節,2020-12-03,ツルヴェナ・ズヴェズダ,crvena-zvezda,TSG1899ホッフェンハイム,hoffenheim,,0,0,,,,,,2026/12/28
+UEL-2020-21-GS-121,young-boys-vs-cfr-cluj,UEL,2020-21,MD121,Group Stage,A,GS 第6節,2020-12-10,BSCヤングボーイズ,young-boys,CFRクルージュ,cfr-cluj,,2,1,,,,,,2026/12/28
+UEL-2020-21-GS-122,cska-sofia-vs-roma,UEL,2020-21,MD122,Group Stage,A,GS 第6節,2020-12-10,PFC CSKAソフィア,cska-sofia,ASローマ,roma,,3,1,,,,,,2026/12/28
+UEL-2020-21-GS-123,dundalk-vs-arsenal,UEL,2020-21,MD123,Group Stage,B,GS 第6節,2020-12-10,ダンドークFC,dundalk,アーセナル,arsenal,,2,4,,,,,,2026/12/28
+UEL-2020-21-GS-124,rapid-wien-vs-molde,UEL,2020-21,MD124,Group Stage,B,GS 第6節,2020-12-10,SKラピード・ウィーン,rapid-wien,モルデFK,molde,,2,2,,,,,,2026/12/28
+UEL-2020-21-GS-125,bayer-leverkusen-vs-slavia-praha,UEL,2020-21,MD125,Group Stage,C,GS 第6節,2020-12-10,バイエル・レバークーゼン,bayer-leverkusen,SKスラヴィア・プラハ,slavia-praha,,4,0,,,,,,2026/12/28
+UEL-2020-21-GS-126,hapoel-beer-sheva-vs-nice,UEL,2020-21,MD126,Group Stage,C,GS 第6節,2020-12-10,ハポエル・ベエルシェバ,hapoel-beer-sheva,OGCニース,nice,,1,0,,,,,,2026/12/28
+UEL-2020-21-GS-127,standard-liege-vs-benfica,UEL,2020-21,MD127,Group Stage,D,GS 第6節,2020-12-10,スタンダール・リエージュ,standard-liege,SLベンフィカ,benfica,,2,2,,,,,,2026/12/28
+UEL-2020-21-GS-128,lech-poznan-vs-rangers,UEL,2020-21,MD128,Group Stage,D,GS 第6節,2020-12-10,レフ・ポズナン,lech-poznan,レンジャーズFC,rangers,,0,2,,,,,,2026/12/28
+UEL-2020-21-GS-129,psv-vs-omonia,UEL,2020-21,MD129,Group Stage,E,GS 第6節,2020-12-10,PSVアイントホーフェン,psv,オモニア・ニコシア,omonia,,4,0,,,,,,2026/12/28
+UEL-2020-21-GS-130,paok-vs-granada,UEL,2020-21,MD130,Group Stage,E,GS 第6節,2020-12-10,PAOKテッサロニキ,paok,グラナダ,granada,,0,0,,,,,,2026/12/28
+UEL-2020-21-GS-131,napoli-vs-real-sociedad,UEL,2020-21,MD131,Group Stage,F,GS 第6節,2020-12-10,SSCナポリ,napoli,レアル・ソシエダ,real-sociedad,,1,1,,,,,,2026/12/28
+UEL-2020-21-GS-132,rijeka-vs-az,UEL,2020-21,MD132,Group Stage,F,GS 第6節,2020-12-10,HNKリエカ,rijeka,AZアルクマール,az,,2,1,,,,,,2026/12/28
+UEL-2020-21-GS-133,braga-vs-zorya-luhansk,UEL,2020-21,MD133,Group Stage,G,GS 第6節,2020-12-10,SCブラガ,braga,ゾリャ・ルハンシク,zorya-luhansk,,2,0,,,,,,2026/12/28
+UEL-2020-21-GS-134,leicester-city-vs-aek,UEL,2020-21,MD134,Group Stage,G,GS 第6節,2020-12-10,レスター・シティ,leicester-city,AEKアテネ,aek,,2,0,,,,,,2026/12/28
+UEL-2020-21-GS-135,celtic-vs-lille,UEL,2020-21,MD135,Group Stage,H,GS 第6節,2020-12-10,セルティック,celtic,LOSCリール,lille,,3,2,,,,,,2026/12/28
+UEL-2020-21-GS-136,sparta-praha-vs-milan,UEL,2020-21,MD136,Group Stage,H,GS 第6節,2020-12-10,ACスパルタ・プラハ,sparta-praha,ACミラン,milan,,0,1,,,,,,2026/12/28
+UEL-2020-21-GS-137,maccabi-tel-aviv-vs-sivasspor,UEL,2020-21,MD137,Group Stage,I,GS 第6節,2020-12-10,マッカビ・テルアビブFC,maccabi-tel-aviv,シヴァススポル,sivasspor,,1,0,,,,,,2026/12/28
+UEL-2020-21-GS-138,villarreal-vs-karabakh,UEL,2020-21,MD138,Group Stage,I,GS 第6節,2020-12-10,ビジャレアルCF,villarreal,カラバフFK,karabakh,,3,0,,,,,試合中止・UEFA裁定,2026/12/28
+UEL-2020-21-GS-139,tottenham-hotspur-vs-antwerp,UEL,2020-21,MD139,Group Stage,J,GS 第6節,2020-12-10,トッテナム・ホットスパー,tottenham-hotspur,ロイヤル・アントワープ,antwerp,,2,0,,,,,,2026/12/28
+UEL-2020-21-GS-140,ludogorets-vs-lask,UEL,2020-21,MD140,Group Stage,J,GS 第6節,2020-12-10,PFCルドゴレツ・ラズグラド,ludogorets,LASKリンツ,lask,,1,3,,,,,,2026/12/28
+UEL-2020-21-GS-141,dinamo-zagreb-vs-cska-moscow,UEL,2020-21,MD141,Group Stage,K,GS 第6節,2020-12-10,GNKディナモ・ザグレブ,dinamo-zagreb,CSKAモスクワ,cska-moscow,,3,1,,,,,,2026/12/28
+UEL-2020-21-GS-142,wolfsberger-vs-feyenoord,UEL,2020-21,MD142,Group Stage,K,GS 第6節,2020-12-10,ヴォルフスベルガーAC,wolfsberger,フェイエノールト,feyenoord,,1,0,,,,,,2026/12/28
+UEL-2020-21-GS-143,hoffenheim-vs-gent,UEL,2020-21,MD143,Group Stage,L,GS 第6節,2020-12-10,TSG1899ホッフェンハイム,hoffenheim,KAAヘント,gent,,4,1,,,,,,2026/12/28
+UEL-2020-21-GS-144,slovan-liberec-vs-crvena-zvezda,UEL,2020-21,MD144,Group Stage,L,GS 第6節,2020-12-10,スロヴァン・リベレツ,slovan-liberec,ツルヴェナ・ズヴェズダ,crvena-zvezda,,0,0,,,,,,2026/12/28
+UEL-2020-21-R32-001,dynamo-kyiv-vs-club-brugge,UEL,2020-21,MD501,Round 32,,ラウンド32 1st leg,2021-02-18,ディナモ・キーウ,dynamo-kyiv,クラブ・ブルッヘ,club-brugge,,1,1,,,,,,2026/12/28
+UEL-2020-21-R32-002,wolfsberger-vs-tottenham-hotspur,UEL,2020-21,MD502,Round 32,,ラウンド32 1st leg,2021-02-18,ヴォルフスベルガーAC,wolfsberger,トッテナム・ホットスパー,tottenham-hotspur,,1,4,,,,,,2026/12/28
+UEL-2020-21-R32-003,real-sociedad-vs-manchester-united,UEL,2020-21,MD503,Round 32,,ラウンド32 1st leg,2021-02-18,レアル・ソシエダ,real-sociedad,マンチェスター・ユナイテッド,manchester-united,,0,4,,,,,,2026/12/28
+UEL-2020-21-R32-004,crvena-zvezda-vs-milan,UEL,2020-21,MD504,Round 32,,ラウンド32 1st leg,2021-02-18,ツルヴェナ・ズヴェズダ,crvena-zvezda,ACミラン,milan,,2,2,,,,,,2026/12/28
+UEL-2020-21-R32-005,slavia-praha-vs-leicester-city,UEL,2020-21,MD505,Round 32,,ラウンド32 1st leg,2021-02-18,SKスラヴィア・プラハ,slavia-praha,レスター・シティ,leicester-city,,0,0,,,,,,2026/12/28
+UEL-2020-21-R32-006,braga-vs-roma,UEL,2020-21,MD506,Round 32,,ラウンド32 1st leg,2021-02-18,SCブラガ,braga,ASローマ,roma,,0,2,,,,,,2026/12/28
+UEL-2020-21-R32-007,krasnodar-vs-dinamo-zagreb,UEL,2020-21,MD507,Round 32,,ラウンド32 1st leg,2021-02-18,FCクラスノダール,krasnodar,GNKディナモ・ザグレブ,dinamo-zagreb,,2,3,,,,,,2026/12/28
+UEL-2020-21-R32-008,young-boys-vs-bayer-leverkusen,UEL,2020-21,MD508,Round 32,,ラウンド32 1st leg,2021-02-18,BSCヤングボーイズ,young-boys,バイエル・レバークーゼン,bayer-leverkusen,,4,3,,,,,,2026/12/28
+UEL-2020-21-R32-009,olympiacos-vs-psv,UEL,2020-21,MD509,Round 32,,ラウンド32 1st leg,2021-02-18,オリンピアコスFC,olympiacos,PSVアイントホーフェン,psv,,4,2,,,,,,2026/12/28
+UEL-2020-21-R32-010,benfica-vs-arsenal,UEL,2020-21,MD510,Round 32,,ラウンド32 1st leg,2021-02-18,SLベンフィカ,benfica,アーセナル,arsenal,,1,1,,,,,,2026/12/28
+UEL-2020-21-R32-011,antwerp-vs-rangers,UEL,2020-21,MD511,Round 32,,ラウンド32 1st leg,2021-02-18,ロイヤル・アントワープ,antwerp,レンジャーズFC,rangers,,3,4,,,,,,2026/12/28
+UEL-2020-21-R32-012,salzburg-vs-villarreal,UEL,2020-21,MD512,Round 32,,ラウンド32 1st leg,2021-02-18,レッドブル・ザルツブルク,salzburg,ビジャレアルCF,villarreal,,0,2,,,,,,2026/12/28
+UEL-2020-21-R32-013,molde-vs-hoffenheim,UEL,2020-21,MD513,Round 32,,ラウンド32 1st leg,2021-02-18,モルデFK,molde,TSG1899ホッフェンハイム,hoffenheim,,3,3,,,,,,2026/12/28
+UEL-2020-21-R32-014,granada-vs-napoli,UEL,2020-21,MD514,Round 32,,ラウンド32 1st leg,2021-02-18,グラナダ,granada,SSCナポリ,napoli,,2,0,,,,,,2026/12/28
+UEL-2020-21-R32-015,maccabi-tel-aviv-vs-shakhtar-donetsk,UEL,2020-21,MD515,Round 32,,ラウンド32 1st leg,2021-02-18,マッカビ・テルアビブFC,maccabi-tel-aviv,FCシャフタール・ドネツク,shakhtar-donetsk,,0,2,,,,,,2026/12/28
+UEL-2020-21-R32-016,lille-vs-ajax,UEL,2020-21,MD516,Round 32,,ラウンド32 1st leg,2021-02-18,LOSCリール,lille,アヤックス・アムステルダム,ajax,,1,2,,,,,,2026/12/28
+UEL-2020-21-R32-017,tottenham-hotspur-vs-wolfsberger,UEL,2020-21,MD517,Round 32,,ラウンド32 2nd leg,2021-02-24,トッテナム・ホットスパー,tottenham-hotspur,ヴォルフスベルガーAC,wolfsberger,,4,0,,,,,,2026/12/28
+UEL-2020-21-R32-018,arsenal-vs-benfica,UEL,2020-21,MD518,Round 32,,ラウンド32 2nd leg,2021-02-25,アーセナル,arsenal,SLベンフィカ,benfica,,3,2,,,,,,2026/12/28
+UEL-2020-21-R32-019,rangers-vs-antwerp,UEL,2020-21,MD519,Round 32,,ラウンド32 2nd leg,2021-02-25,レンジャーズFC,rangers,ロイヤル・アントワープ,antwerp,,5,2,,,,,,2026/12/28
+UEL-2020-21-R32-020,villarreal-vs-salzburg,UEL,2020-21,MD520,Round 32,,ラウンド32 2nd leg,2021-02-25,ビジャレアルCF,villarreal,レッドブル・ザルツブルク,salzburg,,2,1,,,,,,2026/12/28
+UEL-2020-21-R32-021,hoffenheim-vs-molde,UEL,2020-21,MD521,Round 32,,ラウンド32 2nd leg,2021-02-25,TSG1899ホッフェンハイム,hoffenheim,モルデFK,molde,,0,2,,,,,,2026/12/28
+UEL-2020-21-R32-022,napoli-vs-granada,UEL,2020-21,MD522,Round 32,,ラウンド32 2nd leg,2021-02-25,SSCナポリ,napoli,グラナダ,granada,,2,1,,,,,,2026/12/28
+UEL-2020-21-R32-023,shakhtar-donetsk-vs-maccabi-tel-aviv,UEL,2020-21,MD523,Round 32,,ラウンド32 2nd leg,2021-02-25,FCシャフタール・ドネツク,shakhtar-donetsk,マッカビ・テルアビブFC,maccabi-tel-aviv,,1,0,,,,,,2026/12/28
+UEL-2020-21-R32-024,ajax-vs-lille,UEL,2020-21,MD524,Round 32,,ラウンド32 2nd leg,2021-02-25,アヤックス・アムステルダム,ajax,LOSCリール,lille,,2,1,,,,,,2026/12/28
+UEL-2020-21-R32-025,club-brugge-vs-dynamo-kyiv,UEL,2020-21,MD525,Round 32,,ラウンド32 2nd leg,2021-02-25,クラブ・ブルッヘ,club-brugge,ディナモ・キーウ,dynamo-kyiv,,0,1,,,,,,2026/12/28
+UEL-2020-21-R32-026,manchester-united-vs-real-sociedad,UEL,2020-21,MD526,Round 32,,ラウンド32 2nd leg,2021-02-25,マンチェスター・ユナイテッド,manchester-united,レアル・ソシエダ,real-sociedad,,0,0,,,,,,2026/12/28
+UEL-2020-21-R32-027,milan-vs-crvena-zvezda,UEL,2020-21,MD527,Round 32,,ラウンド32 2nd leg,2021-02-25,ACミラン,milan,ツルヴェナ・ズヴェズダ,crvena-zvezda,,1,1,,,,,,2026/12/28
+UEL-2020-21-R32-028,leicester-city-vs-slavia-praha,UEL,2020-21,MD528,Round 32,,ラウンド32 2nd leg,2021-02-25,レスター・シティ,leicester-city,SKスラヴィア・プラハ,slavia-praha,,0,2,,,,,,2026/12/28
+UEL-2020-21-R32-029,roma-vs-braga,UEL,2020-21,MD529,Round 32,,ラウンド32 2nd leg,2021-02-25,ASローマ,roma,SCブラガ,braga,,3,1,,,,,,2026/12/28
+UEL-2020-21-R32-030,dinamo-zagreb-vs-krasnodar,UEL,2020-21,MD530,Round 32,,ラウンド32 2nd leg,2021-02-25,GNKディナモ・ザグレブ,dinamo-zagreb,FCクラスノダール,krasnodar,,1,0,,,,,,2026/12/28
+UEL-2020-21-R32-031,bayer-leverkusen-vs-young-boys,UEL,2020-21,MD531,Round 32,,ラウンド32 2nd leg,2021-02-25,バイエル・レバークーゼン,bayer-leverkusen,BSCヤングボーイズ,young-boys,,0,2,,,,,,2026/12/28
+UEL-2020-21-R32-032,psv-vs-olympiacos,UEL,2020-21,MD532,Round 32,,ラウンド32 2nd leg,2021-02-25,PSVアイントホーフェン,psv,オリンピアコスFC,olympiacos,,2,1,,,,,,2026/12/28
+UEL-2020-21-R16-001,ajax-vs-young-boys,UEL,2020-21,MD601,Round 16,,ラウンド16 1st leg,2021-03-11,アヤックス・アムステルダム,ajax,BSCヤングボーイズ,young-boys,,3,0,,,,,,2026/12/28
+UEL-2020-21-R16-002,dynamo-kyiv-vs-villarreal,UEL,2020-21,MD602,Round 16,,ラウンド16 1st leg,2021-03-11,ディナモ・キーウ,dynamo-kyiv,ビジャレアルCF,villarreal,,0,2,,,,,,2026/12/28
+UEL-2020-21-R16-003,manchester-united-vs-milan,UEL,2020-21,MD603,Round 16,,ラウンド16 1st leg,2021-03-11,マンチェスター・ユナイテッド,manchester-united,ACミラン,milan,,1,1,,,,,,2026/12/28
+UEL-2020-21-R16-004,slavia-praha-vs-rangers,UEL,2020-21,MD604,Round 16,,ラウンド16 1st leg,2021-03-11,SKスラヴィア・プラハ,slavia-praha,レンジャーズFC,rangers,,1,1,,,,,,2026/12/28
+UEL-2020-21-R16-005,roma-vs-shakhtar-donetsk,UEL,2020-21,MD605,Round 16,,ラウンド16 1st leg,2021-03-11,ASローマ,roma,FCシャフタール・ドネツク,shakhtar-donetsk,,3,0,,,,,,2026/12/28
+UEL-2020-21-R16-006,olympiacos-vs-arsenal,UEL,2020-21,MD606,Round 16,,ラウンド16 1st leg,2021-03-11,オリンピアコスFC,olympiacos,アーセナル,arsenal,,1,3,,,,,,2026/12/28
+UEL-2020-21-R16-007,tottenham-hotspur-vs-dinamo-zagreb,UEL,2020-21,MD607,Round 16,,ラウンド16 1st leg,2021-03-11,トッテナム・ホットスパー,tottenham-hotspur,GNKディナモ・ザグレブ,dinamo-zagreb,,2,0,,,,,,2026/12/28
+UEL-2020-21-R16-008,granada-vs-molde,UEL,2020-21,MD608,Round 16,,ラウンド16 1st leg,2021-03-11,グラナダ,granada,モルデFK,molde,,2,0,,,,,,2026/12/28
+UEL-2020-21-R16-009,shakhtar-donetsk-vs-roma,UEL,2020-21,MD609,Round 16,,ラウンド16 2nd leg,2021-03-18,FCシャフタール・ドネツク,shakhtar-donetsk,ASローマ,roma,,1,2,,,,,,2026/12/28
+UEL-2020-21-R16-010,arsenal-vs-olympiacos,UEL,2020-21,MD610,Round 16,,ラウンド16 2nd leg,2021-03-18,アーセナル,arsenal,オリンピアコスFC,olympiacos,,0,1,,,,,,2026/12/28
+UEL-2020-21-R16-011,dinamo-zagreb-vs-tottenham-hotspur,UEL,2020-21,MD611,Round 16,,ラウンド16 2nd leg,2021-03-18,GNKディナモ・ザグレブ,dinamo-zagreb,トッテナム・ホットスパー,tottenham-hotspur,,3,0,,,,,延長戦,2026/12/28
+UEL-2020-21-R16-012,molde-vs-granada,UEL,2020-21,MD612,Round 16,,ラウンド16 2nd leg,2021-03-18,モルデFK,molde,グラナダ,granada,,2,1,,,,,,2026/12/28
+UEL-2020-21-R16-013,young-boys-vs-ajax,UEL,2020-21,MD613,Round 16,,ラウンド16 2nd leg,2021-03-18,BSCヤングボーイズ,young-boys,アヤックス・アムステルダム,ajax,,0,2,,,,,,2026/12/28
+UEL-2020-21-R16-014,villarreal-vs-dynamo-kyiv,UEL,2020-21,MD614,Round 16,,ラウンド16 2nd leg,2021-03-18,ビジャレアルCF,villarreal,ディナモ・キーウ,dynamo-kyiv,,2,0,,,,,,2026/12/28
+UEL-2020-21-R16-015,milan-vs-manchester-united,UEL,2020-21,MD615,Round 16,,ラウンド16 2nd leg,2021-03-18,ACミラン,milan,マンチェスター・ユナイテッド,manchester-united,,0,1,,,,,,2026/12/28
+UEL-2020-21-R16-016,rangers-vs-slavia-praha,UEL,2020-21,MD616,Round 16,,ラウンド16 2nd leg,2021-03-18,レンジャーズFC,rangers,SKスラヴィア・プラハ,slavia-praha,,0,2,,,,,,2026/12/28
+UEL-2020-21-R8-001,granada-vs-manchester-united,UEL,2020-21,MD701,Quarter-Final,,準々決勝 1st leg,2021-04-08,グラナダ,granada,マンチェスター・ユナイテッド,manchester-united,,0,2,,,,,,2026/12/28
+UEL-2020-21-R8-002,arsenal-vs-slavia-praha,UEL,2020-21,MD702,Quarter-Final,,準々決勝 1st leg,2021-04-08,アーセナル,arsenal,SKスラヴィア・プラハ,slavia-praha,,1,1,,,,,,2026/12/28
+UEL-2020-21-R8-003,ajax-vs-roma,UEL,2020-21,MD703,Quarter-Final,,準々決勝 1st leg,2021-04-08,アヤックス・アムステルダム,ajax,ASローマ,roma,,1,2,,,,,,2026/12/28
+UEL-2020-21-R8-004,dinamo-zagreb-vs-villarreal,UEL,2020-21,MD704,Quarter-Final,,準々決勝 1st leg,2021-04-08,GNKディナモ・ザグレブ,dinamo-zagreb,ビジャレアルCF,villarreal,,0,1,,,,,,2026/12/28
+UEL-2020-21-R8-005,manchester-united-vs-granada,UEL,2020-21,MD705,Quarter-Final,,準々決勝 2nd leg,2021-04-15,マンチェスター・ユナイテッド,manchester-united,グラナダ,granada,,2,0,,,,,,2026/12/28
+UEL-2020-21-R8-006,slavia-praha-vs-arsenal,UEL,2020-21,MD706,Quarter-Final,,準々決勝 2nd leg,2021-04-15,SKスラヴィア・プラハ,slavia-praha,アーセナル,arsenal,,0,4,,,,,,2026/12/28
+UEL-2020-21-R8-007,roma-vs-ajax,UEL,2020-21,MD707,Quarter-Final,,準々決勝 2nd leg,2021-04-15,ASローマ,roma,アヤックス・アムステルダム,ajax,,1,1,,,,,,2026/12/28
+UEL-2020-21-R8-008,villarreal-vs-dinamo-zagreb,UEL,2020-21,MD708,Quarter-Final,,準々決勝 2nd leg,2021-04-15,ビジャレアルCF,villarreal,GNKディナモ・ザグレブ,dinamo-zagreb,,2,1,,,,,,2026/12/28
+UEL-2020-21-SF-001,manchester-united-vs-roma,UEL,2020-21,MD801,Semi-Final,,準決勝 1st leg,2021-04-29,マンチェスター・ユナイテッド,manchester-united,ASローマ,roma,,6,2,,,,,,2026/12/28
+UEL-2020-21-SF-002,villarreal-vs-arsenal,UEL,2020-21,MD802,Semi-Final,,準決勝 1st leg,2021-04-29,ビジャレアルCF,villarreal,アーセナル,arsenal,,2,1,,,,,,2026/12/28
+UEL-2020-21-SF-003,roma-vs-manchester-united,UEL,2020-21,MD803,Semi-Final,,準決勝 2nd leg,2021-05-06,ASローマ,roma,マンチェスター・ユナイテッド,manchester-united,,3,2,,,,,,2026/12/28
+UEL-2020-21-SF-004,arsenal-vs-villarreal,UEL,2020-21,MD804,Semi-Final,,準決勝 2nd leg,2021-05-06,アーセナル,arsenal,ビジャレアルCF,villarreal,,0,0,,,,,,2026/12/28
+UEL-2020-21-F-001,villarreal-vs-manchester-united,UEL,2020-21,MD900,Final,,決勝,2021-05-26,ビジャレアルCF,villarreal,マンチェスター・ユナイテッド,manchester-united,スタディオン・グダニスク,1,1,11,10,,,延長戦・PK戦,2026/12/28

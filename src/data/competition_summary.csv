@@ -2,9 +2,15 @@ competition,edition,title_ja,format_type,champion_club_key,runner_up_club_key,th
 UCL,2026-27,UEFAチャンピオンズリーグ 2026-27,league_phase,,,,リーグフェーズ形式で開催。,2026-08-23
 UCL,2025-26,UEFAチャンピオンズリーグ 2025-26,league_phase,paris-saint-germain,arsenal,,リーグフェーズ形式で開催。,2026-05-31
 UCL,2024-25,UEFAチャンピオンズリーグ 2024-25,league_phase,paris-saint-germain,inter,,リーグフェーズ形式で開催。,2025-05-31
+UCL,2023-24,UEFAチャンピオンズリーグ 2023-24,group_stage,real-madrid,borussia-dortmund,,グループステージ形式で開催。,2026-12-28
 UEL,2026-27,UEFAヨーロッパリーグ 2026-27,league_phase,,,,リーグフェーズ形式で開催。,2026-08-23
 UEL,2025-26,UEFAヨーロッパリーグ 2025-26,league_phase,aston-villa,freiburg,,リーグフェーズ形式で開催。,2026-05-31
 UEL,2024-25,UEFAヨーロッパリーグ 2024-25,league_phase,tottenham-hotspur,manchester-united,,リーグフェーズ形式で開催。,2025-05-31
 ECL,2026-27,UEFAカンファレンスリーグ 2026-27,league_phase,,,,リーグフェーズ形式で開催。,2026-08-23
 ECL,2025-26,UEFAカンファレンスリーグ 2025-26,league_phase,crystal-palace,rayo-vallecano,,リーグフェーズ形式で開催。,2026-05-31
 ECL,2024-25,UEFAカンファレンスリーグ 2024-25,league_phase,chelsea,real-betis,,リーグフェーズ形式で開催。,2025-05-31
+UEL,2023-24,UEFAヨーロッパリーグ 2023-24,group_stage,atalanta,bayer-leverkusen,,グループステージ形式で開催。,2026-12-28
+ECL,2023-24,UEFAカンファレンスリーグ 2023-24,group_stage,olympiacos,fiorentina,,グループステージ形式で開催。,2026-12-28
+UEL,2022-23,UEFAヨーロッパリーグ 2022-23,group_stage,sevilla,roma,,グループステージ形式で開催。,2026-12-28
+UEL,2021-22,UEFAヨーロッパリーグ 2021-22,group_stage,eintracht-frankfurt,rangers,,グループステージ形式で開催。,2026-12-28
+UEL,2020-21,UEFAヨーロッパリーグ 2020-21,group_stage,villarreal,manchester-united,,12グループ制で開催。,2026-12-28

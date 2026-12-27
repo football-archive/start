@@ -3,20 +3,22 @@ interface Props {
   hasTournamentBracket?: boolean;
   hasRankings?: boolean;
   hasAwards?: boolean;
+  isGroupStage?: boolean;
 }
 
 const {
   hasTournamentBracket = false,
   hasRankings = true,
   hasAwards = false,
+  isGroupStage = false,
 } = Astro.props;
 
 const items = [
   { id: "summary", label: "🏆 大会サマリー" },
   { id: "clubs", label: "⚽ 出場クラブ" },
-  { id: "lp_schedule", label: "🏟 LP日程・結果" },
-  { id: "league-phase", label: "📊 LP順位表" },
-  { id: "kp_schedule", label: "🏟 KP日程・結果" },
+  { id: "lp_schedule", label: isGroupStage ? "🏟 GS日程・結果" : "🏟 LP日程・結果" },
+  { id: "league-phase", label: isGroupStage ? "📊 GS順位表" : "📊 LP順位表" },
+  { id: "kp_schedule", label: isGroupStage ? "🏟 決勝T日程・結果" : "🏟 KP日程・結果" },
   ...(hasTournamentBracket
     ? [{ id: "tournament-bracket", label: "🏆 トーナメント表" }]
     : []),

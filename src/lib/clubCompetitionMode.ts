@@ -1,3 +1,5 @@
+import { classifyEuropeanMatchStage } from "./europeanMatchStages";
+import { domesticClubRosterUrl, europeanClubRosterUrl } from "./urls";
 import { trimText as clean } from "./textFormat";
 import { loadClubSquads } from "./clubSquads";
 import { hasEuropeanParticipant } from "./europeanParticipants";
@@ -63,6 +65,8 @@ function hasCompetitionSchedule(
       readOptionalDataCsv("competition_schedule_and_results.csv").flatMap((r) => {
         const comp = clean(r.competition).toUpperCase();
         const ed = clean(r.edition);
+        const stage = classifyEuropeanMatchStage(r.stage);
+        if (stage === "qualifying" || stage === "unknown") return [];
         return [
           modeKey(comp, ed, clean(r.home_key)),
           modeKey(comp, ed, clean(r.away_key)),
@@ -131,4 +135,20 @@ export function hasClubUclMode(args: ClubModeArgs): boolean {
     ...args,
     competition: "UCL",
   });
+}
+
+// 名鑑が生成されるモードだけを、国内→CL→EL→ECLの順で返す。
+export function getClubModeLinks(args: ClubModeArgs, current: "domestic" | EuropeanCompetition) {
+  const labels = { UCL: "CL", UEL: "EL", ECL: "ECL" };
+  const links = getClubEuropeanModes(args)
+    .filter((competition) => competition !== current)
+    .map((competition) => ({
+      mode: competition.toLowerCase(),
+      label: labels[competition],
+      href: europeanClubRosterUrl(competition.toLowerCase(), args.season, args.clubKey),
+    }));
+  if (current !== "domestic" && hasClubSquad(args)) {
+    links.unshift({ mode: "domestic", label: "国内", href: domesticClubRosterUrl(args.leagueKey, args.clubKey, args.season) });
+  }
+  return links;
 }

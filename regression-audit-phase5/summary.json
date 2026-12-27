@@ -1,0 +1,20 @@
+{
+  "baselinePages": 3584,
+  "currentPages": 3707,
+  "changedPages": 291,
+  "addedPages": 123,
+  "removedPages": 0,
+  "sitemapChanges": 1,
+  "changedFields": {
+    "links": 278,
+    "text": 268,
+    "tables": 69,
+    "ADDED": 123,
+    "headings": 6,
+    "anchors": 3,
+    "seo": 3,
+    "jsonld": 3,
+    "images": 1,
+    "xml": 1
+  }
+}

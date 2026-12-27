@@ -1,3 +1,4 @@
+import { summarizeRankingLeaders } from "./rankingLeaders";
 import { loadGroups, getGroupsList } from "./tournamentGroups";
 import { getNationalPortalMatches, getNationalStandingsByGroup, getLatestCallupSnapshot, isFinalCallup } from "./nationalPortalData";
 import {
@@ -169,18 +170,8 @@ export function getContinentalPortalData(competition: "AFC" | "EURO", year: stri
   });
 
   // サマリーは既存データから生成（未確定・未収録はダッシュ）
-  const topScorers = (() => {
-    if (!goalRanking.length) return null;
-    const value = Number(goalRanking[0].goals);
-    const leaders = goalRanking.filter((r) => Number(r.goals) === value);
-    return { names: leaders.slice(0, 2).map((r) => r.player), suffix: `${leaders.length > 2 ? ` ほか${leaders.length - 2}名` : ""}（${value}）` };
-  })();
-  const topAssists = (() => {
-    if (!assistRanking.length) return null;
-    const value = Number(assistRanking[0].assists);
-    const leaders = assistRanking.filter((r) => Number(r.assists) === value);
-    return { names: leaders.slice(0, 2).map((r) => r.player), suffix: `${leaders.length > 2 ? ` ほか${leaders.length - 2}名` : ""}（${value}）` };
-  })();
+  const topScorers = summarizeRankingLeaders(goalRanking, r => r.player, r => r.goals);
+  const topAssists = summarizeRankingLeaders(assistRanking, r => r.player, r => r.assists);
   const v = (x: unknown) => String(x ?? "").trim() || "-";
   return { matches, groups, groupSets, standingsByGroup, teams, getCountryHref, latestCallupSnapshot, finalizedCountrySet, finalizedCountries, goalRanking, assistRanking, eventTeamCount, hasAwardStats, awardRows, topScorers, topAssists, v };
 }

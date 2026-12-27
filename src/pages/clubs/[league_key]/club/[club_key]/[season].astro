@@ -1,5 +1,5 @@
 ---
-import { europeanClubRosterUrl, domesticClubRosterUrl, domesticLeagueUrl } from "../../../../../lib/urls";
+import { domesticClubRosterUrl, domesticLeagueUrl } from "../../../../../lib/urls";
 import PlayerLink from "../../../../../components/PlayerLink.astro";
 import ClubColor from "../../../../../components/ClubColor.astro";
 import LeagueFlag from "../../../../../components/LeagueFlag.astro";
@@ -37,7 +37,7 @@ import path from "node:path";
 
 import { clubUrl } from "../../../../../lib/urls";
 
-import { hasClubEuropeanMode } from "../../../../../lib/clubCompetitionMode";
+import { getClubModeLinks } from "../../../../../lib/clubCompetitionMode";
 
 // --------------------
 // getStaticPaths：keyで生成
@@ -70,26 +70,7 @@ const league_key = Astro.params.league_key!;
 const club_key = Astro.params.club_key!;
 const routeSeason = String(Astro.params.season ?? "").trim();
 
-const hasUclMode = hasClubEuropeanMode({
-  competition: "UCL",
-  season: routeSeason,
-  leagueKey: league_key,
-  clubKey: club_key,
-});
-
-const hasUelMode = hasClubEuropeanMode({
-  competition: "UEL",
-  season: routeSeason,
-  leagueKey: league_key,
-  clubKey: club_key,
-});
-
-const hasEclMode = hasClubEuropeanMode({
-  competition: "ECL",
-  season: routeSeason,
-  leagueKey: league_key,
-  clubKey: club_key,
-});
+const modeLinks = getClubModeLinks({ season: routeSeason, leagueKey: league_key, clubKey: club_key }, "domestic");
 
 // --------------------
 // master 参照：表示名（日本語）をここで確定
@@ -956,38 +937,16 @@ const topOtherLeaguePills = leaguePills.filter((p) => p.key !== league_key);
 </div>
 
 {
-  (hasUclMode || hasUelMode || hasEclMode) && (
+  modeLinks.length > 0 && (
     <div class="club-mode-switch">
       <span class="club-mode-current">
         -- 国内モード表示中 --
       </span>
-
-      {hasUclMode && (
-        <a
-          class="club-mode-switch-link club-mode-switch-link-ucl"
-          href={europeanClubRosterUrl("ucl", routeSeason, club_key)}
-        >
-          CLモードへ切替
+      {modeLinks.map((link) => (
+        <a class={`club-mode-switch-link club-mode-switch-link-${link.mode}`} href={link.href}>
+          {link.label}モードへ切替
         </a>
-      )}
-
-      {hasUelMode && (
-        <a
-          class="club-mode-switch-link club-mode-switch-link-uel"
-          href={europeanClubRosterUrl("uel", routeSeason, club_key)}
-        >
-          ELモードへ切替
-        </a>
-      )}
-
-      {hasEclMode && (
-        <a
-          class="club-mode-switch-link club-mode-switch-link-ecl"
-          href={europeanClubRosterUrl("ecl", routeSeason, club_key)}
-        >
-          ECLモードへ切替
-        </a>
-      )}
+      ))}
     </div>
   )
 }

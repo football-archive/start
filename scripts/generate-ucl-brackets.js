@@ -10,10 +10,16 @@ const SCHEDULE_PATH = path.resolve(
 const OUTPUT_DIR = path.resolve(ROOT, "public/images/brackets");
 
 const TARGETS = [
+  { competition: "UCL", edition: "2023-24" },
   { competition: "UCL", edition: "2024-25" },
   { competition: "UCL", edition: "2025-26" },
+  { competition: "UEL", edition: "2020-21" },
+  { competition: "UEL", edition: "2021-22" },
+  { competition: "UEL", edition: "2022-23" },
+  { competition: "UEL", edition: "2023-24" },
   { competition: "UEL", edition: "2024-25" },
   { competition: "UEL", edition: "2025-26" },
+  { competition: "ECL", edition: "2023-24" },
   { competition: "ECL", edition: "2024-25" },
   { competition: "ECL", edition: "2025-26" },
 ];
@@ -133,6 +139,9 @@ function winner(match) {
   // 2戦制を集約したtieなら、事前計算した勝者を使う
   if (match._winner) return match._winner;
 
+  if (![match.home_score, match.away_score].every(v => /^\d+$/.test(String(v ?? "").trim()))) {
+    throw new Error(`未確定スコア: ${match["match-id"]}`);
+  }
   const hs = Number(match.home_score);
   const as = Number(match.away_score);
 
@@ -142,7 +151,7 @@ function winner(match) {
   const hp = Number(match.home_score_pk);
   const ap = Number(match.away_score_pk);
 
-  if (Number.isFinite(hp) && Number.isFinite(ap) && hp !== ap) {
+  if ([match.home_score_pk, match.away_score_pk].every(v => /^\d+$/.test(String(v ?? "").trim())) && hp !== ap) {
     return hp > ap ? match.home : match.away;
   }
 
@@ -192,8 +201,8 @@ function buildTwoLegTies(matches) {
   for (const m of matches) {
     const stage = normStage(m.stage);
 
-    // UCLブラケットはR16/QF/SFのみ2戦制
-    if (!["R16", "QF", "SF"].includes(stage)) continue;
+    // R32を含む決勝Tの2戦制
+    if (!["R32", "R16", "QF", "SF"].includes(stage)) continue;
 
     const homeKey = String(m.home_key ?? "").trim();
     const awayKey = String(m.away_key ?? "").trim();
@@ -256,6 +265,30 @@ function buildTwoLegTies(matches) {
     const teamB = leg1.away;
     const teamBKey = leg1.away_key;
 
+    // 明示された不戦進出のみ許可。未開催の空欄とは区別する。
+    const walkovers = legs.map(leg => String(leg.note ?? "").trim().match(/^試合中止・不戦進出:([a-z0-9-]+)$/));
+    if (walkovers.some(Boolean)) {
+      const advancing = walkovers[0]?.[1];
+      if (!advancing || walkovers[1]?.[1] !== advancing ||
+          ![teamAKey, teamBKey].includes(advancing) ||
+          legs.some(leg => [leg.home_score, leg.away_score, leg.home_score_pk, leg.away_score_pk].some(v => String(v ?? "").trim() !== ""))) {
+        throw new Error(`不戦進出データ不整合: ${key}`);
+      }
+      ties.push({
+        "match-id": `${leg1["match-id"]}+${leg2["match-id"]}`,
+        competition: leg1.competition, edition: leg1.edition, _stage: leg1._stage,
+        home: teamA, home_key: teamAKey, away: teamB, away_key: teamBKey,
+        _homeScoreText: advancing === teamAKey ? "不戦進出" : "試合中止",
+        _awayScoreText: advancing === teamBKey ? "不戦進出" : "試合中止",
+        _winner: advancing === teamAKey ? teamA : teamB, _winnerKey: advancing,
+        home_score: "", away_score: "", _legs: [leg1, leg2],
+      });
+      continue;
+    }
+    if (legs.some(leg => ![leg.home_score, leg.away_score].every(v => /^\d+$/.test(String(v ?? "").trim())))) {
+      throw new Error(`未確定スコア: ${key}`);
+    }
+
     const getScore = (leg, teamKey) => {
       if (leg.home_key === teamKey) {
         return Number(leg.home_score);
@@ -285,6 +318,10 @@ function buildTwoLegTies(matches) {
     } else if (aggB > aggA) {
       winnerName = teamB;
       winnerTeamKey = teamBKey;
+    } else if (Number(leg1.edition.slice(0, 4)) <= 2020 && a2 !== b1) {
+      // 2020-21以前はアウェーゴール優先（延長戦の得点も含む）。
+      winnerTeamKey = a2 > b1 ? teamAKey : teamBKey;
+      winnerName = winnerTeamKey === teamAKey ? teamA : teamB;
     } else {
       /*
         合計同点の場合、PKは通常2nd leg側に入る想定。
@@ -307,6 +344,9 @@ function buildTwoLegTies(matches) {
 
     const pkTextFor = (teamKey) => {
       if (aggA !== aggB) return "";
+      if (Number(leg1.edition.slice(0, 4)) <= 2020 && a2 !== b1) {
+        return teamKey === winnerTeamKey ? " AG" : "";
+      }
 
       if (leg2.home_key === teamKey) {
         return ` PK${leg2.home_score_pk}`;
@@ -464,7 +504,7 @@ function renderBracket({ competition, edition, matches }) {
   const leftLeaves = flattenLeaves(root.children[0]);
   const rightLeaves = flattenLeaves(root.children[1]);
 
-  const cardW = 290;
+  const cardW = ["R32", "R16"].includes(firstStage) && edition < "2024-25" ? 440 : 290;
   const cardH = 128;
   const colGap = 55;
   const sideCols = activeOrder.length - 1;
@@ -525,10 +565,13 @@ function renderBracket({ competition, edition, matches }) {
     2;
   nodePositions.set(root, { x: centerX, y: finalY });
   const thirdPlaceY = finalY + cardH / 2 + 225;
-  const height = thirdPlaceMatch
+  const bracketHeight = thirdPlaceMatch
     ? Math.max(baseHeight, thirdPlaceY + cardH / 2 + 70)
     : baseHeight;
 
+  const poTies = edition < "2024-25" && competition !== "UCL"
+    ? buildTwoLegTies(matches.filter(m => m.stage === "KPプレーオフ").map(m => ({...m, stage: "Round 16"}))) : [];
+  const height = bracketHeight + (poTies.length ? 420 : 0);
   const competitionName =
     competition === "ECL"
       ? "UEFAカンファレンスリーグ"
@@ -568,7 +611,7 @@ function renderBracket({ competition, edition, matches }) {
     x="${width / 2}"
     y="102"
     text-anchor="middle"
-  >R16～準決勝：1st leg + 2nd leg = 2戦合計</text>`,
+  >${firstStage}～準決勝：1st leg + 2nd leg = 2戦合計${Number(edition.slice(0, 4)) <= 2020 ? " / AG：アウェーゴール" : ""}</text>`,
   );
 
   function roundHeader(x, label) {
@@ -763,6 +806,16 @@ function renderBracket({ competition, edition, matches }) {
       text-anchor="end"
     >${esc(scoreFor(thirdPlaceMatch, "away"))}</text>`,
     );
+  }
+  if (poTies.length) {
+    parts.push(`<text class="champ" x="${width/2}" y="${bracketHeight+50}" text-anchor="middle">KOプレーオフ（勝者はラウンド16へ）</text>`);
+    const cols = 4;
+    const step = (width - 2 * marginX) / cols;
+    poTies.forEach((m,i) => {
+      const node = {match:m};
+      nodePositions.set(node,{x:marginX+(i%cols)*step+(step-cardW)/2,y:bracketHeight+135+Math.floor(i/cols)*150});
+      drawCard(node);
+    });
   }
   parts.push(`</svg>`);
 

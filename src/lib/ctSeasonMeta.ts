@@ -16,6 +16,10 @@ export type CtSeasonMetaRow = {
   cup2_rank: string;
   uefa_cup: string;
   uefa_cup_rank: string;
+  uefa_cup2: string;
+  uefa_cup2_rank: string;
+  uefa_cup3: string;
+  uefa_cup3_rank: string;
   note: string;
   update_date: string;
 };
@@ -48,6 +52,10 @@ export function loadCtSeasonMeta(): CtSeasonMetaRow[] {
     cup2_rank: String(r.cup2_rank ?? "").trim(),
     uefa_cup: String(r.uefa_cup ?? "").trim(),
     uefa_cup_rank: String(r.uefa_cup_rank ?? "").trim(),
+    uefa_cup2: String(r.uefa_cup2 ?? "").trim(),
+    uefa_cup2_rank: String(r.uefa_cup2_rank ?? "").trim(),
+    uefa_cup3: String(r.uefa_cup3 ?? "").trim(),
+    uefa_cup3_rank: String(r.uefa_cup3_rank ?? "").trim(),
     note: String(r.note ?? "").trim(),
     update_date: String(r.update_date ?? "").trim(),
   }));
@@ -75,12 +83,19 @@ export function findCtSeasonMeta(
   );
 }
 
-export function isCtSeasonMetaUcl(
-  row: CtSeasonMetaRow | null | undefined,
-): boolean {
-  return (
-    String(row?.uefa_cup ?? "")
-      .trim()
-      .toUpperCase() === "CL"
-  );
+type EuropeanMeta = Partial<Record<"uefa_cup" | "uefa_cup_rank" | "uefa_cup2" | "uefa_cup2_rank" | "uefa_cup3" | "uefa_cup3_rank", string>>;
+export function getEuropeanMetaResults(row: EuropeanMeta | null | undefined) {
+  return [
+    [row?.uefa_cup, row?.uefa_cup_rank],
+    [row?.uefa_cup2, row?.uefa_cup2_rank],
+    [row?.uefa_cup3, row?.uefa_cup3_rank],
+  ].map(([name, result]) => ({name: String(name ?? "").trim(), result: String(result ?? "").trim()}))
+    .filter(r => r.name || r.result);
+}
+export function getEuropeanMetaResult(row: EuropeanMeta | null | undefined, competition: string) {
+  const names = ({UCL: ["CL"], UEL: ["EL", "UEFAカップ"], ECL: ["ECL"]} as Record<string,string[]>)[competition] ?? [];
+  return getEuropeanMetaResults(row).find(r => names.includes(r.name));
+}
+export function isCtSeasonMetaUcl(row: CtSeasonMetaRow | null | undefined): boolean {
+  return !!getEuropeanMetaResult(row, "UCL");
 }

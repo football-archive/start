@@ -1,4 +1,4 @@
-// Format boundary for European competition views. Only LP is implemented today.
+// Format boundary for European competition views. Publication remains separate.
 import { getEuropeanSeasonFormat } from "./europeanSeasons";
 import { loadEuropeanLeaguePhaseAll, loadEuropeanLeaguePhaseBySeason } from "./europeanLeaguePhase";
 import type { EuropeanCompetition } from "./europeanLeaguePhase";
@@ -35,4 +35,15 @@ export function getEuropeanLeaguePhaseViewClub(competition: EuropeanCompetition,
     String(r.season ?? "").trim() === season &&
     String(r.club_key ?? "").trim() === clubKey,
   );
+}
+
+// Historical data access only; does not publish historical routes.
+import { loadEuropeanGroupStageBySeason } from "./europeanGroupStage";
+
+export function getEuropeanGroupStageViewRows(competition: EuropeanCompetition, season: string, stage: "group_stage" | "second_group_stage" = "group_stage") {
+  const format = getEuropeanSeasonFormat(competition, season);
+  if (format !== undefined && !getEuropeanMainStages(format).includes(stage)) {
+    throw new Error(`Unsupported group-stage view: ${competition} ${season} (${format}, ${stage})`);
+  }
+  return loadEuropeanGroupStageBySeason(competition, season, stage);
 }

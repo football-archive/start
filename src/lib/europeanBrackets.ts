@@ -1,8 +1,8 @@
 // Published bracket seasons: shared by tournament pages and viewer routes.
 const bracketSeasons = {
-  ucl: ["2024-25", "2025-26"],
-  uel: ["2024-25", "2025-26"],
-  ecl: ["2024-25", "2025-26"],
+  ucl: ["2023-24", "2024-25", "2025-26"],
+  uel: ["2020-21", "2021-22", "2022-23", "2023-24", "2024-25", "2025-26"],
+  ecl: ["2023-24", "2024-25", "2025-26"],
 } as const;
 
 type EuropeanBracketCompetition = keyof typeof bracketSeasons;

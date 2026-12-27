@@ -1,6 +1,8 @@
+import { splitEuropeanMatches } from "./europeanMatchStages";
 import { europeanClubRosterUrl, domesticClubRosterUrl } from "./urls";
 import { hasEuropeanBracket, getEuropeanBracketSrc } from "./europeanBrackets";
-import { getEuropeanLeaguePhaseViewRows } from "./europeanStageData";
+import { getEuropeanSeasonFormat } from "./europeanSeasons";
+import { getEuropeanGroupStageViewRows, getEuropeanLeaguePhaseViewRows } from "./europeanStageData";
 import { loadClubMaster } from "./clubMaster";
 import { hasClubEuropeanMode, type EuropeanCompetition } from "./clubCompetitionMode";
 import { loadCompetitionSchedule, filterMatches, mdNum } from "./competitionSchedule";
@@ -19,7 +21,14 @@ export function getEuropeanPortalData(competition: EuropeanCompetition, season: 
   const hasTournamentBracket = hasEuropeanBracket(route, season);
   const tournamentBracketSrc = getEuropeanBracketSrc(route, season);
 
-  const rows = getEuropeanLeaguePhaseViewRows(competition, season);
+  const format = getEuropeanSeasonFormat(competition, season);
+  const isGroupStage = format === "group_stage" || format === "two_group_stages";
+  const firstGroupRows = isGroupStage ? getEuropeanGroupStageViewRows(competition, season) : [];
+  const secondGroupRows = format === "two_group_stages" ? getEuropeanGroupStageViewRows(competition, season, "second_group_stage") : [];
+  const rows = isGroupStage ? firstGroupRows : getEuropeanLeaguePhaseViewRows(competition, season);
+  const groupTables = [firstGroupRows, secondGroupRows].flatMap((stageRows, index) =>
+    [...new Set(stageRows.map(r => r.group))].map(group => ({ group, stage: index + 1, rows: stageRows.filter(r => r.group === group) })));
+
 
   const clubMaster = loadClubMaster();
   const clubMap = new Map(clubMaster.map((c: any) => [c.club_key, c]));
@@ -114,13 +123,14 @@ export function getEuropeanPortalData(competition: EuropeanCompetition, season: 
     (a: any, b: any) => mdNum(a.md) - mdNum(b.md),
   );
 
-  const leaguePhaseMatches = matches.filter(
-    (r: any) => String(r.stage ?? "").trim() === "League Phase",
-  );
+  const stageMatches = splitEuropeanMatches(matches);
+  if (stageMatches.unknown.length) throw new Error(`Unknown European match stage: ${competition} ${season}: ${stageMatches.unknown.map(m => m.stage).join(", ")}`);
+  const leaguePhaseMatches = stageMatches.leaguePhase;
 
   const opponentMap = new Map<string, Set<string>>();
 
-  for (const m of leaguePhaseMatches) {
+  const mainStageMatches = isGroupStage ? [...stageMatches.groupStage, ...stageMatches.secondGroupStage] : leaguePhaseMatches;
+  for (const m of mainStageMatches) {
     const homeKey = String(m.homeKey ?? "").trim();
     const awayKey = String(m.awayKey ?? "").trim();
 
@@ -138,9 +148,22 @@ export function getEuropeanPortalData(competition: EuropeanCompetition, season: 
     opponentMap.get(awayKey)!.add(homeKey);
   }
 
-  const knockoutMatches = matches.filter(
-    (r: any) => String(r.stage ?? "").trim() !== "League Phase",
-  );
+  const knockoutMatches = stageMatches.knockout;
+
+  // Clubs joining the main competition after its group stage (not qualifiers).
+  const groupClubKeys = new Set([...firstGroupRows, ...secondGroupRows].map(r => r.club_key));
+  const knockoutEntrantMap = new Map<string, { club_key: string; club_name_raw: string }>();
+  if (isGroupStage) {
+    for (const match of knockoutMatches) {
+      for (const [key, name] of [[match.homeKey, match.home], [match.awayKey, match.away]]) {
+        if (key && !groupClubKeys.has(key) && !knockoutEntrantMap.has(key)) {
+          knockoutEntrantMap.set(key, { club_key: key, club_name_raw: name });
+        }
+      }
+    }
+  }
+  const knockoutEntrants = [...knockoutEntrantMap.values()];
+
 
   const goalRank = getCompetitionPlayerStats(competition, season, "goals");
   const assistRank = getCompetitionPlayerStats(competition, season, "assists");
@@ -276,5 +299,5 @@ export function getEuropeanPortalData(competition: EuropeanCompetition, season: 
     ? String(rows[0].updated_at).replaceAll("-", "/")
     : "—";
 
-  return { hasTournamentBracket, tournamentBracketSrc, rows, clubMap, getClubLeagueInfo, summary, leaguePhaseMatches, opponentMap, knockoutMatches, goalRank, assistRank, topScorer, topAssist, majorLeagueOrder, leagueNames, clubHrefByKey, clubDisplay, awards, awardRows, hasAwardStats, awardStat, fmt, updated };
+  return { format, isGroupStage, groupTables, mainStageMatches, stageMatches, hasTournamentBracket, tournamentBracketSrc, rows, clubMap, getClubLeagueInfo, summary, leaguePhaseMatches, opponentMap, knockoutMatches, knockoutEntrants, goalRank, assistRank, topScorer, topAssist, majorLeagueOrder, leagueNames, clubHrefByKey, clubDisplay, awards, awardRows, hasAwardStats, awardStat, fmt, updated };
 }

@@ -11,6 +11,7 @@ import { loadLeagueMaster } from "../lib/leagueMaster";
 import {
   loadCtSeasonMeta,
   findCtSeasonMeta,
+  getEuropeanMetaResult,
 } from "../lib/ctSeasonMeta";
 
 
@@ -22,9 +23,9 @@ import { buildClubColumns } from "../lib/rosterColumns";
 
 import { seasonShort } from "../lib/seasonFormat";
 
-import { hasClubEuropeanMode } from "../lib/clubCompetitionMode";
+import { hasClubEuropeanMode, getClubModeLinks } from "../lib/clubCompetitionMode";
 
-import { getEuropeanClubLeaguePhase, getEuropeanClubRoster, getEuropeanClubRepData, getEuropeanClubMatches, clubRosterRowClass } from "../lib/europeanClubData";
+import { getEuropeanClubStageMeta, getEuropeanClubRoster, getEuropeanClubRepData, getEuropeanClubMatches, clubRosterRowClass } from "../lib/europeanClubData";
 
 
 
@@ -69,13 +70,13 @@ const competitionSeasons = getEuropeanClubSeasons(competition, club_key);
 const competitionClubUrl = (targetSeason: string) =>
   europeanClubRosterUrl(mode, targetSeason, club_key);
 
-const competitionResult = String(ctMeta?.uefa_cup_rank ?? "").trim();
+const competitionResult = getEuropeanMetaResult(ctMeta, competition)?.result ?? "";
 
 // --------------------
 // CLリーグフェーズ情報
 // rank / pot は ucl_league_phase.csv から取得
 // --------------------
-const { leaguePhaseRank, pot } = getEuropeanClubLeaguePhase(competition, season, club_key);
+const { rankLabels, pot } = getEuropeanClubStageMeta(competition, season, club_key);
 
 const hasValidMode = hasClubEuropeanMode({
   competition,
@@ -151,8 +152,7 @@ const searchTextFn = (r: any) =>
 
 
 // 国内ページへ戻るURL
-const domesticUrl =
-  domesticClubRosterUrl(league_key, club_key, season);
+const modeLinks = getClubModeLinks({ season, leagueKey: league_key, clubKey: club_key }, competition);
 
 const clubTopUrl =
   domesticClubRosterUrl(league_key, club_key);
@@ -249,20 +249,19 @@ const heading = `${clubLabel} ${label} ${season} メンバー・選手成績・�
         <div class="club-mode-switch">
           <span class="club-mode-current">-- {label}モード表示中 --</span>
 
-          <a
-            class="club-mode-switch-link club-mode-switch-link-domestic"
-            href={domesticUrl}
-          >
-            国内モードへ切替
-          </a>
+          {modeLinks.map((link) => (
+            <a class={`club-mode-switch-link club-mode-switch-link-${link.mode}`} href={link.href}>
+              {link.label}モードへ切替
+            </a>
+          ))}
         </div>
 
-        {(competitionResult || leaguePhaseRank || pot) && (
+        {(competitionResult || rankLabels.length > 0 || pot) && (
           <div class={`${mode}-club-meta`}>
             ℹ️ {competitionResult && <>🏆 {label}：{competitionResult}</>}
-            {competitionResult && leaguePhaseRank && " ｜ "}
-            {leaguePhaseRank && <>リーグフェーズ {leaguePhaseRank}位</>}
-            {(competitionResult || leaguePhaseRank) && pot && " ｜ "}
+            {competitionResult && rankLabels.length > 0 && " ｜ "}
+            {rankLabels.join(" ｜ ")}
+            {(competitionResult || rankLabels.length > 0) && pot && " ｜ "}
             {pot && <>ポット{pot}</>}
           </div>
         )}
@@ -383,6 +382,22 @@ const heading = `${clubLabel} ${label} ${season} メンバー・選手成績・�
     color: #fff;
     background: var(--color-club-accent);
     border: 2px solid var(--color-club-accent);
+  }
+
+  .club-mode-switch-link-ucl {
+    color: #fff;
+    background: var(--color-ucl);
+    border: 2px solid var(--color-ucl);
+  }
+  .club-mode-switch-link-uel {
+    color: #fff;
+    background: var(--color-uel, #e87516);
+    border: 2px solid var(--color-uel, #e87516);
+  }
+  .club-mode-switch-link-ecl {
+    color: #fff;
+    background: var(--color-ecl, #15803d);
+    border: 2px solid var(--color-ecl, #15803d);
   }
 
   :global(.mob-stat-line) {

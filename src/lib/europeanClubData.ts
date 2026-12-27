@@ -1,5 +1,7 @@
 import { readBuildDataCsv } from "./dataCsv";
-import { getEuropeanLeaguePhaseViewClub } from "./europeanStageData";
+import { getEuropeanSeasonFormat } from "./europeanSeasons";
+import { classifyEuropeanMatchStage } from "./europeanMatchStages";
+import { getEuropeanGroupStageViewRows, getEuropeanLeaguePhaseViewClub } from "./europeanStageData";
 import { loadClubSquads, sortClubRoster, applyClubStatsMode } from "./clubSquads";
 import { toYMD } from "./rosterFormat";
 import { loadCallups } from "./callups";
@@ -14,6 +16,21 @@ export function getEuropeanClubLeaguePhase(competition: Competition, season: str
   const leaguePhaseRank = String(leaguePhaseRow?.rank ?? "").trim();
   const pot = String(leaguePhaseRow?.pot ?? "").trim();
   return { leaguePhaseRank, pot };
+}
+
+export function getEuropeanClubStageMeta(competition: Competition, season: string, clubKey: string) {
+  const format = getEuropeanSeasonFormat(competition, season);
+  if (format !== "group_stage" && format !== "two_group_stages") {
+    const { leaguePhaseRank, pot } = getEuropeanClubLeaguePhase(competition, season, clubKey);
+    return { rankLabels: leaguePhaseRank ? [`リーグフェーズ ${leaguePhaseRank}位`] : [], pot };
+  }
+  const first = getEuropeanGroupStageViewRows(competition, season).find(r => r.club_key === clubKey);
+  const second = format === "two_group_stages" ? getEuropeanGroupStageViewRows(competition, season, "second_group_stage").find(r => r.club_key === clubKey) : undefined;
+  const rankLabels: string[] = [];
+  for (const [row, label] of [[first, format === "two_group_stages" ? "1次GS" : "GS"], [second, "2次GS"]] as const) {
+    if (row) rankLabels.push(`${label} ${row.group}組${row.rank == null ? "" : ` ${row.rank}位`}`);
+  }
+  return { rankLabels, pot: String(first?.pot ?? "").trim() };
 }
 
 export function getEuropeanClubRoster(mode: Mode, season: string, league_key: string, club_key: string) {
@@ -149,6 +166,10 @@ export function getEuropeanClubMatches(competition: Competition, season: string,
     const s = String(sec ?? "").trim();
 
     if (st === "League Phase") return "LP";
+    if (st === "Group Stage") return "GS";
+    if (st === "First Group Stage") return "1次GS";
+    if (st === "Second Group Stage") return "2次GS";
+    if (st === "Round 32") return /2nd/i.test(s) ? "R32 2nd" : "R32 1st";
 
     if (st === "KPプレーオフ") {
       return /2nd/i.test(s) ? "PO 2nd" : "PO 1st";
@@ -254,6 +275,10 @@ export function getEuropeanClubMatches(competition: Competition, season: string,
     .filter((m) => String(m.competition ?? "").toUpperCase() === competition)
     .filter((m) => String(m.edition ?? "").trim() === season)
     .filter((m) => m.home_key === club_key || m.away_key === club_key)
+    .filter((m) => {
+      const stage = classifyEuropeanMatchStage(m.stage);
+      return stage !== "qualifying" && stage !== "unknown";
+    })
     .sort((a, b) =>
       String(a.datetime_local).localeCompare(String(b.datetime_local)),
     );

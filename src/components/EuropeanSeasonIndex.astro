@@ -1,200 +1,68 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
-import { getEuropeanSeasonsDescending } from "../lib/europeanSeasons";
+import ClubColor from "./ClubColor.astro";
+import { getEuropeanSeasonsDescending, getEuropeanSeasonFormat } from "../lib/europeanSeasons";
+import { loadEuropeanParticipants } from "../lib/europeanParticipants";
+import { getCompetitionSummary } from "../lib/competitionSummary";
+import { loadClubMaster } from "../lib/clubMaster";
+import { loadClubSquads } from "../lib/clubSquads";
+import { domesticClubRosterUrl } from "../lib/urls";
 interface Props { competition: "UCL" | "UEL" | "ECL"; }
 const { competition } = Astro.props;
-const configs = {
-  UCL: { nameEn: "UEFA Champions League", nameJa: "UEFAチャンピオンズリーグ（CL）", short: "CL", background: "#d0dbee" },
-  UEL: { nameEn: "UEFA Europa League", nameJa: "UEFAヨーロッパリーグ（EL）", short: "EL", background: "#f5cba7" },
-  ECL: { nameEn: "UEFA Conference League", nameJa: "UEFAカンファレンスリーグ（ECL）", short: "ECL", background: "#c5e5d1" },
-} as const;
-const config = configs[competition];
-const path = competition.toLowerCase();
-const seasons = getEuropeanSeasonsDescending(competition);
-const latest = seasons[0] ?? "2026-27";
-const title = `${config.nameEn}｜シーズン一覧`;
-const description = `${config.nameJa}のシーズン一覧ページです。各シーズンの順位表や出場クラブ、結果を確認できます。`;
+const names = { UCL: "UEFAチャンピオンズリーグ（CL）", UEL: "UEFAヨーロッパリーグ（EL）", ECL: "UEFAカンファレンスリーグ（ECL）" };
+const name = names[competition];
+const route = competition.toLowerCase();
+const heading = `${name} 歴代大会一覧`;
+const title = `${heading}｜大会方式・出場クラブ数・優勝クラブ`;
+const description = `${name}の歴代大会一覧。大会方式・出場クラブ数・優勝クラブから各シーズンの出場メンバー、試合日程・結果、順位表、表彰などを確認できます。`;
+const formats: Record<string, string> = { league_phase: "LP＋決勝T", group_stage: "GS＋決勝T", two_group_stages: "1次・2次GS＋決勝T", knockout: "決勝Tのみ" };
+const participants = loadEuropeanParticipants().filter(r => r.competition === competition);
+const clubs = new Map(loadClubMaster().map(c => [c.club_key, c]));
+const hubs = new Set(loadClubSquads().map(r => `${String(r.league_key ?? "").trim()}|||${String(r.club_key ?? "").trim()}`));
+const rows = getEuropeanSeasonsDescending(competition).map(season => {
+  const key = getCompetitionSummary(competition, season)?.champion_club_key?.trim() ?? "";
+  const club = clubs.get(key);
+  const league = club?.league_key?.trim() ?? "";
+  return {
+    season, href: `/${route}/${encodeURIComponent(season)}/`,
+    format: formats[getEuropeanSeasonFormat(competition, season) ?? ""] ?? "—",
+    count: new Set(participants.filter(r => r.season === season).map(r => r.club_key)).size,
+    key, champion: club?.club_display_ja || club?.club_display_en || key || "—",
+    championHref: key && league && hubs.has(`${league}|||${key}`) ? domesticClubRosterUrl(league, key) : "",
+  };
+});
 ---
-
-<BaseLayout
-  title={title}
-  description={description}
-  bodyClass={`page-${path}`}
-  bodyStyle={`margin:0; font-family: system-ui; background-color: ${config.background};`}
-  showPageHeader={true}
-  crumbs={[{ label: "トップ", href: "/" }, { label: competition }]}
-  heading=""
->
-  <h1 class="page-title">{config.nameJa}シーズン一覧</h1>
-
-  <p class="lead">
-    {description}リーグフェーズ（新形式）を中心に掲載しています。
-  </p>
-
-  <div class="pill-block">
-    <div class="pill-label">👉 最新シーズンを見る</div>
-    <div class="pills">
-      <a class="pill is-active" href={`/${path}/${encodeURIComponent(latest)}/`}>
-        <span class="dot" aria-hidden="true"></span>最新：{latest}
-      </a>
+<BaseLayout title={title} description={description} bodyClass={`page-${route}`} showPageHeader={true} heading={heading} crumbs={[{label:"トップ",href:"/"},{label:name}]}>
+  <section class="tournament-directory">
+    <h1>{heading}</h1>
+    <p>{description}</p>
+    <h2>歴代大会</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th scope="col">シーズン</th><th scope="col">大会方式</th><th scope="col" class="count">出場クラブ数</th><th scope="col">優勝クラブ</th></tr></thead>
+        <tbody>
+          {rows.map(row => <tr><th scope="row"><a href={row.href}>{row.season} ›</a></th><td>{row.format}</td><td class="count">{row.count || "—"}</td><td>{row.championHref ? <a href={row.championHref}><ClubColor clubKey={row.key} size={18} />{row.champion}</a> : <>{row.key && <ClubColor clubKey={row.key} size={18} />}{row.champion}</>}</td></tr>)}
+        </tbody>
+      </table>
     </div>
-  </div>
-
-  <div class="box">
-    <h2>掲載シーズン</h2>
-    <ul>
-      {
-        seasons.map((s) => (
-          <li>
-            <a href={`/${path}/${encodeURIComponent(s)}/`}>UEFA {config.short} {s}（出場クラブ・大会結果・得点/アシストランキング）</a>
-          </li>
-        ))
-      }
-    </ul>
-    <p class="note">
-      ※
-      各シーズンページでは、順位表・出場クラブ・クラブ詳細へのリンクを掲載しています。
-    </p>
-  </div>
-
-  <style is:global>
-    .page-ucl .muted,
-    .page-uel .muted,
-    .page-ecl .muted {
-      color: #666;
-      font-size: 12.5px;
-      margin: 6px 0 10px;
-    }
-    .page-ucl .box,
-    .page-uel .box,
-    .page-ecl .box {
-      background: #fff;
-      border: 1px solid #e6e6e6;
-      border-radius: 12px;
-      padding: 14px;
-    }
-    .page-ucl ul,
-    .page-uel ul,
-    .page-ecl ul {
-      margin: 8px 0 0;
-      padding-left: 18px;
-    }
-    .page-ucl li,
-    .page-uel li,
-    .page-ecl li {
-      margin: 6px 0;
-    }
-    .page-ucl a,
-    .page-uel a,
-    .page-ecl a {
-      color: #111;
-      text-decoration: underline;
-      text-underline-offset: 2px;
-    }
-    .page-ucl a:hover,
-    .page-uel a:hover,
-    .page-ecl a:hover {
-      background: #eef6fd;
-    }
-
-    .page-ucl .pills,
-    .page-uel .pills,
-    .page-ecl .pills {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-    .page-ucl .pill,
-    .page-uel .pill,
-    .page-ecl .pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 7px 10px;
-      border-radius: 999px;
-      border: 1px solid #cfe0ff;
-      background: #fff;
-      color: #111;
-      text-decoration: none;
-      font-size: 13px;
-      line-height: 1;
-    }
-    .page-ucl .pill:hover,
-    .page-uel .pill:hover,
-    .page-ecl .pill:hover {
-      background: #eef6fd;
-    }
-    .page-ucl .pill .dot,
-    .page-uel .pill .dot,
-    .page-ecl .pill .dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 999px;
-      opacity: 0.6;
-    }
-    .page-ucl .pill.is-active,
-    .page-uel .pill.is-active,
-    .page-ecl .pill.is-active {
-      font-weight: 800;
-    }
-    .page-ucl .pill.is-active .dot,
-    .page-uel .pill.is-active .dot,
-    .page-ecl .pill.is-active .dot {
-      opacity: 1;
-    }
-
-    .page-ucl .page-title,
-    .page-uel .page-title,
-    .page-ecl .page-title {
-      margin: 6px 0 10px;
-      font-size: 28px;
-      line-height: 1.35;
-      color: #111;
-    }
-
-    .page-ucl .lead,
-    .page-uel .lead,
-    .page-ecl .lead {
-      margin: 4px 0 14px;
-      font-size: 13px;
-      color: #666;
-      line-height: 1.6;
-    }
-
-    .page-ucl .pill-block,
-    .page-uel .pill-block,
-    .page-ecl .pill-block {
-      margin: 10px 0 14px;
-    }
-
-    .page-ucl .pill-label,
-    .page-uel .pill-label,
-    .page-ecl .pill-label {
-      font-size: 13px;
-      color: #666;
-      margin-bottom: 6px;
-      font-weight: 600;
-    }
-
-    .page-ucl .box h2,
-    .page-uel .box h2,
-    .page-ecl .box h2 {
-      margin: 0 0 8px;
-      font-size: 20px;
-    }
-
-    .page-ucl .note,
-    .page-uel .note,
-    .page-ecl .note {
-      margin: 10px 0 0;
-      font-size: 12.5px;
-      color: #666;
-    }
-    .page-ucl .pill .dot { background: #2563eb; }
-    .page-ucl .pill.is-active { border-color: #2563eb; }
-    .page-uel .pill .dot { background: #e87516; }
-    .page-uel .pill.is-active { border-color: #e87516; }
-    .page-ecl .pill .dot { background: #15803d; }
-    .page-ecl .pill.is-active { border-color: #15803d; }
-  </style>
+    <p class="note">※ LP：リーグフェーズ／GS：グループステージ／決勝T：決勝トーナメント</p>
+    <p class="note">※ 出場クラブ数は本大会参加クラブの数です（予選のみの参加を除く）。</p>
+    <p class="note">※ WFAに大会別ポータルを掲載しているシーズンを表示しています。</p>
+  </section>
 </BaseLayout>
+<style>
+  .tournament-directory { width:100%; min-width:0; }
+  p { font-size:14px; line-height:1.7; }
+  h2 { font-size:18px; border-left:4px solid var(--theme-color); padding-left:10px; margin:20px 0 10px; }
+  .table-wrap { overflow-x:auto; }
+  table { width:100%; border-collapse:collapse; font-size:14px; }
+  th,td { border:1px solid #d9d9d9; padding:12px 10px; text-align:left; }
+  thead th { background:var(--theme-color); color:white; }
+  tbody tr:nth-child(even) { background:#f7f7f7; }
+  .count { text-align:center; white-space:nowrap; width:16%; }
+  tbody th { width:20%; white-space:nowrap; }
+  a,a:visited { color:var(--theme-color); text-decoration:underline; }
+  a:hover { text-decoration:none; }
+  .note { font-size:12px; color:#666; }
+  @media(max-width:600px) { th,td { padding:10px 7px; } table { font-size:13px; } }
+</style>
