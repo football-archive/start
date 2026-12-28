@@ -24,11 +24,8 @@ export type ClubRow = {
     name_en?: string;
     birth_date?: string;
   }) => { label: string; href: string }[];
-  foot?: string;
 
   join_date?: string;
-  prev_club?: string;
-  contract_until?: string;
   source?: string;
   notes?: string;
 

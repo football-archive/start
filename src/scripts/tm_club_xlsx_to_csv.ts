@@ -335,10 +335,7 @@ type HeaderIndex = {
   birth: number; // 生年月日/年齢
   nat: number; // 国籍
   height: number; // 身長
-  foot: number; // 利き足
   join: number; // 加入日
-  prev: number; // 前所属
-  contract: number; // 契約終了（あれば）
 };
 
 function buildHeaderIndex(headerRow: any[]): HeaderIndex {
@@ -358,15 +355,9 @@ function buildHeaderIndex(headerRow: any[]): HeaderIndex {
   const birth = find((s) => s.includes("生年月日"), 3);
   const nat = find((s) => s.includes("国籍"), 4);
   const height = find((s) => s.includes("身長"), 6);
-  const foot = find((s) => s.includes("利き足"), 7);
   const join = find((s) => s.includes("加入日"), 8);
-  const prev = find((s) => s.includes("前所属"), 9);
-  const contract = find(
-    (s) => s.includes("契約") || s.includes("満了") || s.includes("終了"),
-    -1,
-  );
 
-  return { name1, name2, birth, nat, height, foot, join, prev, contract };
+  return { name1, name2, birth, nat, height, join };
 }
 
 // ===== main =====
@@ -470,12 +461,7 @@ function mergePlayerBlock(block: any[][]) {
 
   const height_cm = parseHeightCm(getFirst(hix.height));
 
-  // foot / prev_club は「現状使ってないので空でもOK」方針ならここを "" にしてOK
-  // ただ、ズレ検知のために正しく拾っておく（不要なら後で空にできます）
-  const foot = normCell(getFirst(hix.foot));
   const join_date = toYMD(getFirst(hix.join));
-  const prev_club = normCell(getFirst(hix.prev));
-  const contract_until = toYMD(getFirst(hix.contract));
 
   // position: 典型は「補助行のどこかに 'ゴールキーパー' 等が入る」
   // position: ブロック内のどこに来ても拾う（細区分も mapPosLabelToPrimary が吸収）
@@ -508,10 +494,7 @@ function mergePlayerBlock(block: any[][]) {
     snapshot_date: snap,
     name_ja: name_en, // 未整備なら仮で name_en
     nationality,
-    foot,
     join_date,
-    prev_club,
-    contract_until,
     source: SOURCE,
     notes: "",
   };
@@ -535,10 +518,7 @@ out.push(
     "snapshot_date",
     "name_ja",
     "nationality",
-    "foot",
     "join_date",
-    "prev_club",
-    "contract_until",
     "source",
     "notes",
     "league_key",
@@ -617,10 +597,7 @@ for (let i = 0; i < rows.length; i++) {
       csvEscape(rec.snapshot_date),
       csvEscape(rec.name_ja),
       csvEscape(rec.nationality),
-      csvEscape(rec.foot),
       csvEscape(rec.join_date),
-      csvEscape(rec.prev_club),
-      csvEscape(rec.contract_until),
       csvEscape(rec.source),
       csvEscape(rec.notes),
       csvEscape(rec.league_key),

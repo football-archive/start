@@ -24,10 +24,7 @@ export type ClubSquadRow = {
 
   name_ja: string;
   nationality: string;
-  foot: string;
   join_date: string;
-  prev_club: string;
-  contract_until: string;
 
   source: string;
   notes: string;
@@ -113,10 +110,7 @@ export function loadClubSquads(): ClubSquadRow[] {
 
       name_ja: r.name_ja ?? "",
       nationality: r.nationality ?? "",
-      foot: r.foot ?? "",
       join_date: r.join_date ?? "",
-      prev_club: r.prev_club ?? "",
-      contract_until: r.contract_until ?? "",
 
       source: r.source ?? "",
       notes: r.notes ?? "",

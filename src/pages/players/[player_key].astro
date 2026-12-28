@@ -46,7 +46,6 @@ const safeUrl=(s:string)=>{try{const u=new URL(s);return ['http:','https:'].incl
     <dt>生年月日</dt><dd>{p.birth}（<span data-birth={p.birth}>{calcAge(p.birth)}</span>歳）</dd>
     {p.height&&<><dt>身長</dt><dd>{p.height} cm</dd></>}
     {p.positions&&<><dt>ポジション</dt><dd>{p.positions}</dd></>}
-    {p.foot&&<><dt>利き足</dt><dd>{p.foot}</dd></>}
     {p.club&&<><dt>最新（最終）クラブ</dt><dd><ClubColor clubKey={p.clubKey} size={15}/>{p.clubHref?<a class="link-club" href={p.clubHref}>{p.club}</a>:p.club}（{short(p.clubSeason)}）</dd></>}
     {player.extras.filter(r=>r.value).map(r=><><dt>{extraLabels[r.field_key]||r.field_key}</dt><dd>{safeUrl(r.value)?<a href={safeUrl(r.value)} rel="noopener noreferrer">{r.value}</a>:r.value}</dd></>)}
   </dl>
